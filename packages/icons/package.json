@@ -1,0 +1,14 @@
+{
+  "name": "@pixxels/icons",
+  "version": "0.0.0",
+  "description": "Pixxels icon set, a thin wrapper around Phosphor Icons.",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Roghith JM",
+  "files": [
+    "dist",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

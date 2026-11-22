@@ -1,0 +1,14 @@
+{
+  "name": "@pixxels/react",
+  "version": "0.0.0",
+  "description": "Pixxels React component library.",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Roghith JM",
+  "files": [
+    "dist",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}

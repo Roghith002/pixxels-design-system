@@ -1,0 +1,6 @@
+{
+  "name": "@pixxels/docs",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Pixxels documentation site (Next.js + Fumadocs)."
+}

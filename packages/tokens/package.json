@@ -1,0 +1,14 @@
+{
+  "name": "@pixxels/tokens",
+  "version": "0.0.0",
+  "description": "Design tokens for Pixxels: colour, typography, spacing, radius, elevation and grids (CSS variables, TypeScript and JSON).",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Roghith JM",
+  "files": [
+    "dist",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}
