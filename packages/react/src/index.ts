@@ -64,3 +64,37 @@ export { Toast, ToastProvider, useToast } from './components/Toast';
 export type { ToastProps, ToastStatus, ToastOptions, ToastProviderProps } from './components/Toast';
 export { Drawer } from './components/Drawer';
 export type { DrawerProps } from './components/Drawer';
+
+// Wave 4a
+export {
+  Select,
+  MultiSelect,
+  ButtonDropdown,
+  ChipDropdown,
+  CheckboxDropdown,
+} from './components/Dropdown';
+export type {
+  SelectProps,
+  MultiSelectProps,
+  SelectOption,
+  ButtonDropdownProps,
+  ChipDropdownProps,
+  CheckboxDropdownProps,
+  MenuItem,
+} from './components/Dropdown';
+export { AdvancedSearch } from './components/AdvancedSearch';
+export type { AdvancedSearchProps } from './components/AdvancedSearch';
+export {
+  DatePicker,
+  DateRangePicker,
+  DatePickerField,
+  formatDate,
+  parseDate,
+} from './components/DatePicker';
+export type {
+  DatePickerProps,
+  DateRangePickerProps,
+  DateRange,
+  DateRangePreset,
+  DatePickerFieldProps,
+} from './components/DatePicker';

@@ -42,7 +42,7 @@ export function FieldShell({
     >
       {label && (
         <div className={styles.labelRow}>
-          <label htmlFor={id} className={styles.label}>
+          <label id={`${id}-label`} htmlFor={id} className={styles.label}>
             {label}
             {required && (
               <span className={styles.required} aria-hidden="true">
