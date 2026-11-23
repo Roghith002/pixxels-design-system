@@ -1,0 +1,122 @@
+.toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--px-space-24);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 56px;
+  padding: var(--px-space-12) var(--px-space-20);
+  border: 1px solid;
+  border-radius: var(--px-radius-xs);
+  color: var(--px-color-on-surface);
+  font-family: var(--px-font-family);
+  box-shadow: var(--px-shadow-down-lg);
+}
+.main {
+  display: flex;
+  align-items: center;
+  gap: var(--px-space-12);
+  flex: 1;
+  min-width: 0;
+}
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+.message {
+  margin: 0;
+  font-size: var(--px-text-body-lg-size);
+  line-height: var(--px-text-body-lg-line-height);
+}
+.end {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--px-space-12);
+  flex-shrink: 0;
+}
+.close {
+  display: inline-flex;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+  border-radius: var(--px-radius-xs);
+}
+.close:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--px-color-focus-ring);
+}
+.neutral {
+  background: var(--px-color-surface);
+  border-color: var(--px-color-black-a40);
+}
+.success {
+  background: var(--px-color-success-container);
+  border-color: var(--px-color-success-a40);
+}
+.success .icon {
+  color: var(--px-color-success);
+}
+.warning {
+  background: var(--px-color-warning-container);
+  border-color: var(--px-color-warning-a40);
+}
+.warning .icon {
+  color: var(--px-color-warning);
+}
+.error {
+  background: var(--px-color-error-container);
+  border-color: var(--px-color-error-a40);
+}
+.error .icon {
+  color: var(--px-color-error);
+}
+.info {
+  background: var(--px-color-info-container);
+  border-color: var(--px-color-info-a40);
+}
+.info .icon {
+  color: var(--px-color-info);
+}
+
+.viewport {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  gap: var(--px-space-8);
+  width: min(640px, calc(100vw - 32px));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.top {
+  top: var(--px-space-16);
+}
+.bottom {
+  bottom: var(--px-space-16);
+  flex-direction: column-reverse;
+}
+.enter {
+  animation: slide 160ms ease;
+}
+@keyframes slide {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .enter {
+    animation: none;
+  }
+}

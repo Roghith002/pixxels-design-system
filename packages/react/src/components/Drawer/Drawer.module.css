@@ -1,0 +1,101 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: var(--px-color-scrim);
+  animation: fadeIn 160ms ease;
+}
+.panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  max-width: 100vw;
+  background: var(--px-color-surface-container-lowest);
+  border-inline-start: 1px solid var(--px-color-outline-3);
+  font-family: var(--px-font-family);
+  box-shadow: var(--px-shadow-down-3xl);
+  animation: slideIn 200ms ease;
+  outline: none;
+}
+.lg {
+  width: 600px;
+}
+.sm {
+  width: 400px;
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--px-space-10);
+  padding: var(--px-space-16);
+  border-bottom: 1px solid var(--px-color-outline-3);
+  flex-shrink: 0;
+}
+.title {
+  margin: 0;
+  font-size: var(--px-text-heading-sm-size, 20px);
+  line-height: var(--px-text-heading-sm-line-height, 26px);
+  font-weight: var(--px-font-weight-semibold);
+  color: var(--px-color-on-surface);
+}
+.close {
+  display: inline-flex;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: var(--px-color-on-surface);
+  border-radius: var(--px-radius-xs);
+}
+.close:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--px-color-focus-ring);
+}
+.body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--px-space-16);
+  display: flex;
+  flex-direction: column;
+  gap: var(--px-space-16);
+}
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--px-space-16);
+  padding: var(--px-space-12) var(--px-space-16);
+  border-top: 1px solid var(--px-color-outline-3);
+  flex-shrink: 0;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes slideIn {
+  from {
+    transform: translateX(32px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .panel {
+    animation: none;
+  }
+}

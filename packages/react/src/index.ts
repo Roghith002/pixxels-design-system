@@ -41,3 +41,26 @@ export { SearchField } from './components/SearchField';
 export type { SearchFieldProps } from './components/SearchField';
 export { FileUpload } from './components/FileUpload';
 export type { FileUploadProps, UploadFile } from './components/FileUpload';
+
+// Wave 3
+export { Tabs, TabList, Tab, TabPanel } from './components/Tabs';
+export type { TabsProps, TabProps } from './components/Tabs';
+export { Breadcrumbs } from './components/Breadcrumbs';
+export type { BreadcrumbsProps, BreadcrumbItem } from './components/Breadcrumbs';
+export {
+  Sidebar,
+  SidebarToggle,
+  SidebarItem,
+  SidebarMenuItem,
+  SidebarSubMenu,
+  SidebarSubItem,
+} from './components/Sidebar';
+export type { SidebarProps, SidebarToggleProps, SidebarItemProps } from './components/Sidebar';
+export { NumberStepper } from './components/NumberStepper';
+export type { NumberStepperProps } from './components/NumberStepper';
+export { Tooltip, InfoTooltip } from './components/Tooltip';
+export type { TooltipProps, InfoTooltipProps } from './components/Tooltip';
+export { Toast, ToastProvider, useToast } from './components/Toast';
+export type { ToastProps, ToastStatus, ToastOptions, ToastProviderProps } from './components/Toast';
+export { Drawer } from './components/Drawer';
+export type { DrawerProps } from './components/Drawer';

@@ -34,7 +34,10 @@
   "dependencies": {
     "@fontsource-variable/nunito-sans": "^5.2.0",
     "@pixxels/icons": "workspace:*",
-    "@pixxels/tokens": "workspace:*"
+    "@pixxels/tokens": "workspace:*",
+    "@radix-ui/react-dialog": "^1.1.0",
+    "@radix-ui/react-tabs": "^1.1.0",
+    "@radix-ui/react-tooltip": "^1.2.0"
   },
   "peerDependencies": {
     "react": ">=18",
@@ -46,6 +49,7 @@
     "@storybook/react-vite": "^10.0.0",
     "@testing-library/jest-dom": "^6.6.0",
     "@testing-library/react": "^16.3.0",
+    "@testing-library/user-event": "^14.6.0",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
     "axe-core": "^4.10.0",

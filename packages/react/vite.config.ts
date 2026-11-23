@@ -12,7 +12,7 @@ export default defineConfig({
       fileName: (f) => (f === 'es' ? 'index.js' : 'index.cjs'),
     },
     rollupOptions: {
-      external: ['react', 'react-dom', 'react/jsx-runtime', /^@pixxels\//],
+      external: ['react', 'react-dom', 'react/jsx-runtime', /^@pixxels\//, /^@radix-ui\//],
       output: {
         assetFileNames: (a) =>
           a.names?.some((n) => n.endsWith('.css')) ? 'styles.css' : 'assets/[name][extname]',

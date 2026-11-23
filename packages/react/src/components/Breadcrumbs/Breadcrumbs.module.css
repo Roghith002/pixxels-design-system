@@ -1,0 +1,78 @@
+.nav {
+  font-family: var(--px-font-family);
+}
+.list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--px-space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--px-space-6);
+}
+.sep {
+  display: inline-flex;
+  color: var(--px-color-on-surface-variant);
+}
+.link {
+  display: inline-flex;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-weight: var(--px-font-weight-medium);
+  color: var(--px-color-on-surface-variant);
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: var(--px-radius-xs);
+}
+.lg .link {
+  font-size: 20px;
+  line-height: 26px;
+}
+.sm .link {
+  font-size: var(--px-text-body-md-size);
+  line-height: var(--px-text-body-md-line-height);
+  font-weight: var(--px-font-weight-regular);
+}
+.link:hover {
+  font-weight: var(--px-font-weight-semibold);
+}
+.sm .link:hover {
+  font-weight: var(--px-font-weight-medium);
+}
+.link:active {
+  color: var(--px-color-on-surface);
+}
+.link:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--px-color-focus-ring);
+}
+.current {
+  color: var(--px-color-primary);
+  cursor: default;
+  font-weight: var(--px-font-weight-medium);
+}
+.current:hover {
+  font-weight: var(--px-font-weight-medium);
+}
+.more {
+  display: inline-flex;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: var(--px-color-on-surface-variant);
+  border-radius: var(--px-radius-xs);
+}
+.more:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--px-color-focus-ring);
+}
