@@ -1,0 +1,18 @@
+/* Shared base for every Pixxels component. Imported once by styles.css. */
+.px-root,
+.px-root *,
+.px-root *::before,
+.px-root *::after {
+  box-sizing: border-box;
+}
+
+.px-root {
+  font-family: var(--px-font-family);
+  color: var(--px-color-on-surface);
+}
+
+/* Keyboard focus ring, shared by all interactive components (4px ring, Primary at 20%). */
+.px-focus-ring:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--px-color-focus-ring);
+}

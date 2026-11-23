@@ -1,0 +1,5 @@
+/* Entry stylesheet: font, tokens, text styles and base rules.
+   Apps import this once: import '@pixxels/react/styles.css' */
+@import '@pixxels/tokens/tokens.css';
+@import '@pixxels/tokens/utilities.css';
+@import './styles/base.css';

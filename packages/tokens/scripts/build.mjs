@@ -9,7 +9,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const source = JSON.parse(readFileSync(join(root, 'src/tokens.json'), 'utf8'));
 const PREFIX = 'px';
 const TIERS = new Set(['primitive', 'semantic']);
-const FONT_STACK = '"Nunito Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+const FONT_STACK =
+  '"Nunito Sans Variable", "Nunito Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
 
 // ---------- 1. flatten ----------
 const tokens = []; // { path: string[], type, value, description }
