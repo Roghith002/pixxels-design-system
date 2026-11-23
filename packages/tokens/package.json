@@ -4,10 +4,34 @@
   "description": "Design tokens for Pixxels: colour, typography, spacing, radius, elevation and grids (CSS variables, TypeScript and JSON).",
   "license": "SEE LICENSE IN LICENSE",
   "author": "Roghith JM",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./tokens.css": "./dist/tokens.css",
+    "./utilities.css": "./dist/utilities.css",
+    "./tokens.json": "./dist/tokens.json",
+    "./variables.json": "./dist/variables.json",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
   "files": [
     "dist",
     "LICENSE"
   ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs && node --test tests/*.test.mjs",
+    "typecheck": "echo \"no typecheck needed for tokens\""
+  },
   "publishConfig": {
     "access": "public"
   }

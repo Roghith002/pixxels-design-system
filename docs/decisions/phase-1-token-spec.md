@@ -1,6 +1,6 @@
 # Phase 1: Token spec and Figma change list
 
-Status: **approved decisions recorded, pending final sign-off on item 8 below.**
+Status: **Phase 1 applied in Figma on 2026-11-23. Backup copy of the file exists.**
 Source of truth: the Figma file "Pixxels Design System". Nothing in Figma has been changed yet.
 
 ## 1. Decisions log
@@ -23,20 +23,20 @@ Each colour has a 50 to 900 scale and opacity steps (10 to 90). Neutral also has
 
 | Step | Primary   | Success   | Warning   | Error     | **Info (new)** |
 | ---- | --------- | --------- | --------- | --------- | -------------- |
-| 50   | `#f2ecfd` | `#e8f6ed` | `#fef5e7` | `#fdecec` | `#e9effd`      |
-| 100  | `#d6c3f9` | `#b7e2c7` | `#fce1b3` | `#fac5c5` | `#bbcff9`      |
-| 200  | `#c2a6f7` | `#94d5ac` | `#fad28f` | `#f8a9a9` | `#9bb7f6`      |
-| 300  | `#a67ef3` | `#63c186` | `#f8be5c` | `#f48282` | `#6d97f2`      |
-| 400  | `#9565f1` | `#45b56e` | `#f7b13c` | `#f26969` | `#5182ef`      |
-| 500  | `#7a3eed` | `#16a34a` | `#f59e0b` | `#ef4444` | `#2563eb`      |
-| 600  | `#6f38d8` | `#149443` | `#df900a` | `#d93e3e` | `#225ad6`      |
-| 700  | `#572ca8` | `#107435` | `#ae7008` | `#aa3030` | `#1a46a7`      |
-| 800  | `#432282` | `#0c5a29` | `#875706` | `#832525` | `#143681`      |
-| 900  | `#331a64` | `#09441f` | `#674205` | `#641d1d` | `#102962`      |
+| 50   | `#f2ecfd` | `#e8f2ec` | `#fef5e7` | `#fce9e9` | `#e9effd`      |
+| 100  | `#d6c3f9` | `#b6d8c3` | `#fce1b3` | `#f4bcbc` | `#bbcff9`      |
+| 200  | `#c2a6f7` | `#93c5a6` | `#fad28f` | `#ef9b9b` | `#9bb7f6`      |
+| 300  | `#a67ef3` | `#62aa7d` | `#f8be5c` | `#e86e6e` | `#6d97f2`      |
+| 400  | `#9565f1` | `#449964` | `#f7b13c` | `#e35151` | `#5182ef`      |
+| 500  | `#7a3eed` | `#15803d` | `#f59e0b` | `#dc2626` | `#2563eb`      |
+| 600  | `#6f38d8` | `#137437` | `#df900a` | `#c82323` | `#225ad6`      |
+| 700  | `#572ca8` | `#0f5b2b` | `#ae7008` | `#9d1b1b` | `#1a46a7`      |
+| 800  | `#432282` | `#0c4621` | `#875706` | `#791515` | `#143681`      |
+| 900  | `#331a64` | `#09361a` | `#674205` | `#5c1010` | `#102962`      |
 
 The Info ramp was generated with the same tint and shade ratios as your four existing ramps (tints mix 10, 31, 46, 67 and 80 percent of the colour into white; shades mix 9, 29, 45 and 58 percent black into the base). I checked the method by regenerating your Primary ramp: it matches to within 1 unit per channel. Info 500 is `#2563eb` because white text on it passes AA contrast (5.17:1); the lighter `#3b82f6` does not (3.68:1).
 
-Neutral: 50 `#ffffff`, 100 `#fafafa`, 150 `#f9fafc`, 200 `#f5f5f5`, 300 `#eeeeee`, 400 `#e0e0e0`, 500 `#bdbdbd`, 600 `#9e9e9e`, 700 `#757575`, 800 `#424242`, 900 `#121212`.
+Neutral: 50 `#ffffff`, 100 `#fafafa`, 150 `#f9fafc`, 200 `#f5f5f5`, 300 `#eeeeee`, 400 `#e0e0e0`, 500 `#bdbdbd`, 600 `#9e9e9e`, 700 `#6b6b6b`, 800 `#424242`, 900 `#121212`.
 
 ### 2.2 Semantic roles
 
@@ -44,7 +44,7 @@ Neutral: 50 `#ffffff`, 100 `#fafafa`, 150 `#f9fafc`, 200 `#f5f5f5`, 300 `#eeeeee
 | --------------- | --------------------------------------------------------------- | ------------------------------------------------------------------- |
 | Primary         | primary / on-primary / primary-container / on-primary-container | Primary-500 / Neutral-50 / Primary-50 / Primary-700                 |
 | Success         | success / on-success / success-container / on-success-container | Success-500 / Neutral-50 / Success-50 / Success-700                 |
-| Warning         | warning / on-warning / warning-container / on-warning-container | Warning-500 / Neutral-50 / Warning-50 / Warning-700                 |
+| Warning         | warning / on-warning / warning-container / on-warning-container | Warning-500 / **Neutral-900** / Warning-50 / **Warning-800**        |
 | Error           | error / on-error / error-container / on-error-container         | Error-500 / Neutral-50 / Error-50 / Error-700                       |
 | **Info (new)**  | info / on-info / info-container / on-info-container             | Info-500 / Neutral-50 / Info-50 / Info-700                          |
 | Text on surface | on-surface / on-surface-variant / white                         | Neutral-900 / Neutral-700 / Neutral-50                              |
@@ -130,10 +130,30 @@ Pattern: `--px-<group>-<name>`. Examples: `--px-color-primary-500`, `--px-color-
 
 **Not changed:** all existing colour values, type, spacing, elevation and grids.
 
-## 6. Accessibility findings (for your information)
+## 6. Accessibility fixes (applied)
 
-White text on the filled status colours is below the AA minimum (4.5:1) for normal text: Warning 2.15, Success 3.3, Error 3.76. Primary (5.62) and the new Info (5.17) pass.
+White text on the old filled Success, Error and Warning colours was below the AA minimum (4.5:1). Fixed as follows:
 
-## 7. Still to decide
+| Item                             | Before      | After                        | Contrast           |
+| -------------------------------- | ----------- | ---------------------------- | ------------------ |
+| Success 500                      | `#16a34a`   | `#15803d` (ramp regenerated) | 5.02:1             |
+| Error 500                        | `#ef4444`   | `#dc2626` (ramp regenerated) | 4.83:1             |
+| Text on Warning                  | white       | Neutral-900 `#121212`        | 8.72:1             |
+| Text on Warning container        | Warning-700 | Warning-800                  | 5.72:1             |
+| On Surface Variant (Neutral-700) | `#757575`   | `#6b6b6b`                    | 4.9:1 on `#f5f5f5` |
 
-8. How to handle the three failing status colours (see section 6). Recommendation: keep the Figma look faithfully in version 1, flag it in the docs, and fix it in a later pass.
+## 7. Applied in Figma (2026-11-23)
+
+- Variant and component names: typos, "Hover" and "Disabled" consistency, Toggle "Pressed", Button sizes, Tooltip arrows.
+- Radius variables XL to 5XL renamed.
+- Surface variables rebuilt; Control (Track, Border, Border Strong) and Focus Ring added; the existing components kept their look because variables were renamed in place.
+- Info colours added (24 variables) and the Info variants of Alerts, Toast and Badge now use them.
+- Contrast fixes from section 6.
+- Result: Color collection 175 variables (was 148), no duplicate names.
+
+## 8. Open items for later
+
+- All variables still use "All scopes" in Figma. Setting proper scopes (for example fill-only for colours) is a clean-up for a later pass.
+- Dropdown states still mix "Dropdown_Up" and "Dropdown Up". Standardise when the Dropdown component is built (Phase 4).
+- In filled Warning alerts, the action button labels use the amber colour on a light button (low contrast). Review when the Alert component is built (Phase 4).
+- Tablet, mobile and dark mode remain out of scope.
