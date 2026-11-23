@@ -1,6 +1,6 @@
 # Phase 4, Wave 4: data and pickers (draft, read from Figma)
 
-Status: approved. Wave 4a (Dropdown, Advanced Search, Date Picker) is built; Wave 4b (Table, Carousel Banner) is next. Source: Figma file `veNPKQxgwuV2yhE2HD5QC8`, component pages.
+Status: approved. Wave 4a (Dropdown, Advanced Search, Date Picker) is built and green; Wave 4b (Table, Carousel Banner) is built and waiting for its check. Source: Figma file `veNPKQxgwuV2yhE2HD5QC8`, component pages.
 
 ## Dropdown (six kinds)
 
@@ -48,3 +48,14 @@ All dropdowns open a white list box under the field (radius 4, 1px border). Each
 - Quick ranges (Range Filter) are passed in with `presets`, because Figma shows no fixed list. `presetsPlacement` is `start` (left) or `top`.
 - The calendar starts the week on Sunday and uses English month names, as in Figma. Days from the neighbouring months are shown in grey and can be chosen.
 - The Date Picker Field opens the calendar from its icon button and closes after a day is chosen.
+
+## Choices made while building Wave 4b (please check against Figma)
+
+- The Table shows the columns and rows you give it. Sorting, paging and searching stay in your app: the table only tells you what was clicked. Sort cycles ascending, descending, off.
+- Table, `TableToolbar` and `Pagination` are separate pieces that you put together, so you can leave out any of them.
+- Select-all in the header is a checkbox with a small menu ("Select all", "Clear selection"). It only affects the rows currently shown.
+- Rows have a hover tint, a selected tint (Primary Container) and an optional `highlightedIds` tint for new entries. The new-entries tint uses the Success Container colour, which is a guess because Figma was not checked for this.
+- The selected count reads "1 result selected" or "5 results selected" (Figma shows "05"; the leading zero is dropped).
+- The Carousel Banner takes any content per banner, usually an image. It changes every 5 seconds, stops while the pointer or keyboard focus is on it, and does not auto-play if the person's system asks for reduced motion. The bars jump to a banner when clicked.
+- There is no pause button, because Figma has none. This is a gap against accessibility guidance for auto-playing content and should be decided before release.
+- Figma's 712 x 900 size is not fixed in the code: the banner fills the width you give it.

@@ -98,3 +98,16 @@ export type {
   DateRangePreset,
   DatePickerFieldProps,
 } from './components/DatePicker';
+
+// Wave 4b
+export { Table, TableToolbar, Pagination } from './components/Table';
+export type {
+  TableProps,
+  TableColumn,
+  TableSort,
+  SortDirection,
+  TableToolbarProps,
+  PaginationProps,
+} from './components/Table';
+export { CarouselBanner } from './components/CarouselBanner';
+export type { CarouselBannerProps } from './components/CarouselBanner';
