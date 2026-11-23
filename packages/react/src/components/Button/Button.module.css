@@ -1,0 +1,135 @@
+.root {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: var(--px-space-8);
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: var(--px-radius-xs);
+  font-family: var(--px-font-family);
+  font-size: var(--px-text-body-lg-size);
+  line-height: var(--px-text-body-lg-line-height);
+  font-weight: var(--px-text-body-lg-weight);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    box-shadow 120ms ease,
+    background-color 120ms ease;
+}
+
+/* Sizes: Large 48, Medium 40, Small 32 (padding is 1px less because of the border) */
+.lg {
+  height: 48px;
+  padding: 0 11px;
+}
+.md {
+  height: 40px;
+  padding: 0 7px;
+}
+.sm {
+  height: 32px;
+  padding: 0 5px;
+  font-size: var(--px-text-body-md-size);
+  line-height: var(--px-text-body-md-line-height);
+}
+.hasLabel.lg,
+.hasLabel.md {
+  padding-inline: 11px;
+}
+.hasLabel.md {
+  padding-inline: 11px;
+}
+.hasLabel.sm {
+  padding-inline: 9px;
+}
+.iconOnly.lg {
+  width: 48px;
+  padding: 0;
+}
+.iconOnly.md {
+  width: 40px;
+  padding: 0;
+}
+.iconOnly.sm {
+  width: 32px;
+  padding: 0;
+}
+
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+/* Types */
+.filled {
+  background: var(--px-color-primary);
+  color: var(--px-color-on-primary);
+}
+.tonal {
+  background: var(--px-color-primary-container);
+  color: var(--px-color-primary);
+}
+.outline {
+  background: var(--px-color-surface-container-lowest);
+  color: var(--px-color-primary);
+  border-color: var(--px-color-primary);
+}
+.text {
+  background: transparent;
+  color: var(--px-color-primary);
+}
+
+/* Hover: a soft shadow. Text buttons also get a border and a light fill. */
+.root:hover:not(:disabled) {
+  box-shadow: var(--px-shadow-down-md);
+}
+.tonal:hover:not(:disabled) {
+  color: var(--px-color-on-primary-container);
+}
+.text:hover:not(:disabled) {
+  background: var(--px-color-surface-container-lowest);
+  border-color: var(--px-color-primary);
+}
+
+/* Pressed: no shadow */
+.root:active:not(:disabled) {
+  box-shadow: none;
+}
+.tonal:active:not(:disabled) {
+  color: var(--px-color-on-primary-container);
+}
+.text:active:not(:disabled) {
+  background: var(--px-color-surface-container-lowest);
+  border-color: var(--px-color-primary);
+}
+
+.root:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--px-color-focus-ring);
+}
+.root:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Number count (the small round number on the right of the label) */
+.count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: var(--px-radius-md);
+  background: var(--px-color-primary);
+  color: var(--px-color-on-primary);
+  font-size: var(--px-text-label-lg-size, 14px);
+  line-height: 20px;
+  font-weight: var(--px-font-weight-medium);
+}
+.filled .count {
+  background: var(--px-color-surface-container-lowest);
+  color: var(--px-color-primary);
+}

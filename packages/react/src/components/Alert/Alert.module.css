@@ -1,0 +1,164 @@
+.root {
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--px-radius-xs);
+  font-family: var(--px-font-family);
+}
+.stripe {
+  width: 4px;
+  flex-shrink: 0;
+}
+.body {
+  display: flex;
+  flex: 1;
+  gap: var(--px-space-12);
+  padding: var(--px-space-20);
+  min-width: 0;
+}
+.top .body {
+  flex-direction: column;
+  gap: var(--px-space-4);
+}
+.top .head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--px-space-4);
+  flex: 1;
+  min-width: 0;
+}
+.main {
+  display: flex;
+  flex: 1;
+  gap: var(--px-space-12);
+  min-width: 0;
+}
+.leftLayout {
+  display: flex;
+  flex: 1;
+  gap: var(--px-space-12);
+  min-width: 0;
+}
+.heading {
+  font-size: var(--px-text-title-md-size);
+  line-height: var(--px-text-title-md-line-height);
+  font-weight: var(--px-text-title-md-weight);
+  margin: 0;
+}
+.message {
+  font-size: var(--px-text-body-md-size);
+  line-height: var(--px-text-body-md-line-height);
+  margin: 0;
+}
+.actions {
+  display: flex;
+  gap: var(--px-space-12);
+  margin-top: var(--px-space-12);
+}
+.icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+.close {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-self: flex-start;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+  border-radius: var(--px-radius-xs);
+}
+.close:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--px-color-focus-ring);
+}
+
+/* Tonal */
+.tonal {
+  border: 1px solid var(--px-color-outline-1);
+  color: var(--px-color-on-surface);
+}
+.tonal .message {
+  color: var(--px-color-on-surface-variant);
+}
+.tonal.neutral {
+  background: var(--px-color-surface);
+}
+.tonal.neutral .stripe {
+  background: var(--px-color-on-surface);
+}
+.tonal.neutral .icon {
+  color: var(--px-color-on-surface);
+}
+.tonal.success {
+  background: var(--px-color-success-container);
+}
+.tonal.success .stripe,
+.tonal.success .icon {
+  background: none;
+  color: var(--px-color-success);
+}
+.tonal.success .stripe {
+  background: var(--px-color-success);
+}
+.tonal.warning {
+  background: var(--px-color-warning-container);
+}
+.tonal.warning .icon {
+  color: var(--px-color-warning);
+}
+.tonal.warning .stripe {
+  background: var(--px-color-warning);
+}
+.tonal.error {
+  background: var(--px-color-error-container);
+}
+.tonal.error .icon {
+  color: var(--px-color-error);
+}
+.tonal.error .stripe {
+  background: var(--px-color-error);
+}
+.tonal.info {
+  background: var(--px-color-info-container);
+}
+.tonal.info .icon {
+  color: var(--px-color-info);
+}
+.tonal.info .stripe {
+  background: var(--px-color-info);
+}
+
+/* Filled: solid colour, no stripe */
+.filled .stripe {
+  display: none;
+}
+.filled.neutral {
+  background: var(--px-color-on-surface);
+  color: var(--px-color-surface-container-lowest);
+}
+.filled.success {
+  background: var(--px-color-success);
+  color: var(--px-color-on-success);
+}
+.filled.warning {
+  background: var(--px-color-warning);
+  color: var(--px-color-on-warning);
+}
+.filled.error {
+  background: var(--px-color-error);
+  color: var(--px-color-on-error);
+}
+.filled.info {
+  background: var(--px-color-info);
+  color: var(--px-color-on-info);
+}

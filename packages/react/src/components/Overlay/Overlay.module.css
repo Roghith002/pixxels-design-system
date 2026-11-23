@@ -1,0 +1,10 @@
+.overlay {
+  inset: 0;
+  background: var(--px-color-scrim);
+}
+.fixed {
+  position: fixed;
+}
+.absolute {
+  position: absolute;
+}
