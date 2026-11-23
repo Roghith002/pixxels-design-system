@@ -1,0 +1,65 @@
+import type { Icon } from '@phosphor-icons/react';
+import {
+  X,
+  Link,
+  Columns,
+  UsersThree,
+  Paperclip,
+  Warning,
+  SealCheck,
+  LinkBreak,
+  ArrowsOut,
+  Trash,
+  PlayCircle,
+  Diamond,
+  ChatCircle,
+  ArrowLineLeft,
+  CheckCircle,
+  CaretUpDown,
+  SidebarSimple,
+  SpeakerSlash,
+  LightningSlash,
+  Lightning,
+  SpeakerHigh,
+  MagnifyingGlassPlus,
+  House,
+  WarningCircle,
+} from '@phosphor-icons/react';
+import { Activity, Clear, Dashboard, NotificationCircle, Paper } from './custom/icons';
+
+/**
+ * Icon names that exist in the Pixxels Figma file but not in Phosphor, and the icon the code uses for each.
+ * Names that Phosphor and Figma share (for example "Calendar") are not listed.
+ * Where Figma has a spelling mistake ("Carter Up Down") the Figma name is kept here on purpose.
+ */
+export const figmaIconNames: Record<string, Icon> = {
+  Close: X,
+  Clear,
+  Chain: Link,
+  Unlink: LinkBreak,
+  'Notification Circle': NotificationCircle,
+  Column: Columns,
+  Team: UsersThree,
+  Dashboard,
+  Attachment: Paperclip,
+  Warning: WarningCircle,
+  'Warning Triangle': Warning,
+  'Success Badge': SealCheck,
+  Paper,
+  Expand: ArrowsOut,
+  Delete: Trash,
+  'Play Circle': PlayCircle,
+  Neutral: Diamond,
+  Message: ChatCircle,
+  'Arrow Line Left': ArrowLineLeft,
+  'Check Circle': CheckCircle,
+  'Carter Up Down': CaretUpDown,
+  'Side Panel': SidebarSimple,
+  Speaker: SpeakerHigh,
+  'Speaker Off': SpeakerSlash,
+  Flash: Lightning,
+  'Flash Off': LightningSlash,
+  zoom: MagnifyingGlassPlus,
+  Home: House,
+  Activity,
+};

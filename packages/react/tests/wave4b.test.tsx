@@ -217,6 +217,23 @@ describe('CarouselBanner', () => {
     expect(onIndexChange).not.toHaveBeenCalled();
   });
 
+  it('has a pause button that stops and restarts the changing', async () => {
+    const onIndexChange = vi.fn();
+    render(<CarouselBanner slides={slides} interval={1000} onIndexChange={onIndexChange} />);
+    vi.useFakeTimers();
+    act(() => screen.getByRole('button', { name: 'Pause banners' }).click());
+    act(() => void vi.advanceTimersByTime(3000));
+    expect(onIndexChange).not.toHaveBeenCalled();
+    act(() => screen.getByRole('button', { name: 'Play banners' }).click());
+    act(() => void vi.advanceTimersByTime(1000));
+    expect(onIndexChange).toHaveBeenCalledWith(1);
+  });
+
+  it('has no pause button when it does not change by itself', () => {
+    render(<CarouselBanner slides={slides} autoPlay={false} />);
+    expect(screen.queryByRole('button', { name: /banners$/ })).toBeNull();
+  });
+
   it('can be controlled from outside', () => {
     render(<CarouselBanner slides={slides} index={2} autoPlay={false} />);
     expect(screen.getByRole('button', { name: 'Go to banner 3' })).toHaveAttribute(

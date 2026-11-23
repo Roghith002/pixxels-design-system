@@ -62,3 +62,27 @@
   max-width: 260px;
   background: var(--px-color-white);
 }
+
+.pause {
+  position: absolute;
+  top: var(--px-space-16);
+  inset-inline-end: var(--px-space-16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--px-radius-full);
+  background: var(--px-color-black-a50);
+  color: var(--px-color-white);
+  cursor: pointer;
+}
+.pause:hover {
+  background: var(--px-color-black-a70);
+}
+.pause:focus-visible {
+  outline: 2px solid var(--px-color-white);
+  outline-offset: 2px;
+}

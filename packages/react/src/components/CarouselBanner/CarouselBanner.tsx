@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { PxIcon, Pause, Play } from '@pixxels/icons';
 import { cx } from '../../utils/cx';
 import styles from './CarouselBanner.module.css';
 
@@ -14,6 +15,8 @@ export interface CarouselBannerProps {
   autoPlay?: boolean;
   /** Milliseconds between banners. Default 5000. */
   interval?: number;
+  /** Hides the small pause/play button. Only do this if the banners do not change by themselves. Default false. */
+  hidePauseButton?: boolean;
   /** Accessible name of the carousel. Default "Banners". */
   label?: string;
   className?: string;
@@ -40,11 +43,13 @@ export function CarouselBanner({
   onIndexChange,
   autoPlay = true,
   interval = 5000,
+  hidePauseButton,
   label = 'Banners',
   className,
 }: CarouselBannerProps) {
   const [inner, setInner] = useState(defaultIndex);
   const [paused, setPaused] = useState(false);
+  const [stopped, setStopped] = useState(false);
   const reduced = usePrefersReducedMotion();
   const current = index ?? inner;
   const count = slides.length;
@@ -58,10 +63,10 @@ export function CarouselBanner({
   );
 
   useEffect(() => {
-    if (!autoPlay || paused || reduced || count < 2) return;
+    if (!autoPlay || paused || stopped || reduced || count < 2) return;
     const t = setTimeout(() => go((current + 1) % count), interval);
     return () => clearTimeout(t);
-  }, [autoPlay, paused, reduced, count, current, interval, go]);
+  }, [autoPlay, paused, stopped, reduced, count, current, interval, go]);
 
   return (
     <div
@@ -95,6 +100,16 @@ export function CarouselBanner({
           ))}
         </div>
       </div>
+      {autoPlay && count > 1 && !hidePauseButton && (
+        <button
+          type="button"
+          className={styles.pause}
+          aria-label={stopped ? 'Play banners' : 'Pause banners'}
+          onClick={() => setStopped((v) => !v)}
+        >
+          <PxIcon icon={stopped ? Play : Pause} size={16} weight="fill" />
+        </button>
+      )}
       {count > 1 && (
         <div className={styles.bars}>
           {slides.map((_, i) => (
