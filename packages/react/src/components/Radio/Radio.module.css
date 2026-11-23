@@ -1,0 +1,142 @@
+.root {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--px-space-4);
+  font-family: var(--px-font-family);
+}
+.row {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--px-space-4);
+  cursor: pointer;
+}
+.disabled {
+  opacity: 0.6;
+}
+.disabled .row {
+  cursor: not-allowed;
+}
+.text {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--px-space-4);
+  font-size: var(--px-text-body-md-size);
+  line-height: var(--px-text-body-md-line-height);
+  font-weight: var(--px-font-weight-medium);
+  color: var(--px-color-on-surface);
+}
+.icon {
+  display: inline-flex;
+  color: var(--px-color-on-surface-variant);
+}
+.supporting {
+  margin: 0 0 0 28px;
+  font-size: var(--px-text-body-sm-size);
+  line-height: var(--px-text-body-sm-line-height);
+  color: var(--px-color-on-surface-variant);
+}
+.error .supporting {
+  color: var(--px-color-error);
+}
+
+.control {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+.native {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+.halo {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--px-radius-full);
+  background: transparent;
+  pointer-events: none;
+  transition: background-color 120ms ease;
+}
+.row:hover .native:not(:disabled) ~ .halo,
+.native:focus-visible ~ .halo {
+  background: var(--px-color-black-a10);
+}
+
+.circle {
+  position: relative;
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--px-radius-full);
+  border: 2px solid var(--px-color-control-border);
+  background: var(--px-color-surface-container-lowest);
+  pointer-events: none;
+}
+.circle::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: var(--px-radius-full);
+  background: var(--px-color-primary);
+  transform: scale(0);
+  transition: transform 120ms ease;
+}
+.native:checked ~ .circle {
+  border-color: var(--px-color-primary);
+}
+.native:checked ~ .circle::after {
+  transform: scale(1);
+}
+.error .circle,
+.error .native:checked ~ .circle {
+  border-color: var(--px-color-error);
+}
+.error .circle::after {
+  background: var(--px-color-error);
+}
+
+.group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--px-space-4);
+  font-family: var(--px-font-family);
+}
+.legend {
+  padding: 0;
+  font-size: var(--px-text-body-md-size);
+  line-height: var(--px-text-body-md-line-height);
+  font-weight: var(--px-font-weight-medium);
+  color: var(--px-color-on-surface);
+}
+.items {
+  display: flex;
+  gap: var(--px-space-16);
+  padding: var(--px-space-8) 0;
+  flex-wrap: wrap;
+}
+.vertical {
+  flex-direction: column;
+  gap: var(--px-space-8);
+}
+.groupSupporting {
+  margin: 0;
+  font-size: var(--px-text-body-sm-size);
+  line-height: var(--px-text-body-sm-line-height);
+  color: var(--px-color-on-surface-variant);
+}
+.groupError .groupSupporting {
+  color: var(--px-color-error);
+}

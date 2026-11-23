@@ -1,0 +1,150 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--px-space-12);
+  width: 100%;
+  max-width: 640px;
+  font-family: var(--px-font-family);
+}
+.zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--px-space-16);
+  box-sizing: border-box;
+  padding: var(--px-space-32) var(--px-space-24);
+  background: var(--px-color-surface-bright);
+  border: 1px solid var(--px-color-outline-3);
+  border-radius: var(--px-radius-xs);
+  text-align: center;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease;
+}
+.dragging {
+  background: var(--px-color-primary-container);
+  border-color: var(--px-color-primary);
+}
+.invalid {
+  background: var(--px-color-error-container);
+  border-color: var(--px-color-error);
+}
+.disabled {
+  opacity: 0.6;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--px-radius-full);
+  background: var(--px-color-surface-container-lowest);
+  border: 1px solid var(--px-color-outline-1);
+  color: var(--px-color-primary);
+}
+.title {
+  margin: 0;
+  font-size: var(--px-text-title-lg-size, 20px);
+  line-height: var(--px-text-title-lg-line-height, 26px);
+  font-weight: var(--px-font-weight-semibold);
+  color: var(--px-color-on-surface);
+}
+.help {
+  margin: 0;
+  font-size: var(--px-text-body-md-size);
+  line-height: var(--px-text-body-md-line-height);
+  color: var(--px-color-on-surface-variant);
+}
+.error {
+  margin: 0;
+  font-size: var(--px-text-body-sm-size);
+  line-height: var(--px-text-body-sm-line-height);
+  color: var(--px-color-error);
+}
+.native {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--px-space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.file {
+  display: flex;
+  align-items: center;
+  gap: var(--px-space-12);
+  padding: var(--px-space-12);
+  background: var(--px-color-surface-container-lowest);
+  border: 1px solid var(--px-color-outline-2);
+  border-radius: var(--px-radius-xs);
+}
+.fileError {
+  border-color: var(--px-color-error);
+  background: var(--px-color-error-container);
+}
+.fileIcon {
+  display: inline-flex;
+  color: var(--px-color-primary);
+}
+.fileBody {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--px-space-4);
+}
+.fileName {
+  font-size: var(--px-text-body-md-size);
+  line-height: var(--px-text-body-md-line-height);
+  font-weight: var(--px-font-weight-semibold);
+  color: var(--px-color-on-surface);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fileMeta {
+  font-size: var(--px-text-body-sm-size);
+  line-height: var(--px-text-body-sm-line-height);
+  color: var(--px-color-on-surface-variant);
+}
+.fileMetaError {
+  color: var(--px-color-error);
+}
+.progress {
+  height: 4px;
+  width: 100%;
+  border-radius: var(--px-radius-full);
+  background: var(--px-color-control-track);
+  overflow: hidden;
+}
+.bar {
+  height: 100%;
+  background: var(--px-color-primary);
+  transition: width 200ms ease;
+}
+.done {
+  display: inline-flex;
+  color: var(--px-color-success);
+}
+.remove {
+  display: inline-flex;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: var(--px-color-on-surface);
+  border-radius: var(--px-radius-xs);
+}
+.remove:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--px-color-focus-ring);
+}

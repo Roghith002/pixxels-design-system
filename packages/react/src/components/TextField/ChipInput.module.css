@@ -1,0 +1,19 @@
+.alignTop {
+  align-items: flex-start;
+  padding-block: var(--px-space-14);
+}
+.chips {
+  flex-wrap: wrap;
+  gap: var(--px-space-8);
+  cursor: text;
+  padding-block: var(--px-space-8);
+}
+.multiline {
+  min-height: 160px;
+  align-items: flex-start;
+  align-content: flex-start;
+}
+.input {
+  min-width: 80px;
+  height: 32px;
+}

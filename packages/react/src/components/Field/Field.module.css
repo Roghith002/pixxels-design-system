@@ -1,0 +1,95 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--px-space-4);
+  font-family: var(--px-font-family);
+  width: 100%;
+}
+.labelRow {
+  display: flex;
+  align-items: center;
+  gap: var(--px-space-4);
+}
+.label {
+  font-size: var(--px-text-body-md-size);
+  line-height: var(--px-text-body-md-line-height);
+  font-weight: var(--px-font-weight-medium);
+  color: var(--px-color-on-surface);
+}
+.required {
+  margin-inline-start: 1px;
+}
+.info {
+  display: inline-flex;
+  color: var(--px-color-on-surface-variant);
+}
+.supporting {
+  margin: 0;
+  font-size: var(--px-text-body-sm-size);
+  line-height: var(--px-text-body-sm-line-height);
+  color: var(--px-color-on-surface-variant);
+}
+.error .supporting {
+  color: var(--px-color-error);
+}
+
+/* The bordered box that holds the input. Shared by Text Field, Text Area, Chip Input and Search Field. */
+.box {
+  display: flex;
+  align-items: center;
+  gap: var(--px-space-10);
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  padding: var(--px-space-8) var(--px-space-10) var(--px-space-8) var(--px-space-14);
+  background: var(--px-color-surface-container-lowest);
+  border: 1px solid var(--px-color-outline-2);
+  border-radius: var(--px-radius-xs);
+  transition:
+    box-shadow 120ms ease,
+    border-color 120ms ease;
+}
+.box:focus-within {
+  border-color: var(--px-color-primary);
+  box-shadow: 0 0 0 4px var(--px-color-primary-a40);
+}
+.error .box {
+  background: var(--px-color-error-container);
+  border-color: var(--px-color-error);
+}
+.error .box:focus-within {
+  box-shadow: 0 0 0 4px var(--px-color-error-a40);
+}
+.disabled {
+  opacity: 0.6;
+}
+.disabled .box {
+  cursor: not-allowed;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  font-size: var(--px-text-body-md-size);
+  line-height: var(--px-text-body-md-line-height);
+  color: var(--px-color-on-surface);
+  resize: none;
+}
+.input::placeholder {
+  color: var(--px-color-on-surface-variant);
+  opacity: 1;
+}
+.input:disabled {
+  cursor: not-allowed;
+}
+.trail {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--px-color-on-surface-variant);
+}

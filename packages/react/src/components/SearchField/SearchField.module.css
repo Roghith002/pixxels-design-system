@@ -1,0 +1,105 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: var(--px-space-4);
+  width: 100%;
+  font-family: var(--px-font-family);
+}
+.disabled {
+  opacity: 0.6;
+}
+.box {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  background: var(--px-color-surface-container-lowest);
+  border: 1px solid var(--px-color-outline-2);
+  border-radius: var(--px-radius-xs);
+  overflow: hidden;
+  transition:
+    box-shadow 120ms ease,
+    border-color 120ms ease;
+}
+.box:focus-within {
+  border-color: var(--px-color-primary);
+  box-shadow: 0 0 0 4px var(--px-color-primary-a40);
+}
+.lg {
+  height: 48px;
+}
+.sm {
+  height: 32px;
+}
+.inner {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: var(--px-space-6);
+  min-width: 0;
+  padding: 0 var(--px-space-10);
+  color: var(--px-color-on-surface-variant);
+  height: 100%;
+}
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  font-size: var(--px-text-body-lg-size);
+  line-height: var(--px-text-body-lg-line-height);
+  color: var(--px-color-on-surface);
+}
+.sm .input {
+  font-size: var(--px-text-body-md-size);
+  line-height: var(--px-text-body-md-line-height);
+}
+.input::placeholder {
+  color: var(--px-color-on-surface-variant);
+  opacity: 1;
+}
+.input::-webkit-search-cancel-button {
+  display: none;
+}
+.clear {
+  display: inline-flex;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: var(--px-color-primary);
+  border-radius: var(--px-radius-xs);
+}
+.clear:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--px-color-focus-ring);
+}
+.go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  height: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: var(--px-color-primary);
+  color: var(--px-color-on-primary);
+  cursor: pointer;
+}
+.go:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 3px var(--px-color-focus-ring);
+}
+.message {
+  margin: 0;
+  font-size: var(--px-text-body-sm-size);
+  line-height: var(--px-text-body-sm-line-height);
+  color: var(--px-color-on-surface-variant);
+}
