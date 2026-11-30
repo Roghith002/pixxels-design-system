@@ -114,7 +114,8 @@
   background: var(--px-color-warning-container);
 }
 .tonal.warning .icon {
-  color: var(--px-color-warning);
+  /* The bright warning amber is only about 2:1 against the pale background, so the icon uses the dark amber (about 5.7:1). */
+  color: var(--px-color-on-warning-container);
 }
 .tonal.warning .stripe {
   background: var(--px-color-warning);

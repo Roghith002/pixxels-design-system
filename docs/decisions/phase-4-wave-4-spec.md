@@ -57,5 +57,5 @@ All dropdowns open a white list box under the field (radius 4, 1px border). Each
 - Rows have a hover tint, a selected tint (Primary Container) and an optional `highlightedIds` tint for new entries. The new-entries tint uses the Success Container colour, which is a guess because Figma was not checked for this.
 - The selected count reads "1 result selected" or "5 results selected" (Figma shows "05"; the leading zero is dropped).
 - The Carousel Banner takes any content per banner, usually an image. It changes every 5 seconds, stops while the pointer or keyboard focus is on it, and does not auto-play if the person's system asks for reduced motion. The bars jump to a banner when clicked.
-- A small pause/play button sits in the top corner (added on request, for accessibility). Figma has no such button, so it must be added to the Figma Carousel Banner component to keep both in sync. `hidePauseButton` removes it.
+- A small pause/play button sits in the top corner (added on request, for accessibility). Figma now has the same button: a "Carousel Pause Button" component (Playing and Paused states, 32 px circle, 16 px from the top and right edge) placed in every Carousel Banner variant, with a "Show Pause Button" switch that matches `hidePauseButton`.
 - Figma's 712 x 900 size is not fixed in the code: the banner fills the width you give it.

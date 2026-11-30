@@ -61,7 +61,9 @@ describe('custom icons and Figma names', () => {
   it('every Figma icon name points to a real icon', async () => {
     const { figmaIconNames } = await import('../src');
     const names = Object.keys(figmaIconNames);
-    expect(names).toHaveLength(29);
+    expect(names).toHaveLength(25);
+    // Figma icon names have no spaces, so the same name works in Figma and in code.
+    expect(names.filter((n) => /\s/.test(n))).toEqual([]);
     for (const name of names) {
       const Icon = figmaIconNames[name]!;
       const { container } = render(<PxIcon icon={Icon} />);
