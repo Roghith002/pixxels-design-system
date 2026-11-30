@@ -1,5 +1,5 @@
 import type { HTMLAttributes, ReactNode } from 'react';
-import { PxIcon, User } from '@pixxels/icons';
+import { PxIcon, User, type Icon } from '@pixxels/icons';
 import { cx } from '../../utils/cx';
 import styles from './Avatar.module.css';
 
@@ -13,6 +13,8 @@ export interface AvatarProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'chil
   name?: string;
   /** Initials to show when there is no photo, for example "AB". Made from `name` if left out. */
   initials?: string;
+  /** Icon to show when there is no photo and no initials. Default is a person. */
+  icon?: Icon;
   /** lg = 48px, md = 40px, sm = 32px. Default "md". */
   size?: AvatarSize;
 }
@@ -25,8 +27,16 @@ export function initialsOf(name?: string) {
   ).toUpperCase();
 }
 
-/** Shows a photo, else initials, else a person icon. */
-export function Avatar({ src, name, initials, size = 'md', className, ...rest }: AvatarProps) {
+/** Shows a photo, else initials, else an icon (a person by default). */
+export function Avatar({
+  src,
+  name,
+  initials,
+  icon = User,
+  size = 'md',
+  className,
+  ...rest
+}: AvatarProps) {
   const text = initials ?? initialsOf(name);
   const cls = cx('px-root', styles.avatar, styles[size], src && styles.image, className);
   if (src) {
@@ -41,7 +51,7 @@ export function Avatar({ src, name, initials, size = 'md', className, ...rest }:
       {text ? (
         <span aria-hidden={name ? true : undefined}>{text}</span>
       ) : (
-        <PxIcon icon={User} size={iconSize[size]} />
+        <PxIcon icon={icon} size={iconSize[size]} />
       )}
     </span>
   );

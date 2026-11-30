@@ -1,6 +1,6 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import axe from 'axe-core';
-import { Plus } from '@pixxels/icons';
+import { Plus, Buildings } from '@pixxels/icons';
 import {
   Button,
   IconButton,
@@ -77,6 +77,10 @@ describe('Avatar', () => {
   });
   it('falls back to a person icon', () => {
     const { container } = render(<Avatar />);
+    expect(container.querySelector('svg')).not.toBeNull();
+  });
+  it('shows a chosen icon when there is no photo or initials', () => {
+    const { container } = render(<Avatar icon={Buildings} aria-label="Company" />);
     expect(container.querySelector('svg')).not.toBeNull();
   });
   it('labelled avatar and group pass accessibility checks', async () => {

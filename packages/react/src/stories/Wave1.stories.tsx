@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Plus, ArrowRight, Bell, X, Clock } from '@pixxels/icons';
+import { Plus, ArrowRight, Bell, X, Clock, Buildings } from '@pixxels/icons';
 import {
   Button,
   IconButton,
@@ -74,6 +74,7 @@ export const Avatars: S = {
           <span key={s} style={row}>
             <Avatar size={s} name="Ada Lovelace" />
             <Avatar size={s} />
+            <Avatar size={s} icon={Buildings} aria-label="Company" />
             <Avatar size={s} src={photo(12)} name="Daniel Hayes" />
           </span>
         ))}
