@@ -116,11 +116,6 @@ export function DatePickerPage() {
             title: 'make people click back through years.',
             node: <p style={{ margin: 0 }}>Click, click, click…</p>,
           }}
-          a11y={[
-            'The calendar can be used with arrow keys, and Enter chooses a day.',
-            'The field accepts typed dates and tells people when a date is not real.',
-            'Disabled days are announced as unavailable.',
-          ]}
           related="Text field for any other short answer."
         />
       }
@@ -348,11 +343,6 @@ export function FileUploadPage() {
             title: 'wait until after upload to say a file is too large.',
             node: <p style={{ margin: 0 }}>File too large.</p>,
           }}
-          a11y={[
-            'Dropping is optional. The Browse button works with the keyboard and on touch screens.',
-            'Errors are shown in text and tied to the drop area.',
-            'Each file’s remove icon has an accessible name that includes the file name.',
-          ]}
         />
       }
       api={
@@ -554,13 +544,6 @@ export function TabsPage() {
               </Tabs>
             ),
           }}
-          a11y={[
-            'Tabs follow the standard pattern: left and right arrow keys move between tabs, and the panel is announced.',
-            'A disabled tab is skipped by keyboard.',
-            <>
-              Give the tab list a name with <code>aria-label</code>.
-            </>,
-          ]}
           related="Breadcrumbs for where a page sits, Sidebar for the whole app."
         />
       }
@@ -731,10 +714,6 @@ export function BreadcrumbsPage() {
             title: 'use breadcrumbs for a flat site.',
             node: <Breadcrumbs items={[{ label: 'Home' }]} />,
           }}
-          a11y={[
-            'The trail is a navigation landmark, and the current page is marked as current.',
-            'The folded “…” button has an accessible name and shows the hidden pages when pressed.',
-          ]}
           related="Tabs for views of one page."
         />
       }
@@ -917,13 +896,6 @@ export function SidebarPage() {
             title: 'put every page of the app in one list.',
             node: <p style={{ margin: 0 }}>40 items…</p>,
           }}
-          a11y={[
-            <>
-              The sidebar is a navigation landmark. Give it a name with <code>label</code>.
-            </>,
-            'The selected item is marked as the current page.',
-            'When narrow, each icon keeps its label as its accessible name.',
-          ]}
           related="Tabs for views inside one page."
         />
       }
@@ -1101,11 +1073,6 @@ export function PaginationPage() {
             title: 'paginate five items.',
             node: <Pagination page={1} pageCount={1} onPageChange={noop} />,
           }}
-          a11y={[
-            'Pagination is a navigation landmark, and the current page is marked as current.',
-            'Previous and Next turn off on the first and last page.',
-            'Every control works with the keyboard.',
-          ]}
           related="Table, which has a place for pagination."
         />
       }
@@ -1247,13 +1214,6 @@ export function AdvancedSearchPage() {
             title: 'add more than six categories.',
             node: <p style={{ margin: 0 }}>12 categories…</p>,
           }}
-          a11y={[
-            'The picker and the text box each have an accessible name.',
-            <>
-              Name the text box with <code>label</code>, for example “Search people”.
-            </>,
-            'Enter runs the search.',
-          ]}
           related="Search field for a single, simple search."
         />
       }
@@ -1424,13 +1384,6 @@ export function TablePage() {
             title: 'use a table just for layout.',
             node: <p style={{ margin: 0 }}>A table of page sections</p>,
           }}
-          a11y={[
-            'It is a real table with column headers, so screen readers announce the header for each cell.',
-            <>
-              Each row checkbox has an accessible name from <code>getRowLabel</code>.
-            </>,
-            'Sorting is announced, and sortable headers work with the keyboard.',
-          ]}
           related="Pagination for long lists, Checkbox for selecting."
         />
       }

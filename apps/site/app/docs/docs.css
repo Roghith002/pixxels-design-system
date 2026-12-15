@@ -404,8 +404,12 @@
   gap: var(--px-space-4);
   margin: 0 0 var(--px-space-8);
   border-bottom: 1px solid var(--dx-line);
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 .dx-tabs__list button {
+  flex: none;
+  white-space: nowrap;
   appearance: none;
   background: transparent;
   border: 0;
@@ -2430,4 +2434,42 @@
 .dx-ex__stage > .dx-scroll,
 .dx-an__stage .dx-scroll {
   width: 100%;
+}
+
+/* specs */
+.dx-used {
+  display: grid;
+  gap: var(--px-space-16);
+  margin: var(--px-space-16) 0 var(--px-space-24);
+}
+.dx-used b {
+  display: block;
+  margin-bottom: var(--px-space-8);
+  font-size: var(--px-text-label-lg-size);
+}
+.dx-article .dx-used ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--px-space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dx-article .dx-used li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--px-space-6);
+  margin: 0;
+  padding: var(--px-space-2) var(--px-space-8);
+  border: 1px solid var(--dx-line);
+  border-radius: var(--px-radius-full);
+  background: var(--px-color-neutral-50);
+}
+.dx-used code {
+  background: transparent;
+  padding: 0;
+  font-size: var(--px-text-label-md-size);
+}
+.dx-used .dx-tok__sw {
+  margin: 0;
 }

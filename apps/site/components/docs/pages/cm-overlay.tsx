@@ -100,13 +100,6 @@ export function CarouselPage() {
             title: 'hide required steps in a carousel.',
             node: <p style={{ margin: 0 }}>“Accept terms” on banner 4</p>,
           }}
-          a11y={[
-            'Auto play stops while the pointer or keyboard focus is on the carousel.',
-            'The pause button lets people stop automatic changes. Only hide it when banners do not change by themselves.',
-            <>
-              Name the carousel with <code>label</code>, and give every image a clear alt text.
-            </>,
-          ]}
         />
       }
       api={
@@ -266,11 +259,6 @@ toast({ status: 'success', message: 'Changes saved' });`}
             title: 'use a toast for an error people must act on.',
             node: <Toast status="error">Payment failed. Update your card.</Toast>,
           }}
-          a11y={[
-            'Toasts are announced politely by screen readers, so they do not interrupt.',
-            'A toast that hides by itself can be missed. Do not put the only copy of important information in one.',
-            'Set duration to 0 to keep a toast until it is closed.',
-          ]}
           related="Alert for messages that stay on the page."
         />
       }
@@ -420,11 +408,6 @@ export function TooltipPage() {
             title: 'hide required instructions in a tooltip.',
             node: <p style={{ margin: 0 }}>Hover to see the rules</p>,
           }}
-          a11y={[
-            'The tooltip shows on keyboard focus as well as hover, and Escape hides it.',
-            'The trigger must accept a ref and be reachable by keyboard, like a button or a link.',
-            'The text is connected to the trigger as its description.',
-          ]}
         />
       }
       api={
@@ -617,11 +600,6 @@ export function DrawerPage() {
             title: 'open a drawer from inside another drawer.',
             node: <p style={{ margin: 0 }}>Drawer in a drawer</p>,
           }}
-          a11y={[
-            'Keyboard focus is kept inside the drawer while it is open, and returns to the button that opened it.',
-            'Escape and a click on the dark area close it.',
-            'The title is the drawer’s accessible name.',
-          ]}
         />
       }
       api={

@@ -3,6 +3,8 @@ import Link from 'next/link';
 import Tabs from '../Tabs';
 import CodeBlock from '../CodeBlock';
 import Playground from '../PlaygroundMore';
+import Specs from '../Specs';
+import A11yTab from '../A11yTab';
 import {
   Anatomy,
   Changelog,
@@ -49,6 +51,37 @@ const META: Record<string, { names: string; source: string; kind: string; added:
     kind: 'alert',
     added: 'Alert, in five statuses, tonal and filled.',
   },
+};
+
+const SPEC_MODULES: Record<string, string[]> = {
+  'components/button': ['Button'],
+  'components/button-dropdown': ['Dropdown'],
+  'components/text-field': ['Field'],
+  'components/text-area': ['Field'],
+  'components/chip-input': ['ChipInput', 'Field'],
+  'components/search-field': ['SearchField'],
+  'components/number-stepper': ['NumberStepper'],
+  'components/select': ['Dropdown'],
+  'components/multi-select': ['Dropdown'],
+  'components/checkbox': ['Checkbox'],
+  'components/radio': ['Radio'],
+  'components/toggle': ['Toggle'],
+  'components/date-picker': ['DatePicker'],
+  'components/file-upload': ['FileUpload'],
+  'components/tabs': ['Tabs'],
+  'components/breadcrumbs': ['Breadcrumbs'],
+  'components/sidebar': ['Sidebar'],
+  'components/pagination': ['Table'],
+  'components/advanced-search': ['AdvancedSearch'],
+  'components/badge': ['Badge'],
+  'components/avatar': ['Avatar'],
+  'components/chip': ['Chip'],
+  'components/table': ['Table'],
+  'components/carousel-banner': ['CarouselBanner'],
+  'components/toast': ['Toast'],
+  'components/tooltip': ['Tooltip'],
+  'components/drawer': ['Drawer', 'Overlay'],
+  'components/alert': ['Alert'],
 };
 
 export function ComponentPage({
@@ -106,6 +139,8 @@ export function ComponentPage({
               </>
             ),
           },
+          { id: 'specs', label: 'Specs', panel: <Specs modules={SPEC_MODULES[slug] ?? []} /> },
+          { id: 'accessibility', label: 'Accessibility', panel: <A11yTab slug={slug} /> },
           { id: 'code', label: 'Code', panel: api },
           {
             id: 'changelog',
@@ -283,19 +318,6 @@ export function ButtonPage() {
               ),
             }}
           />
-          <H2>Accessibility</H2>
-          <ul>
-            <li>
-              It is a real button, so it works with Enter and Space and is announced as a button.
-            </li>
-            <li>
-              An icon button must have a <code>label</code>, which is its accessible name.
-            </li>
-            <li>
-              A disabled button cannot be reached by keyboard. If someone needs to know why an
-              action is unavailable, explain it in text nearby.
-            </li>
-          </ul>
         </>
       }
       api={
@@ -454,15 +476,6 @@ export function TextFieldPage() {
             </li>
             <li>Mark required fields, and keep optional ones to a minimum.</li>
           </ul>
-          <H2>Accessibility</H2>
-          <ul>
-            <li>
-              The label is connected to the input, so screen readers announce it and clicking the
-              label focuses the field.
-            </li>
-            <li>Supporting text and error messages are linked to the field.</li>
-            <li>Error is not shown by colour alone: pair it with a clear message.</li>
-          </ul>
         </>
       }
       api={
@@ -604,14 +617,6 @@ export function CheckboxPage() {
             <li>Keep the group short. For long lists, add search or a different pattern.</li>
             <li>Use the “some selected” state only for a parent box that controls a list.</li>
           </ul>
-          <H2>Accessibility</H2>
-          <ul>
-            <li>
-              It is a real checkbox, so Space toggles it and screen readers announce its state.
-            </li>
-            <li>The whole label is clickable, which gives a larger target.</li>
-            <li>Wrap related boxes in a group so the shared question is announced.</li>
-          </ul>
         </>
       }
       api={
@@ -744,15 +749,6 @@ export function TogglePage() {
               Make the effect immediate, so the position of the switch always matches what is
               happening.
             </li>
-          </ul>
-          <H2>Accessibility</H2>
-          <ul>
-            <li>It is announced as a switch and works with Space.</li>
-            <li>
-              Every toggle needs a name: use <code>label</code>, or <code>aria-label</code> when no
-              text is shown.
-            </li>
-            <li>State is shown by position as well as colour.</li>
           </ul>
         </>
       }
@@ -910,18 +906,7 @@ export function AlertPage() {
             </li>
             <li>Put actions inside the alert, close to the message.</li>
           </ul>
-          <H2>Accessibility</H2>
-          <ul>
-            <li>The status is conveyed by an icon and the heading, not by colour alone.</li>
-            <li>
-              If the alert has a close icon, it has an accessible name (<code>closeLabel</code>,
-              “Close” by default).
-            </li>
-            <li>
-              Alerts that appear after an action should be announced. Add a live region when you
-              show one dynamically.
-            </li>
-          </ul>
+
           <Note>
             Check how your screen reader reads alerts that appear after the page loads, and add{' '}
             <code>role="alert"</code> where it should interrupt.

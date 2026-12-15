@@ -45,6 +45,36 @@ export const DOC_GROUPS: DocGroup[] = [
     ],
   },
   {
+    title: 'Guidelines',
+    pages: [
+      {
+        slug: 'guidelines/principles',
+        title: 'Design principles',
+        desc: 'Six ideas that guide every choice in Pixxels.',
+      },
+      {
+        slug: 'guidelines/accessibility',
+        title: 'Accessibility',
+        desc: 'Contrast, focus, target size and a team checklist.',
+      },
+      {
+        slug: 'guidelines/content',
+        title: 'Content and writing',
+        desc: 'Voice, labels and error messages.',
+      },
+      {
+        slug: 'guidelines/layout',
+        title: 'Layout and grid',
+        desc: 'Columns, gutters and margins by screen size.',
+      },
+      {
+        slug: 'guidelines/states',
+        title: 'States and interaction',
+        desc: 'Hover, focus, pressed, disabled and error.',
+      },
+    ],
+  },
+  {
     title: 'Tokens',
     pages: [{ slug: 'tokens', title: 'All tokens', desc: 'Every design token, searchable.' }],
   },

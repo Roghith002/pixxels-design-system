@@ -130,14 +130,6 @@ export function ChipPage() {
             title: 'put a long sentence in a chip.',
             node: <Chip>This chip holds far too much text to scan</Chip>,
           }}
-          a11y={[
-            'A chip with onClick is a real button, so it works with Enter and Space.',
-            <>
-              Give the remove icon a clear name with <code>removeLabel</code>, for example “Remove
-              Design”.
-            </>,
-            'A disabled chip cannot be reached by keyboard.',
-          ]}
           related="Badge for read-only status, ChipInput for typing tags."
         />
       }
@@ -291,10 +283,6 @@ export function BadgePage() {
             title: 'use red for something good.',
             node: <Badge type="error">Active</Badge>,
           }}
-          a11y={[
-            'Colour is never the only signal. The text says the status, so it still works without colour.',
-            'The text of a badge is read as normal text by screen readers.',
-          ]}
           related="Chip for things people can pick or remove."
         />
       }
@@ -432,12 +420,6 @@ export function AvatarPage() {
             title: 'leave it empty when you know the person.',
             node: <Avatar />,
           }}
-          a11y={[
-            <>
-              The <code>name</code> is used as the accessible name for a photo.
-            </>,
-            'When the name is already written next to the avatar, the picture is decorative. LabelledAvatar handles this for you.',
-          ]}
           related="LabelledAvatar for a name beside the picture."
         />
       }
@@ -566,11 +548,6 @@ export function TextAreaPage() {
             title: 'rely on a placeholder as the label.',
             node: <TextArea aria-label="Bio" placeholder="Bio" rows={2} />,
           }}
-          a11y={[
-            'The label is connected to the box, so screen readers read it when the box is focused.',
-            'Errors are shown in text as well as colour.',
-            'If there is no visible label, pass aria-label.',
-          ]}
           related="Text field for short answers."
         />
       }
@@ -700,10 +677,6 @@ export function ChipInputPage() {
             title: 'use it for one long answer.',
             node: <ChipInput label="Bio" value={[]} onChange={noop} />,
           }}
-          a11y={[
-            'Each chip has a remove button with an accessible name.',
-            'Keyboard: type and press Enter or comma to add, Backspace to remove the last chip.',
-          ]}
           related="Multi select when people pick from a fixed list."
         />
       }
@@ -856,13 +829,6 @@ export function SearchFieldPage() {
             title: 'leave people with an empty list.',
             node: <SearchField value="zzz" onChange={noop} />,
           }}
-          a11y={[
-            <>
-              The field’s accessible name comes from <code>label</code> (“Search” by default). Make
-              it more specific, for example “Search people”.
-            </>,
-            'The clear icon has a name and works with the keyboard.',
-          ]}
           related="Advanced search for a search with categories."
         />
       }
@@ -989,11 +955,6 @@ export function StepperPage() {
             title: 'use it for large numbers.',
             node: <NumberStepper label="Salary" value={50000} onChange={noop} />,
           }}
-          a11y={[
-            'The plus and minus buttons have accessible names and work with Enter and Space.',
-            'People can also type a number directly.',
-            'The buttons turn off at the minimum and maximum.',
-          ]}
         />
       }
       api={
@@ -1208,11 +1169,6 @@ export function SelectPage() {
               />
             ),
           }}
-          a11y={[
-            'The list is a listbox. Arrow keys move, Enter chooses and Escape closes.',
-            'The field is connected to its label and help text.',
-            'Disabled options are skipped by keyboard.',
-          ]}
           related="Multi select for several choices, Radio for a few."
         />
       }
@@ -1343,10 +1299,6 @@ export function MultiSelectPage() {
               />
             ),
           }}
-          a11y={[
-            'The list is a listbox that allows several choices. Arrow keys move and Enter toggles an option.',
-            'Each chip has a remove button with an accessible name.',
-          ]}
           related="Checkbox for a short list, Select for one choice."
         />
       }
@@ -1478,11 +1430,6 @@ export function RadioPage() {
               </RadioGroup>
             ),
           }}
-          a11y={[
-            'The group is announced with its label, and each radio with its option text.',
-            'Arrow keys move between options inside the group.',
-            'A group of radios needs a label, so people know the question.',
-          ]}
           related="Checkbox for several choices, Select for a long list."
         />
       }
@@ -1641,13 +1588,6 @@ export function ButtonDropdownPage() {
             title: 'hide the one main action in a menu.',
             node: <Button variant="outline">Save…</Button>,
           }}
-          a11y={[
-            'The button announces that it opens a menu and whether the menu is open.',
-            'Arrow keys move through the menu, Enter chooses and Escape closes it.',
-            <>
-              Give the menu a name with <code>menuLabel</code> if the button text is not enough.
-            </>,
-          ]}
           related="Button for a single action."
         />
       }

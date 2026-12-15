@@ -13,6 +13,7 @@ import {
   Typography,
 } from './foundations';
 import { Tokens } from './tokens';
+import { AccessibilityGuide, Content, LayoutGrid, Principles, States } from './guidelines';
 import * as CI from './cm-inputs';
 import * as CN from './cm-nav';
 import * as CO from './cm-overlay';
@@ -31,6 +32,11 @@ export const PAGES: Record<string, ComponentType> = {
   'foundations/elevation': Elevation,
   'foundations/icons': Icons,
   'foundations/theming': Theming,
+  'guidelines/principles': Principles,
+  'guidelines/accessibility': AccessibilityGuide,
+  'guidelines/content': Content,
+  'guidelines/layout': LayoutGrid,
+  'guidelines/states': States,
   tokens: Tokens,
   components: () => (
     <ComponentsIndex>

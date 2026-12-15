@@ -9,14 +9,12 @@ export function DocUsage({
   tips,
   doIt,
   dont,
-  a11y,
   related,
 }: {
   when: ReactNode;
   tips: ReactNode[];
   doIt: { title: string; node: ReactNode };
   dont: { title: string; node: ReactNode };
-  a11y: ReactNode[];
   related?: ReactNode;
 }) {
   return (
@@ -33,12 +31,6 @@ export function DocUsage({
         doIt={{ title: doIt.title, children: doIt.node }}
         dont={{ title: dont.title, children: dont.node }}
       />
-      <H2>Accessibility</H2>
-      <ul>
-        {a11y.map((t, i) => (
-          <li key={i}>{t}</li>
-        ))}
-      </ul>
       {related && (
         <>
           <H2>Related</H2>
