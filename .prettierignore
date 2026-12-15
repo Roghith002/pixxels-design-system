@@ -6,3 +6,5 @@ storybook-static
 pnpm-lock.yaml
 LICENSE
 packages/tokens/preview
+
+apps/docs
