@@ -1,9 +1,25 @@
 {
   "name": "@pixxels/tokens",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Design tokens for Pixxels: colour, typography, spacing, radius, elevation and grids (CSS variables, TypeScript and JSON).",
   "license": "SEE LICENSE IN LICENSE",
   "author": "Roghith JM",
+  "homepage": "https://github.com/Roghith002/pixxels-design-system#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Roghith002/pixxels-design-system.git",
+    "directory": "packages/tokens"
+  },
+  "bugs": {
+    "url": "https://github.com/Roghith002/pixxels-design-system/issues"
+  },
+  "keywords": [
+    "design-system",
+    "design-tokens",
+    "css-variables",
+    "typescript",
+    "pixxels"
+  ],
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",

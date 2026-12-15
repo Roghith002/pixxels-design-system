@@ -3,15 +3,15 @@
 A clean, scalable design system: design tokens, icons, React components and a documentation
 site. Designed in Figma, built for desktop-first product interfaces.
 
-> Status: Phase 0 (scaffold). Nothing is published yet.
+> Status: the tokens, icons and React components are built, with tests. The packages are not published to npm yet.
 
 ## Packages
 
 | Package               | Purpose                                                        | Status  |
 | --------------------- | -------------------------------------------------------------- | ------- |
-| `@pixxels/tokens`     | Colour, typography, spacing, radius, elevation and grid tokens | Planned |
-| `@pixxels/icons`      | Icon component wrapping Phosphor Icons                         | Planned |
-| `@pixxels/react`      | React components                                               | Planned |
+| `@pixxels/tokens`     | Colour, typography, spacing, radius, elevation and grid tokens | Built    |
+| `@pixxels/icons`      | Icon component wrapping Phosphor Icons                         | Built    |
+| `@pixxels/react`      | React components                                               | Built    |
 | `@pixxels/docs` (app) | Documentation site                                             | Planned |
 
 ## Principles

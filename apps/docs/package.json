@@ -1,6 +1,24 @@
 {
   "name": "@pixxels/docs",
-  "version": "0.0.0",
   "private": true,
-  "description": "Pixxels documentation site (Next.js + Fumadocs)."
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@fontsource-variable/nunito-sans": "^5.0.0",
+    "@fontsource/roboto-mono": "^5.0.0",
+    "gsap": "^3.15.1",
+    "next": "^15.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.6.0"
+  }
 }

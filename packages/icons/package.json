@@ -1,9 +1,25 @@
 {
   "name": "@pixxels/icons",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Pixxels icon set: a thin wrapper around Phosphor Icons with Pixxels sizes and the Regular and Fill weights.",
   "license": "SEE LICENSE IN LICENSE",
   "author": "Roghith JM",
+  "homepage": "https://github.com/Roghith002/pixxels-design-system#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Roghith002/pixxels-design-system.git",
+    "directory": "packages/icons"
+  },
+  "bugs": {
+    "url": "https://github.com/Roghith002/pixxels-design-system/issues"
+  },
+  "keywords": [
+    "design-system",
+    "icons",
+    "react",
+    "phosphor",
+    "pixxels"
+  ],
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",

@@ -1,9 +1,26 @@
 {
   "name": "@pixxels/react",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Pixxels React component library.",
   "license": "SEE LICENSE IN LICENSE",
   "author": "Roghith JM",
+  "homepage": "https://github.com/Roghith002/pixxels-design-system#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Roghith002/pixxels-design-system.git",
+    "directory": "packages/react"
+  },
+  "bugs": {
+    "url": "https://github.com/Roghith002/pixxels-design-system/issues"
+  },
+  "keywords": [
+    "design-system",
+    "react",
+    "components",
+    "typescript",
+    "ui",
+    "pixxels"
+  ],
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
