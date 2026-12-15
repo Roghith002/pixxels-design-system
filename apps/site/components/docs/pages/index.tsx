@@ -13,6 +13,9 @@ import {
   Typography,
 } from './foundations';
 import { Tokens } from './tokens';
+import * as CI from './cm-inputs';
+import * as CN from './cm-nav';
+import * as CO from './cm-overlay';
 import { AlertPage, ButtonPage, CheckboxPage, TextFieldPage, TogglePage } from './components';
 
 /** Maps each docs address to its page. The sidebar and search come from lib/docs.ts. */
@@ -39,4 +42,27 @@ export const PAGES: Record<string, ComponentType> = {
   'components/checkbox': CheckboxPage,
   'components/toggle': TogglePage,
   'components/alert': AlertPage,
+  'components/chip': CI.ChipPage,
+  'components/badge': CI.BadgePage,
+  'components/avatar': CI.AvatarPage,
+  'components/text-area': CI.TextAreaPage,
+  'components/chip-input': CI.ChipInputPage,
+  'components/search-field': CI.SearchFieldPage,
+  'components/number-stepper': CI.StepperPage,
+  'components/select': CI.SelectPage,
+  'components/multi-select': CI.MultiSelectPage,
+  'components/radio': CI.RadioPage,
+  'components/button-dropdown': CI.ButtonDropdownPage,
+  'components/date-picker': CN.DatePickerPage,
+  'components/file-upload': CN.FileUploadPage,
+  'components/tabs': CN.TabsPage,
+  'components/breadcrumbs': CN.BreadcrumbsPage,
+  'components/sidebar': CN.SidebarPage,
+  'components/pagination': CN.PaginationPage,
+  'components/advanced-search': CN.AdvancedSearchPage,
+  'components/table': CN.TablePage,
+  'components/carousel-banner': CO.CarouselPage,
+  'components/toast': CO.ToastPage,
+  'components/tooltip': CO.TooltipPage,
+  'components/drawer': CO.DrawerPage,
 };

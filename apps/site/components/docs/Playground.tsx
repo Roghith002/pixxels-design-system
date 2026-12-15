@@ -5,7 +5,7 @@ import { Alert, Button, Checkbox, TextField, Toggle } from '../ui';
 import { MagnifyingGlass, Plus } from '../icons';
 
 type Opt = { id: string; label?: string };
-function Seg({
+export function Seg({
   label,
   opts,
   value,
@@ -36,7 +36,7 @@ function Seg({
     </div>
   );
 }
-function Sw({
+export function Sw({
   label,
   on,
   onChange,
@@ -59,7 +59,7 @@ function Sw({
   );
 }
 
-function Shell({
+export function Shell({
   controls,
   code,
   children,
@@ -86,7 +86,7 @@ function Shell({
 }
 
 /** Build a JSX tag. Long ones break onto several lines. */
-function tag(name: string, attrs: string[], body?: string): string {
+export function tag(name: string, attrs: string[], body?: string): string {
   const one = `<${name}${attrs.length ? ' ' + attrs.join(' ') : ''}`;
   if (body === undefined) {
     return one.length > 70 ? `<${name}\n  ${attrs.join('\n  ')}\n/>` : `${one} />`;
@@ -317,7 +317,7 @@ function TextFieldPg() {
   );
 }
 
-const KINDS = {
+export const KINDS = {
   button: ButtonPg,
   alert: AlertPg,
   toggle: TogglePg,

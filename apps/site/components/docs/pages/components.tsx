@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import Link from 'next/link';
 import Tabs from '../Tabs';
 import CodeBlock from '../CodeBlock';
-import Playground from '../Playground';
+import Playground from '../PlaygroundMore';
 import {
   Anatomy,
   Changelog,
@@ -51,21 +51,23 @@ const META: Record<string, { names: string; source: string; kind: string; added:
   },
 };
 
-function ComponentPage({
+export function ComponentPage({
   slug,
   examples,
   usage,
   api,
   anatomy,
+  meta,
 }: {
   slug: string;
+  meta?: { names: string; source: string; kind: string; added: string };
   examples: ReactNode;
   usage: ReactNode;
   api: ReactNode;
   anatomy?: ReactNode;
 }) {
   const p = pageFor(slug)!;
-  const m = META[slug];
+  const m = meta ?? META[slug];
   return (
     <>
       <PageHead
@@ -84,7 +86,7 @@ function ComponentPage({
               <>
                 <H2>Playground</H2>
                 <p>Change the switches. The preview and the code update together.</p>
-                <Playground kind={m.kind as 'button'} />
+                <Playground kind={m.kind} />
                 {examples}
               </>
             ),
@@ -126,7 +128,7 @@ function ComponentPage({
   );
 }
 
-const TokensNote = () => (
+export const TokensNote = () => (
   <>
     <H2>Tokens</H2>
     <p>

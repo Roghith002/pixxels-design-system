@@ -2059,8 +2059,8 @@
 }
 .dx-imp code {
   min-width: 0;
-  overflow-x: auto;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
   font-family: var(--mono);
   font-size: var(--px-text-label-md-size);
   color: var(--px-color-neutral-900);
@@ -2421,4 +2421,13 @@
   .dx-spec__aa {
     padding: var(--px-space-16);
   }
+}
+
+.dx-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.dx-ex__stage > .dx-scroll,
+.dx-an__stage .dx-scroll {
+  width: 100%;
 }

@@ -1,0 +1,1543 @@
+'use client';
+import { useState } from 'react';
+import { Anatomy, Example } from '../parts';
+import {
+  AdvancedSearch,
+  Breadcrumbs,
+  Button,
+  DatePicker,
+  DatePickerField,
+  DateRangePicker,
+  FileUpload,
+  Pagination,
+  Sidebar,
+  SidebarItem,
+  SidebarToggle,
+  Tab,
+  TabList,
+  TabPanel,
+  Table,
+  Tabs,
+  type DateRange,
+} from '../../ui';
+import { Cube, Dashboard, GearSix, House, UsersThree } from '../../icons';
+import { ComponentPage } from './components';
+import { Api, DocUsage } from './cm-shared';
+
+const noop = () => {};
+
+/* -------------------------------------------------------------- DatePicker */
+export function DatePickerPage() {
+  const [d, setD] = useState<Date | null>(null);
+  const [f, setF] = useState<Date | null>(null);
+  const [r, setR] = useState<DateRange>({ start: null, end: null });
+  return (
+    <ComponentPage
+      slug="components/date-picker"
+      meta={{
+        names: 'DatePicker, DateRangePicker, DatePickerField',
+        source: 'DatePicker',
+        kind: 'datepicker',
+        added: 'DatePicker, DateRangePicker and DatePickerField.',
+      }}
+      anatomy={
+        <Anatomy
+          wide
+          parts={[
+            {
+              label: 'Month header.',
+              desc: 'Shows the month and moves between months.',
+              x: 50,
+              y: 0,
+            },
+            {
+              label: 'Weekdays.',
+              desc: 'Column headings for the days.',
+              x: 20,
+              y: 18,
+              dir: 'down',
+            },
+            {
+              label: 'Days.',
+              desc: 'The chosen day is filled. Days you disable are greyed out.',
+              x: 70,
+              y: 60,
+              dir: 'down',
+            },
+          ]}
+        >
+          <DatePicker value={null} onChange={noop} />
+        </Anatomy>
+      }
+      examples={
+        <>
+          <Example
+            title="One date"
+            code={`const [date, setDate] = useState<Date | null>(null);
+
+<DatePicker value={date} onChange={setDate} />`}
+          >
+            <DatePicker value={d} onChange={setD} />
+          </Example>
+          <Example
+            title="A date range"
+            desc="Pick a start and an end. Add presets for quick ranges."
+            code={`const [range, setRange] = useState({ start: null, end: null });
+
+<DateRangePicker value={range} onChange={setRange} />`}
+          >
+            <DateRangePicker value={r} onChange={setR} />
+          </Example>
+          <Example
+            title="A field"
+            desc="People can type DD/MM/YYYY or open the calendar."
+            center={false}
+            code={`<DatePickerField label="Start date" value={date} onChange={setDate} />`}
+          >
+            <div className="dx-stack">
+              <DatePickerField label="Start date" value={f} onChange={setF} />
+            </div>
+          </Example>
+        </>
+      }
+      usage={
+        <DocUsage
+          when="Use a date picker when people choose a date. Use the field when people may know the date and can type it, and the calendar when they need to see the days around it."
+          tips={[
+            'Use the field in forms, because typing is fastest when someone knows the date.',
+            'Use minDate, maxDate or isDateDisabled to stop dates that cannot be chosen.',
+            'Say the format in the placeholder, for example DD/MM/YYYY.',
+          ]}
+          doIt={{
+            title: 'let people type a known date.',
+            node: <DatePickerField label="Birthday" value={null} onChange={noop} />,
+          }}
+          dont={{
+            title: 'make people click back through years.',
+            node: <p style={{ margin: 0 }}>Click, click, click…</p>,
+          }}
+          a11y={[
+            'The calendar can be used with arrow keys, and Enter chooses a day.',
+            'The field accepts typed dates and tells people when a date is not real.',
+            'Disabled days are announced as unavailable.',
+          ]}
+          related="Text field for any other short answer."
+        />
+      }
+      api={
+        <Api
+          names="DatePicker, DateRangePicker, DatePickerField"
+          tables={[
+            {
+              title: 'DatePicker props',
+              props: [
+                {
+                  name: 'value',
+                  type: 'Date | null',
+                  desc: 'The chosen date.',
+                },
+                {
+                  name: 'onChange',
+                  type: '(value: Date | null) => void',
+                  desc: 'Called when a date is chosen.',
+                },
+                {
+                  name: 'minDate',
+                  type: 'Date',
+                  desc: 'The earliest date that can be chosen.',
+                },
+                {
+                  name: 'maxDate',
+                  type: 'Date',
+                  desc: 'The latest date that can be chosen.',
+                },
+                {
+                  name: 'isDateDisabled',
+                  type: '(date: Date) => boolean',
+                  desc: 'Return true for dates that cannot be chosen.',
+                },
+                {
+                  name: 'onClose',
+                  type: '() => void',
+                  desc: 'Shows a footer with Close, Clear and OK.',
+                },
+              ],
+            },
+            {
+              title: 'DateRangePicker props',
+              props: [
+                {
+                  name: 'value',
+                  type: '{ start, end }',
+                  desc: 'The chosen range. Each end is a Date or null.',
+                },
+                {
+                  name: 'onChange',
+                  type: '(value) => void',
+                  desc: 'Called when the range changes.',
+                },
+                {
+                  name: 'presets',
+                  type: 'DateRangePreset[]',
+                  desc: 'Quick choices such as “Last 7 days”.',
+                },
+                {
+                  name: 'presetsPlacement',
+                  type: "'start' | 'top'",
+                  def: "'start'",
+                  desc: 'Where the quick choices sit.',
+                },
+              ],
+            },
+            {
+              title: 'DatePickerField props',
+              props: [
+                {
+                  name: 'value',
+                  type: 'Date | null',
+                  desc: 'The chosen date.',
+                },
+                {
+                  name: 'onChange',
+                  type: '(value: Date | null) => void',
+                  desc: 'Called when the date changes.',
+                },
+                {
+                  name: 'label',
+                  type: 'ReactNode',
+                  desc: 'The text above the field.',
+                },
+                {
+                  name: 'placeholder',
+                  type: 'string',
+                  def: "'DD/MM/YYYY'",
+                  desc: 'Hint text.',
+                },
+                {
+                  name: 'supportingText',
+                  type: 'ReactNode',
+                  desc: 'Help text under the field.',
+                },
+                {
+                  name: 'error',
+                  type: 'boolean',
+                  def: 'false',
+                  desc: 'Shows the error look.',
+                },
+                {
+                  name: 'disabled',
+                  type: 'boolean',
+                  def: 'false',
+                  desc: 'Stops the field being used.',
+                },
+              ],
+            },
+          ]}
+        />
+      }
+    />
+  );
+}
+
+/* -------------------------------------------------------------- FileUpload */
+export function FileUploadPage() {
+  return (
+    <ComponentPage
+      slug="components/file-upload"
+      meta={{
+        names: 'FileUpload',
+        source: 'FileUpload',
+        kind: 'fileupload',
+        added: 'File upload, with a drop area and a list of files.',
+      }}
+      anatomy={
+        <Anatomy
+          wide
+          parts={[
+            {
+              label: 'Drop area.',
+              desc: 'Files can be dropped here.',
+              x: 50,
+              y: 0,
+            },
+            {
+              label: 'Browse button.',
+              desc: 'Opens the file picker, for keyboard and touch.',
+              x: 50,
+              y: 75,
+              dir: 'down',
+            },
+            {
+              label: 'Help text.',
+              desc: 'Says what files are allowed.',
+              x: 50,
+              y: 45,
+              dir: 'down',
+            },
+          ]}
+        >
+          <FileUpload onFilesSelected={noop} helpText="PNG or PDF, up to 5 MB" />
+        </Anatomy>
+      }
+      examples={
+        <>
+          <Example
+            title="Default"
+            center={false}
+            code={`<FileUpload
+  onFilesSelected={(files) => upload(files)}
+  helpText="PNG or PDF, up to 5 MB"
+  accept=".png,.pdf"
+  multiple
+/>`}
+          >
+            <div className="dx-stack">
+              <FileUpload onFilesSelected={noop} helpText="PNG or PDF, up to 5 MB" multiple />
+            </div>
+          </Example>
+          <Example
+            title="With files"
+            desc="You pass the list. The component shows progress and errors."
+            center={false}
+            code={`<FileUpload
+  onFilesSelected={upload}
+  files={[
+    { id: '1', name: 'logo.png', sizeLabel: '2.4 MB', status: 'uploaded' },
+    { id: '2', name: 'brief.pdf', sizeLabel: '1 MB', status: 'uploading', progress: 40 },
+  ]}
+  onRemove={(f) => remove(f.id)}
+/>`}
+          >
+            <div className="dx-stack">
+              <FileUpload
+                onFilesSelected={noop}
+                onRemove={noop}
+                files={[
+                  {
+                    id: '1',
+                    name: 'logo.png',
+                    sizeLabel: '2.4 MB',
+                    status: 'uploaded',
+                  },
+                  {
+                    id: '2',
+                    name: 'brief.pdf',
+                    sizeLabel: '1 MB',
+                    status: 'uploading',
+                    progress: 40,
+                  },
+                ]}
+              />
+            </div>
+          </Example>
+        </>
+      }
+      usage={
+        <DocUsage
+          when="Use a file upload when people add files to a form or a page. The component only reports the files people choose. Your app does the real upload."
+          tips={[
+            'Say which file types and sizes are allowed before people choose.',
+            'Show progress while a file uploads, and say why it failed if it does.',
+            'Let people remove a file they added by mistake.',
+          ]}
+          doIt={{
+            title: 'say what is allowed up front.',
+            node: <p style={{ margin: 0 }}>PNG or PDF, up to 5 MB</p>,
+          }}
+          dont={{
+            title: 'wait until after upload to say a file is too large.',
+            node: <p style={{ margin: 0 }}>File too large.</p>,
+          }}
+          a11y={[
+            'Dropping is optional. The Browse button works with the keyboard and on touch screens.',
+            'Errors are shown in text and tied to the drop area.',
+            'Each file’s remove icon has an accessible name that includes the file name.',
+          ]}
+        />
+      }
+      api={
+        <Api
+          names="FileUpload"
+          tables={[
+            {
+              title: 'FileUpload props',
+              props: [
+                {
+                  name: 'onFilesSelected',
+                  type: '(files: File[]) => void',
+                  desc: 'Called with the files people choose or drop. Required.',
+                },
+                {
+                  name: 'files',
+                  type: 'UploadFile[]',
+                  desc: 'Files to list under the drop area.',
+                },
+                {
+                  name: 'onRemove',
+                  type: '(file: UploadFile) => void',
+                  desc: 'Called when a listed file’s close icon is clicked.',
+                },
+                {
+                  name: 'title',
+                  type: 'string',
+                  desc: 'The title in the drop area.',
+                },
+                {
+                  name: 'helpText',
+                  type: 'ReactNode',
+                  desc: 'Grey text under the title.',
+                },
+                {
+                  name: 'error',
+                  type: 'string',
+                  desc: 'A red message under the area. Puts the area in the error look.',
+                },
+                {
+                  name: 'accept',
+                  type: 'string',
+                  desc: 'Allowed file types, like the HTML accept attribute, for example ".pdf,.png".',
+                },
+                {
+                  name: 'multiple',
+                  type: 'boolean',
+                  desc: 'Allows more than one file at a time.',
+                },
+                {
+                  name: 'disabled',
+                  type: 'boolean',
+                  def: 'false',
+                  desc: 'Stops the area being used.',
+                },
+                {
+                  name: 'buttonLabel',
+                  type: 'string',
+                  desc: 'The text of the Browse button.',
+                },
+              ],
+            },
+            {
+              title: 'UploadFile',
+              props: [
+                {
+                  name: 'id',
+                  type: 'string',
+                  desc: 'Your own id for the file.',
+                },
+                { name: 'name', type: 'string', desc: 'The file name.' },
+                {
+                  name: 'sizeLabel',
+                  type: 'string',
+                  desc: 'Text under the name, for example “2.4 MB”.',
+                },
+                {
+                  name: 'status',
+                  type: "'uploading' | 'uploaded' | 'error'",
+                  desc: 'The state of the file.',
+                },
+                {
+                  name: 'progress',
+                  type: 'number',
+                  desc: '0 to 100, shown as a bar while uploading.',
+                },
+                {
+                  name: 'errorMessage',
+                  type: 'string',
+                  desc: 'Shown instead of the size when the status is error.',
+                },
+              ],
+            },
+          ]}
+        />
+      }
+    />
+  );
+}
+
+/* -------------------------------------------------------------------- Tabs */
+export function TabsPage() {
+  return (
+    <ComponentPage
+      slug="components/tabs"
+      meta={{
+        names: 'Tabs, TabList, Tab, TabPanel',
+        source: 'Tabs',
+        kind: 'tabs',
+        added: 'Tabs in three types and two sizes.',
+      }}
+      anatomy={
+        <Anatomy
+          wide
+          parts={[
+            { label: 'Tab list.', desc: 'The row of tabs.', x: 50, y: 0 },
+            {
+              label: 'Selected tab.',
+              desc: 'Marked with the underline or fill.',
+              x: 12,
+              y: 100,
+              dir: 'down',
+            },
+            {
+              label: 'Badge.',
+              desc: 'Optional count after the label.',
+              x: 50,
+              y: 100,
+              dir: 'down',
+            },
+          ]}
+        >
+          <Tabs defaultValue="a">
+            <TabList aria-label="Anatomy">
+              <Tab value="a">Overview</Tab>
+              <Tab value="b" badge={3}>
+                Activity
+              </Tab>
+              <Tab value="c">Files</Tab>
+            </TabList>
+          </Tabs>
+        </Anatomy>
+      }
+      examples={
+        <>
+          <Example
+            title="Types"
+            center={false}
+            code={`<Tabs defaultValue="a" type="tonal">
+  <TabList aria-label="Project">
+    <Tab value="a">Overview</Tab>
+    <Tab value="b">Activity</Tab>
+  </TabList>
+  <TabPanel value="a">Overview content</TabPanel>
+  <TabPanel value="b">Activity content</TabPanel>
+</Tabs>`}
+          >
+            <div className="dx-stack">
+              {(['underline', 'tonal', 'filled'] as const).map((t) => (
+                <Tabs key={t} defaultValue="a" type={t} size="sm">
+                  <TabList aria-label={t}>
+                    <Tab value="a">Overview</Tab>
+                    <Tab value="b">Activity</Tab>
+                    <Tab value="c">Files</Tab>
+                  </TabList>
+                </Tabs>
+              ))}
+            </div>
+          </Example>
+        </>
+      }
+      usage={
+        <DocUsage
+          when="Use tabs to switch between views of the same content, such as Overview, Activity and Files of one project. Only one view shows at a time."
+          tips={[
+            'Use two to six tabs with short names.',
+            'Keep the order the same across your product.',
+            'Tabs change the view on the same page. If a tab leads to another page, use links.',
+          ]}
+          doIt={{
+            title: 'use short, clear names.',
+            node: (
+              <Tabs defaultValue="a" size="sm">
+                <TabList aria-label="Do">
+                  <Tab value="a">Overview</Tab>
+                  <Tab value="b">Files</Tab>
+                </TabList>
+              </Tabs>
+            ),
+          }}
+          dont={{
+            title: 'use long names that wrap.',
+            node: (
+              <Tabs defaultValue="a" size="sm">
+                <TabList aria-label="Dont">
+                  <Tab value="a">All of the project overview</Tab>
+                  <Tab value="b">Everything that changed</Tab>
+                </TabList>
+              </Tabs>
+            ),
+          }}
+          a11y={[
+            'Tabs follow the standard pattern: left and right arrow keys move between tabs, and the panel is announced.',
+            'A disabled tab is skipped by keyboard.',
+            <>
+              Give the tab list a name with <code>aria-label</code>.
+            </>,
+          ]}
+          related="Breadcrumbs for where a page sits, Sidebar for the whole app."
+        />
+      }
+      api={
+        <Api
+          names="Tabs, TabList, Tab, TabPanel"
+          tables={[
+            {
+              title: 'Tabs props',
+              props: [
+                {
+                  name: 'defaultValue',
+                  type: 'string',
+                  desc: 'The tab selected at the start.',
+                },
+                {
+                  name: 'value',
+                  type: 'string',
+                  desc: 'The selected tab, when you control it yourself.',
+                },
+                {
+                  name: 'onValueChange',
+                  type: '(value: string) => void',
+                  desc: 'Called when another tab is chosen.',
+                },
+                {
+                  name: 'type',
+                  type: "'underline' | 'tonal' | 'filled'",
+                  def: "'underline'",
+                  desc: 'The look of the tabs.',
+                },
+                {
+                  name: 'size',
+                  type: "'lg' | 'sm'",
+                  def: "'lg'",
+                  desc: 'lg is 54px tall, sm is 40px.',
+                },
+                {
+                  name: 'expand',
+                  type: 'boolean',
+                  desc: 'Tabs share the full width.',
+                },
+              ],
+            },
+            {
+              title: 'Tab props',
+              props: [
+                {
+                  name: 'value',
+                  type: 'string',
+                  desc: 'The tab’s name. Matches a TabPanel.',
+                },
+                {
+                  name: 'disabled',
+                  type: 'boolean',
+                  desc: 'Stops the tab being chosen.',
+                },
+                {
+                  name: 'badge',
+                  type: 'number | string',
+                  desc: 'A small number after the label.',
+                },
+              ],
+            },
+            {
+              title: 'TabPanel props',
+              props: [
+                {
+                  name: 'value',
+                  type: 'string',
+                  desc: 'Shows this panel when the tab with the same value is selected.',
+                },
+              ],
+            },
+          ]}
+        />
+      }
+    />
+  );
+}
+
+/* ------------------------------------------------------------- Breadcrumbs */
+export function BreadcrumbsPage() {
+  const trail = [
+    { label: 'Home', href: '#' },
+    { label: 'Teams', href: '#' },
+    { label: 'Design', href: '#' },
+    { label: 'Components', href: '#' },
+    { label: 'Button' },
+  ];
+  return (
+    <ComponentPage
+      slug="components/breadcrumbs"
+      meta={{
+        names: 'Breadcrumbs',
+        source: 'Breadcrumbs',
+        kind: 'breadcrumbs',
+        added: 'Breadcrumbs, with folding for long trails.',
+      }}
+      anatomy={
+        <Anatomy
+          wide
+          parts={[
+            {
+              label: 'Parent links.',
+              desc: 'Each one goes up a level.',
+              x: 15,
+              y: 0,
+            },
+            {
+              label: 'Separator.',
+              desc: 'Shows the order.',
+              x: 40,
+              y: 100,
+              dir: 'down',
+            },
+            {
+              label: 'Current page.',
+              desc: 'The last item. It is not a link.',
+              x: 88,
+              y: 0,
+            },
+          ]}
+        >
+          <Breadcrumbs
+            items={trail.slice(0, 3).map((t, i) => ({ ...t, href: i < 2 ? '#' : undefined }))}
+          />
+        </Anatomy>
+      }
+      examples={
+        <>
+          <Example
+            title="Default"
+            code={`<Breadcrumbs
+  items={[
+    { label: 'Home', href: '/' },
+    { label: 'Teams', href: '/teams' },
+    { label: 'Design' },
+  ]}
+/>`}
+          >
+            <Breadcrumbs
+              items={trail.slice(0, 3).map((t, i) => ({ ...t, href: i < 2 ? '#' : undefined }))}
+            />
+          </Example>
+          <Example
+            title="Folded"
+            desc="When there are more items than maxItems, the middle ones fold into a “…” button."
+            code={`<Breadcrumbs items={items} maxItems={3} />`}
+          >
+            <Breadcrumbs items={trail} maxItems={3} />
+          </Example>
+        </>
+      }
+      usage={
+        <DocUsage
+          when="Use breadcrumbs to show where a page sits in a site, and to let people jump up to a parent page. They suit sites and apps that are several levels deep."
+          tips={[
+            'Show the path from the top, ending in the current page.',
+            'Make the last item plain text, not a link.',
+            'Fold long trails with maxItems so they stay on one line.',
+          ]}
+          doIt={{
+            title: 'end with the current page as plain text.',
+            node: <Breadcrumbs items={[{ label: 'Home', href: '#' }, { label: 'Team' }]} />,
+          }}
+          dont={{
+            title: 'use breadcrumbs for a flat site.',
+            node: <Breadcrumbs items={[{ label: 'Home' }]} />,
+          }}
+          a11y={[
+            'The trail is a navigation landmark, and the current page is marked as current.',
+            'The folded “…” button has an accessible name and shows the hidden pages when pressed.',
+          ]}
+          related="Tabs for views of one page."
+        />
+      }
+      api={
+        <Api
+          names="Breadcrumbs"
+          tables={[
+            {
+              title: 'Breadcrumbs props',
+              props: [
+                {
+                  name: 'items',
+                  type: 'BreadcrumbItem[]',
+                  desc: 'The trail, from the top to the current page.',
+                },
+                {
+                  name: 'size',
+                  type: "'lg' | 'sm'",
+                  def: "'sm'",
+                  desc: 'lg uses 20px text, sm uses 14px.',
+                },
+                {
+                  name: 'maxItems',
+                  type: 'number',
+                  desc: 'If there are more items, the middle ones fold into a “…” button.',
+                },
+              ],
+            },
+            {
+              title: 'BreadcrumbItem',
+              props: [
+                { name: 'label', type: 'string', desc: 'The text.' },
+                {
+                  name: 'href',
+                  type: 'string',
+                  desc: 'The link address. The last item has none.',
+                },
+                {
+                  name: 'onClick',
+                  type: 'function',
+                  desc: 'Called when the item is clicked, for apps with their own router.',
+                },
+              ],
+            },
+          ]}
+        />
+      }
+    />
+  );
+}
+
+/* ----------------------------------------------------------------- Sidebar */
+export function SidebarPage() {
+  const [open, setOpen] = useState(true);
+  const [sel, setSel] = useState('home');
+  const mk = () => (
+    <Sidebar
+      open={open}
+      header={
+        <SidebarToggle
+          logo={<Cube size={20} weight="fill" aria-hidden="true" />}
+          title="Pixxels"
+          onClick={() => setOpen(!open)}
+        />
+      }
+      footer={<SidebarItem icon={GearSix} label="Settings" />}
+    >
+      {(
+        [
+          ['home', 'Home', House],
+          ['dash', 'Dashboard', Dashboard],
+          ['team', 'Team', UsersThree],
+        ] as const
+      ).map(([id, label, icon]) => (
+        <SidebarItem
+          key={id}
+          icon={icon}
+          label={label}
+          selected={sel === id}
+          onClick={() => setSel(id)}
+        />
+      ))}
+    </Sidebar>
+  );
+  return (
+    <ComponentPage
+      slug="components/sidebar"
+      meta={{
+        names:
+          'Sidebar, SidebarToggle, SidebarItem, SidebarMenuItem, SidebarSubMenu, SidebarSubItem',
+        source: 'Sidebar',
+        kind: 'sidebar',
+        added: 'Sidebar with a wide and a narrow mode, sub menus and a footer.',
+      }}
+      anatomy={
+        <Anatomy
+          parts={[
+            {
+              label: 'Logo button.',
+              desc: 'Opens and closes the sidebar.',
+              x: 25,
+              y: 4,
+            },
+            {
+              label: 'Items.',
+              desc: 'Icon and label. Icon only when narrow.',
+              x: 40,
+              y: 45,
+              dir: 'down',
+            },
+            {
+              label: 'Selected item.',
+              desc: 'Marks the current page.',
+              x: 12,
+              y: 30,
+              dir: 'down',
+            },
+            {
+              label: 'Footer.',
+              desc: 'For settings or help.',
+              x: 40,
+              y: 95,
+              dir: 'up',
+            },
+          ]}
+        >
+          <div style={{ height: 260, width: 240 }}>
+            <Sidebar
+              header={
+                <SidebarToggle
+                  logo={<Cube size={20} weight="fill" aria-hidden="true" />}
+                  title="Pixxels"
+                />
+              }
+              footer={<SidebarItem icon={GearSix} label="Settings" />}
+            >
+              <SidebarItem icon={House} label="Home" selected />
+              <SidebarItem icon={Dashboard} label="Dashboard" />
+              <SidebarItem icon={UsersThree} label="Team" />
+            </Sidebar>
+          </div>
+        </Anatomy>
+      }
+      examples={
+        <>
+          <Example
+            title="Wide and narrow"
+            desc="Click the logo to switch. The sidebar fills the height of whatever holds it."
+            code={`const [open, setOpen] = useState(true);
+
+<Sidebar
+  open={open}
+  header={<SidebarToggle logo={<Logo />} title="Pixxels" onClick={() => setOpen(!open)} />}
+>
+  <SidebarItem icon={House} label="Home" selected />
+  <SidebarItem icon={Dashboard} label="Dashboard" />
+</Sidebar>`}
+          >
+            <div style={{ height: 320, width: open ? 260 : 72, maxWidth: '100%' }}>{mk()}</div>
+          </Example>
+        </>
+      }
+      usage={
+        <DocUsage
+          when="Use a sidebar for the main navigation of an app with several areas, such as Home, Dashboard and Team."
+          tips={[
+            'Keep to five to eight top-level items, and group the rest in a sub menu.',
+            'Always mark the current page as selected.',
+            'Use a clear icon for each item, because only the icon shows when the sidebar is narrow.',
+          ]}
+          doIt={{
+            title: 'use a clear icon and a short label.',
+            node: (
+              <Button variant="text" leftIcon={House}>
+                Home
+              </Button>
+            ),
+          }}
+          dont={{
+            title: 'put every page of the app in one list.',
+            node: <p style={{ margin: 0 }}>40 items…</p>,
+          }}
+          a11y={[
+            <>
+              The sidebar is a navigation landmark. Give it a name with <code>label</code>.
+            </>,
+            'The selected item is marked as the current page.',
+            'When narrow, each icon keeps its label as its accessible name.',
+          ]}
+          related="Tabs for views inside one page."
+        />
+      }
+      api={
+        <Api
+          names="Sidebar, SidebarToggle, SidebarItem"
+          tables={[
+            {
+              title: 'Sidebar props',
+              props: [
+                {
+                  name: 'open',
+                  type: 'boolean',
+                  def: 'true',
+                  desc: 'Wide (icons and labels) or narrow (icons only).',
+                },
+                {
+                  name: 'header',
+                  type: 'ReactNode',
+                  desc: 'The top area, usually a SidebarToggle.',
+                },
+                { name: 'footer', type: 'ReactNode', desc: 'The bottom area.' },
+                {
+                  name: 'label',
+                  type: 'string',
+                  def: "'Main navigation'",
+                  desc: 'The accessible name of the navigation.',
+                },
+              ],
+            },
+            {
+              title: 'SidebarItem props',
+              props: [
+                { name: 'label', type: 'string', desc: 'The text. Required.' },
+                {
+                  name: 'icon',
+                  type: 'Icon',
+                  desc: 'The icon before the label.',
+                },
+                {
+                  name: 'selected',
+                  type: 'boolean',
+                  desc: 'Marks the current page.',
+                },
+                {
+                  name: 'href',
+                  type: 'string',
+                  desc: 'Makes the item a link. Without it, the item is a button.',
+                },
+              ],
+            },
+            {
+              title: 'SidebarToggle props',
+              props: [
+                {
+                  name: 'logo',
+                  type: 'ReactNode',
+                  desc: 'The logo in the small square. Required.',
+                },
+                {
+                  name: 'title',
+                  type: 'ReactNode',
+                  desc: 'The product name, shown when the sidebar is wide.',
+                },
+              ],
+            },
+          ]}
+        />
+      }
+    />
+  );
+}
+
+/* -------------------------------------------------------------- Pagination */
+export function PaginationPage() {
+  const [p, setP] = useState(3);
+  const [p2, setP2] = useState(1);
+  const [size, setSize] = useState(10);
+  return (
+    <ComponentPage
+      slug="components/pagination"
+      meta={{
+        names: 'Pagination',
+        source: 'Table',
+        kind: 'pagination',
+        added: 'Pagination, with an optional rows-per-page picker.',
+      }}
+      anatomy={
+        <Anatomy
+          wide
+          parts={[
+            {
+              label: 'Rows per page.',
+              desc: 'Optional picker on the left.',
+              x: 12,
+              y: 100,
+              dir: 'down',
+            },
+            {
+              label: 'Previous and Next.',
+              desc: 'Step one page at a time.',
+              x: 52,
+              y: 0,
+            },
+            {
+              label: 'Page numbers.',
+              desc: 'The current page is filled.',
+              x: 78,
+              y: 100,
+              dir: 'down',
+            },
+          ]}
+        >
+          <Pagination
+            page={2}
+            pageCount={6}
+            onPageChange={noop}
+            pageSize={10}
+            pageSizeOptions={[10, 25]}
+            onPageSizeChange={noop}
+          />
+        </Anatomy>
+      }
+      examples={
+        <>
+          <Example
+            title="Default"
+            center={false}
+            code={`const [page, setPage] = useState(3);
+
+<Pagination page={page} pageCount={12} onPageChange={setPage} />`}
+          >
+            <div className="dx-stack dx-scroll">
+              <Pagination page={p} pageCount={12} onPageChange={setP} />
+            </div>
+          </Example>
+          <Example
+            title="With rows per page"
+            center={false}
+            code={`<Pagination
+  page={page}
+  pageCount={8}
+  onPageChange={setPage}
+  pageSize={size}
+  pageSizeOptions={[10, 25, 50]}
+  onPageSizeChange={setSize}
+/>`}
+          >
+            <div className="dx-stack dx-scroll">
+              <Pagination
+                page={p2}
+                pageCount={8}
+                onPageChange={setP2}
+                pageSize={size}
+                pageSizeOptions={[10, 25, 50]}
+                onPageSizeChange={setSize}
+              />
+            </div>
+          </Example>
+        </>
+      }
+      usage={
+        <DocUsage
+          when="Use pagination to split a long list or table into pages. Your app decides which rows belong to the page."
+          tips={[
+            'Show the current page and the total, so people know where they are.',
+            'Offer a rows-per-page picker for tables people scan a lot.',
+            'For short lists, show everything instead.',
+          ]}
+          doIt={{
+            title: 'show the page and the total.',
+            node: <Pagination page={2} pageCount={5} onPageChange={noop} />,
+          }}
+          dont={{
+            title: 'paginate five items.',
+            node: <Pagination page={1} pageCount={1} onPageChange={noop} />,
+          }}
+          a11y={[
+            'Pagination is a navigation landmark, and the current page is marked as current.',
+            'Previous and Next turn off on the first and last page.',
+            'Every control works with the keyboard.',
+          ]}
+          related="Table, which has a place for pagination."
+        />
+      }
+      api={
+        <Api
+          names="Pagination"
+          tables={[
+            {
+              title: 'Pagination props',
+              props: [
+                {
+                  name: 'page',
+                  type: 'number',
+                  desc: 'The current page, starting at 1.',
+                },
+                {
+                  name: 'pageCount',
+                  type: 'number',
+                  desc: 'How many pages there are.',
+                },
+                {
+                  name: 'onPageChange',
+                  type: '(page: number) => void',
+                  desc: 'Called when a page is chosen.',
+                },
+                {
+                  name: 'pageSize',
+                  type: 'number',
+                  desc: 'The current rows per page.',
+                },
+                {
+                  name: 'pageSizeOptions',
+                  type: 'number[]',
+                  desc: 'Choices for rows per page. With pageSize, shows the “Show entries” picker.',
+                },
+                {
+                  name: 'onPageSizeChange',
+                  type: '(size: number) => void',
+                  desc: 'Called when rows per page changes.',
+                },
+              ],
+            },
+          ]}
+        />
+      }
+    />
+  );
+}
+
+/* ---------------------------------------------------------- AdvancedSearch */
+export function AdvancedSearchPage() {
+  const [c, setC] = useState('name');
+  const [v, setV] = useState('');
+  const cats = [
+    { value: 'name', label: 'Name' },
+    { value: 'email', label: 'Email' },
+    { value: 'team', label: 'Team' },
+  ];
+  return (
+    <ComponentPage
+      slug="components/advanced-search"
+      meta={{
+        names: 'AdvancedSearch',
+        source: 'AdvancedSearch',
+        kind: 'advsearch',
+        added: 'Advanced search, a search with a category picker.',
+      }}
+      anatomy={
+        <Anatomy
+          wide
+          parts={[
+            {
+              label: 'Category picker.',
+              desc: 'Chooses what to search in.',
+              x: 12,
+              y: 100,
+              dir: 'down',
+            },
+            { label: 'Text box.', desc: 'Where people type.', x: 55, y: 0 },
+            {
+              label: 'Search button.',
+              desc: 'Runs the search.',
+              x: 93,
+              y: 100,
+              dir: 'down',
+            },
+          ]}
+        >
+          <AdvancedSearch
+            categories={cats}
+            category="name"
+            onCategoryChange={noop}
+            value=""
+            onChange={noop}
+          />
+        </Anatomy>
+      }
+      examples={
+        <>
+          <Example
+            title="Default"
+            center={false}
+            code={`<AdvancedSearch
+  categories={categories}
+  category={category}
+  onCategoryChange={setCategory}
+  value={query}
+  onChange={setQuery}
+  onSearch={(q, c) => run(q, c)}
+/>`}
+          >
+            <div className="dx-stack">
+              <AdvancedSearch
+                categories={cats}
+                category={c}
+                onCategoryChange={setC}
+                value={v}
+                onChange={setV}
+                onSearch={noop}
+                placeholder="Search people"
+              />
+            </div>
+          </Example>
+        </>
+      }
+      usage={
+        <DocUsage
+          when="Use advanced search when people search a large set where the same word can mean different things, such as a name, an email or a team."
+          tips={[
+            'Start with the most common category selected.',
+            'Keep category names short, one word each.',
+            'For a simple search over one thing, use a Search field.',
+          ]}
+          doIt={{
+            title: 'name each category with one word.',
+            node: <p style={{ margin: 0 }}>Name · Email · Team</p>,
+          }}
+          dont={{
+            title: 'add more than six categories.',
+            node: <p style={{ margin: 0 }}>12 categories…</p>,
+          }}
+          a11y={[
+            'The picker and the text box each have an accessible name.',
+            <>
+              Name the text box with <code>label</code>, for example “Search people”.
+            </>,
+            'Enter runs the search.',
+          ]}
+          related="Search field for a single, simple search."
+        />
+      }
+      api={
+        <Api
+          names="AdvancedSearch"
+          tables={[
+            {
+              title: 'AdvancedSearch props',
+              props: [
+                {
+                  name: 'categories',
+                  type: 'MenuItem[]',
+                  desc: 'What people can search in. Each has a value and a label.',
+                },
+                {
+                  name: 'category',
+                  type: 'string',
+                  desc: 'The chosen category’s value.',
+                },
+                {
+                  name: 'onCategoryChange',
+                  type: '(value: string) => void',
+                  desc: 'Called when a category is chosen.',
+                },
+                { name: 'value', type: 'string', desc: 'The text in the box.' },
+                {
+                  name: 'onChange',
+                  type: '(value: string) => void',
+                  desc: 'Called as the text changes.',
+                },
+                {
+                  name: 'onSearch',
+                  type: '(value, category) => void',
+                  desc: 'Called on Enter or when the button is clicked.',
+                },
+                { name: 'placeholder', type: 'string', desc: 'Hint text.' },
+                {
+                  name: 'label',
+                  type: 'string',
+                  def: "'Search'",
+                  desc: 'The accessible name of the text box.',
+                },
+                {
+                  name: 'disabled',
+                  type: 'boolean',
+                  def: 'false',
+                  desc: 'Stops the search being used.',
+                },
+              ],
+            },
+          ]}
+        />
+      }
+    />
+  );
+}
+
+/* ------------------------------------------------------------------- Table */
+type Row = { id: string; name: string; role: string };
+const ROWS: Row[] = [
+  { id: '1', name: 'Ada Lovelace', role: 'Engineer' },
+  { id: '2', name: 'Grace Hopper', role: 'Designer' },
+  { id: '3', name: 'Alan Turing', role: 'Researcher' },
+];
+export function TablePage() {
+  const [sel, setSel] = useState<string[]>([]);
+  const [sort, setSort] = useState<{
+    key: string;
+    direction: 'asc' | 'desc';
+  } | null>(null);
+  const rows = [...ROWS].sort((a, b) => {
+    if (!sort) return 0;
+    const k = sort.key as 'name' | 'role';
+    return (sort.direction === 'asc' ? 1 : -1) * a[k].localeCompare(b[k]);
+  });
+  const cols = [
+    { key: 'name', header: 'Name', sortable: true, cell: (r: Row) => r.name },
+    { key: 'role', header: 'Role', sortable: true, cell: (r: Row) => r.role },
+  ];
+  return (
+    <ComponentPage
+      slug="components/table"
+      meta={{
+        names: 'Table, TableToolbar, Pagination',
+        source: 'Table',
+        kind: 'table',
+        added: 'Table, with sorting, selecting, a toolbar and pagination.',
+      }}
+      anatomy={
+        <Anatomy
+          wide
+          parts={[
+            { label: 'Heading.', desc: 'Names the table.', x: 8, y: 0 },
+            {
+              label: 'Header row.',
+              desc: 'Column names. Sortable ones show arrows.',
+              x: 50,
+              y: 25,
+              dir: 'down',
+            },
+            {
+              label: 'Rows.',
+              desc: 'One per item. A checkbox column is optional.',
+              x: 50,
+              y: 70,
+              dir: 'down',
+            },
+          ]}
+        >
+          <Table<Row>
+            heading="People"
+            columns={cols}
+            rows={ROWS}
+            getRowId={(r) => r.id}
+            selectable
+          />
+        </Anatomy>
+      }
+      examples={
+        <>
+          <Example
+            title="Sort and select"
+            desc="The table shows what you give it. Sorting stays in your app."
+            center={false}
+            code={`<Table
+  heading="People"
+  columns={columns}
+  rows={rows}
+  getRowId={(r) => r.id}
+  selectable
+  selectedIds={selected}
+  onSelectedChange={setSelected}
+  sort={sort}
+  onSortChange={setSort}
+/>`}
+          >
+            <div className="dx-stack">
+              <Table<Row>
+                heading="People"
+                columns={cols}
+                rows={rows}
+                getRowId={(r) => r.id}
+                selectable
+                selectedIds={sel}
+                onSelectedChange={setSel}
+                getRowLabel={(r) => `Select ${r.name}`}
+                sort={sort}
+                onSortChange={setSort}
+              />
+            </div>
+          </Example>
+        </>
+      }
+      usage={
+        <DocUsage
+          when="Use a table to compare many items across the same fields, such as people, orders or files."
+          tips={[
+            'Put the most important column first and keep headers short.',
+            'Right-align numbers so digits line up.',
+            'Add sorting only to columns where order helps.',
+          ]}
+          doIt={{
+            title: 'show the same kind of data in each column.',
+            node: <p style={{ margin: 0 }}>Name · Role · Status</p>,
+          }}
+          dont={{
+            title: 'use a table just for layout.',
+            node: <p style={{ margin: 0 }}>A table of page sections</p>,
+          }}
+          a11y={[
+            'It is a real table with column headers, so screen readers announce the header for each cell.',
+            <>
+              Each row checkbox has an accessible name from <code>getRowLabel</code>.
+            </>,
+            'Sorting is announced, and sortable headers work with the keyboard.',
+          ]}
+          related="Pagination for long lists, Checkbox for selecting."
+        />
+      }
+      api={
+        <Api
+          names="Table, TableToolbar, Pagination"
+          tables={[
+            {
+              title: 'Table props',
+              props: [
+                {
+                  name: 'columns',
+                  type: 'TableColumn<T>[]',
+                  desc: 'Each has a key, a header and a cell function. Add sortable and width if needed.',
+                },
+                { name: 'rows', type: 'T[]', desc: 'The data to show.' },
+                {
+                  name: 'getRowId',
+                  type: '(row: T) => string',
+                  desc: 'A unique, stable id for each row.',
+                },
+                {
+                  name: 'heading',
+                  type: 'string',
+                  desc: 'The title at the top of the card.',
+                },
+                {
+                  name: 'toolbar',
+                  type: 'ReactNode',
+                  desc: 'Put a TableToolbar here.',
+                },
+                {
+                  name: 'pagination',
+                  type: 'ReactNode',
+                  desc: 'Put a Pagination here.',
+                },
+                {
+                  name: 'selectable',
+                  type: 'boolean',
+                  desc: 'Adds a checkbox column.',
+                },
+                {
+                  name: 'selectedIds',
+                  type: 'string[]',
+                  desc: 'The ids of the selected rows.',
+                },
+                {
+                  name: 'onSelectedChange',
+                  type: '(ids: string[]) => void',
+                  desc: 'Called when the selection changes.',
+                },
+                {
+                  name: 'sort',
+                  type: 'TableSort | null',
+                  desc: 'The current sort, with a key and a direction.',
+                },
+                {
+                  name: 'onSortChange',
+                  type: '(sort) => void',
+                  desc: 'Called when a sortable header is clicked: ascending, descending, then none.',
+                },
+                {
+                  name: 'highlightedIds',
+                  type: 'string[]',
+                  desc: 'Rows to tint, for example new ones.',
+                },
+                {
+                  name: 'maxHeight',
+                  type: 'number',
+                  desc: 'Makes the rows scroll inside the card past this height.',
+                },
+                {
+                  name: 'emptyMessage',
+                  type: 'ReactNode',
+                  def: "'No results'",
+                  desc: 'Shown when there are no rows.',
+                },
+              ],
+            },
+            {
+              title: 'TableToolbar props',
+              props: [
+                {
+                  name: 'resultsText',
+                  type: 'ReactNode',
+                  desc: 'Text on the left when nothing is selected, for example “24 results”.',
+                },
+                {
+                  name: 'selectedCount',
+                  type: 'number',
+                  desc: 'How many rows are selected. Above 0, the bar shows this count.',
+                },
+                {
+                  name: 'selectedActions',
+                  type: 'ReactNode',
+                  desc: 'Buttons for the selected rows.',
+                },
+                {
+                  name: 'children',
+                  type: 'ReactNode',
+                  desc: 'Tools on the right, such as a search field.',
+                },
+              ],
+            },
+          ]}
+        />
+      }
+    />
+  );
+}
