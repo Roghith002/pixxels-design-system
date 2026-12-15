@@ -149,7 +149,7 @@ export function Save() {
         file.
       </p>
       <CodeBlock
-        lang="ts"
+        lang="tsx"
         code={`// components/ui.ts
 'use client';
 export * from '@pixxels/react';`}
