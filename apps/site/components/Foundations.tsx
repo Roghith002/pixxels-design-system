@@ -1,6 +1,16 @@
 'use client';
 import { Fragment, useEffect, useRef } from 'react';
-import { PxIcon, Plus, MagnifyingGlass, House, CheckCircle, Warning, ChatCircle, Lightning, Trash } from './icons';
+import {
+  PxIcon,
+  Plus,
+  MagnifyingGlass,
+  House,
+  CheckCircle,
+  Warning,
+  ChatCircle,
+  Lightning,
+  Trash,
+} from './icons';
 
 const PRIMARY = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900'];
 const NEUTRAL = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900'];
@@ -19,7 +29,10 @@ function Ramp({ name, steps }: { name: string; steps: string[] }) {
   return (
     <div className="fd__ramp">
       {steps.map((s) => (
-        <div key={s}><i style={{ background: `var(--px-color-${name}-${s})` }} /><span>{s}</span></div>
+        <div key={s}>
+          <i style={{ background: `var(--px-color-${name}-${s})` }} />
+          <span>{s}</span>
+        </div>
       ))}
     </div>
   );
@@ -28,46 +41,112 @@ function Ramp({ name, steps }: { name: string; steps: string[] }) {
 const ICONS = [Plus, MagnifyingGlass, House, CheckCircle, Warning, ChatCircle, Lightning, Trash];
 
 const CELLS = [
-  { band: 'Look', range: '[01–02]', t: 'Colour', n: '01', col: 0, wide: true, names: 'Primary 50–900 · Neutral 50–900' },
+  {
+    band: 'Look',
+    range: '[01–02]',
+    t: 'Colour',
+    n: '01',
+    col: 0,
+    wide: true,
+    names: 'Primary 50–900 · Neutral 50–900',
+  },
   { t: 'Type', n: '02', col: 2, names: 'Display · Heading · Title · Body · Label' },
-  { band: 'Structure', range: '[03–05]', t: 'Spacing', n: '03', col: 0, names: 'Steps from 0 to 256' },
+  {
+    band: 'Structure',
+    range: '[03–05]',
+    t: 'Spacing',
+    n: '03',
+    col: 0,
+    names: 'Steps from 0 to 256',
+  },
   { t: 'Radius', n: '04', col: 1, names: 'Corner radius, none to full' },
   { t: 'Elevation', n: '05', col: 2, tint: true, names: 'Down shadows, xs to 3xl' },
-  { band: 'Symbols', range: '[06]', t: 'Icons', n: '06', col: 0, full: true, names: 'Outline and Filled · 16, 20 and 24' },
+  {
+    band: 'Symbols',
+    range: '[06]',
+    t: 'Icons',
+    n: '06',
+    col: 0,
+    full: true,
+    names: 'Outline and Filled · 16, 20 and 24',
+  },
 ] as const;
 
 function Preview({ i }: { i: number }) {
-  if (i === 0) return (<div className="fd__ramps"><Ramp name="primary" steps={PRIMARY} /><Ramp name="neutral" steps={NEUTRAL} /></div>);
-  if (i === 1) return (
-    <div className="fd__type">
-      {TYPE.map((r) => (
-        <div key={r.w} className="fd__line">
-          <span style={{ fontSize: `var(--px-text-${r.k}-size)`, lineHeight: `var(--px-text-${r.k}-line-height)`, fontWeight: `var(--px-text-${r.k}-weight)` }}>{r.w}</span>
-          <em>{r.meta}</em>
-        </div>
-      ))}
-    </div>
-  );
-  if (i === 2) return (
-    <div className="fd__steps fd__steps--end">
-      {SPACE.map((n) => <div key={n}><i style={{ width: `var(--px-space-${n})`, height: `var(--px-space-${n})`, background: 'var(--px-color-primary-500)' }} /><span>{n}</span></div>)}
-    </div>
-  );
-  if (i === 3) return (
-    <div className="fd__steps">
-      {RADIUS.map((n) => <div key={n}><i className="fd__rad" style={{ borderRadius: `var(--px-radius-${n})` }} /><span>{n}</span></div>)}
-    </div>
-  );
-  if (i === 5) return (
-    <div className="fd__icons">
-      {(['regular', 'fill'] as const).map((w) => (
-        <div key={w} className="fd__irow">{ICONS.map((G, k) => <PxIcon key={k} icon={G} size={24} weight={w} />)}</div>
-      ))}
-    </div>
-  );
+  if (i === 0)
+    return (
+      <div className="fd__ramps">
+        <Ramp name="primary" steps={PRIMARY} />
+        <Ramp name="neutral" steps={NEUTRAL} />
+      </div>
+    );
+  if (i === 1)
+    return (
+      <div className="fd__type">
+        {TYPE.map((r) => (
+          <div key={r.w} className="fd__line">
+            <span
+              style={{
+                fontSize: `var(--px-text-${r.k}-size)`,
+                lineHeight: `var(--px-text-${r.k}-line-height)`,
+                fontWeight: `var(--px-text-${r.k}-weight)`,
+              }}
+            >
+              {r.w}
+            </span>
+            <em>{r.meta}</em>
+          </div>
+        ))}
+      </div>
+    );
+  if (i === 2)
+    return (
+      <div className="fd__steps fd__steps--end">
+        {SPACE.map((n) => (
+          <div key={n}>
+            <i
+              style={{
+                width: `var(--px-space-${n})`,
+                height: `var(--px-space-${n})`,
+                background: 'var(--px-color-primary-500)',
+              }}
+            />
+            <span>{n}</span>
+          </div>
+        ))}
+      </div>
+    );
+  if (i === 3)
+    return (
+      <div className="fd__steps">
+        {RADIUS.map((n) => (
+          <div key={n}>
+            <i className="fd__rad" style={{ borderRadius: `var(--px-radius-${n})` }} />
+            <span>{n}</span>
+          </div>
+        ))}
+      </div>
+    );
+  if (i === 5)
+    return (
+      <div className="fd__icons">
+        {(['regular', 'fill'] as const).map((w) => (
+          <div key={w} className="fd__irow">
+            {ICONS.map((G, k) => (
+              <PxIcon key={k} icon={G} size={24} weight={w} />
+            ))}
+          </div>
+        ))}
+      </div>
+    );
   return (
     <div className="fd__steps fd__steps--sh">
-      {SHADOW.map((n) => <div key={n}><i className="fd__sh" style={{ boxShadow: `var(--px-shadow-down-${n})` }} /><span>{n}</span></div>)}
+      {SHADOW.map((n) => (
+        <div key={n}>
+          <i className="fd__sh" style={{ boxShadow: `var(--px-shadow-down-${n})` }} />
+          <span>{n}</span>
+        </div>
+      ))}
     </div>
   );
 }
@@ -77,9 +156,21 @@ export function Foundations() {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    if (
+      matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      !('IntersectionObserver' in window)
+    )
+      return;
     el.classList.add('is-armed');
-    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { el.classList.add('is-in'); io.disconnect(); } }, { rootMargin: '0px 0px -10% 0px' });
+    const io = new IntersectionObserver(
+      (es) => {
+        if (es.some((e) => e.isIntersecting)) {
+          el.classList.add('is-in');
+          io.disconnect();
+        }
+      },
+      { rootMargin: '0px 0px -10% 0px' },
+    );
     el.querySelectorAll('.st__h, .st__path').forEach((n) => io.observe(n));
     return () => io.disconnect();
   }, []);
@@ -89,22 +180,44 @@ export function Foundations() {
       <div className="st__head">
         <div>
           <span className="st__label">Foundations</span>
-          <h2 id="fd-h" className="st__h">The ground every component stands on.</h2>
+          <h2 id="fd-h" className="st__h">
+            The ground every component stands on.
+          </h2>
         </div>
-        <p className="st__lede">Colour, type, spacing, radius, elevation and icons, defined once and used by every component.</p>
+        <p className="st__lede">
+          Colour, type, spacing, radius, elevation and icons, defined once and used by every
+          component.
+        </p>
       </div>
       <ul className="st__paths">
         {CELLS.map((c, i) => (
           <Fragment key={c.t}>
             {'band' in c && (
-              <li className="cp__band"><span>{c.band}</span><span aria-hidden="true">{c.range}</span></li>
+              <li className="cp__band">
+                <span>{c.band}</span>
+                <span aria-hidden="true">{c.range}</span>
+              </li>
             )}
-            <li id={c.t === 'Icons' ? 'icons' : undefined} className={`st__path cp__c${c.col}${'wide' in c ? ' fd__wide' : ''}${'full' in c ? ' fd__full' : ''}${'tint' in c ? ' fd__tint' : ''}`} style={{ ['--i' as string]: i % 3 } as React.CSSProperties}>
-              <div className="st__row"><span className="st__rl">{c.t}</span><span className="st__rn" aria-hidden="true">[{c.n}]</span></div>
+            <li
+              id={c.t === 'Icons' ? 'icons' : undefined}
+              className={`st__path cp__c${c.col}${'wide' in c ? ' fd__wide' : ''}${'full' in c ? ' fd__full' : ''}${'tint' in c ? ' fd__tint' : ''}`}
+              style={{ ['--i' as string]: i % 3 } as React.CSSProperties}
+            >
+              <div className="st__row">
+                <span className="st__rl">{c.t}</span>
+                <span className="st__rn" aria-hidden="true">
+                  [{c.n}]
+                </span>
+              </div>
               <div className="st__fig" aria-hidden="true">
-                <i className="st__x st__x--tl" /><i className="st__x st__x--tr" /><i className="st__x st__x--bl" /><i className="st__x st__x--br" />
+                <i className="st__x st__x--tl" />
+                <i className="st__x st__x--tr" />
+                <i className="st__x st__x--bl" />
+                <i className="st__x st__x--br" />
                 <i className="st__dot" />
-                <div className="st__preview" inert><Preview i={i} /></div>
+                <div className="st__preview" inert>
+                  <Preview i={i} />
+                </div>
               </div>
               <div className="st__body">
                 <p>{c.names}</p>

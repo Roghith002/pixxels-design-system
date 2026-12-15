@@ -25,7 +25,8 @@ export function allTokens(): Token[] {
   if (cache) return cache;
   const css = readCss();
   const raw = new Map<string, string>();
-  for (const m of css.matchAll(/^\s*(--px-[a-z0-9-]+)\s*:\s*([^;]+);/gm)) raw.set(m[1], m[2].trim());
+  for (const m of css.matchAll(/^\s*(--px-[a-z0-9-]+)\s*:\s*([^;]+);/gm))
+    raw.set(m[1], m[2].trim());
   const resolve = (v: string, depth = 0): string => {
     const m = v.match(/^var\((--px-[a-z0-9-]+)\)$/);
     if (!m || depth > 6) return v;
@@ -51,10 +52,17 @@ export function colourRamps(): { family: string; steps: Token[] }[] {
   return [...fam.entries()]
     .filter(([f]) => order.includes(f))
     .sort((a, b) => order.indexOf(a[0]) - order.indexOf(b[0]))
-    .map(([family, steps]) => ({ family, steps: steps.sort((a, b) => Number(a.name.match(/(\d+)$/)![1]) - Number(b.name.match(/(\d+)$/)![1])) }));
+    .map(([family, steps]) => ({
+      family,
+      steps: steps.sort(
+        (a, b) => Number(a.name.match(/(\d+)$/)![1]) - Number(b.name.match(/(\d+)$/)![1]),
+      ),
+    }));
 }
 
 /** Colour roles, such as primary, on-primary and surface. */
 export function colourRoles(): Token[] {
-  return byPrefix('--px-color-').filter((t) => !/-(\d+)$/.test(t.name) && !/-a\d+$/.test(t.name) && t.value.startsWith('var('));
+  return byPrefix('--px-color-').filter(
+    (t) => !/-(\d+)$/.test(t.name) && !/-a\d+$/.test(t.name) && t.value.startsWith('var('),
+  );
 }

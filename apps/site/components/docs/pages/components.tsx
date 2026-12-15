@@ -7,16 +7,28 @@ import { Alert, Button, Checkbox, CheckboxGroup, IconButton, TextField, Toggle }
 import { Plus, X, MagnifyingGlass } from '../../icons';
 import { pageFor } from '@/lib/docs';
 
-function ComponentPage({ slug, examples, usage, api }: { slug: string; examples: ReactNode; usage: ReactNode; api: ReactNode }) {
+function ComponentPage({
+  slug,
+  examples,
+  usage,
+  api,
+}: {
+  slug: string;
+  examples: ReactNode;
+  usage: ReactNode;
+  api: ReactNode;
+}) {
   const p = pageFor(slug)!;
   return (
     <>
       <PageHead group="Components" title={p.title} desc={p.desc} />
-      <Tabs tabs={[
-        { id: 'examples', label: 'Examples', panel: examples },
-        { id: 'usage', label: 'Usage', panel: usage },
-        { id: 'code', label: 'Code', panel: api },
-      ]} />
+      <Tabs
+        tabs={[
+          { id: 'examples', label: 'Examples', panel: examples },
+          { id: 'usage', label: 'Usage', panel: usage },
+          { id: 'code', label: 'Code', panel: api },
+        ]}
+      />
     </>
   );
 }
@@ -24,334 +36,724 @@ function ComponentPage({ slug, examples, usage, api }: { slug: string; examples:
 const TokensNote = () => (
   <>
     <H2>Tokens</H2>
-    <p>This component uses only Pixxels tokens for colour, type, spacing and radius, so it follows your theme. See <Link href="/docs/foundations/theming/">Add your own colours</Link>.</p>
+    <p>
+      This component uses only Pixxels tokens for colour, type, spacing and radius, so it follows
+      your theme. See <Link href="/docs/foundations/theming/">Add your own colours</Link>.
+    </p>
   </>
 );
 
 /* ------------------------------------------------------------------ Button */
 const BUTTON_PROPS: Prop[] = [
-  { name: 'variant', type: "'filled' | 'tonal' | 'outline' | 'text'", def: "'filled'", desc: 'The visual style. Filled is the main action, the others are quieter.' },
-  { name: 'size', type: "'lg' | 'md' | 'sm'", def: "'md'", desc: 'lg is 48px tall, md is 40px, sm is 32px.' },
+  {
+    name: 'variant',
+    type: "'filled' | 'tonal' | 'outline' | 'text'",
+    def: "'filled'",
+    desc: 'The visual style. Filled is the main action, the others are quieter.',
+  },
+  {
+    name: 'size',
+    type: "'lg' | 'md' | 'sm'",
+    def: "'md'",
+    desc: 'lg is 48px tall, md is 40px, sm is 32px.',
+  },
   { name: 'leftIcon', type: 'Icon', desc: 'An icon before the label, for example Plus.' },
   { name: 'rightIcon', type: 'Icon', desc: 'An icon after the label.' },
   { name: 'count', type: 'number', desc: 'A small round number shown after the label.' },
-  { name: 'disabled', type: 'boolean', def: 'false', desc: 'Stops the button being used. Like any button prop, it also accepts all normal button attributes such as onClick and type.' },
+  {
+    name: 'disabled',
+    type: 'boolean',
+    def: 'false',
+    desc: 'Stops the button being used. Like any button prop, it also accepts all normal button attributes such as onClick and type.',
+  },
   { name: 'children', type: 'ReactNode', desc: 'The label.' },
 ];
 export function ButtonPage() {
   return (
-    <ComponentPage slug="components/button"
-      examples={<>
-        <Example title="Variants" desc="Use one filled button per area for the main action." code={`<Button variant="filled">Create</Button>
+    <ComponentPage
+      slug="components/button"
+      examples={
+        <>
+          <Example
+            title="Variants"
+            desc="Use one filled button per area for the main action."
+            code={`<Button variant="filled">Create</Button>
 <Button variant="tonal">Save</Button>
 <Button variant="outline">Cancel</Button>
-<Button variant="text">Learn more</Button>`}>
-          <div className="dx-row"><Button variant="filled">Create</Button><Button variant="tonal">Save</Button><Button variant="outline">Cancel</Button><Button variant="text">Learn more</Button></div>
-        </Example>
-        <Example title="Sizes" code={`<Button size="lg">Large</Button>
+<Button variant="text">Learn more</Button>`}
+          >
+            <div className="dx-row">
+              <Button variant="filled">Create</Button>
+              <Button variant="tonal">Save</Button>
+              <Button variant="outline">Cancel</Button>
+              <Button variant="text">Learn more</Button>
+            </div>
+          </Example>
+          <Example
+            title="Sizes"
+            code={`<Button size="lg">Large</Button>
 <Button size="md">Medium</Button>
-<Button size="sm">Small</Button>`}>
-          <div className="dx-row"><Button size="lg">Large</Button><Button size="md">Medium</Button><Button size="sm">Small</Button></div>
-        </Example>
-        <Example title="With an icon" code={`import { Plus } from '@phosphor-icons/react';
+<Button size="sm">Small</Button>`}
+          >
+            <div className="dx-row">
+              <Button size="lg">Large</Button>
+              <Button size="md">Medium</Button>
+              <Button size="sm">Small</Button>
+            </div>
+          </Example>
+          <Example
+            title="With an icon"
+            code={`import { Plus } from '@phosphor-icons/react';
 
-<Button leftIcon={Plus}>Create</Button>`}>
-          <div className="dx-row"><Button leftIcon={Plus}>Create</Button></div>
-        </Example>
-        <Example title="Disabled" code={`<Button disabled>Create</Button>`}>
-          <div className="dx-row"><Button disabled>Create</Button></div>
-        </Example>
-        <Example title="Icon button" desc="A button with no visible text. It needs a label so everyone knows what it does." code={`<IconButton icon={X} label="Close" variant="outline" />`}>
-          <div className="dx-row"><IconButton icon={X} label="Close" variant="outline" /></div>
-        </Example>
-      </>}
-      usage={<>
-        <H2>When to use</H2>
-        <p>Use a button to start an action on the page, such as saving, creating or sending. If it takes someone to another page, use a link instead.</p>
-        <H2>Best practices</H2>
-        <ul>
-          <li>Start the label with a verb: “Save changes”, not “Okay”.</li>
-          <li>Use one filled button per area. Put quieter actions in tonal, outline or text.</li>
-          <li>Keep labels short, ideally one to three words.</li>
-        </ul>
-        <DoDont
-          doIt={{ title: 'use one main action and quieter alternatives.', children: <div className="dx-row"><Button>Save</Button><Button variant="outline">Cancel</Button></div> }}
-          dont={{ title: 'make every action the main one.', children: <div className="dx-row"><Button>Save</Button><Button>Cancel</Button></div> }} />
-        <H2>Accessibility</H2>
-        <ul>
-          <li>It is a real button, so it works with Enter and Space and is announced as a button.</li>
-          <li>An icon button must have a <code>label</code>, which is its accessible name.</li>
-          <li>A disabled button cannot be reached by keyboard. If someone needs to know why an action is unavailable, explain it in text nearby.</li>
-        </ul>
-      </>}
-      api={<>
-        <H2>Import</H2>
-        <CodeBlock code={`import { Button, IconButton } from '@pixxels/react';`} />
-        <H2>Button props</H2>
-        <PropsTable props={BUTTON_PROPS} />
-        <H2>IconButton props</H2>
-        <PropsTable props={[
-          { name: 'icon', type: 'Icon', desc: 'The icon, for example X.' },
-          { name: 'label', type: 'string', desc: 'Required. The accessible name, because the button has no visible text.' },
-          { name: 'variant', type: "'filled' | 'tonal' | 'outline' | 'text'", def: "'filled'", desc: 'The visual style.' },
-          { name: 'size', type: "'lg' | 'md' | 'sm'", def: "'md'", desc: 'The size.' },
-        ]} />
-        <TokensNote />
-      </>} />
+<Button leftIcon={Plus}>Create</Button>`}
+          >
+            <div className="dx-row">
+              <Button leftIcon={Plus}>Create</Button>
+            </div>
+          </Example>
+          <Example title="Disabled" code={`<Button disabled>Create</Button>`}>
+            <div className="dx-row">
+              <Button disabled>Create</Button>
+            </div>
+          </Example>
+          <Example
+            title="Icon button"
+            desc="A button with no visible text. It needs a label so everyone knows what it does."
+            code={`<IconButton icon={X} label="Close" variant="outline" />`}
+          >
+            <div className="dx-row">
+              <IconButton icon={X} label="Close" variant="outline" />
+            </div>
+          </Example>
+        </>
+      }
+      usage={
+        <>
+          <H2>When to use</H2>
+          <p>
+            Use a button to start an action on the page, such as saving, creating or sending. If it
+            takes someone to another page, use a link instead.
+          </p>
+          <H2>Best practices</H2>
+          <ul>
+            <li>Start the label with a verb: “Save changes”, not “Okay”.</li>
+            <li>Use one filled button per area. Put quieter actions in tonal, outline or text.</li>
+            <li>Keep labels short, ideally one to three words.</li>
+          </ul>
+          <DoDont
+            doIt={{
+              title: 'use one main action and quieter alternatives.',
+              children: (
+                <div className="dx-row">
+                  <Button>Save</Button>
+                  <Button variant="outline">Cancel</Button>
+                </div>
+              ),
+            }}
+            dont={{
+              title: 'make every action the main one.',
+              children: (
+                <div className="dx-row">
+                  <Button>Save</Button>
+                  <Button>Cancel</Button>
+                </div>
+              ),
+            }}
+          />
+          <H2>Accessibility</H2>
+          <ul>
+            <li>
+              It is a real button, so it works with Enter and Space and is announced as a button.
+            </li>
+            <li>
+              An icon button must have a <code>label</code>, which is its accessible name.
+            </li>
+            <li>
+              A disabled button cannot be reached by keyboard. If someone needs to know why an
+              action is unavailable, explain it in text nearby.
+            </li>
+          </ul>
+        </>
+      }
+      api={
+        <>
+          <H2>Import</H2>
+          <CodeBlock code={`import { Button, IconButton } from '@pixxels/react';`} />
+          <H2>Button props</H2>
+          <PropsTable props={BUTTON_PROPS} />
+          <H2>IconButton props</H2>
+          <PropsTable
+            props={[
+              { name: 'icon', type: 'Icon', desc: 'The icon, for example X.' },
+              {
+                name: 'label',
+                type: 'string',
+                desc: 'Required. The accessible name, because the button has no visible text.',
+              },
+              {
+                name: 'variant',
+                type: "'filled' | 'tonal' | 'outline' | 'text'",
+                def: "'filled'",
+                desc: 'The visual style.',
+              },
+              { name: 'size', type: "'lg' | 'md' | 'sm'", def: "'md'", desc: 'The size.' },
+            ]}
+          />
+          <TokensNote />
+        </>
+      }
+    />
   );
 }
 
 /* --------------------------------------------------------------- TextField */
 export function TextFieldPage() {
   return (
-    <ComponentPage slug="components/text-field"
-      examples={<>
-        <Example title="Default" code={`<TextField label="Email" placeholder="name@company.com" />`}>
-          <div className="dx-w"><TextField label="Email" placeholder="name@company.com" /></div>
-        </Example>
-        <Example title="With supporting text" desc="Use it for a hint or a rule, so people get it right the first time." code={`<TextField
+    <ComponentPage
+      slug="components/text-field"
+      examples={
+        <>
+          <Example
+            title="Default"
+            code={`<TextField label="Email" placeholder="name@company.com" />`}
+          >
+            <div className="dx-w">
+              <TextField label="Email" placeholder="name@company.com" />
+            </div>
+          </Example>
+          <Example
+            title="With supporting text"
+            desc="Use it for a hint or a rule, so people get it right the first time."
+            code={`<TextField
   label="Email"
   placeholder="name@company.com"
   supportingText="We never share it."
-/>`}>
-          <div className="dx-w"><TextField label="Email" placeholder="name@company.com" supportingText="We never share it." /></div>
-        </Example>
-        <Example title="Required" code={`<TextField label="Name" required placeholder="Your name" />`}>
-          <div className="dx-w"><TextField label="Name" required placeholder="Your name" /></div>
-        </Example>
-        <Example title="Error" desc="The error prop turns the field red. Put the message in supportingText." code={`<TextField
+/>`}
+          >
+            <div className="dx-w">
+              <TextField
+                label="Email"
+                placeholder="name@company.com"
+                supportingText="We never share it."
+              />
+            </div>
+          </Example>
+          <Example
+            title="Required"
+            code={`<TextField label="Name" required placeholder="Your name" />`}
+          >
+            <div className="dx-w">
+              <TextField label="Name" required placeholder="Your name" />
+            </div>
+          </Example>
+          <Example
+            title="Error"
+            desc="The error prop turns the field red. Put the message in supportingText."
+            code={`<TextField
   label="Email"
   defaultValue="name@"
   error
   supportingText="Enter a full email address."
-/>`}>
-          <div className="dx-w"><TextField label="Email" defaultValue="name@" error supportingText="Enter a full email address." /></div>
-        </Example>
-        <Example title="With an icon" code={`<TextField label="Search" placeholder="Search" trailingIcon={MagnifyingGlass} />`}>
-          <div className="dx-w"><TextField label="Search" placeholder="Search" trailingIcon={MagnifyingGlass} /></div>
-        </Example>
-        <Example title="Disabled" code={`<TextField label="Email" disabled placeholder="name@company.com" />`}>
-          <div className="dx-w"><TextField label="Email" disabled placeholder="name@company.com" /></div>
-        </Example>
-      </>}
-      usage={<>
-        <H2>When to use</H2>
-        <p>Use a text field for a short answer on one line, such as a name or an email address. For longer answers, use a text area.</p>
-        <H2>Best practices</H2>
-        <ul>
-          <li>Always give a label. A placeholder is not a label, because it disappears when someone types.</li>
-          <li>Say what went wrong and how to fix it in the error message, not only that something is wrong.</li>
-          <li>Mark required fields, and keep optional ones to a minimum.</li>
-        </ul>
-        <H2>Accessibility</H2>
-        <ul>
-          <li>The label is connected to the input, so screen readers announce it and clicking the label focuses the field.</li>
-          <li>Supporting text and error messages are linked to the field.</li>
-          <li>Error is not shown by colour alone: pair it with a clear message.</li>
-        </ul>
-      </>}
-      api={<>
-        <H2>Import</H2>
-        <CodeBlock code={`import { TextField } from '@pixxels/react';`} />
-        <H2>Props</H2>
-        <p>Text field also accepts every normal input attribute, such as <code>type</code>, <code>value</code>, <code>onChange</code> and <code>disabled</code>.</p>
-        <PropsTable props={[
-          { name: 'label', type: 'ReactNode', desc: 'The visible label above the field.' },
-          { name: 'required', type: 'boolean', desc: 'Marks the field as required.' },
-          { name: 'labelInfo', type: 'ReactNode', desc: 'Extra information shown next to the label.' },
-          { name: 'supportingText', type: 'ReactNode', desc: 'Help or error text under the field.' },
-          { name: 'error', type: 'boolean', def: 'false', desc: 'Shows the error style. The message goes in supportingText.' },
-          { name: 'trailingIcon', type: 'Icon', desc: 'An icon at the end of the field.' },
-        ]} />
-        <TokensNote />
-      </>} />
+/>`}
+          >
+            <div className="dx-w">
+              <TextField
+                label="Email"
+                defaultValue="name@"
+                error
+                supportingText="Enter a full email address."
+              />
+            </div>
+          </Example>
+          <Example
+            title="With an icon"
+            code={`<TextField label="Search" placeholder="Search" trailingIcon={MagnifyingGlass} />`}
+          >
+            <div className="dx-w">
+              <TextField label="Search" placeholder="Search" trailingIcon={MagnifyingGlass} />
+            </div>
+          </Example>
+          <Example
+            title="Disabled"
+            code={`<TextField label="Email" disabled placeholder="name@company.com" />`}
+          >
+            <div className="dx-w">
+              <TextField label="Email" disabled placeholder="name@company.com" />
+            </div>
+          </Example>
+        </>
+      }
+      usage={
+        <>
+          <H2>When to use</H2>
+          <p>
+            Use a text field for a short answer on one line, such as a name or an email address. For
+            longer answers, use a text area.
+          </p>
+          <H2>Best practices</H2>
+          <ul>
+            <li>
+              Always give a label. A placeholder is not a label, because it disappears when someone
+              types.
+            </li>
+            <li>
+              Say what went wrong and how to fix it in the error message, not only that something is
+              wrong.
+            </li>
+            <li>Mark required fields, and keep optional ones to a minimum.</li>
+          </ul>
+          <H2>Accessibility</H2>
+          <ul>
+            <li>
+              The label is connected to the input, so screen readers announce it and clicking the
+              label focuses the field.
+            </li>
+            <li>Supporting text and error messages are linked to the field.</li>
+            <li>Error is not shown by colour alone: pair it with a clear message.</li>
+          </ul>
+        </>
+      }
+      api={
+        <>
+          <H2>Import</H2>
+          <CodeBlock code={`import { TextField } from '@pixxels/react';`} />
+          <H2>Props</H2>
+          <p>
+            Text field also accepts every normal input attribute, such as <code>type</code>,{' '}
+            <code>value</code>, <code>onChange</code> and <code>disabled</code>.
+          </p>
+          <PropsTable
+            props={[
+              { name: 'label', type: 'ReactNode', desc: 'The visible label above the field.' },
+              { name: 'required', type: 'boolean', desc: 'Marks the field as required.' },
+              {
+                name: 'labelInfo',
+                type: 'ReactNode',
+                desc: 'Extra information shown next to the label.',
+              },
+              {
+                name: 'supportingText',
+                type: 'ReactNode',
+                desc: 'Help or error text under the field.',
+              },
+              {
+                name: 'error',
+                type: 'boolean',
+                def: 'false',
+                desc: 'Shows the error style. The message goes in supportingText.',
+              },
+              { name: 'trailingIcon', type: 'Icon', desc: 'An icon at the end of the field.' },
+            ]}
+          />
+          <TokensNote />
+        </>
+      }
+    />
   );
 }
 
 /* ---------------------------------------------------------------- Checkbox */
 export function CheckboxPage() {
   return (
-    <ComponentPage slug="components/checkbox"
-      examples={<>
-        <Example title="Default" code={`<Checkbox label="I agree to the terms" />`}>
-          <div className="dx-row"><Checkbox label="I agree to the terms" /></div>
-        </Example>
-        <Example title="States" code={`<Checkbox label="Unchecked" />
+    <ComponentPage
+      slug="components/checkbox"
+      examples={
+        <>
+          <Example title="Default" code={`<Checkbox label="I agree to the terms" />`}>
+            <div className="dx-row">
+              <Checkbox label="I agree to the terms" />
+            </div>
+          </Example>
+          <Example
+            title="States"
+            code={`<Checkbox label="Unchecked" />
 <Checkbox label="Checked" defaultChecked />
 <Checkbox label="Some selected" indeterminate />
-<Checkbox label="Disabled" disabled />`}>
-          <div className="dx-col"><Checkbox label="Unchecked" /><Checkbox label="Checked" defaultChecked /><Checkbox label="Some selected" indeterminate /><Checkbox label="Disabled" disabled /></div>
-        </Example>
-        <Example title="With supporting text" code={`<Checkbox
+<Checkbox label="Disabled" disabled />`}
+          >
+            <div className="dx-col">
+              <Checkbox label="Unchecked" />
+              <Checkbox label="Checked" defaultChecked />
+              <Checkbox label="Some selected" indeterminate />
+              <Checkbox label="Disabled" disabled />
+            </div>
+          </Example>
+          <Example
+            title="With supporting text"
+            code={`<Checkbox
   label="Send me product updates"
   supportingText="At most one email a month."
-/>`}>
-          <div className="dx-row"><Checkbox label="Send me product updates" supportingText="At most one email a month." /></div>
-        </Example>
-        <Example title="Group" desc="Wrap related checkboxes in a group so they share a title." code={`<CheckboxGroup label="Notify me about" vertical>
+/>`}
+          >
+            <div className="dx-row">
+              <Checkbox
+                label="Send me product updates"
+                supportingText="At most one email a month."
+              />
+            </div>
+          </Example>
+          <Example
+            title="Group"
+            desc="Wrap related checkboxes in a group so they share a title."
+            code={`<CheckboxGroup label="Notify me about" vertical>
   <Checkbox label="Comments" defaultChecked />
   <Checkbox label="Mentions" />
   <Checkbox label="Releases" />
-</CheckboxGroup>`}>
-          <CheckboxGroup label="Notify me about" vertical><Checkbox label="Comments" defaultChecked /><Checkbox label="Mentions" /><Checkbox label="Releases" /></CheckboxGroup>
-        </Example>
-      </>}
-      usage={<>
-        <H2>When to use</H2>
-        <p>Use checkboxes when people can pick any number of options, including none. If only one option can be picked, use radio buttons. If it is a setting that applies right away, use a toggle.</p>
-        <H2>Best practices</H2>
-        <ul>
-          <li>Write each label so it makes sense alone, and make it a statement the person agrees with.</li>
-          <li>Keep the group short. For long lists, add search or a different pattern.</li>
-          <li>Use the “some selected” state only for a parent box that controls a list.</li>
-        </ul>
-        <H2>Accessibility</H2>
-        <ul>
-          <li>It is a real checkbox, so Space toggles it and screen readers announce its state.</li>
-          <li>The whole label is clickable, which gives a larger target.</li>
-          <li>Wrap related boxes in a group so the shared question is announced.</li>
-        </ul>
-      </>}
-      api={<>
-        <H2>Import</H2>
-        <CodeBlock code={`import { Checkbox, CheckboxGroup } from '@pixxels/react';`} />
-        <H2>Checkbox props</H2>
-        <p>Also accepts every normal checkbox input attribute, such as <code>checked</code>, <code>defaultChecked</code>, <code>onChange</code> and <code>disabled</code>.</p>
-        <PropsTable props={[
-          { name: 'label', type: 'ReactNode', desc: 'Text next to the box.' },
-          { name: 'labelIcon', type: 'Icon', desc: 'A small icon after the label.' },
-          { name: 'supportingText', type: 'ReactNode', desc: 'Smaller grey text under the label.' },
-          { name: 'indeterminate', type: 'boolean', def: 'false', desc: 'Shows the “some selected” dash instead of a tick.' },
-          { name: 'error', type: 'boolean', def: 'false', desc: 'Shows the error style.' },
-        ]} />
-        <H2>CheckboxGroup props</H2>
-        <PropsTable props={[
-          { name: 'label', type: 'ReactNode', desc: 'The title of the group.' },
-          { name: 'required', type: 'boolean', desc: 'Marks the group as required.' },
-          { name: 'supportingText', type: 'ReactNode', desc: 'Help text under the group.' },
-          { name: 'error', type: 'boolean', desc: 'Shows the error style.' },
-          { name: 'vertical', type: 'boolean', def: 'false', desc: 'Stacks the options vertically.' },
-        ]} />
-        <TokensNote />
-      </>} />
+</CheckboxGroup>`}
+          >
+            <CheckboxGroup label="Notify me about" vertical>
+              <Checkbox label="Comments" defaultChecked />
+              <Checkbox label="Mentions" />
+              <Checkbox label="Releases" />
+            </CheckboxGroup>
+          </Example>
+        </>
+      }
+      usage={
+        <>
+          <H2>When to use</H2>
+          <p>
+            Use checkboxes when people can pick any number of options, including none. If only one
+            option can be picked, use radio buttons. If it is a setting that applies right away, use
+            a toggle.
+          </p>
+          <H2>Best practices</H2>
+          <ul>
+            <li>
+              Write each label so it makes sense alone, and make it a statement the person agrees
+              with.
+            </li>
+            <li>Keep the group short. For long lists, add search or a different pattern.</li>
+            <li>Use the “some selected” state only for a parent box that controls a list.</li>
+          </ul>
+          <H2>Accessibility</H2>
+          <ul>
+            <li>
+              It is a real checkbox, so Space toggles it and screen readers announce its state.
+            </li>
+            <li>The whole label is clickable, which gives a larger target.</li>
+            <li>Wrap related boxes in a group so the shared question is announced.</li>
+          </ul>
+        </>
+      }
+      api={
+        <>
+          <H2>Import</H2>
+          <CodeBlock code={`import { Checkbox, CheckboxGroup } from '@pixxels/react';`} />
+          <H2>Checkbox props</H2>
+          <p>
+            Also accepts every normal checkbox input attribute, such as <code>checked</code>,{' '}
+            <code>defaultChecked</code>, <code>onChange</code> and <code>disabled</code>.
+          </p>
+          <PropsTable
+            props={[
+              { name: 'label', type: 'ReactNode', desc: 'Text next to the box.' },
+              { name: 'labelIcon', type: 'Icon', desc: 'A small icon after the label.' },
+              {
+                name: 'supportingText',
+                type: 'ReactNode',
+                desc: 'Smaller grey text under the label.',
+              },
+              {
+                name: 'indeterminate',
+                type: 'boolean',
+                def: 'false',
+                desc: 'Shows the “some selected” dash instead of a tick.',
+              },
+              { name: 'error', type: 'boolean', def: 'false', desc: 'Shows the error style.' },
+            ]}
+          />
+          <H2>CheckboxGroup props</H2>
+          <PropsTable
+            props={[
+              { name: 'label', type: 'ReactNode', desc: 'The title of the group.' },
+              { name: 'required', type: 'boolean', desc: 'Marks the group as required.' },
+              { name: 'supportingText', type: 'ReactNode', desc: 'Help text under the group.' },
+              { name: 'error', type: 'boolean', desc: 'Shows the error style.' },
+              {
+                name: 'vertical',
+                type: 'boolean',
+                def: 'false',
+                desc: 'Stacks the options vertically.',
+              },
+            ]}
+          />
+          <TokensNote />
+        </>
+      }
+    />
   );
 }
 
 /* ------------------------------------------------------------------ Toggle */
 export function TogglePage() {
   return (
-    <ComponentPage slug="components/toggle"
-      examples={<>
-        <Example title="Default" code={`<Toggle label="Show hidden" />`}>
-          <div className="dx-row"><Toggle label="Show hidden" /></div>
-        </Example>
-        <Example title="States" code={`<Toggle label="Off" />
+    <ComponentPage
+      slug="components/toggle"
+      examples={
+        <>
+          <Example title="Default" code={`<Toggle label="Show hidden" />`}>
+            <div className="dx-row">
+              <Toggle label="Show hidden" />
+            </div>
+          </Example>
+          <Example
+            title="States"
+            code={`<Toggle label="Off" />
 <Toggle label="On" defaultChecked />
-<Toggle label="Disabled" disabled />`}>
-          <div className="dx-col"><Toggle label="Off" /><Toggle label="On" defaultChecked /><Toggle label="Disabled" disabled /></div>
-        </Example>
-        <Example title="Sizes" code={`<Toggle size="sm" label="Small" defaultChecked />
+<Toggle label="Disabled" disabled />`}
+          >
+            <div className="dx-col">
+              <Toggle label="Off" />
+              <Toggle label="On" defaultChecked />
+              <Toggle label="Disabled" disabled />
+            </div>
+          </Example>
+          <Example
+            title="Sizes"
+            code={`<Toggle size="sm" label="Small" defaultChecked />
 <Toggle size="md" label="Medium" defaultChecked />
-<Toggle size="lg" label="Large" defaultChecked />`}>
-          <div className="dx-col"><Toggle size="sm" label="Small" defaultChecked /><Toggle size="md" label="Medium" defaultChecked /><Toggle size="lg" label="Large" defaultChecked /></div>
-        </Example>
-        <Example title="Without a visible label" desc="If there is no visible text, pass aria-label so the switch still has a name." code={`<Toggle aria-label="Notifications" defaultChecked />`}>
-          <div className="dx-row"><Toggle aria-label="Notifications" defaultChecked /></div>
-        </Example>
-      </>}
-      usage={<>
-        <H2>When to use</H2>
-        <p>Use a toggle for a setting that is either on or off and takes effect straight away, such as “Notifications”. If the choice needs a Save button before it applies, use a checkbox instead.</p>
-        <H2>Best practices</H2>
-        <ul>
-          <li>Label the setting, not the action. “Notifications”, not “Turn on notifications”.</li>
-          <li>Make the effect immediate, so the position of the switch always matches what is happening.</li>
-        </ul>
-        <H2>Accessibility</H2>
-        <ul>
-          <li>It is announced as a switch and works with Space.</li>
-          <li>Every toggle needs a name: use <code>label</code>, or <code>aria-label</code> when no text is shown.</li>
-          <li>State is shown by position as well as colour.</li>
-        </ul>
-      </>}
-      api={<>
-        <H2>Import</H2>
-        <CodeBlock code={`import { Toggle } from '@pixxels/react';`} />
-        <H2>Props</H2>
-        <p>Also accepts every normal input attribute, such as <code>checked</code>, <code>defaultChecked</code>, <code>onChange</code> and <code>disabled</code>.</p>
-        <PropsTable props={[
-          { name: 'size', type: "'sm' | 'md' | 'lg'", def: "'md'", desc: 'sm is 40 by 20px, md is 48 by 24px, lg is 64 by 32px.' },
-          { name: 'label', type: 'ReactNode', desc: 'Text next to the switch. If you leave it out, pass aria-label.' },
-        ]} />
-        <TokensNote />
-      </>} />
+<Toggle size="lg" label="Large" defaultChecked />`}
+          >
+            <div className="dx-col">
+              <Toggle size="sm" label="Small" defaultChecked />
+              <Toggle size="md" label="Medium" defaultChecked />
+              <Toggle size="lg" label="Large" defaultChecked />
+            </div>
+          </Example>
+          <Example
+            title="Without a visible label"
+            desc="If there is no visible text, pass aria-label so the switch still has a name."
+            code={`<Toggle aria-label="Notifications" defaultChecked />`}
+          >
+            <div className="dx-row">
+              <Toggle aria-label="Notifications" defaultChecked />
+            </div>
+          </Example>
+        </>
+      }
+      usage={
+        <>
+          <H2>When to use</H2>
+          <p>
+            Use a toggle for a setting that is either on or off and takes effect straight away, such
+            as “Notifications”. If the choice needs a Save button before it applies, use a checkbox
+            instead.
+          </p>
+          <H2>Best practices</H2>
+          <ul>
+            <li>
+              Label the setting, not the action. “Notifications”, not “Turn on notifications”.
+            </li>
+            <li>
+              Make the effect immediate, so the position of the switch always matches what is
+              happening.
+            </li>
+          </ul>
+          <H2>Accessibility</H2>
+          <ul>
+            <li>It is announced as a switch and works with Space.</li>
+            <li>
+              Every toggle needs a name: use <code>label</code>, or <code>aria-label</code> when no
+              text is shown.
+            </li>
+            <li>State is shown by position as well as colour.</li>
+          </ul>
+        </>
+      }
+      api={
+        <>
+          <H2>Import</H2>
+          <CodeBlock code={`import { Toggle } from '@pixxels/react';`} />
+          <H2>Props</H2>
+          <p>
+            Also accepts every normal input attribute, such as <code>checked</code>,{' '}
+            <code>defaultChecked</code>, <code>onChange</code> and <code>disabled</code>.
+          </p>
+          <PropsTable
+            props={[
+              {
+                name: 'size',
+                type: "'sm' | 'md' | 'lg'",
+                def: "'md'",
+                desc: 'sm is 40 by 20px, md is 48 by 24px, lg is 64 by 32px.',
+              },
+              {
+                name: 'label',
+                type: 'ReactNode',
+                desc: 'Text next to the switch. If you leave it out, pass aria-label.',
+              },
+            ]}
+          />
+          <TokensNote />
+        </>
+      }
+    />
   );
 }
 
 /* ------------------------------------------------------------------- Alert */
 export function AlertPage() {
   return (
-    <ComponentPage slug="components/alert"
-      examples={<>
-        <Example title="Status" desc="Pick the status that matches the message." center={false} code={`<Alert status="info" heading="Heads up">Your trial ends in 3 days.</Alert>
+    <ComponentPage
+      slug="components/alert"
+      examples={
+        <>
+          <Example
+            title="Status"
+            desc="Pick the status that matches the message."
+            center={false}
+            code={`<Alert status="info" heading="Heads up">Your trial ends in 3 days.</Alert>
 <Alert status="success" heading="Changes saved">Your tokens are published.</Alert>
 <Alert status="warning" heading="Almost full">You have used 90% of your space.</Alert>
-<Alert status="error" heading="Could not save">Check your connection and try again.</Alert>`}>
-          <div className="dx-stack">
-            <Alert status="info" heading="Heads up">Your trial ends in 3 days.</Alert>
-            <Alert status="success" heading="Changes saved">Your tokens are published.</Alert>
-            <Alert status="warning" heading="Almost full">You have used 90% of your space.</Alert>
-            <Alert status="error" heading="Could not save">Check your connection and try again.</Alert>
-          </div>
-        </Example>
-        <Example title="Filled" center={false} code={`<Alert status="success" type="filled" heading="Changes saved">Your tokens are published.</Alert>`}>
-          <div className="dx-stack"><Alert status="success" type="filled" heading="Changes saved">Your tokens are published.</Alert></div>
-        </Example>
-        <Example title="With actions" center={false} code={`<Alert
+<Alert status="error" heading="Could not save">Check your connection and try again.</Alert>`}
+          >
+            <div className="dx-stack">
+              <Alert status="info" heading="Heads up">
+                Your trial ends in 3 days.
+              </Alert>
+              <Alert status="success" heading="Changes saved">
+                Your tokens are published.
+              </Alert>
+              <Alert status="warning" heading="Almost full">
+                You have used 90% of your space.
+              </Alert>
+              <Alert status="error" heading="Could not save">
+                Check your connection and try again.
+              </Alert>
+            </div>
+          </Example>
+          <Example
+            title="Filled"
+            center={false}
+            code={`<Alert status="success" type="filled" heading="Changes saved">Your tokens are published.</Alert>`}
+          >
+            <div className="dx-stack">
+              <Alert status="success" type="filled" heading="Changes saved">
+                Your tokens are published.
+              </Alert>
+            </div>
+          </Example>
+          <Example
+            title="With actions"
+            center={false}
+            code={`<Alert
   status="warning"
   heading="Session ending"
   actions={<Button size="sm" variant="outline">Stay signed in</Button>}
 >
   You will be signed out in 2 minutes.
-</Alert>`}>
-          <div className="dx-stack"><Alert status="warning" heading="Session ending" actions={<Button size="sm" variant="outline">Stay signed in</Button>}>You will be signed out in 2 minutes.</Alert></div>
-        </Example>
-        <Example title="Icon on top" center={false} code={`<Alert status="info" iconPosition="top" heading="New version">A new version is ready.</Alert>`}>
-          <div className="dx-stack"><Alert status="info" iconPosition="top" heading="New version">A new version is ready.</Alert></div>
-        </Example>
-      </>}
-      usage={<>
-        <H2>When to use</H2>
-        <p>Use an alert for a message that stays on the page and needs attention, such as a failed save or a limit being reached. For a short message that disappears by itself, use a toast.</p>
-        <H2>Best practices</H2>
-        <ul>
-          <li>Say what happened and what to do next. Keep it to one or two sentences.</li>
-          <li>Use error only when something failed or needs fixing. Overusing strong colours makes people ignore them.</li>
-          <li>Put actions inside the alert, close to the message.</li>
-        </ul>
-        <H2>Accessibility</H2>
-        <ul>
-          <li>The status is conveyed by an icon and the heading, not by colour alone.</li>
-          <li>If the alert has a close icon, it has an accessible name (<code>closeLabel</code>, “Close” by default).</li>
-          <li>Alerts that appear after an action should be announced. Add a live region when you show one dynamically.</li>
-        </ul>
-        <Note>Check how your screen reader reads alerts that appear after the page loads, and add <code>role="alert"</code> where it should interrupt.</Note>
-      </>}
-      api={<>
-        <H2>Import</H2>
-        <CodeBlock code={`import { Alert } from '@pixxels/react';`} />
-        <H2>Props</H2>
-        <PropsTable props={[
-          { name: 'status', type: "'neutral' | 'success' | 'warning' | 'error' | 'info'", desc: 'The kind of message.' },
-          { name: 'type', type: "'tonal' | 'filled'", def: "'tonal'", desc: 'Tonal is light with a coloured stripe. Filled is solid colour.' },
-          { name: 'iconPosition', type: "'left' | 'top'", def: "'left'", desc: 'Places the icon beside or above the text.' },
-          { name: 'heading', type: 'ReactNode', desc: 'The bold first line.' },
-          { name: 'actions', type: 'ReactNode', desc: 'Buttons or links shown under the message.' },
-          { name: 'onClose', type: 'MouseEventHandler', desc: 'Shows a close icon and calls this when it is clicked.' },
-          { name: 'closeLabel', type: 'string', def: "'Close'", desc: 'The accessible name of the close icon.' },
-          { name: 'children', type: 'ReactNode', desc: 'The message.' },
-        ]} />
-        <TokensNote />
-      </>} />
+</Alert>`}
+          >
+            <div className="dx-stack">
+              <Alert
+                status="warning"
+                heading="Session ending"
+                actions={
+                  <Button size="sm" variant="outline">
+                    Stay signed in
+                  </Button>
+                }
+              >
+                You will be signed out in 2 minutes.
+              </Alert>
+            </div>
+          </Example>
+          <Example
+            title="Icon on top"
+            center={false}
+            code={`<Alert status="info" iconPosition="top" heading="New version">A new version is ready.</Alert>`}
+          >
+            <div className="dx-stack">
+              <Alert status="info" iconPosition="top" heading="New version">
+                A new version is ready.
+              </Alert>
+            </div>
+          </Example>
+        </>
+      }
+      usage={
+        <>
+          <H2>When to use</H2>
+          <p>
+            Use an alert for a message that stays on the page and needs attention, such as a failed
+            save or a limit being reached. For a short message that disappears by itself, use a
+            toast.
+          </p>
+          <H2>Best practices</H2>
+          <ul>
+            <li>Say what happened and what to do next. Keep it to one or two sentences.</li>
+            <li>
+              Use error only when something failed or needs fixing. Overusing strong colours makes
+              people ignore them.
+            </li>
+            <li>Put actions inside the alert, close to the message.</li>
+          </ul>
+          <H2>Accessibility</H2>
+          <ul>
+            <li>The status is conveyed by an icon and the heading, not by colour alone.</li>
+            <li>
+              If the alert has a close icon, it has an accessible name (<code>closeLabel</code>,
+              “Close” by default).
+            </li>
+            <li>
+              Alerts that appear after an action should be announced. Add a live region when you
+              show one dynamically.
+            </li>
+          </ul>
+          <Note>
+            Check how your screen reader reads alerts that appear after the page loads, and add{' '}
+            <code>role="alert"</code> where it should interrupt.
+          </Note>
+        </>
+      }
+      api={
+        <>
+          <H2>Import</H2>
+          <CodeBlock code={`import { Alert } from '@pixxels/react';`} />
+          <H2>Props</H2>
+          <PropsTable
+            props={[
+              {
+                name: 'status',
+                type: "'neutral' | 'success' | 'warning' | 'error' | 'info'",
+                desc: 'The kind of message.',
+              },
+              {
+                name: 'type',
+                type: "'tonal' | 'filled'",
+                def: "'tonal'",
+                desc: 'Tonal is light with a coloured stripe. Filled is solid colour.',
+              },
+              {
+                name: 'iconPosition',
+                type: "'left' | 'top'",
+                def: "'left'",
+                desc: 'Places the icon beside or above the text.',
+              },
+              { name: 'heading', type: 'ReactNode', desc: 'The bold first line.' },
+              {
+                name: 'actions',
+                type: 'ReactNode',
+                desc: 'Buttons or links shown under the message.',
+              },
+              {
+                name: 'onClose',
+                type: 'MouseEventHandler',
+                desc: 'Shows a close icon and calls this when it is clicked.',
+              },
+              {
+                name: 'closeLabel',
+                type: 'string',
+                def: "'Close'",
+                desc: 'The accessible name of the close icon.',
+              },
+              { name: 'children', type: 'ReactNode', desc: 'The message.' },
+            ]}
+          />
+          <TokensNote />
+        </>
+      }
+    />
   );
 }

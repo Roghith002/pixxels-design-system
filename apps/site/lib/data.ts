@@ -14,6 +14,12 @@ export const SEARCH_ITEMS = [
   { label: 'Licence', hint: 'Free to use and modify', href: '/licence/' },
 ];
 export const CHAPTERS = [
-  ['hero', 'Start'], ['paths', 'Pick your path'], ['tokens', 'One token'], ['foundations', 'Foundations'],
-  ['components', 'Components'], ['states', 'States'], ['examples', 'Examples'], ['builders', 'Builders'],
+  ['hero', 'Start'],
+  ['paths', 'Pick your path'],
+  ['tokens', 'One token'],
+  ['foundations', 'Foundations'],
+  ['components', 'Components'],
+  ['states', 'States'],
+  ['examples', 'Examples'],
+  ['builders', 'Builders'],
 ] as const;

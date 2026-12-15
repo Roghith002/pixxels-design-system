@@ -8,13 +8,21 @@ export default function CopyButton({ text }: { text: string }) {
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(text);
-      setDone(true); clearTimeout(t.current); t.current = setTimeout(() => setDone(false), 1800);
-    } catch { /* clipboard blocked: the text stays selectable */ }
+      setDone(true);
+      clearTimeout(t.current);
+      t.current = setTimeout(() => setDone(false), 1800);
+    } catch {
+      /* clipboard blocked: the text stays selectable */
+    }
   };
   return (
     <>
-      <button type="button" className="dx-code__copy" onClick={copy} aria-label="Copy code">{done ? 'Copied' : 'Copy'}</button>
-      <span className="dx-sr" role="status">{done ? 'Code copied' : ''}</span>
+      <button type="button" className="dx-code__copy" onClick={copy} aria-label="Copy code">
+        {done ? 'Copied' : 'Copy'}
+      </button>
+      <span className="dx-sr" role="status">
+        {done ? 'Code copied' : ''}
+      </span>
     </>
   );
 }

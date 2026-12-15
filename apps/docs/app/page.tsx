@@ -6,5 +6,22 @@ import Motion from '@/components/Motion';
 import './home.css';
 import './home2.css';
 export default function Home() {
-  return (<main><Motion /><Hero /><Path /><SameToken /><Foundations /><Families /><Arc /><Examples /><States /><Built /><WhatsNew /><Steps /><Cta /><Footer /></main>);
+  return (
+    <main>
+      <Motion />
+      <Hero />
+      <Path />
+      <SameToken />
+      <Foundations />
+      <Families />
+      <Arc />
+      <Examples />
+      <States />
+      <Built />
+      <WhatsNew />
+      <Steps />
+      <Cta />
+      <Footer />
+    </main>
+  );
 }

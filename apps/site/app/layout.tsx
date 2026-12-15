@@ -37,19 +37,29 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <Providers>
-          <SiteOnly><Loader /></SiteOnly>
+          <SiteOnly>
+            <Loader />
+          </SiteOnly>
           <SiteOnly>
             <div className="progress-bar" aria-hidden="true">
               <span />
             </div>
           </SiteOnly>
-          <SiteOnly><Nav /></SiteOnly>
+          <SiteOnly>
+            <Nav />
+          </SiteOnly>
           <main id="main" tabIndex={-1}>
             {children}
           </main>
-          <SiteOnly><Footer /></SiteOnly>
-          <SiteOnly><MotionRoot /></SiteOnly>
-          <SiteOnly><PixelCursor /></SiteOnly>
+          <SiteOnly>
+            <Footer />
+          </SiteOnly>
+          <SiteOnly>
+            <MotionRoot />
+          </SiteOnly>
+          <SiteOnly>
+            <PixelCursor />
+          </SiteOnly>
         </Providers>
       </body>
     </html>

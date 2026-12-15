@@ -12,35 +12,77 @@ export function Colour() {
   const roles = colourRoles();
   return (
     <>
-      <PageHead group="Foundations" title="Colour" desc="Colour ramps, and the roles that components use." />
-      <p>Colour has two layers. <b>Ramps</b> are the raw shades, such as <code>primary-50</code> to <code>primary-900</code>. <b>Roles</b> give a shade a job, such as <code>primary</code> or <code>on-surface</code>. Components use roles, never raw shades, so you can re-colour the system by changing roles. See <Link href="/docs/foundations/theming/">Add your own colours</Link>.</p>
+      <PageHead
+        group="Foundations"
+        title="Colour"
+        desc="Colour ramps, and the roles that components use."
+      />
+      <p>
+        Colour has two layers. <b>Ramps</b> are the raw shades, such as <code>primary-50</code> to{' '}
+        <code>primary-900</code>. <b>Roles</b> give a shade a job, such as <code>primary</code> or{' '}
+        <code>on-surface</code>. Components use roles, never raw shades, so you can re-colour the
+        system by changing roles. See{' '}
+        <Link href="/docs/foundations/theming/">Add your own colours</Link>.
+      </p>
       <H2>Ramps</H2>
       {ramps.map((r) => (
         <div key={r.family} className="dx-ramp">
           <h3 id={`ramp-${r.family}`}>{r.family[0].toUpperCase() + r.family.slice(1)}</h3>
-          <ul style={{ ['--n' as string]: r.steps.length } as React.CSSProperties}>{r.steps.map((s) => (
-            <li key={s.name}><i style={{ background: s.resolved }} /><b>{s.name.match(/(\d+)$/)![1]}</b><span>{s.resolved}</span></li>
-          ))}</ul>
+          <ul style={{ ['--n' as string]: r.steps.length } as React.CSSProperties}>
+            {r.steps.map((s) => (
+              <li key={s.name}>
+                <i style={{ background: s.resolved }} />
+                <b>{s.name.match(/(\d+)$/)![1]}</b>
+                <span>{s.resolved}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       ))}
       <H2>Roles</H2>
       <p>These are the roles components read. Each one points at a shade from a ramp.</p>
       <div className="dx-table" role="region" aria-label="Colour roles" tabIndex={0}>
         <table>
-          <thead><tr><th scope="col">Role</th><th scope="col">Points at</th><th scope="col">Value</th></tr></thead>
-          <tbody>{roles.map((t) => {
-            const v = t.resolved;
-            return (
-              <tr key={t.name}><th scope="row"><code>{short(t.name)}</code></th><td><code>{t.value.replace(/^var\(--px-color-|\)$/g, '').replace(/^var\(--px-/, '')}</code></td><td>{/^(#|rgb)/.test(v) && <i className="dx-tok__sw" style={{ background: v }} aria-hidden="true" />}<code>{v}</code></td></tr>
-            );
-          })}</tbody>
+          <thead>
+            <tr>
+              <th scope="col">Role</th>
+              <th scope="col">Points at</th>
+              <th scope="col">Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            {roles.map((t) => {
+              const v = t.resolved;
+              return (
+                <tr key={t.name}>
+                  <th scope="row">
+                    <code>{short(t.name)}</code>
+                  </th>
+                  <td>
+                    <code>
+                      {t.value.replace(/^var\(--px-color-|\)$/g, '').replace(/^var\(--px-/, '')}
+                    </code>
+                  </td>
+                  <td>
+                    {/^(#|rgb)/.test(v) && (
+                      <i className="dx-tok__sw" style={{ background: v }} aria-hidden="true" />
+                    )}
+                    <code>{v}</code>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
         </table>
       </div>
       <H2>Use colour in code</H2>
-      <CodeBlock lang="css" code={`.badge {
+      <CodeBlock
+        lang="css"
+        code={`.badge {
   background: var(--px-color-primary-container);
   color: var(--px-color-on-primary-container);
-}`} />
+}`}
+      />
     </>
   );
 }
@@ -48,29 +90,58 @@ export function Colour() {
 const STYLE_ORDER = ['display', 'heading', 'title', 'body', 'label'];
 export function Typography() {
   const t = byPrefix('--px-text-');
-  const names = [...new Set(t.map((x) => x.name.match(/^--px-text-([a-z]+-[a-z]+)-/)?.[1]).filter(Boolean) as string[])]
-    .sort((a, b) => STYLE_ORDER.indexOf(a.split('-')[0]) - STYLE_ORDER.indexOf(b.split('-')[0]) || ['lg', 'md', 'sm'].indexOf(a.split('-')[1]) - ['lg', 'md', 'sm'].indexOf(b.split('-')[1]));
-  const get = (n: string, k: string) => t.find((x) => x.name === `--px-text-${n}-${k}`)?.resolved ?? '';
+  const names = [
+    ...new Set(
+      t.map((x) => x.name.match(/^--px-text-([a-z]+-[a-z]+)-/)?.[1]).filter(Boolean) as string[],
+    ),
+  ].sort(
+    (a, b) =>
+      STYLE_ORDER.indexOf(a.split('-')[0]) - STYLE_ORDER.indexOf(b.split('-')[0]) ||
+      ['lg', 'md', 'sm'].indexOf(a.split('-')[1]) - ['lg', 'md', 'sm'].indexOf(b.split('-')[1]),
+  );
+  const get = (n: string, k: string) =>
+    t.find((x) => x.name === `--px-text-${n}-${k}`)?.resolved ?? '';
   return (
     <>
       <PageHead group="Foundations" title="Typography" desc="Type styles, sizes and weights." />
-      <p>Pixxels uses <b>Nunito Sans</b> for everything, with Roboto Mono for code. There are five groups of styles (display, heading, title, body and label), each in large, medium and small. Every style has a regular and an emphasised weight.</p>
+      <p>
+        Pixxels uses <b>Nunito Sans</b> for everything, with Roboto Mono for code. There are five
+        groups of styles (display, heading, title, body and label), each in large, medium and small.
+        Every style has a regular and an emphasised weight.
+      </p>
       <H2>Type styles</H2>
       <div className="dx-type">
         {names.map((n) => (
           <div key={n} className="dx-type__row">
-            <div className="dx-type__meta"><code>{n}</code><span>{get(n, 'size')} / {get(n, 'line-height')}</span><span>Weight {get(n, 'weight')}</span></div>
-            <p style={{ fontSize: `var(--px-text-${n}-size)`, lineHeight: `var(--px-text-${n}-line-height)`, fontWeight: `var(--px-text-${n}-weight)` as unknown as number }}>A shared language for design</p>
+            <div className="dx-type__meta">
+              <code>{n}</code>
+              <span>
+                {get(n, 'size')} / {get(n, 'line-height')}
+              </span>
+              <span>Weight {get(n, 'weight')}</span>
+            </div>
+            <p
+              style={{
+                fontSize: `var(--px-text-${n}-size)`,
+                lineHeight: `var(--px-text-${n}-line-height)`,
+                fontWeight: `var(--px-text-${n}-weight)` as unknown as number,
+              }}
+            >
+              A shared language for design
+            </p>
           </div>
         ))}
       </div>
       <H2>Use type in code</H2>
-      <CodeBlock lang="css" code={`.title {
+      <CodeBlock
+        lang="css"
+        code={`.title {
   font-family: var(--px-font-family);
   font-size: var(--px-text-title-md-size);
   line-height: var(--px-text-title-md-line-height);
   font-weight: var(--px-text-title-md-weight);
-}`} />
+}`}
+      />
     </>
   );
 }
@@ -79,20 +150,34 @@ export function Spacing() {
   const s = byPrefix('--px-space-');
   return (
     <>
-      <PageHead group="Foundations" title="Spacing" desc="The spacing scale, used for padding, gaps and margins." />
-      <p>Use these values for padding, gaps and margins instead of typing pixel numbers. A fixed scale keeps layouts on the same rhythm.</p>
+      <PageHead
+        group="Foundations"
+        title="Spacing"
+        desc="The spacing scale, used for padding, gaps and margins."
+      />
+      <p>
+        Use these values for padding, gaps and margins instead of typing pixel numbers. A fixed
+        scale keeps layouts on the same rhythm.
+      </p>
       <H2>Scale</H2>
       <ul className="dx-space">
         {s.map((t) => (
-          <li key={t.name}><code>{t.name.replace('--px-', '')}</code><span>{t.resolved}</span><i style={{ width: `min(${t.resolved}, 100%)` }} /></li>
+          <li key={t.name}>
+            <code>{t.name.replace('--px-', '')}</code>
+            <span>{t.resolved}</span>
+            <i style={{ width: `min(${t.resolved}, 100%)` }} />
+          </li>
         ))}
       </ul>
       <H2>Use spacing in code</H2>
-      <CodeBlock lang="css" code={`.stack {
+      <CodeBlock
+        lang="css"
+        code={`.stack {
   display: grid;
   gap: var(--px-space-16);
   padding: var(--px-space-24);
-}`} />
+}`}
+      />
     </>
   );
 }
@@ -101,12 +186,23 @@ export function Radius() {
   const r = byPrefix('--px-radius-');
   return (
     <>
-      <PageHead group="Foundations" title="Radius" desc="Corner radius values, from sharp to fully round." />
-      <p>Small radii suit compact controls such as fields and chips. Larger radii suit cards and sheets. <code>full</code> makes a pill or a circle.</p>
+      <PageHead
+        group="Foundations"
+        title="Radius"
+        desc="Corner radius values, from sharp to fully round."
+      />
+      <p>
+        Small radii suit compact controls such as fields and chips. Larger radii suit cards and
+        sheets. <code>full</code> makes a pill or a circle.
+      </p>
       <H2>Scale</H2>
       <ul className="dx-rad">
         {r.map((t) => (
-          <li key={t.name}><i style={{ borderRadius: `var(${t.name})` }} /><code>{t.name.replace('--px-radius-', '')}</code><span>{t.resolved === '1000px' ? '1000px' : t.resolved}</span></li>
+          <li key={t.name}>
+            <i style={{ borderRadius: `var(${t.name})` }} />
+            <code>{t.name.replace('--px-radius-', '')}</code>
+            <span>{t.resolved === '1000px' ? '1000px' : t.resolved}</span>
+          </li>
         ))}
       </ul>
       <H2>Use radius in code</H2>
@@ -119,11 +215,24 @@ export function Elevation() {
   const sh = byPrefix('--px-shadow-');
   return (
     <>
-      <PageHead group="Foundations" title="Elevation" desc="Shadows that show which layer sits above another." />
-      <p>The higher something sits, the stronger its shadow. Use <b>down</b> shadows for things that rise from the page, such as cards and menus, and <b>up</b> shadows for things attached to the bottom edge, such as a bottom bar.</p>
+      <PageHead
+        group="Foundations"
+        title="Elevation"
+        desc="Shadows that show which layer sits above another."
+      />
+      <p>
+        The higher something sits, the stronger its shadow. Use <b>down</b> shadows for things that
+        rise from the page, such as cards and menus, and <b>up</b> shadows for things attached to
+        the bottom edge, such as a bottom bar.
+      </p>
       <H2>Shadows</H2>
       <ul className="dx-sh">
-        {sh.map((t) => (<li key={t.name}><div style={{ boxShadow: `var(${t.name})` }} /><code>{t.name.replace('--px-shadow-', '')}</code></li>))}
+        {sh.map((t) => (
+          <li key={t.name}>
+            <div style={{ boxShadow: `var(${t.name})` }} />
+            <code>{t.name.replace('--px-shadow-', '')}</code>
+          </li>
+        ))}
       </ul>
       <H2>Use elevation in code</H2>
       <CodeBlock lang="css" code={`.menu { box-shadow: var(--px-shadow-down-md); }`} />
@@ -134,16 +243,33 @@ export function Elevation() {
 export function Icons() {
   return (
     <>
-      <PageHead group="Foundations" title="Icons" desc="Phosphor icons in Pixxels sizes and two weights." />
-      <p>Pixxels icons are <a href="https://phosphoricons.com" target="_blank" rel="noreferrer">Phosphor Icons</a> with Pixxels sizes: 16, 20 and 24px. There are two weights, <b>regular</b> (outline) and <b>fill</b>. Icons take the colour of the text around them. The set below shows the icons used on this site. The full Phosphor library is also available.</p>
+      <PageHead
+        group="Foundations"
+        title="Icons"
+        desc="Phosphor icons in Pixxels sizes and two weights."
+      />
+      <p>
+        Pixxels icons are{' '}
+        <a href="https://phosphoricons.com" target="_blank" rel="noreferrer">
+          Phosphor Icons
+        </a>{' '}
+        with Pixxels sizes: 16, 20 and 24px. There are two weights, <b>regular</b> (outline) and{' '}
+        <b>fill</b>. Icons take the colour of the text around them. The set below shows the icons
+        used on this site. The full Phosphor library is also available.
+      </p>
       <H2>Icons used here</H2>
       <IconGrid />
       <H2>Use an icon</H2>
-      <CodeBlock code={`import { PxIcon } from '@pixxels/icons';
+      <CodeBlock
+        code={`import { PxIcon } from '@pixxels/icons';
 import { MagnifyingGlass } from '@phosphor-icons/react';
 
-<PxIcon icon={MagnifyingGlass} size={20} label="Search" />`} />
-      <Note>Leave <code>label</code> empty for decorative icons, so screen readers skip them. Give it a label when the icon stands alone.</Note>
+<PxIcon icon={MagnifyingGlass} size={20} label="Search" />`}
+      />
+      <Note>
+        Leave <code>label</code> empty for decorative icons, so screen readers skip them. Give it a
+        label when the icon stands alone.
+      </Note>
     </>
   );
 }
@@ -151,35 +277,71 @@ import { MagnifyingGlass } from '@phosphor-icons/react';
 export function Theming() {
   return (
     <>
-      <PageHead group="Foundations" title="Add your own colours" desc="Re-colour the system with your brand, or add extra colours, with a few CSS variables." />
-      <p>Components read colour <b>roles</b> such as <code>primary</code>, not fixed shades. To change how a component looks, change what the role points at. You do not edit any component.</p>
+      <PageHead
+        group="Foundations"
+        title="Add your own colours"
+        desc="Re-colour the system with your brand, or add extra colours, with a few CSS variables."
+      />
+      <p>
+        Components read colour <b>roles</b> such as <code>primary</code>, not fixed shades. To
+        change how a component looks, change what the role points at. You do not edit any component.
+      </p>
       <H2>Try it</H2>
-      <p>Pick a theme. Only the area below changes. Nothing is saved, and reloading returns to the Pixxels default.</p>
+      <p>
+        Pick a theme. Only the area below changes. Nothing is saved, and reloading returns to the
+        Pixxels default.
+      </p>
       <ThemeDemo />
       <H2>Re-colour with your brand</H2>
-      <p>Set the four primary roles once, at the top of your app. Pick a text colour for <code>on-primary</code> that stays readable on your colour (aim for a contrast ratio of at least 4.5 to 1).</p>
-      <CodeBlock lang="css" code={`:root {
+      <p>
+        Set the four primary roles once, at the top of your app. Pick a text colour for{' '}
+        <code>on-primary</code> that stays readable on your colour (aim for a contrast ratio of at
+        least 4.5 to 1).
+      </p>
+      <CodeBlock
+        lang="css"
+        code={`:root {
   --px-color-primary: #0f766e;
   --px-color-on-primary: #ffffff;
   --px-color-primary-container: #ccfbf1;
   --px-color-on-primary-container: #134e4a;
-}`} />
+}`}
+      />
       <H2>Add a second or third colour</H2>
-      <p>Pixxels ships with one brand colour. To use another colour in one area, put it on a wrapper. Everything inside the wrapper uses the new colour, so a “secondary” area is just a section with its own roles.</p>
-      <CodeBlock lang="css" code={`.theme-secondary {
+      <p>
+        Pixxels ships with one brand colour. To use another colour in one area, put it on a wrapper.
+        Everything inside the wrapper uses the new colour, so a “secondary” area is just a section
+        with its own roles.
+      </p>
+      <CodeBlock
+        lang="css"
+        code={`.theme-secondary {
   --px-color-primary: #1d4ed8;
   --px-color-on-primary: #ffffff;
   --px-color-primary-container: #dbeafe;
   --px-color-on-primary-container: #1e3a8a;
-}`} />
-      <CodeBlock code={`<section className="theme-secondary">
+}`}
+      />
+      <CodeBlock
+        code={`<section className="theme-secondary">
   <Button variant="filled">Uses the second colour</Button>
-</section>`} />
+</section>`}
+      />
       <H2>Status colours</H2>
-      <p>Success, warning, error and info have roles of the same shape (for example <code>--px-color-error</code> and <code>--px-color-on-error</code>), so you can change them the same way. People usually expect red for errors, so change these with care.</p>
+      <p>
+        Success, warning, error and info have roles of the same shape (for example{' '}
+        <code>--px-color-error</code> and <code>--px-color-on-error</code>), so you can change them
+        the same way. People usually expect red for errors, so change these with care.
+      </p>
       <H2>In Figma</H2>
-      <p>Duplicate the colour variable collection and change the values. Components that use the variables will follow.</p>
-      <Note>A theme builder, where you pick one seed colour and the whole palette is generated and previewed live, is planned for these docs.</Note>
+      <p>
+        Duplicate the colour variable collection and change the values. Components that use the
+        variables will follow.
+      </p>
+      <Note>
+        A theme builder, where you pick one seed colour and the whole palette is generated and
+        previewed live, is planned for these docs.
+      </Note>
     </>
   );
 }

@@ -12,8 +12,14 @@ import { Statement } from '@/components/Statement';
 export default function Home() {
   return (
     <>
-      <Hero /><Statement /><TokenStory /><FoundationsSection /><ComponentsSection />
-      <StatesSection /><ExamplesSection /><BuildersSection />
+      <Hero />
+      <Statement />
+      <TokenStory />
+      <FoundationsSection />
+      <ComponentsSection />
+      <StatesSection />
+      <ExamplesSection />
+      <BuildersSection />
     </>
   );
 }

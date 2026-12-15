@@ -13,32 +13,68 @@ const FAMILIES = [
 
 function Preview({ i }: { i: number }) {
   const [tab, setTab] = useState('overview');
-  if (i === 0) return (
-    <div className="cp__row">
-      <Button variant="filled" size="md" tabIndex={-1}>Create</Button>
-      <Button variant="tonal" size="md" tabIndex={-1}>Save</Button>
-      <Button variant="outline" size="md" tabIndex={-1}>Cancel</Button>
-      <Button variant="text" size="md" tabIndex={-1}>Learn more</Button>
-    </div>
-  );
-  if (i === 1) return <div className="cp__wide"><TextField label="Email" placeholder="name@company.com" supportingText="We never share it." tabIndex={-1} readOnly /></div>;
-  if (i === 2) return (
-    <div className="cp__row cp__row--lg">
-      <Checkbox defaultChecked aria-label="Checkbox" tabIndex={-1} />
-      <Radio value="a" name="cp-radio" checked readOnly aria-label="Radio" tabIndex={-1} />
-      <Toggle defaultChecked aria-label="Toggle" tabIndex={-1} />
-    </div>
-  );
-  if (i === 3) return (
-    <div className="cp__row">
-      <Badge type="success">Active</Badge><Badge type="info">Draft</Badge><Badge type="warning">Pending</Badge><Badge type="error">Failed</Badge>
-    </div>
-  );
-  if (i === 4) return <div className="cp__wide"><Alert status="success" heading="Changes saved">Your tokens are published and ready to use.</Alert></div>;
+  if (i === 0)
+    return (
+      <div className="cp__row">
+        <Button variant="filled" size="md" tabIndex={-1}>
+          Create
+        </Button>
+        <Button variant="tonal" size="md" tabIndex={-1}>
+          Save
+        </Button>
+        <Button variant="outline" size="md" tabIndex={-1}>
+          Cancel
+        </Button>
+        <Button variant="text" size="md" tabIndex={-1}>
+          Learn more
+        </Button>
+      </div>
+    );
+  if (i === 1)
+    return (
+      <div className="cp__wide">
+        <TextField
+          label="Email"
+          placeholder="name@company.com"
+          supportingText="We never share it."
+          tabIndex={-1}
+          readOnly
+        />
+      </div>
+    );
+  if (i === 2)
+    return (
+      <div className="cp__row cp__row--lg">
+        <Checkbox defaultChecked aria-label="Checkbox" tabIndex={-1} />
+        <Radio value="a" name="cp-radio" checked readOnly aria-label="Radio" tabIndex={-1} />
+        <Toggle defaultChecked aria-label="Toggle" tabIndex={-1} />
+      </div>
+    );
+  if (i === 3)
+    return (
+      <div className="cp__row">
+        <Badge type="success">Active</Badge>
+        <Badge type="info">Draft</Badge>
+        <Badge type="warning">Pending</Badge>
+        <Badge type="error">Failed</Badge>
+      </div>
+    );
+  if (i === 4)
+    return (
+      <div className="cp__wide">
+        <Alert status="success" heading="Changes saved">
+          Your tokens are published and ready to use.
+        </Alert>
+      </div>
+    );
   return (
     <div className="cp__wide">
       <Tabs value={tab} onValueChange={(v: string) => setTab(v)}>
-        <TabList aria-label="Example tabs"><Tab value="overview">Overview</Tab><Tab value="usage">Usage</Tab><Tab value="code">Code</Tab></TabList>
+        <TabList aria-label="Example tabs">
+          <Tab value="overview">Overview</Tab>
+          <Tab value="usage">Usage</Tab>
+          <Tab value="code">Code</Tab>
+        </TabList>
       </Tabs>
     </div>
   );
@@ -49,9 +85,21 @@ export function ComponentsSection() {
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    if (
+      matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      !('IntersectionObserver' in window)
+    )
+      return;
     el.classList.add('is-armed');
-    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { el.classList.add('is-in'); io.disconnect(); } }, { rootMargin: '0px 0px -10% 0px' });
+    const io = new IntersectionObserver(
+      (es) => {
+        if (es.some((e) => e.isIntersecting)) {
+          el.classList.add('is-in');
+          io.disconnect();
+        }
+      },
+      { rootMargin: '0px 0px -10% 0px' },
+    );
     io.observe(el.querySelector('.st__h') ?? el);
     return () => io.disconnect();
   }, []);
@@ -61,22 +109,44 @@ export function ComponentsSection() {
       <div className="st__head">
         <div>
           <span className="st__label">Components</span>
-          <h2 id="cp-h" className="st__h">Everything a screen needs. Already built.</h2>
+          <h2 id="cp-h" className="st__h">
+            Everything a screen needs. Already built.
+          </h2>
         </div>
-        <p className="st__lede">Each one is built from the same tokens and works the same in Figma and in React.</p>
+        <p className="st__lede">
+          Each one is built from the same tokens and works the same in Figma and in React.
+        </p>
       </div>
       <ul className="st__paths">
         {FAMILIES.map((f, i) => (
           <Fragment key={f.t}>
             {i % 3 === 0 && (
-              <li className="cp__band"><span>{i === 0 ? 'Give input' : 'Show and guide'}</span><span aria-hidden="true">[{String(i + 1).padStart(2, '0')}–{String(i + 3).padStart(2, '0')}]</span></li>
+              <li className="cp__band">
+                <span>{i === 0 ? 'Give input' : 'Show and guide'}</span>
+                <span aria-hidden="true">
+                  [{String(i + 1).padStart(2, '0')}–{String(i + 3).padStart(2, '0')}]
+                </span>
+              </li>
             )}
-            <li className={`st__path cp__c${i % 3}`} style={{ ['--i' as string]: i % 3 } as React.CSSProperties}>
-              <div className="st__row"><span className="st__rl">{f.t}</span><span className="st__rn" aria-hidden="true">[{f.n}]</span></div>
+            <li
+              className={`st__path cp__c${i % 3}`}
+              style={{ ['--i' as string]: i % 3 } as React.CSSProperties}
+            >
+              <div className="st__row">
+                <span className="st__rl">{f.t}</span>
+                <span className="st__rn" aria-hidden="true">
+                  [{f.n}]
+                </span>
+              </div>
               <div className="st__fig" aria-hidden="true">
-                <i className="st__x st__x--tl" /><i className="st__x st__x--tr" /><i className="st__x st__x--bl" /><i className="st__x st__x--br" />
+                <i className="st__x st__x--tl" />
+                <i className="st__x st__x--tr" />
+                <i className="st__x st__x--bl" />
+                <i className="st__x st__x--br" />
                 <i className="st__dot" />
-                <div className="st__preview" inert><Preview i={i} /></div>
+                <div className="st__preview" inert>
+                  <Preview i={i} />
+                </div>
               </div>
               <div className="st__body">
                 <p>{f.names}</p>

@@ -9,9 +9,9 @@ site. Designed in Figma, built for desktop-first product interfaces.
 
 | Package               | Purpose                                                        | Status  |
 | --------------------- | -------------------------------------------------------------- | ------- |
-| `@pixxels/tokens`     | Colour, typography, spacing, radius, elevation and grid tokens | Built    |
-| `@pixxels/icons`      | Icon component wrapping Phosphor Icons                         | Built    |
-| `@pixxels/react`      | React components                                               | Built    |
+| `@pixxels/tokens`     | Colour, typography, spacing, radius, elevation and grid tokens | Built   |
+| `@pixxels/icons`      | Icon component wrapping Phosphor Icons                         | Built   |
+| `@pixxels/react`      | React components                                               | Built   |
 | `@pixxels/docs` (app) | Documentation site                                             | Planned |
 
 ## Principles
