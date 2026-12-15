@@ -2,8 +2,6 @@
 
 The Pixxels React component library: typed React components styled with the Pixxels design tokens. Requires React 18 or newer.
 
-> Not on npm yet. Until the first release, use it from the repository (see [Develop](#develop)). The install line below works once it is published.
-
 ## Install
 
 ```sh
@@ -21,7 +19,9 @@ export function Example() {
 }
 ```
 
-`styles.css` already includes the tokens and the Nunito Sans font, so nothing else needs to be loaded. ### Next.js (App Router)
+`styles.css` already includes the tokens and the Nunito Sans font, so nothing else needs to be loaded.
+
+### Next.js (App Router)
 
 The components use React state, so they must run in the browser. Re-export them from one client file and import from that file:
 

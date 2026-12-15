@@ -59,9 +59,9 @@ export function Overview() {
         and a developer can talk about “primary” or “space-16” and mean the same thing.
       </p>
       <Note>
-        <b>Status.</b> Pixxels is not on npm yet. For now you start from the project on GitHub. The{' '}
-        <Link href="/docs/get-started/develop/">Develop</Link> page shows how. Docs for more
-        components are on the way.
+        <b>Status.</b> Pixxels 0.1.0 is the first release and is on npm as{' '}
+        <code>@pixxels/react</code>, <code>@pixxels/tokens</code> and <code>@pixxels/icons</code>.
+        It is early, so expect changes. Docs for more components are on the way.
       </Note>
       <p>
         <a href={GITHUB} target="_blank" rel="noreferrer">
@@ -122,33 +122,19 @@ export function Develop() {
         title="Develop"
         desc="Set up the Pixxels tokens and components in a React project."
       />
-      <Note>
-        Pixxels is not published to npm yet. Until it is, run it from the repository. These steps
-        will change to a normal install once it is published.
-      </Note>
-      <H2>Run it from the repository</H2>
-      <CodeBlock
-        lang="bash"
-        code={`git clone ${GITHUB}.git
-cd pixxels-design-system
-pnpm install
-pnpm build
-pnpm dev`}
-      />
+      <H2>Install</H2>
+      <CodeBlock lang="bash" code={`npm install @pixxels/react @pixxels/tokens react react-dom`} />
       <p>
-        You need Node 20 or newer and pnpm. This builds the tokens, icons and components, then
-        starts the sites in development.
+        You need React 18 or newer. The icons package, <code>@pixxels/icons</code>, installs with
+        the components. If you use pnpm or yarn, use their install command with the same package
+        names.
       </p>
       <H2>Load the styles</H2>
       <p>
-        Import the token and component styles once, at the top of your app, and load the Nunito Sans
-        font.
+        Import the stylesheet once, at the top of your app. It already includes the tokens, the text
+        styles and the Nunito Sans font, so nothing else needs loading.
       </p>
-      <CodeBlock
-        code={`import '@fontsource-variable/nunito-sans';
-import '@pixxels/react/styles.css';
-import '@pixxels/tokens/utilities.css';`}
-      />
+      <CodeBlock code={`import '@pixxels/react/styles.css';`} />
       <H2>Use a component</H2>
       <CodeBlock
         code={`import { Button } from '@pixxels/react';
@@ -156,6 +142,17 @@ import '@pixxels/tokens/utilities.css';`}
 export function Save() {
   return <Button variant="filled">Save</Button>;
 }`}
+      />
+      <H2>Next.js</H2>
+      <p>
+        The components run in the browser. Re-export them from one client file and import from that
+        file.
+      </p>
+      <CodeBlock
+        lang="ts"
+        code={`// components/ui.ts
+'use client';
+export * from '@pixxels/react';`}
       />
       <H2>Use a token</H2>
       <p>

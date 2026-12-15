@@ -3,16 +3,29 @@
 A clean, scalable design system: design tokens, icons, React components and a documentation
 site. Designed in Figma, built for desktop-first product interfaces.
 
-> Status: the tokens, icons and React components are built, with tests. The packages are not published to npm yet.
+> Status: version 0.1.0, the first release, is on npm. It is early, so expect changes.
+
+## Install
+
+```bash
+npm install @pixxels/react @pixxels/tokens react react-dom
+```
+
+```tsx
+import '@pixxels/react/styles.css'; // once, at the top of your app
+import { Button } from '@pixxels/react';
+```
+
+Docs: https://roghith002.github.io/pixxels-design-system/docs/
 
 ## Packages
 
-| Package               | Purpose                                                        | Status  |
-| --------------------- | -------------------------------------------------------------- | ------- |
-| `@pixxels/tokens`     | Colour, typography, spacing, radius, elevation and grid tokens | Built   |
-| `@pixxels/icons`      | Icon component wrapping Phosphor Icons                         | Built   |
-| `@pixxels/react`      | React components                                               | Built   |
-| `@pixxels/docs` (app) | Documentation site                                             | Planned |
+| Package               | Purpose                                                        | Status               |
+| --------------------- | -------------------------------------------------------------- | -------------------- |
+| `@pixxels/tokens`     | Colour, typography, spacing, radius, elevation and grid tokens | Published            |
+| `@pixxels/icons`      | Icon component wrapping Phosphor Icons                         | Published            |
+| `@pixxels/react`      | React components                                               | Published            |
+| `@pixxels/docs` (app) | Documentation site                                             | Built (in this repo) |
 
 ## Principles
 
@@ -32,7 +45,7 @@ Dark mode and tablet/mobile scales are intentionally out of scope for now.
 
 ## Development
 
-Requires Node 20+ and pnpm 9.
+To work on the system itself. Requires Node 20+ and pnpm 9.
 
 ```bash
 pnpm install
