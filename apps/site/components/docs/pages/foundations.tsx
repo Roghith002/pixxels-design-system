@@ -2,14 +2,104 @@ import Link from 'next/link';
 import CodeBlock from '../CodeBlock';
 import IconGrid from '../IconGrid';
 import ThemeDemo from '../ThemeDemo';
-import { H2, Note, PageHead } from '../parts';
+import { H2, H3, Note, PageHead } from '../parts';
+import { Tile } from './home';
 import { byPrefix, colourRamps, colourRoles } from '@/lib/tokens';
 
 const short = (n: string) => n.replace('--px-', '');
+const stepOf = (n: string) => Number(n.match(/(\d+)$/)![1]);
+const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
+/* ------------------------------------------------------------ Overview */
+export function FoundationsHome() {
+  return (
+    <>
+      <PageHead
+        group="Foundations"
+        title="Foundations"
+        desc="The decisions behind every Pixxels component: colour, type, space, shape and depth."
+      />
+      <p>
+        Foundations are the small, shared rules that make screens feel like one product. Each one is
+        stored as design tokens, so Figma and code use exactly the same values.
+      </p>
+      <H2>Styles</H2>
+      <div className="dx-tiles">
+        <Tile
+          href="/docs/foundations/colour/"
+          title="Colour"
+          desc="Ramps, and the roles components use."
+          art={[200, 400, 600, 800].map((n) => (
+            <i key={n} className="dx-sq" style={{ background: `var(--px-color-primary-${n})` }} />
+          ))}
+        />
+        <Tile
+          href="/docs/foundations/typography/"
+          title="Typography"
+          desc="Type styles, sizes and weights."
+          art={<span className="dx-aa">Aa</span>}
+        />
+        <Tile
+          href="/docs/foundations/spacing/"
+          title="Spacing"
+          desc="One scale for every gap."
+          art={[8, 16, 24, 40].map((n) => (
+            <i key={n} className="dx-bar" style={{ width: n * 1.4 }} />
+          ))}
+        />
+        <Tile
+          href="/docs/foundations/radius/"
+          title="Radius"
+          desc="Corners from sharp to round."
+          art={['xs', 'md', 'xl'].map((n) => (
+            <i key={n} className="dx-rd" style={{ borderRadius: `var(--px-radius-${n})` }} />
+          ))}
+        />
+        <Tile
+          href="/docs/foundations/elevation/"
+          title="Elevation"
+          desc="Shadows that show layers."
+          art={['sm', 'lg'].map((n) => (
+            <i key={n} className="dx-el" style={{ boxShadow: `var(--px-shadow-down-${n})` }} />
+          ))}
+        />
+        <Tile
+          href="/docs/foundations/icons/"
+          title="Icons"
+          desc="Phosphor icons in Pixxels sizes."
+          art={<span className="dx-aa">★</span>}
+        />
+      </div>
+      <H2>Guides</H2>
+      <div className="dx-tiles">
+        <Tile
+          href="/docs/foundations/theming/"
+          title="Add your own colours"
+          desc="Re-colour the system with your brand."
+          art={['#0f766e', '#be123c', 'var(--px-color-primary-500)'].map((c) => (
+            <i key={c} className="dx-sq" style={{ background: c, borderRadius: '50%' }} />
+          ))}
+        />
+        <Tile
+          href="/docs/tokens/"
+          title="All tokens"
+          desc="Every token, searchable and copyable."
+          art={<span className="dx-tk">--px-color-primary</span>}
+        />
+      </div>
+    </>
+  );
+}
+
+/* -------------------------------------------------------------- Colour */
 export function Colour() {
   const ramps = colourRamps();
   const roles = colourRoles();
+  const pairs = roles.filter(
+    (r) =>
+      !r.name.includes('-on-') &&
+      roles.some((x) => x.name === r.name.replace('--px-color-', '--px-color-on-')),
+  );
   return (
     <>
       <PageHead
@@ -24,22 +114,58 @@ export function Colour() {
         system by changing roles. See{' '}
         <Link href="/docs/foundations/theming/">Add your own colours</Link>.
       </p>
+      <H2>Palette</H2>
+      <p>Each column is one ramp, light at the top and dark at the bottom.</p>
+      <div className="dx-pal" role="img" aria-label="All colour ramps, from light to dark">
+        {ramps.map((r) => (
+          <div key={r.family} className="dx-pal__col">
+            <b>{cap(r.family)}</b>
+            {r.steps.map((s) => (
+              <i
+                key={s.name}
+                title={`${short(s.name)} ${s.resolved}`}
+                className={stepOf(s.name) >= 500 ? 'is-dark' : ''}
+                style={{ background: s.resolved }}
+              >
+                {stepOf(s.name)}
+              </i>
+            ))}
+          </div>
+        ))}
+      </div>
+      <H2>Roles</H2>
+      <p>
+        A role is a pair: a colour and the text or icon colour that stays readable on it. Always use
+        the two together.
+      </p>
+      <ul className="dx-roles">
+        {pairs.map((r) => {
+          const on = r.name.replace('--px-color-', '--px-color-on-');
+          return (
+            <li key={r.name} style={{ background: `var(${r.name})`, color: `var(${on})` }}>
+              <b>Aa</b>
+              <code>{short(r.name).replace('color-', '')}</code>
+              <span>on-{short(r.name).replace('color-', '')}</span>
+            </li>
+          );
+        })}
+      </ul>
       <H2>Ramps</H2>
       {ramps.map((r) => (
         <div key={r.family} className="dx-ramp">
-          <h3 id={`ramp-${r.family}`}>{r.family[0].toUpperCase() + r.family.slice(1)}</h3>
+          <H3>{cap(r.family)}</H3>
           <ul style={{ ['--n' as string]: r.steps.length } as React.CSSProperties}>
             {r.steps.map((s) => (
               <li key={s.name}>
                 <i style={{ background: s.resolved }} />
-                <b>{s.name.match(/(\d+)$/)![1]}</b>
+                <b>{stepOf(s.name)}</b>
                 <span>{s.resolved}</span>
               </li>
             ))}
           </ul>
         </div>
       ))}
-      <H2>Roles</H2>
+      <H2>All roles</H2>
       <p>These are the roles components read. Each one points at a shade from a ramp.</p>
       <div className="dx-table" role="region" aria-label="Colour roles" tabIndex={0}>
         <table>
@@ -87,6 +213,7 @@ export function Colour() {
   );
 }
 
+/* ---------------------------------------------------------- Typography */
 const STYLE_ORDER = ['display', 'heading', 'title', 'body', 'label'];
 export function Typography() {
   const t = byPrefix('--px-text-');
@@ -109,29 +236,53 @@ export function Typography() {
         groups of styles (display, heading, title, body and label), each in large, medium and small.
         Every style has a regular and an emphasised weight.
       </p>
-      <H2>Type styles</H2>
-      <div className="dx-type">
-        {names.map((n) => (
-          <div key={n} className="dx-type__row">
-            <div className="dx-type__meta">
-              <code>{n}</code>
-              <span>
-                {get(n, 'size')} / {get(n, 'line-height')}
-              </span>
-              <span>Weight {get(n, 'weight')}</span>
-            </div>
-            <p
-              style={{
-                fontSize: `var(--px-text-${n}-size)`,
-                lineHeight: `var(--px-text-${n}-line-height)`,
-                fontWeight: `var(--px-text-${n}-weight)` as unknown as number,
-              }}
-            >
-              A shared language for design
-            </p>
-          </div>
-        ))}
+      <H2>Typeface</H2>
+      <div className="dx-spec">
+        <div className="dx-spec__aa" aria-hidden="true">
+          Aa
+        </div>
+        <div className="dx-spec__txt">
+          <b>Nunito Sans</b>
+          <p>ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+          <p>abcdefghijklmnopqrstuvwxyz 0123456789</p>
+          <ul>
+            {[400, 500, 600, 700].map((w) => (
+              <li key={w} style={{ fontWeight: w }}>
+                {['Regular', 'Medium', 'Semibold', 'Bold'][[400, 500, 600, 700].indexOf(w)]}
+                <small>{w}</small>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
+      <H2>Type styles</H2>
+      {STYLE_ORDER.map((fam) => (
+        <div key={fam} className="dx-type">
+          <H3>{cap(fam)}</H3>
+          {names
+            .filter((n) => n.startsWith(`${fam}-`))
+            .map((n) => (
+              <div key={n} className="dx-type__row">
+                <div className="dx-type__meta">
+                  <code>{n}</code>
+                  <span>
+                    {get(n, 'size')} / {get(n, 'line-height')}
+                  </span>
+                  <span>Weight {get(n, 'weight')}</span>
+                </div>
+                <p
+                  style={{
+                    fontSize: `var(--px-text-${n}-size)`,
+                    lineHeight: `var(--px-text-${n}-line-height)`,
+                    fontWeight: `var(--px-text-${n}-weight)` as unknown as number,
+                  }}
+                >
+                  A shared language for design
+                </p>
+              </div>
+            ))}
+        </div>
+      ))}
       <H2>Use type in code</H2>
       <CodeBlock
         lang="css"

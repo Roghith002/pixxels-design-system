@@ -2,7 +2,16 @@ import type { ComponentType } from 'react';
 import { Design, Develop } from './getstarted';
 import { ComponentsIndex, DocsHome } from './home';
 import Gallery from '../Gallery';
-import { Colour, Elevation, Icons, Radius, Spacing, Theming, Typography } from './foundations';
+import {
+  Colour,
+  FoundationsHome,
+  Elevation,
+  Icons,
+  Radius,
+  Spacing,
+  Theming,
+  Typography,
+} from './foundations';
 import { Tokens } from './tokens';
 import { AlertPage, ButtonPage, CheckboxPage, TextFieldPage, TogglePage } from './components';
 
@@ -11,6 +20,7 @@ export const PAGES: Record<string, ComponentType> = {
   'get-started': DocsHome,
   'get-started/design': Design,
   'get-started/develop': Develop,
+  foundations: FoundationsHome,
   'foundations/colour': Colour,
   'foundations/typography': Typography,
   'foundations/spacing': Spacing,

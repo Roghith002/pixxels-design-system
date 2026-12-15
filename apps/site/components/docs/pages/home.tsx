@@ -14,7 +14,7 @@ const Arrow = () => (
 );
 
 /** One tile of the "Foundations" strip. The picture is drawn from the real tokens. */
-function Tile({
+export function Tile({
   href,
   title,
   desc,

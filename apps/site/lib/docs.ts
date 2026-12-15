@@ -19,6 +19,11 @@ export const DOC_GROUPS: DocGroup[] = [
     title: 'Foundations',
     pages: [
       {
+        slug: 'foundations',
+        title: 'Overview',
+        desc: 'Colour, type, space, shape and depth, in one place.',
+      },
+      {
         slug: 'foundations/colour',
         title: 'Colour',
         desc: 'Colour ramps and the roles components use.',
