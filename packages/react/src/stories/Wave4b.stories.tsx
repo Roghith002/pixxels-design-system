@@ -14,7 +14,7 @@ import {
   type TableSort,
 } from '..';
 
-const meta: Meta = { title: 'Wave 4b/Overview', parameters: { layout: 'padded' } };
+const meta: Meta = { title: 'Components/Data display', parameters: { layout: 'padded' } };
 export default meta;
 type S = StoryObj;
 

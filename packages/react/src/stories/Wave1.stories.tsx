@@ -17,7 +17,7 @@ const row = { display: 'flex', gap: 16, alignItems: 'center', flexWrap: 'wrap' }
 const col = { display: 'grid', gap: 24 } as const;
 const photo = (n: number) => `https://i.pravatar.cc/96?img=${n}`;
 
-const meta: Meta = { title: 'Wave 1/Overview', parameters: { layout: 'padded' } };
+const meta: Meta = { title: 'Components/Actions and status', parameters: { layout: 'padded' } };
 export default meta;
 type S = StoryObj;
 

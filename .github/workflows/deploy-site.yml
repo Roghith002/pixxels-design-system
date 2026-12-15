@@ -29,6 +29,9 @@ jobs:
       - run: pnpm --filter @pixxels/site build
         env:
           NEXT_PUBLIC_BASE_PATH: /pixxels-design-system
+      - name: Build Storybook into the site
+        continue-on-error: true
+        run: pnpm --filter @pixxels/react exec storybook build -o ../../apps/site/out/storybook
       - uses: actions/upload-pages-artifact@v3
         with:
           path: apps/site/out

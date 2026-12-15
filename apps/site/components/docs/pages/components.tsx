@@ -108,7 +108,11 @@ export function ComponentPage({
         title={p.title}
         desc={p.desc}
         status="Stable"
-        meta={{ importLine: `import { ${m.names} } from '@pixxels/react';`, source: m.source }}
+        meta={{
+          importLine: `import { ${m.names} } from '@pixxels/react';`,
+          source: m.source,
+          slug,
+        }}
       />
       <Tabs
         tabs={[

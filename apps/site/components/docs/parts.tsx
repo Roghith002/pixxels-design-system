@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import CodeBlock from './CodeBlock';
 import CopyButton from './CopyButton';
 import { FIGMA_COMMUNITY_URL, GITHUB } from '@/lib/base';
+import { STORYBOOK_URL, storyUrl } from '@/lib/storybook';
 
 const slug = (s: string) =>
   s
@@ -132,7 +133,7 @@ export function PageHead({
   title: string;
   desc: string;
   status?: string;
-  meta?: { importLine: string; source: string };
+  meta?: { importLine: string; source: string; slug?: string };
   hero?: boolean;
 }) {
   return (
@@ -194,36 +195,47 @@ export function PageHead({
           </a>
         </div>
       )}
-      {meta && <StatusStrip />}
+      {meta && <StatusStrip slug={meta.slug} />}
     </header>
   );
 }
 
 /** Where a component is available, at a glance. Only says what is true today. */
-function StatusStrip() {
-  const items: { label: string; value: string; ok: boolean; href?: string }[] = [
-    {
-      label: 'Figma',
-      value: FIGMA_COMMUNITY_URL ? 'Available' : 'Unavailable',
-      ok: !!FIGMA_COMMUNITY_URL,
-      href: FIGMA_COMMUNITY_URL || undefined,
-    },
-    {
-      label: 'React',
-      value: 'Available',
-      ok: true,
-      href: 'https://www.npmjs.com/package/@pixxels/react',
-    },
-    { label: 'Storybook', value: 'Local only', ok: false },
-    { label: 'Accessibility', value: 'Documented', ok: true, href: '#accessibility' },
-  ];
+function StatusStrip({ slug }: { slug?: string }) {
+  const items: { label: string; value: string; ok: boolean; href?: string; external?: boolean }[] =
+    [
+      {
+        label: 'Figma',
+        value: FIGMA_COMMUNITY_URL ? 'Available' : 'Unavailable',
+        ok: !!FIGMA_COMMUNITY_URL,
+        href: FIGMA_COMMUNITY_URL || undefined,
+      },
+      {
+        label: 'React',
+        value: 'Available',
+        ok: true,
+        href: 'https://www.npmjs.com/package/@pixxels/react',
+      },
+      {
+        label: 'Storybook',
+        value: 'Available',
+        ok: true,
+        href: slug ? storyUrl(slug) : STORYBOOK_URL,
+        external: true,
+      },
+      { label: 'Accessibility', value: 'Documented', ok: true, href: '#accessibility' },
+    ];
   return (
     <ul className="dx-status" aria-label="Availability">
       {items.map((i) => (
         <li key={i.label}>
           <span>{i.label}</span>
           {i.href ? (
-            <a href={i.href} className={i.ok ? 'is-ok' : undefined}>
+            <a
+              href={i.href}
+              className={i.ok ? 'is-ok' : undefined}
+              {...(i.external ? { target: '_blank', rel: 'noreferrer' } : {})}
+            >
               {i.value}
             </a>
           ) : (

@@ -18,7 +18,7 @@ import {
 const col = { display: 'grid', gap: 32 } as const;
 const row = { display: 'flex', gap: 24, alignItems: 'flex-start', flexWrap: 'wrap' } as const;
 
-const meta: Meta = { title: 'Wave 4a/Overview', parameters: { layout: 'padded' } };
+const meta: Meta = { title: 'Components/Pickers and search', parameters: { layout: 'padded' } };
 export default meta;
 type S = StoryObj;
 

@@ -28,7 +28,10 @@ import {
 const col = { display: 'grid', gap: 32 } as const;
 const row = { display: 'flex', gap: 24, alignItems: 'center', flexWrap: 'wrap' } as const;
 
-const meta: Meta = { title: 'Wave 3/Overview', parameters: { layout: 'padded' } };
+const meta: Meta = {
+  title: 'Components/Navigation and overlays',
+  parameters: { layout: 'padded' },
+};
 export default meta;
 type S = StoryObj;
 
