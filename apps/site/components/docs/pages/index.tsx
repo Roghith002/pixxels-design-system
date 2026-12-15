@@ -1,12 +1,14 @@
 import type { ComponentType } from 'react';
-import { Design, Develop, Overview } from './getstarted';
+import { Design, Develop } from './getstarted';
+import { ComponentsIndex, DocsHome } from './home';
+import Gallery from '../Gallery';
 import { Colour, Elevation, Icons, Radius, Spacing, Theming, Typography } from './foundations';
 import { Tokens } from './tokens';
 import { AlertPage, ButtonPage, CheckboxPage, TextFieldPage, TogglePage } from './components';
 
 /** Maps each docs address to its page. The sidebar and search come from lib/docs.ts. */
 export const PAGES: Record<string, ComponentType> = {
-  'get-started': Overview,
+  'get-started': DocsHome,
   'get-started/design': Design,
   'get-started/develop': Develop,
   'foundations/colour': Colour,
@@ -17,6 +19,11 @@ export const PAGES: Record<string, ComponentType> = {
   'foundations/icons': Icons,
   'foundations/theming': Theming,
   tokens: Tokens,
+  components: () => (
+    <ComponentsIndex>
+      <Gallery />
+    </ComponentsIndex>
+  ),
   'components/button': ButtonPage,
   'components/text-field': TextFieldPage,
   'components/checkbox': CheckboxPage,

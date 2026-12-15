@@ -46,6 +46,11 @@ export const DOC_GROUPS: DocGroup[] = [
   {
     title: 'Components',
     pages: [
+      {
+        slug: 'components',
+        title: 'All components',
+        desc: 'Every Pixxels component, with a live preview.',
+      },
       { slug: 'components/button', title: 'Button', desc: 'Starts an action.' },
       {
         slug: 'components/text-field',
@@ -74,3 +79,155 @@ export const neighbours = (slug: string) => {
     next: i >= 0 && i < ALL_PAGES.length - 1 ? ALL_PAGES[i + 1] : undefined,
   };
 };
+
+/** Every component in @pixxels/react, for the gallery. A card links to a page when `slug` is set; the rest show "Docs soon". */
+export type ComponentCard = { name: string; cat: string; desc: string; pv: string; slug?: string };
+export const COMPONENT_CATS = [
+  'Actions',
+  'Inputs',
+  'Navigation',
+  'Display',
+  'Feedback and overlays',
+];
+export const COMPONENT_LIST: ComponentCard[] = [
+  {
+    cat: 'Actions',
+    name: 'Button',
+    pv: 'button',
+    slug: 'components/button',
+    desc: 'Starts an action.',
+  },
+  {
+    cat: 'Actions',
+    name: 'Icon button',
+    pv: 'iconbutton',
+    slug: 'components/button',
+    desc: 'A button with only an icon.',
+  },
+  {
+    cat: 'Actions',
+    name: 'Button dropdown',
+    pv: 'buttondropdown',
+    desc: 'A button that opens a menu of actions.',
+  },
+  {
+    cat: 'Inputs',
+    name: 'Text field',
+    pv: 'textfield',
+    slug: 'components/text-field',
+    desc: 'Lets people type a short answer.',
+  },
+  { cat: 'Inputs', name: 'Text area', pv: 'textarea', desc: 'Lets people type a longer answer.' },
+  {
+    cat: 'Inputs',
+    name: 'Chip input',
+    pv: 'chipinput',
+    desc: 'Turns typed words into removable chips.',
+  },
+  { cat: 'Inputs', name: 'Search field', pv: 'search', desc: 'Searches a list or a page.' },
+  { cat: 'Inputs', name: 'Number stepper', pv: 'stepper', desc: 'Raises or lowers a number.' },
+  { cat: 'Inputs', name: 'Select', pv: 'select', desc: 'Picks one option from a list.' },
+  {
+    cat: 'Inputs',
+    name: 'Multi select',
+    pv: 'multiselect',
+    desc: 'Picks several options from a list.',
+  },
+  {
+    cat: 'Inputs',
+    name: 'Checkbox',
+    pv: 'checkbox',
+    slug: 'components/checkbox',
+    desc: 'Lets people pick any number of options.',
+  },
+  { cat: 'Inputs', name: 'Radio', pv: 'radio', desc: 'Lets people pick exactly one option.' },
+  {
+    cat: 'Inputs',
+    name: 'Toggle',
+    pv: 'toggle',
+    slug: 'components/toggle',
+    desc: 'Switches one setting on or off.',
+  },
+  {
+    cat: 'Inputs',
+    name: 'Date picker',
+    pv: 'datepicker',
+    desc: 'Picks a date or a range of dates.',
+  },
+  {
+    cat: 'Inputs',
+    name: 'File upload',
+    pv: 'fileupload',
+    desc: 'Adds files by choosing or dropping them.',
+  },
+  {
+    cat: 'Navigation',
+    name: 'Tabs',
+    pv: 'tabs',
+    desc: 'Switches between views of the same content.',
+  },
+  {
+    cat: 'Navigation',
+    name: 'Breadcrumbs',
+    pv: 'breadcrumbs',
+    desc: 'Shows where a page sits in the site.',
+  },
+  { cat: 'Navigation', name: 'Sidebar', pv: 'sidebar', desc: 'The main navigation of an app.' },
+  {
+    cat: 'Navigation',
+    name: 'Pagination',
+    pv: 'pagination',
+    desc: 'Moves between pages of results.',
+  },
+  {
+    cat: 'Navigation',
+    name: 'Advanced search',
+    pv: 'advsearch',
+    desc: 'A search bar with a category.',
+  },
+  { cat: 'Display', name: 'Badge', pv: 'badge', desc: 'Labels the status of something.' },
+  { cat: 'Display', name: 'Avatar', pv: 'avatar', desc: 'Shows a person by photo or initials.' },
+  {
+    cat: 'Display',
+    name: 'Chip',
+    pv: 'chip',
+    desc: 'A small label that can be picked or removed.',
+  },
+  {
+    cat: 'Display',
+    name: 'Table',
+    pv: 'table',
+    desc: 'Shows rows of data to sort, select and page.',
+  },
+  {
+    cat: 'Display',
+    name: 'Carousel banner',
+    pv: 'carousel',
+    desc: 'Shows a few highlights, one at a time.',
+  },
+  {
+    cat: 'Feedback and overlays',
+    name: 'Alert',
+    pv: 'alert',
+    slug: 'components/alert',
+    desc: 'Shows a message that needs attention.',
+  },
+  {
+    cat: 'Feedback and overlays',
+    name: 'Toast',
+    pv: 'toast',
+    desc: 'A short message that fades away.',
+  },
+  {
+    cat: 'Feedback and overlays',
+    name: 'Tooltip',
+    pv: 'tooltip',
+    desc: 'Explains an element on hover or focus.',
+  },
+  {
+    cat: 'Feedback and overlays',
+    name: 'Drawer',
+    pv: 'drawer',
+    desc: 'A panel that slides in from the side.',
+  },
+];

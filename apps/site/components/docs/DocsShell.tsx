@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { DOC_GROUPS, ALL_PAGES, neighbours } from '@/lib/docs';
 import { asset, FIGMA_COMMUNITY_URL, GITHUB } from '@/lib/base';
 import { GithubMark } from '../GithubMark';
+import { CaretDown, MagnifyingGlass } from '../icons';
 import { FigmaMark } from '../FigmaMark';
 
 const norm = (p: string) => p.replace(/^\/|\/$/g, '').replace(/^docs\/?/, '');
@@ -136,9 +137,15 @@ function Search({ dlg }: { dlg: React.RefObject<HTMLDialogElement | null> }) {
 
 export default function DocsShell({ children }: { children: React.ReactNode }) {
   const path = usePathname() || '';
-  const slug = norm(path);
+  const slug = norm(path) || 'get-started';
   const dlg = useRef<HTMLDialogElement>(null);
   const [menu, setMenu] = useState(false);
+  const wide = slug === 'get-started' || slug === 'components';
+  const groupOf = DOC_GROUPS.find((g) => g.pages.some((p) => p.slug === slug))?.title;
+  const [open, setOpen] = useState<Record<string, boolean>>({ 'Get started': true });
+  useEffect(() => {
+    if (groupOf) setOpen((o) => (o[groupOf] ? o : { ...o, [groupOf]: true }));
+  }, [groupOf]);
   const { prev, next } = neighbours(slug);
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
@@ -154,15 +161,6 @@ export default function DocsShell({ children }: { children: React.ReactNode }) {
     setMenu(false);
     window.scrollTo(0, 0);
   }, [path]);
-  const openFigma = () => {
-    if (FIGMA_COMMUNITY_URL) window.open(FIGMA_COMMUNITY_URL, '_blank', 'noopener,noreferrer');
-  };
-  const TOP = [
-    ['Get started', 'get-started'],
-    ['Foundations', 'foundations/colour'],
-    ['Tokens', 'tokens'],
-    ['Components', 'components/button'],
-  ] as const;
   return (
     <div className="dx">
       <header className="dx-top">
@@ -182,17 +180,6 @@ export default function DocsShell({ children }: { children: React.ReactNode }) {
           <img src={asset('/brand/wordmark-dark.png')} alt="Pixxels" height={18} />
           <span>Docs</span>
         </a>
-        <nav className="dx-top__nav" aria-label="Main">
-          {TOP.map(([l, s]) => (
-            <Link
-              key={s}
-              href={`/docs/${s}/`}
-              aria-current={slug.startsWith(s.split('/')[0]) ? 'page' : undefined}
-            >
-              {l}
-            </Link>
-          ))}
-        </nav>
         <div className="dx-top__right">
           <button
             type="button"
@@ -200,7 +187,8 @@ export default function DocsShell({ children }: { children: React.ReactNode }) {
             onClick={() => dlg.current?.showModal()}
             aria-label="Search the docs (Ctrl or Command K)"
           >
-            <span>Search</span>
+            <MagnifyingGlass size={16} aria-hidden="true" />
+            <span>Search the docs</span>
             <kbd>⌘K</kbd>
           </button>
           <a
@@ -212,61 +200,77 @@ export default function DocsShell({ children }: { children: React.ReactNode }) {
           >
             <GithubMark size={18} />
           </a>
-          {FIGMA_COMMUNITY_URL && (
-            <button
-              type="button"
-              className="dx-top__icon"
-              aria-label="Figma file"
-              onClick={openFigma}
-            >
-              <FigmaMark size={18} />
-            </button>
-          )}
+          <a
+            className="dx-top__icon"
+            href={FIGMA_COMMUNITY_URL || undefined}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={
+              FIGMA_COMMUNITY_URL ? 'Figma file (opens in a new tab)' : 'Figma file, coming soon'
+            }
+            aria-disabled={FIGMA_COMMUNITY_URL ? undefined : true}
+            title={FIGMA_COMMUNITY_URL ? 'Open in Figma' : 'Figma file coming soon'}
+          >
+            <FigmaMark size={18} />
+          </a>
         </div>
       </header>
-      <div className="dx-body">
+      <div className={`dx-body${wide ? ' dx-body--wide' : ''}`}>
         <aside className={`dx-side${menu ? ' is-open' : ''}`} aria-label="Docs">
           <nav>
-            {DOC_GROUPS.map((g) => (
-              <div key={g.title} className="dx-side__g">
-                <b>{g.title}</b>
-                <ul>
-                  {g.pages.map((p) => (
-                    <li key={p.slug}>
-                      <Link
-                        href={`/docs/${p.slug}/`}
-                        aria-current={slug === p.slug ? 'page' : undefined}
-                      >
-                        {p.title}
-                        {p.status && <em>{p.status}</em>}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+            {DOC_GROUPS.map((g) => {
+              const on = !!open[g.title];
+              return (
+                <div key={g.title} className="dx-side__g">
+                  <button
+                    type="button"
+                    className="dx-side__h"
+                    aria-expanded={on}
+                    onClick={() => setOpen((o) => ({ ...o, [g.title]: !on }))}
+                  >
+                    {g.title}
+                    <CaretDown size={14} aria-hidden="true" />
+                  </button>
+                  <ul hidden={!on}>
+                    {g.pages.map((p) => (
+                      <li key={p.slug}>
+                        <Link
+                          href={`/docs/${p.slug}/`}
+                          aria-current={slug === p.slug ? 'page' : undefined}
+                        >
+                          {p.title}
+                          {p.status && <em>{p.status}</em>}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
           </nav>
         </aside>
         <div className="dx-main">
           <article className="dx-article">{children}</article>
-          <nav className="dx-pn" aria-label="Previous and next page">
-            {prev ? (
-              <Link href={`/docs/${prev.slug}/`} rel="prev">
-                <small>Previous</small>
-                {prev.title}
-              </Link>
-            ) : (
-              <span />
-            )}
-            {next ? (
-              <Link href={`/docs/${next.slug}/`} rel="next" className="is-next">
-                <small>Next</small>
-                {next.title}
-              </Link>
-            ) : (
-              <span />
-            )}
-          </nav>
+          {!wide && (
+            <nav className="dx-pn" aria-label="Previous and next page">
+              {prev ? (
+                <Link href={`/docs/${prev.slug}/`} rel="prev">
+                  <small>Previous</small>
+                  {prev.title}
+                </Link>
+              ) : (
+                <span />
+              )}
+              {next ? (
+                <Link href={`/docs/${next.slug}/`} rel="next" className="is-next">
+                  <small>Next</small>
+                  {next.title}
+                </Link>
+              ) : (
+                <span />
+              )}
+            </nav>
+          )}
           <footer className="dx-foot">
             <span>Found a mistake or something missing?</span>
             <a href={`${GITHUB}/issues`} target="_blank" rel="noreferrer">
@@ -285,7 +289,7 @@ export default function DocsShell({ children }: { children: React.ReactNode }) {
             </span>
           </footer>
         </div>
-        <Toc />
+        {!wide && <Toc />}
       </div>
       <Search dlg={dlg} />
     </div>
