@@ -317,6 +317,14 @@ export function ButtonPage() {
                 </div>
               ),
             }}
+            caution={{
+              title: 'keep labels short. Long labels wrap on small screens.',
+              children: (
+                <div style={{ width: 140, overflow: 'hidden' }}>
+                  <Button>Save all changes to the project</Button>
+                </div>
+              ),
+            }}
           />
         </>
       }

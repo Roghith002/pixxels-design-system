@@ -7,6 +7,7 @@ import { asset, FIGMA_COMMUNITY_URL, GITHUB } from '@/lib/base';
 import { GithubMark } from '../GithubMark';
 import { CaretDown, MagnifyingGlass } from '../icons';
 import { FigmaMark } from '../FigmaMark';
+import Helpful from './Helpful';
 
 const norm = (p: string) => p.replace(/^\/|\/$/g, '').replace(/^docs\/?/, '');
 
@@ -252,19 +253,24 @@ export default function DocsShell({ children }: { children: React.ReactNode }) {
         <div className="dx-main">
           <article className="dx-article">{children}</article>
           {!wide && (
+            <Helpful key={slug} title={ALL_PAGES.find((p) => p.slug === slug)?.title ?? slug} />
+          )}
+          {!wide && (
             <nav className="dx-pn" aria-label="Previous and next page">
               {prev ? (
                 <Link href={`/docs/${prev.slug}/`} rel="prev">
-                  <small>Previous</small>
-                  {prev.title}
+                  <small>← Previous</small>
+                  <strong>{prev.title}</strong>
+                  <span>{prev.desc}</span>
                 </Link>
               ) : (
                 <span />
               )}
               {next ? (
                 <Link href={`/docs/${next.slug}/`} rel="next" className="is-next">
-                  <small>Next</small>
-                  {next.title}
+                  <small>Next →</small>
+                  <strong>{next.title}</strong>
+                  <span>{next.desc}</span>
                 </Link>
               ) : (
                 <span />

@@ -9,12 +9,14 @@ export function DocUsage({
   tips,
   doIt,
   dont,
+  caution,
   related,
 }: {
   when: ReactNode;
   tips: ReactNode[];
   doIt: { title: string; node: ReactNode };
   dont: { title: string; node: ReactNode };
+  caution?: { title: string; node: ReactNode };
   related?: ReactNode;
 }) {
   return (
@@ -30,6 +32,7 @@ export function DocUsage({
       <DoDont
         doIt={{ title: doIt.title, children: doIt.node }}
         dont={{ title: dont.title, children: dont.node }}
+        caution={caution && { title: caution.title, children: caution.node }}
       />
       {related && (
         <>

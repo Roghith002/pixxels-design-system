@@ -100,6 +100,10 @@ export function CarouselPage() {
             title: 'hide required steps in a carousel.',
             node: <p style={{ margin: 0 }}>“Accept terms” on banner 4</p>,
           }}
+          caution={{
+            title: 'check that banners still read well on narrow screens.',
+            node: <p style={{ margin: 0 }}>Long headline that wraps over three lines</p>,
+          }}
         />
       }
       api={
@@ -259,6 +263,10 @@ toast({ status: 'success', message: 'Changes saved' });`}
             title: 'use a toast for an error people must act on.',
             node: <Toast status="error">Payment failed. Update your card.</Toast>,
           }}
+          caution={{
+            title: 'keep the text short. Long messages vanish before they are read.',
+            node: <Toast status="info">Your export has finished and a copy was sent</Toast>,
+          }}
           related="Alert for messages that stay on the page."
         />
       }
@@ -407,6 +415,10 @@ export function TooltipPage() {
           dont={{
             title: 'hide required instructions in a tooltip.',
             node: <p style={{ margin: 0 }}>Hover to see the rules</p>,
+          }}
+          caution={{
+            title: 'make sure the same help is reachable by keyboard.',
+            node: <p style={{ margin: 0 }}>Focus the control to see the tip</p>,
           }}
         />
       }
@@ -599,6 +611,10 @@ export function DrawerPage() {
           dont={{
             title: 'open a drawer from inside another drawer.',
             node: <p style={{ margin: 0 }}>Drawer in a drawer</p>,
+          }}
+          caution={{
+            title: 'on small screens a drawer covers the whole page.',
+            node: <p style={{ margin: 0 }}>Full-width on mobile</p>,
           }}
         />
       }

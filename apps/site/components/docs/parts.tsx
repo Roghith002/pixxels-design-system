@@ -83,12 +83,14 @@ export function PropsTable({ props }: { props: Prop[] }) {
 export function DoDont({
   doIt,
   dont,
+  caution,
 }: {
   doIt: { title: string; children: ReactNode };
   dont: { title: string; children: ReactNode };
+  caution?: { title: string; children: ReactNode };
 }) {
   return (
-    <div className="dx-dd">
+    <div className={`dx-dd${caution ? ' dx-dd--3' : ''}`}>
       <div className="dx-dd__c dx-dd__c--do">
         <div className="dx-dd__stage">{doIt.children}</div>
         <p>
@@ -101,6 +103,14 @@ export function DoDont({
           <b>Don’t</b> {dont.title}
         </p>
       </div>
+      {caution && (
+        <div className="dx-dd__c dx-dd__c--caution">
+          <div className="dx-dd__stage">{caution.children}</div>
+          <p>
+            <b>Caution</b> {caution.title}
+          </p>
+        </div>
+      )}
     </div>
   );
 }
@@ -116,38 +126,51 @@ export function PageHead({
   desc,
   status,
   meta,
+  hero,
 }: {
   group: string;
   title: string;
   desc: string;
   status?: string;
   meta?: { importLine: string; source: string };
+  hero?: boolean;
 }) {
   return (
-    <header className="dx-head">
-      <i className="dx-x dx-x--tl" aria-hidden="true" />
-      <i className="dx-x dx-x--tr" aria-hidden="true" />
-      <i className="dx-x dx-x--bl" aria-hidden="true" />
-      <i className="dx-x dx-x--br" aria-hidden="true" />
+    <header className={`dx-head${hero ? ' dx-head--hero' : ''}`}>
+      {hero && (
+        <>
+          <i className="dx-x dx-x--tl" aria-hidden="true" />
+          <i className="dx-x dx-x--tr" aria-hidden="true" />
+          <i className="dx-x dx-x--bl" aria-hidden="true" />
+          <i className="dx-x dx-x--br" aria-hidden="true" />
+        </>
+      )}
       <span className="dx-head__crumb">{group}</span>
-      <h1>{title}</h1>
-      <p>{desc}</p>
-      <dl className="dx-facts">
-        <div>
-          <dt>Section</dt>
-          <dd>{group}</dd>
-        </div>
-        {status && (
-          <div>
-            <dt>Status</dt>
-            <dd>{status}</dd>
-          </div>
+      <h1>
+        {title}
+        {!hero && status && (
+          <em className={`dx-chip dx-chip--${status.toLowerCase()}`}>{status}</em>
         )}
-        <div>
-          <dt>Version</dt>
-          <dd>0.1.0</dd>
-        </div>
-      </dl>
+      </h1>
+      <p>{desc}</p>
+      {hero && (
+        <dl className="dx-facts">
+          <div>
+            <dt>Section</dt>
+            <dd>{group}</dd>
+          </div>
+          {status && (
+            <div>
+              <dt>Status</dt>
+              <dd>{status}</dd>
+            </div>
+          )}
+          <div>
+            <dt>Version</dt>
+            <dd>0.1.0</dd>
+          </div>
+        </dl>
+      )}
       {meta && (
         <div className="dx-meta">
           <div className="dx-imp">
@@ -171,7 +194,44 @@ export function PageHead({
           </a>
         </div>
       )}
+      {meta && <StatusStrip />}
     </header>
+  );
+}
+
+/** Where a component is available, at a glance. Only says what is true today. */
+function StatusStrip() {
+  const items: { label: string; value: string; ok: boolean; href?: string }[] = [
+    {
+      label: 'Figma',
+      value: FIGMA_COMMUNITY_URL ? 'Available' : 'Unavailable',
+      ok: !!FIGMA_COMMUNITY_URL,
+      href: FIGMA_COMMUNITY_URL || undefined,
+    },
+    {
+      label: 'React',
+      value: 'Available',
+      ok: true,
+      href: 'https://www.npmjs.com/package/@pixxels/react',
+    },
+    { label: 'Storybook', value: 'Local only', ok: false },
+    { label: 'Accessibility', value: 'Documented', ok: true, href: '#accessibility' },
+  ];
+  return (
+    <ul className="dx-status" aria-label="Availability">
+      {items.map((i) => (
+        <li key={i.label}>
+          <span>{i.label}</span>
+          {i.href ? (
+            <a href={i.href} className={i.ok ? 'is-ok' : undefined}>
+              {i.value}
+            </a>
+          ) : (
+            <em className={i.ok ? 'is-ok' : undefined}>{i.value}</em>
+          )}
+        </li>
+      ))}
+    </ul>
   );
 }
 

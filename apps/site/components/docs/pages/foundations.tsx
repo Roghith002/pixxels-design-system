@@ -15,6 +15,7 @@ export function FoundationsHome() {
   return (
     <>
       <PageHead
+        hero
         group="Foundations"
         title="Foundations"
         desc="The decisions behind every Pixxels component: colour, type, space, shape and depth."
