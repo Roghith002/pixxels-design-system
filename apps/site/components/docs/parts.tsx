@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 import CodeBlock from './CodeBlock';
+import CopyButton from './CopyButton';
+import { FIGMA_COMMUNITY_URL, GITHUB } from '@/lib/base';
 
 const slug = (s: string) =>
   s
@@ -113,20 +115,113 @@ export function PageHead({
   title,
   desc,
   status,
+  meta,
 }: {
   group: string;
   title: string;
   desc: string;
   status?: string;
+  meta?: { importLine: string; source: string };
 }) {
   return (
     <header className="dx-head">
       <span className="dx-head__crumb">{group}</span>
       <h1>
         {title}
-        {status && <em>{status}</em>}
+        {status && <em className={`dx-chip dx-chip--${status.toLowerCase()}`}>{status}</em>}
       </h1>
       <p>{desc}</p>
+      {meta && (
+        <div className="dx-meta">
+          <div className="dx-imp">
+            <code>{meta.importLine}</code>
+            <CopyButton text={meta.importLine} />
+          </div>
+          <a
+            href={`${GITHUB}/tree/main/packages/react/src/components/${meta.source}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            View source
+          </a>
+          {FIGMA_COMMUNITY_URL && (
+            <a href={FIGMA_COMMUNITY_URL} target="_blank" rel="noreferrer">
+              Open in Figma
+            </a>
+          )}
+          <a href={`${GITHUB}/issues`} target="_blank" rel="noreferrer">
+            Report an issue
+          </a>
+        </div>
+      )}
     </header>
+  );
+}
+
+/** The parts of a component: the real thing with numbered markers, and a numbered list. */
+export function Anatomy({
+  children,
+  parts,
+  wide,
+}: {
+  children: ReactNode;
+  parts: { label: string; desc: string; x: number; y: number; dir?: 'up' | 'down' }[];
+  wide?: boolean;
+}) {
+  return (
+    <div className="dx-an">
+      <div className="dx-ex__stage dx-an__stage">
+        <i className="dx-x dx-x--tl" aria-hidden="true" />
+        <i className="dx-x dx-x--tr" aria-hidden="true" />
+        <i className="dx-x dx-x--bl" aria-hidden="true" />
+        <i className="dx-x dx-x--br" aria-hidden="true" />
+        <div className={`dx-an__item${wide ? ' dx-an__item--wide' : ''}`}>
+          <div className="dx-an__inert" inert>
+            {children}
+          </div>
+          {parts.map((p, i) => (
+            <span
+              key={p.label}
+              className={`dx-an__pin dx-an__pin--${p.dir ?? 'up'}`}
+              style={{ left: `${p.x}%`, top: `${p.y}%` }}
+              aria-hidden="true"
+            >
+              {i + 1}
+            </span>
+          ))}
+        </div>
+      </div>
+      <ol className="dx-an__list">
+        {parts.map((p) => (
+          <li key={p.label}>
+            <b>{p.label}</b> {p.desc}
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+export function Changelog({
+  entries,
+}: {
+  entries: { version: string; date: string; notes: string[] }[];
+}) {
+  return (
+    <ol className="dx-log">
+      {entries.map((e) => (
+        <li key={e.version}>
+          <div className="dx-log__h">
+            <b>{e.version}</b>
+            <span>{e.date}</span>
+          </div>
+          <ul>
+            {e.notes.map((n) => (
+              <li key={n}>{n}</li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ol>
   );
 }

@@ -2,31 +2,124 @@ import type { ReactNode } from 'react';
 import Link from 'next/link';
 import Tabs from '../Tabs';
 import CodeBlock from '../CodeBlock';
-import { DoDont, Example, H2, Note, PageHead, PropsTable, type Prop } from '../parts';
+import Playground from '../Playground';
+import {
+  Anatomy,
+  Changelog,
+  DoDont,
+  Example,
+  H2,
+  Note,
+  PageHead,
+  PropsTable,
+  type Prop,
+} from '../parts';
 import { Alert, Button, Checkbox, CheckboxGroup, IconButton, TextField, Toggle } from '../../ui';
 import { Plus, X, MagnifyingGlass } from '../../icons';
 import { pageFor } from '@/lib/docs';
+
+const META: Record<string, { names: string; source: string; kind: string; added: string }> = {
+  'components/button': {
+    names: 'Button, IconButton',
+    source: 'Button',
+    kind: 'button',
+    added: 'Button and IconButton, with four variants and three sizes.',
+  },
+  'components/text-field': {
+    names: 'TextField',
+    source: 'TextField',
+    kind: 'text-field',
+    added: 'Text field, with label, supporting text, error, required and an end icon.',
+  },
+  'components/checkbox': {
+    names: 'Checkbox, CheckboxGroup',
+    source: 'Checkbox',
+    kind: 'checkbox',
+    added: 'Checkbox and CheckboxGroup, with a "some selected" state.',
+  },
+  'components/toggle': {
+    names: 'Toggle',
+    source: 'Toggle',
+    kind: 'toggle',
+    added: 'Toggle, a switch for one setting.',
+  },
+  'components/alert': {
+    names: 'Alert',
+    source: 'Alert',
+    kind: 'alert',
+    added: 'Alert, in five statuses, tonal and filled.',
+  },
+};
 
 function ComponentPage({
   slug,
   examples,
   usage,
   api,
+  anatomy,
 }: {
   slug: string;
   examples: ReactNode;
   usage: ReactNode;
   api: ReactNode;
+  anatomy?: ReactNode;
 }) {
   const p = pageFor(slug)!;
+  const m = META[slug];
   return (
     <>
-      <PageHead group="Components" title={p.title} desc={p.desc} />
+      <PageHead
+        group="Components"
+        title={p.title}
+        desc={p.desc}
+        status="Stable"
+        meta={{ importLine: `import { ${m.names} } from '@pixxels/react';`, source: m.source }}
+      />
       <Tabs
         tabs={[
-          { id: 'examples', label: 'Examples', panel: examples },
-          { id: 'usage', label: 'Usage', panel: usage },
+          {
+            id: 'examples',
+            label: 'Examples',
+            panel: (
+              <>
+                <H2>Playground</H2>
+                <p>Change the switches. The preview and the code update together.</p>
+                <Playground kind={m.kind as 'button'} />
+                {examples}
+              </>
+            ),
+          },
+          {
+            id: 'usage',
+            label: 'Usage',
+            panel: (
+              <>
+                {anatomy && (
+                  <>
+                    <H2>Anatomy</H2>
+                    {anatomy}
+                  </>
+                )}
+                {usage}
+              </>
+            ),
+          },
           { id: 'code', label: 'Code', panel: api },
+          {
+            id: 'changelog',
+            label: 'Changelog',
+            panel: (
+              <Changelog
+                entries={[
+                  {
+                    version: '0.1.0',
+                    date: 'December 2026',
+                    notes: [m.added, 'First public release.'],
+                  },
+                ]}
+              />
+            ),
+          },
         ]}
       />
     </>
@@ -72,6 +165,34 @@ export function ButtonPage() {
   return (
     <ComponentPage
       slug="components/button"
+      anatomy={
+        <Anatomy
+          parts={[
+            {
+              label: 'Container.',
+              desc: 'The shape. Its fill and outline set the variant.',
+              x: 92,
+              y: 0,
+            },
+            {
+              label: 'Icon.',
+              desc: 'Optional. Sits before or after the label.',
+              x: 20,
+              y: 100,
+              dir: 'down',
+            },
+            {
+              label: 'Label.',
+              desc: 'Starts with a verb and stays short.',
+              x: 62,
+              y: 100,
+              dir: 'down',
+            },
+          ]}
+        >
+          <Button leftIcon={Plus}>Create</Button>
+        </Anatomy>
+      }
       examples={
         <>
           <Example
@@ -211,6 +332,35 @@ export function TextFieldPage() {
   return (
     <ComponentPage
       slug="components/text-field"
+      anatomy={
+        <Anatomy
+          wide
+          parts={[
+            {
+              label: 'Label.',
+              desc: 'Says what to type. Stays visible above the field.',
+              x: 8,
+              y: 0,
+            },
+            {
+              label: 'Field.',
+              desc: 'Where people type. Its outline shows focus and errors.',
+              x: 50,
+              y: 48,
+              dir: 'down',
+            },
+            {
+              label: 'Supporting text.',
+              desc: 'Optional help. Turns into the error message.',
+              x: 12,
+              y: 100,
+              dir: 'down',
+            },
+          ]}
+        >
+          <TextField label="Project name" supportingText="Shown on your dashboard." />
+        </Anatomy>
+      }
       examples={
         <>
           <Example
@@ -357,6 +507,32 @@ export function CheckboxPage() {
   return (
     <ComponentPage
       slug="components/checkbox"
+      anatomy={
+        <Anatomy
+          parts={[
+            { label: 'Box.', desc: 'Shows the tick or the “some selected” dash.', x: 6, y: 0 },
+            {
+              label: 'Label.',
+              desc: 'Says what the option is. It is part of the click area.',
+              x: 45,
+              y: 0,
+            },
+            {
+              label: 'Supporting text.',
+              desc: 'Optional smaller text with more detail.',
+              x: 45,
+              y: 100,
+              dir: 'down',
+            },
+          ]}
+        >
+          <Checkbox
+            label="Send me updates"
+            supportingText="You can change this later."
+            defaultChecked
+          />
+        </Anatomy>
+      }
       examples={
         <>
           <Example title="Default" code={`<Checkbox label="I agree to the terms" />`}>
@@ -490,6 +666,23 @@ export function TogglePage() {
   return (
     <ComponentPage
       slug="components/toggle"
+      anatomy={
+        <Anatomy
+          parts={[
+            { label: 'Track.', desc: 'The pill. Its colour shows on or off.', x: 9, y: 0 },
+            {
+              label: 'Thumb.',
+              desc: 'The round handle. It slides to the side that is on.',
+              x: 22,
+              y: 100,
+              dir: 'down',
+            },
+            { label: 'Label.', desc: 'Says what the setting does.', x: 72, y: 0 },
+          ]}
+        >
+          <Toggle label="Email alerts" defaultChecked />
+        </Anatomy>
+      }
       examples={
         <>
           <Example title="Default" code={`<Toggle label="Show hidden" />`}>
@@ -597,6 +790,32 @@ export function AlertPage() {
   return (
     <ComponentPage
       slug="components/alert"
+      anatomy={
+        <Anatomy
+          wide
+          parts={[
+            {
+              label: 'Container.',
+              desc: 'The tinted box. Its stripe and colour show the status.',
+              x: 1,
+              y: 0,
+            },
+            {
+              label: 'Icon.',
+              desc: 'Repeats the status so colour is never the only clue.',
+              x: 8,
+              y: 100,
+              dir: 'down',
+            },
+            { label: 'Heading.', desc: 'Optional bold first line.', x: 30, y: 0 },
+            { label: 'Message.', desc: 'One or two short sentences.', x: 38, y: 100, dir: 'down' },
+          ]}
+        >
+          <Alert status="info" heading="Heads up">
+            Your trial ends in 3 days.
+          </Alert>
+        </Anatomy>
+      }
       examples={
         <>
           <Example
