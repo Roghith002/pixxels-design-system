@@ -125,12 +125,29 @@ export function PageHead({
 }) {
   return (
     <header className="dx-head">
+      <i className="dx-x dx-x--tl" aria-hidden="true" />
+      <i className="dx-x dx-x--tr" aria-hidden="true" />
+      <i className="dx-x dx-x--bl" aria-hidden="true" />
+      <i className="dx-x dx-x--br" aria-hidden="true" />
       <span className="dx-head__crumb">{group}</span>
-      <h1>
-        {title}
-        {status && <em className={`dx-chip dx-chip--${status.toLowerCase()}`}>{status}</em>}
-      </h1>
+      <h1>{title}</h1>
       <p>{desc}</p>
+      <dl className="dx-facts">
+        <div>
+          <dt>Section</dt>
+          <dd>{group}</dd>
+        </div>
+        {status && (
+          <div>
+            <dt>Status</dt>
+            <dd>{status}</dd>
+          </div>
+        )}
+        <div>
+          <dt>Version</dt>
+          <dd>0.1.0</dd>
+        </div>
+      </dl>
       {meta && (
         <div className="dx-meta">
           <div className="dx-imp">
