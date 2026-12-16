@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react';
-import { PxIcon, CalendarBlank } from '@pixxels/icons';
+import { PxIcon, Calendar, type Icon } from '@pixxels/icons';
 import { FieldShell, fieldStyles } from '../Field/Field';
 import { useDismiss } from '../Dropdown/useDismiss';
 import { cx } from '../../utils/cx';
@@ -11,6 +11,8 @@ export interface DatePickerFieldProps {
   value: Date | null;
   onChange: (value: Date | null) => void;
   label?: ReactNode;
+  /** Swap the calendar icon for any Phosphor icon. */
+  icon?: Icon;
   required?: boolean;
   /** Default "DD/MM/YYYY". */
   placeholder?: string;
@@ -29,6 +31,7 @@ export function DatePickerField({
   value,
   onChange,
   label,
+  icon,
   required,
   placeholder = 'DD/MM/YYYY',
   supportingText,
@@ -112,7 +115,7 @@ export function DatePickerField({
             disabled={disabled}
             onClick={() => setOpen((o) => !o)}
           >
-            <PxIcon icon={CalendarBlank} size={24} />
+            <PxIcon icon={icon ?? Calendar} size={24} />
           </button>
         </div>
         {open && (

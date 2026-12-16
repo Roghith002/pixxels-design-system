@@ -10,15 +10,24 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   type?: BadgeType;
   /** Optional icon shown before the text. */
   icon?: Icon;
+  /** Weight of the icon. Default "regular", as in the Figma file. */
+  iconWeight?: 'regular' | 'fill';
   children: ReactNode;
 }
 
-export function Badge({ type = 'neutral', icon, className, children, ...rest }: BadgeProps) {
+export function Badge({
+  type = 'neutral',
+  icon,
+  iconWeight = 'regular',
+  className,
+  children,
+  ...rest
+}: BadgeProps) {
   return (
     <span className={cx('px-root', styles.badge, styles[type], className)} {...rest}>
       {icon && (
         <span className={styles.icon}>
-          <PxIcon icon={icon} size={20} weight="fill" />
+          <PxIcon icon={icon} size={20} weight={iconWeight} />
         </span>
       )}
       {children}

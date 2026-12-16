@@ -1,5 +1,5 @@
 import { useId, useRef, useState, type DragEvent, type ReactNode } from 'react';
-import { PxIcon, CloudArrowUp, FileText, CheckCircle, WarningCircle, X } from '@pixxels/icons';
+import { PxIcon, CloudArrowUp, File, CheckCircle, WarningCircle, X } from '@pixxels/icons';
 import { Button } from '../Button';
 import { cx } from '../../utils/cx';
 import styles from './FileUpload.module.css';
@@ -121,7 +121,7 @@ export function FileUpload({
           {files.map((f) => (
             <li key={f.id} className={cx(styles.file, f.status === 'error' && styles.fileError)}>
               <span className={styles.fileIcon}>
-                <PxIcon icon={f.status === 'error' ? WarningCircle : FileText} size={24} />
+                <PxIcon icon={f.status === 'error' ? WarningCircle : File} size={24} />
               </span>
               <span className={styles.fileBody}>
                 <span className={styles.fileName}>{f.name}</span>

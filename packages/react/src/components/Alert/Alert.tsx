@@ -3,9 +3,9 @@ import {
   PxIcon,
   CheckCircle,
   Warning,
-  WarningOctagon,
+  WarningCircle,
+  Diamond,
   Info,
-  Square,
   X,
   type Icon,
 } from '@pixxels/icons';
@@ -16,15 +16,19 @@ export type AlertStatus = 'neutral' | 'success' | 'warning' | 'error' | 'info';
 
 // Which icon each status uses. The Figma file has hand-named versions of these (see docs/decisions).
 const statusIcon: Record<AlertStatus, Icon> = {
-  neutral: Square,
+  neutral: Diamond,
   success: CheckCircle,
-  warning: Warning,
-  error: WarningOctagon,
+  warning: WarningCircle,
+  error: Warning,
   info: Info,
 };
 
 export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
   status?: AlertStatus;
+  /** Swap the status icon for any Phosphor icon, for example Bell. */
+  icon?: Icon;
+  /** Swap the close icon. Default X. */
+  closeIcon?: Icon;
   /** "tonal" (light, with a coloured stripe) or "filled" (solid colour). Default "tonal". */
   type?: 'tonal' | 'filled';
   /** Icon "left" of the text, or "top" above it. Default "left". */
@@ -42,6 +46,8 @@ export interface AlertProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'
 
 export function Alert({
   status = 'neutral',
+  icon: iconOverride,
+  closeIcon = X,
   type = 'tonal',
   iconPosition = 'left',
   heading,
@@ -55,7 +61,7 @@ export function Alert({
   const urgent = status === 'error' || status === 'warning';
   const icon = (
     <span className={styles.icon}>
-      <PxIcon icon={statusIcon[status]} size={24} weight="fill" />
+      <PxIcon icon={iconOverride ?? statusIcon[status]} size={24} weight="fill" />
     </span>
   );
   const text = (
@@ -67,7 +73,7 @@ export function Alert({
   );
   const close = onClose && (
     <button type="button" className={styles.close} aria-label={closeLabel} onClick={onClose}>
-      <PxIcon icon={X} size={24} />
+      <PxIcon icon={closeIcon} size={24} />
     </button>
   );
   return (

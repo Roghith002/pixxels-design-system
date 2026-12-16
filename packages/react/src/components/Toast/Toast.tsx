@@ -14,9 +14,9 @@ import {
   PxIcon,
   CheckCircle,
   Warning,
-  WarningOctagon,
+  WarningCircle,
+  Diamond,
   Info,
-  Square,
   X,
   type Icon,
 } from '@pixxels/icons';
@@ -25,15 +25,19 @@ import styles from './Toast.module.css';
 
 export type ToastStatus = 'neutral' | 'success' | 'warning' | 'error' | 'info';
 const statusIcon: Record<ToastStatus, Icon> = {
-  neutral: Square,
+  neutral: Diamond,
   success: CheckCircle,
-  warning: Warning,
-  error: WarningOctagon,
+  warning: WarningCircle,
+  error: Warning,
   info: Info,
 };
 
 export interface ToastProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
   status?: ToastStatus;
+  /** Swap the status icon for any Phosphor icon, for example Bell. */
+  icon?: Icon;
+  /** Swap the close icon. Default X. */
+  closeIcon?: Icon;
   /** The message. */
   children: ReactNode;
   /** A button shown on the right, for example Undo. */
@@ -46,6 +50,8 @@ export interface ToastProps extends Omit<HTMLAttributes<HTMLDivElement>, 'childr
 /** The toast bar itself. Use `useToast()` to show toasts automatically. */
 export function Toast({
   status = 'neutral',
+  icon: iconOverride,
+  closeIcon = X,
   children,
   action,
   onClose,
@@ -57,7 +63,7 @@ export function Toast({
     <div className={cx('px-root', styles.toast, styles[status], className)} {...rest}>
       <div className={styles.main}>
         <span className={styles.icon}>
-          <PxIcon icon={statusIcon[status]} size={24} weight="fill" />
+          <PxIcon icon={iconOverride ?? statusIcon[status]} size={24} weight="fill" />
         </span>
         <p className={styles.message}>{children}</p>
       </div>
@@ -71,7 +77,7 @@ export function Toast({
               aria-label={closeLabel}
               onClick={onClose}
             >
-              <PxIcon icon={X} size={24} />
+              <PxIcon icon={closeIcon} size={24} />
             </button>
           )}
         </div>

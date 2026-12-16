@@ -289,6 +289,16 @@ toast({ status: 'success', message: 'Changes saved' });`}
                   desc: 'A button on the right, for example Undo.',
                 },
                 {
+                  name: 'icon',
+                  type: 'Icon',
+                  desc: 'Swaps the status icon for any Phosphor icon, for example Bell.',
+                },
+                {
+                  name: 'closeIcon',
+                  type: 'Icon',
+                  desc: 'Swaps the close icon. Default X.',
+                },
+                {
                   name: 'onClose',
                   type: 'function',
                   desc: 'Shows a close icon and calls this when it is clicked.',

@@ -20,7 +20,7 @@ import {
   type Prop,
 } from '../parts';
 import { Alert, Button, Checkbox, CheckboxGroup, IconButton, TextField, Toggle } from '../../ui';
-import { Plus, X, MagnifyingGlass } from '../../icons';
+import { Plus, X, MagnifyingGlass, Bell } from '../../icons';
 import { pageFor } from '@/lib/docs';
 
 const META: Record<string, { names: string; source: string; kind: string; added: string }> = {
@@ -1019,6 +1019,20 @@ export function AlertPage() {
             </div>
           </Example>
           <Example
+            title="Your own icon"
+            desc="Every status has a default icon. Pass any Phosphor icon to replace it."
+            center={false}
+            code={`import { Bell } from '@phosphor-icons/react';
+
+<Alert status="info" icon={Bell} heading="New message">You have 3 unread messages.</Alert>`}
+          >
+            <div className="dx-stack">
+              <Alert status="info" icon={Bell} heading="New message">
+                You have 3 unread messages.
+              </Alert>
+            </div>
+          </Example>
+          <Example
             title="Icon on top"
             center={false}
             code={`<Alert status="info" iconPosition="top" heading="New version">A new version is ready.</Alert>`}
@@ -1078,6 +1092,17 @@ export function AlertPage() {
                 type: "'left' | 'top'",
                 def: "'left'",
                 desc: 'Places the icon beside or above the text.',
+              },
+              {
+                name: 'icon',
+                type: 'Icon',
+                desc: 'Swaps the status icon for any Phosphor icon, for example Bell.',
+              },
+              {
+                name: 'closeIcon',
+                type: 'Icon',
+                def: 'X',
+                desc: 'Swaps the close icon.',
               },
               { name: 'heading', type: 'ReactNode', desc: 'The bold first line.' },
               {
