@@ -137,7 +137,7 @@ export function PageHead({
   hero?: boolean;
 }) {
   return (
-    <header className={`dx-head${hero ? ' dx-head--hero' : ''}`}>
+    <header className={`dx-head${hero ? ' dx-head--hero' : ''}${meta ? ' dx-head--card' : ''}`}>
       {hero && (
         <>
           <i className="dx-x dx-x--tl" aria-hidden="true" />
@@ -149,7 +149,7 @@ export function PageHead({
       <span className="dx-head__crumb">{group}</span>
       <h1>
         {title}
-        {!hero && status && (
+        {!hero && !meta && status && (
           <em className={`dx-chip dx-chip--${status.toLowerCase()}`}>{status}</em>
         )}
       </h1>
@@ -172,74 +172,37 @@ export function PageHead({
           </div>
         </dl>
       )}
-      {meta && (
-        <div className="dx-meta dx-meta--quiet">
-          <a
-            href={`${GITHUB}/tree/main/packages/react/src/components/${meta.source}`}
-            target="_blank"
-            rel="noreferrer"
-          >
-            View source
-          </a>
-          {FIGMA_COMMUNITY_URL && (
-            <a href={FIGMA_COMMUNITY_URL} target="_blank" rel="noreferrer">
-              Open in Figma
-            </a>
-          )}
-          <a href={`${GITHUB}/issues`} target="_blank" rel="noreferrer">
-            Report an issue
-          </a>
-        </div>
-      )}
-      {meta && <StatusStrip slug={meta.slug} />}
+      {meta && <StatusStrip slug={meta.slug} status={status} />}
     </header>
   );
 }
 
 /** Where a component is available, at a glance. Only says what is true today. */
-function StatusStrip({ slug }: { slug?: string }) {
-  const items: { label: string; value: string; ok: boolean; href?: string; external?: boolean }[] =
-    [
-      {
-        label: 'Figma',
-        value: FIGMA_COMMUNITY_URL ? 'Available' : 'Not published yet',
-        ok: !!FIGMA_COMMUNITY_URL,
-        href: FIGMA_COMMUNITY_URL || undefined,
-      },
-      {
-        label: 'React',
-        value: 'Available',
-        ok: true,
-        href: 'https://www.npmjs.com/package/@pixxels/react',
-      },
-      {
-        label: 'Storybook',
-        value: 'Available',
-        ok: true,
-        href: slug ? storyUrl(slug) : STORYBOOK_URL,
-        external: true,
-      },
-      { label: 'Accessibility', value: 'Documented', ok: true, href: '#accessibility' },
-    ];
+function StatusStrip({ slug, status }: { slug?: string; status?: string }) {
+  const chip = (label: string, href?: string, external?: boolean) =>
+    href ? (
+      <a
+        key={label}
+        className="dx-hchip"
+        href={href}
+        {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
+      >
+        {label}
+      </a>
+    ) : (
+      <span key={label} className="dx-hchip">
+        {label}
+      </span>
+    );
   return (
-    <ul className="dx-status" aria-label="Availability">
-      {items.map((i) => (
-        <li key={i.label}>
-          <span>{i.label}</span>
-          {i.href ? (
-            <a
-              href={i.href}
-              className={i.ok ? 'is-ok' : undefined}
-              {...(i.external ? { target: '_blank', rel: 'noreferrer' } : {})}
-            >
-              {i.value}
-            </a>
-          ) : (
-            <em className={i.ok ? 'is-ok' : undefined}>{i.value}</em>
-          )}
-        </li>
-      ))}
-    </ul>
+    <div className="dx-hchips" aria-label="Availability">
+      {status && <span className="dx-hchip dx-hchip--status">{status}</span>}
+      {chip('React: available', 'https://www.npmjs.com/package/@pixxels/react', true)}
+      {chip('Storybook: available', slug ? storyUrl(slug) : STORYBOOK_URL, true)}
+      {FIGMA_COMMUNITY_URL
+        ? chip('Figma: available', FIGMA_COMMUNITY_URL, true)
+        : chip('Figma: not published yet')}
+    </div>
   );
 }
 

@@ -280,8 +280,17 @@ function cx(...a: (string | false | undefined)[]) {
 function useRead(root: React.RefObject<HTMLElement | null>, deps: unknown[]) {
   const [read, setRead] = useState<Read | null>(null);
   useEffect(() => {
-    const id = requestAnimationFrame(() => setRead(readButton(root.current)));
-    return () => cancelAnimationFrame(id);
+    const go = () => {
+      const r = readButton(root.current);
+      if (r && parseFloat(r.height) > 0) setRead(r);
+    };
+    const id = requestAnimationFrame(go);
+    // A tab that was hidden has no size until it is shown, so measure again then.
+    window.addEventListener('dx-tab', go);
+    return () => {
+      cancelAnimationFrame(id);
+      window.removeEventListener('dx-tab', go);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);
   return read;
@@ -370,7 +379,7 @@ function StylesPanel({ read, sel }: { read: Read | null; sel: Sel }) {
   );
 }
 
-/** One example: a sentence of guidance, a live preview, its styles, and its code. */
+/** One example: a sentence of guidance, then a card with Preview, Styles and Code. */
 export function ExampleCard({
   id,
   title,
@@ -388,40 +397,43 @@ export function ExampleCard({
   level?: 2 | 3;
   children: ReactNode;
 }) {
-  const [styles, setStyles] = useState(false);
-  const [showCode, setShowCode] = useState(false);
+  const [view, setView] = useState<'preview' | 'styles' | 'code'>('preview');
   const preview = useRef<HTMLDivElement>(null);
-  const read = useRead(preview, [styles]);
+  const read = useRead(preview, [view]);
   const Head = level === 2 ? 'h2' : 'h3';
+  const tabs: ['preview' | 'styles' | 'code', string][] = [
+    ['preview', 'Preview'],
+    ['styles', 'Styles'],
+    ['code', 'Code'],
+  ];
   return (
     <section className="dx-ex">
       <Head id={id}>{title}</Head>
       <p>{guidance}</p>
       <div className="dx-ex__card">
-        <div className="dx-ex__preview" ref={preview}>
-          {children}
-        </div>
-        <div className="dx-ex__bar">
-          <button
-            type="button"
-            className="dx-ex__btn"
-            aria-expanded={styles}
-            onClick={() => setStyles((v) => !v)}
-          >
-            Styles
-          </button>
-          <button
-            type="button"
-            className="dx-ex__btn"
-            aria-expanded={showCode}
-            onClick={() => setShowCode((v) => !v)}
-          >
-            {showCode ? 'Hide code' : 'Show code'}
-          </button>
+        <div className="dx-ex__bar" role="tablist" aria-label={`${title} views`}>
+          {tabs.map(([k, l]) => (
+            <button
+              key={k}
+              type="button"
+              role="tab"
+              aria-selected={view === k}
+              className={`dx-ex__btn${view === k ? ' is-on' : ''}`}
+              onClick={() => setView(k)}
+            >
+              {l}
+            </button>
+          ))}
           <CopyText text={code}>Copy code</CopyText>
         </div>
-        {styles && <StylesPanel read={read} sel={sel} />}
-        {showCode && <CodeBlock code={code} lang="tsx" />}
+        <div
+          className={`dx-ex__preview${view === 'preview' ? '' : ' dx-ex__preview--off'}`}
+          ref={preview}
+        >
+          {children}
+        </div>
+        {view === 'styles' && <StylesPanel read={read} sel={sel} />}
+        {view === 'code' && <CodeBlock code={code} lang="tsx" />}
       </div>
     </section>
   );
@@ -681,5 +693,116 @@ export function Properties() {
         {toggle('iconOnly', 'Show as icon button')}
       </Row>
     </div>
+  );
+}
+
+/* ---------- Specs tab: the anatomy, drawn three times larger ---------- */
+
+const ZOOM = 3;
+
+/** A real button, enlarged, with numbered markers matched to a table of measured values. */
+export function AnatomySpec() {
+  const hidden = useRef<HTMLDivElement>(null);
+  const read = useRead(hidden, []);
+  const [hot, setHot] = useState(-1);
+  const W = 680;
+  const H = 340;
+  const h = read ? parseFloat(read.height) : 40;
+  const w = read ? parseFloat(read.width) : 104;
+  const pad = read ? parseFloat(read.padding) : 11;
+  const gap = read ? parseFloat(read.gap) : 8;
+  const x0 = Math.round((W - w * ZOOM) / 2);
+  const y0 = 110;
+  const bw = w * ZOOM;
+  const bh = h * ZOOM;
+  const iconEnd = x0 + (1 + pad + 24) * ZOOM;
+  const labelX = iconEnd + gap * ZOOM;
+  const rows: { part: string; value: ReactNode; token: string }[] = [
+    { part: 'Height', value: read ? read.height : '40px', token: 'Medium; 32 small, 48 large' },
+    {
+      part: 'Side padding',
+      value: `${read ? read.padding : '11px'}, no exact token`,
+      token: '9px on small',
+    },
+    { part: 'Gap between parts', value: read ? read.gap : '8px', token: 'space-8' },
+    { part: 'Corner radius', value: read ? read.radius : '4px', token: 'radius-xs' },
+    { part: 'Label type', value: read ? read.font : '16px / 24px, 400', token: 'text-body-lg' },
+    {
+      part: 'Fill and label',
+      value: read?.fill && read.text ? `${hex(read.fill)}, label ${hex(read.text)}` : 'Primary',
+      token: 'color-primary, color-on-primary',
+    },
+  ];
+  const pos: [number, number][] = [
+    [x0 + bw + 52, y0 + bh / 2 - 12],
+    [x0 + 6, y0 - 52],
+    [iconEnd + (gap * ZOOM) / 2 - 12, y0 + bh + 40],
+    [x0 - 36, y0 - 30],
+    [labelX + 60, y0 + bh + 40],
+    [x0 + bw - 20, y0 - 52],
+  ];
+  const on = (i: number) => hot === i;
+  return (
+    <>
+      <h2 id="anatomy">Anatomy and measurements</h2>
+      <p>
+        A real button shown three times larger. Point at a row to find its number on the button.
+      </p>
+      <div className="dx-an" style={{ height: H }}>
+        <div className="dx-an__probe" ref={hidden} aria-hidden="true">
+          <Button leftIcon={Plus} tabIndex={-1}>
+            Create
+          </Button>
+        </div>
+        <div
+          className="dx-an__btn"
+          style={{ left: x0, top: y0, transform: `scale(${ZOOM})` }}
+          aria-hidden="true"
+        >
+          <Button leftIcon={Plus} tabIndex={-1}>
+            Create
+          </Button>
+        </div>
+        <i className="dx-an__l" style={{ left: x0 + bw + 24, top: y0, width: 1, height: bh }} />
+        <i className="dx-an__l" style={{ left: x0 + bw + 18, top: y0, width: 13, height: 1 }} />
+        <i
+          className="dx-an__l"
+          style={{ left: x0 + bw + 18, top: y0 + bh, width: 13, height: 1 }}
+        />
+        <i
+          className="dx-an__l"
+          style={{ left: x0 + ZOOM, top: y0 - 24, width: pad * ZOOM, height: 1 }}
+        />
+        <i
+          className="dx-an__l"
+          style={{ left: iconEnd, top: y0 + bh + 24, width: gap * ZOOM, height: 1 }}
+        />
+        {pos.map(([x, y], i) => (
+          <span key={i} className={`dx-an__m${on(i) ? ' is-on' : ''}`} style={{ left: x, top: y }}>
+            {i + 1}
+          </span>
+        ))}
+      </div>
+      <div className="dx-an__table" role="table" aria-label="Measurements of the Medium button">
+        {rows.map((r, i) => (
+          <div
+            key={r.part}
+            role="row"
+            className={`dx-an__row${on(i) ? ' is-on' : ''}`}
+            onMouseEnter={() => setHot(i)}
+            onMouseLeave={() => setHot(-1)}
+          >
+            <span className={`dx-an__m dx-an__m--row${on(i) ? ' is-on' : ''}`}>{i + 1}</span>
+            <span role="cell" className="dx-an__part">
+              {r.part}
+            </span>
+            <span role="cell" className="dx-an__val">
+              {r.value}
+            </span>
+            <code role="cell">{r.token}</code>
+          </div>
+        ))}
+      </div>
+    </>
   );
 }

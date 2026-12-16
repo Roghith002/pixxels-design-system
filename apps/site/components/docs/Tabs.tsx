@@ -4,9 +4,12 @@ import { useEffect, useState, type ReactNode } from 'react';
 /** Examples / Usage / Code tabs. All three panels are in the page; the others are hidden until chosen. */
 export default function Tabs({
   tabs,
+  toc = false,
 }: {
   tabs: { id: string; label: string; panel: ReactNode }[];
+  toc?: boolean;
 }) {
+  const [links, setLinks] = useState<{ id: string; text: string }[]>([]);
   const [active, setActive] = useState(tabs[0].id);
   useEffect(() => {
     const h = location.hash.slice(1);
@@ -25,9 +28,12 @@ export default function Tabs({
   };
   useEffect(() => {
     window.dispatchEvent(new Event('dx-tab'));
-  }, [active]);
+    if (!toc) return;
+    const hs = document.querySelectorAll<HTMLElement>(`#panel-${active} h2[id]`);
+    setLinks([...hs].map((h) => ({ id: h.id, text: h.textContent ?? '' })));
+  }, [active, toc]);
   return (
-    <div className="dx-tabs">
+    <div className={`dx-tabs${toc ? ' dx-tabs--toc' : ''}`}>
       <div role="tablist" aria-label="Page sections" className="dx-tabs__list">
         {tabs.map((t, i) => (
           <button
@@ -46,6 +52,16 @@ export default function Tabs({
           </button>
         ))}
       </div>
+      {toc && links.length > 1 && (
+        <nav className="dx-tabs__toc" aria-label="On this page">
+          <span>On this page</span>
+          {links.map((l) => (
+            <a key={l.id} href={`#${l.id}`}>
+              {l.text}
+            </a>
+          ))}
+        </nav>
+      )}
       {tabs.map((t) => (
         <div
           key={t.id}

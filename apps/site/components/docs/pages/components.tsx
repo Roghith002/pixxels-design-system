@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Tabs from '../Tabs';
 import CodeBlock from '../CodeBlock';
 import Playground from '../PlaygroundMore';
-import { ExampleCard, Hero, Properties } from '../ButtonKit';
+import { AnatomySpec, ExampleCard, Hero, Properties } from '../ButtonKit';
 import Specs from '../Specs';
 import Redline from '../Redline';
 import Blueprint from '../Blueprint';
@@ -208,7 +208,9 @@ export function ComponentPage({
   lead,
   overview,
   properties,
+  guidelines,
 }: {
+  guidelines?: ReactNode;
   lead?: ReactNode;
   overview?: ReactNode;
   properties?: ReactNode;
@@ -225,6 +227,61 @@ export function ComponentPage({
   const drawn = isValidElement(anatomy)
     ? (anatomy.props as { children?: ReactNode }).children
     : null;
+  const buttonTabs = [
+    {
+      id: 'overview',
+      label: 'Overview',
+      panel: (
+        <>
+          {lead}
+          {anatomy && (
+            <>
+              <H2>Anatomy</H2>
+              {anatomy}
+            </>
+          )}
+          {overview}
+        </>
+      ),
+    },
+    {
+      id: 'specs',
+      label: 'Specs',
+      panel: (
+        <>
+          <AnatomySpec />
+          <ButtonSpecs />
+          <H2>Tokens</H2>
+          <p>Every token this component uses. Press one to copy its name.</p>
+          <Specs modules={SPEC_MODULES[slug] ?? []} mode="tokens" />
+          <Specs modules={SPEC_MODULES[slug] ?? []} mode="raw" />
+        </>
+      ),
+    },
+    { id: 'guidelines', label: 'Guidelines', panel: guidelines },
+    {
+      id: 'code',
+      label: 'Code',
+      panel: (
+        <>
+          <H2>Import</H2>
+          <CodeBlock code={`import { Button, IconButton } from '@pixxels/react';`} />
+          {properties}
+          {api}
+          <H2>Changelog</H2>
+          <Changelog
+            entries={[
+              {
+                version: '0.1.0',
+                date: 'December 2026',
+                notes: [m.added, 'First public release.'],
+              },
+            ]}
+          />
+        </>
+      ),
+    },
+  ];
   return (
     <>
       <PageHead
@@ -239,121 +296,126 @@ export function ComponentPage({
         }}
       />
       <Tabs
-        tabs={[
-          ...(isButton
-            ? [
-                {
-                  id: 'overview',
-                  label: 'Overview',
-                  panel: (
-                    <>
-                      {lead}
-                      {anatomy && (
-                        <>
-                          <H2>Anatomy</H2>
-                          {anatomy}
-                        </>
-                      )}
-                      {overview}
-                    </>
-                  ),
-                },
-                { id: 'properties', label: 'Properties', panel: properties },
-              ]
+        toc
+        tabs={
+          isButton
+            ? buttonTabs
             : [
+                ...(isButton
+                  ? [
+                      {
+                        id: 'overview',
+                        label: 'Overview',
+                        panel: (
+                          <>
+                            {lead}
+                            {anatomy && (
+                              <>
+                                <H2>Anatomy</H2>
+                                {anatomy}
+                              </>
+                            )}
+                            {overview}
+                          </>
+                        ),
+                      },
+                      { id: 'properties', label: 'Properties', panel: properties },
+                    ]
+                  : [
+                      {
+                        id: 'examples',
+                        label: 'Examples',
+                        panel: (
+                          <>
+                            <H2>Playground</H2>
+                            <p>Change the switches. The preview and the code update together.</p>
+                            <Playground kind={m.kind} />
+                            {examples}
+                          </>
+                        ),
+                      },
+                      {
+                        id: 'usage',
+                        label: 'Usage',
+                        panel: (
+                          <>
+                            {anatomy && (
+                              <>
+                                <H2>Anatomy</H2>
+                                {anatomy}
+                              </>
+                            )}
+                            {usage}
+                          </>
+                        ),
+                      },
+                    ]),
                 {
-                  id: 'examples',
-                  label: 'Examples',
+                  id: 'specs',
+                  label: 'Specs',
+                  panel:
+                    slug === 'components/button' ? (
+                      <>
+                        <ButtonSpecs />
+                        <H2>Tokens</H2>
+                        <p>Every token this component uses. Press one to copy its name.</p>
+                        <Specs modules={SPEC_MODULES[slug] ?? []} mode="tokens" />
+                        <Specs modules={SPEC_MODULES[slug] ?? []} mode="raw" />
+                      </>
+                    ) : (
+                      <>
+                        {drawn && REDLINE_TARGET[slug] !== '' && (
+                          <>
+                            <H2>Spacing and shape</H2>
+                            <p>
+                              The component enlarged, with its padding, gaps and corner radius drawn
+                              on it. The numbers are measured from the real component, in pixels.
+                            </p>
+                            {VARIANT_SLUGS.includes(slug) ? (
+                              <>
+                                <p>
+                                  This component changes layout with its options, so every layout is
+                                  drawn below with its own numbers.
+                                </p>
+                                <VariantGrid slug={slug} />
+                              </>
+                            ) : BLUEPRINT.has(slug) ? (
+                              <Blueprint
+                                target={REDLINE_TARGET[slug]}
+                                width={BLUEPRINT.get(slug)?.width}
+                                depth={BLUEPRINT.get(slug)?.depth}
+                                extras={BLUEPRINT.get(slug)?.extras}
+                              >
+                                {FIGURE[slug] ?? drawn}
+                              </Blueprint>
+                            ) : (
+                              <Redline target={REDLINE_TARGET[slug]}>{drawn}</Redline>
+                            )}
+                          </>
+                        )}
+                        <Specs modules={SPEC_MODULES[slug] ?? []} />
+                      </>
+                    ),
+                },
+                { id: 'accessibility', label: 'Accessibility', panel: <A11yTab slug={slug} /> },
+                { id: 'code', label: 'Code', panel: api },
+                {
+                  id: 'changelog',
+                  label: 'Changelog',
                   panel: (
-                    <>
-                      <H2>Playground</H2>
-                      <p>Change the switches. The preview and the code update together.</p>
-                      <Playground kind={m.kind} />
-                      {examples}
-                    </>
+                    <Changelog
+                      entries={[
+                        {
+                          version: '0.1.0',
+                          date: 'December 2026',
+                          notes: [m.added, 'First public release.'],
+                        },
+                      ]}
+                    />
                   ),
                 },
-                {
-                  id: 'usage',
-                  label: 'Usage',
-                  panel: (
-                    <>
-                      {anatomy && (
-                        <>
-                          <H2>Anatomy</H2>
-                          {anatomy}
-                        </>
-                      )}
-                      {usage}
-                    </>
-                  ),
-                },
-              ]),
-          {
-            id: 'specs',
-            label: 'Specs',
-            panel:
-              slug === 'components/button' ? (
-                <>
-                  <ButtonSpecs />
-                  <H2>Tokens</H2>
-                  <p>Every token this component uses. Press one to copy its name.</p>
-                  <Specs modules={SPEC_MODULES[slug] ?? []} mode="tokens" />
-                  <Specs modules={SPEC_MODULES[slug] ?? []} mode="raw" />
-                </>
-              ) : (
-                <>
-                  {drawn && REDLINE_TARGET[slug] !== '' && (
-                    <>
-                      <H2>Spacing and shape</H2>
-                      <p>
-                        The component enlarged, with its padding, gaps and corner radius drawn on
-                        it. The numbers are measured from the real component, in pixels.
-                      </p>
-                      {VARIANT_SLUGS.includes(slug) ? (
-                        <>
-                          <p>
-                            This component changes layout with its options, so every layout is drawn
-                            below with its own numbers.
-                          </p>
-                          <VariantGrid slug={slug} />
-                        </>
-                      ) : BLUEPRINT.has(slug) ? (
-                        <Blueprint
-                          target={REDLINE_TARGET[slug]}
-                          width={BLUEPRINT.get(slug)?.width}
-                          depth={BLUEPRINT.get(slug)?.depth}
-                          extras={BLUEPRINT.get(slug)?.extras}
-                        >
-                          {FIGURE[slug] ?? drawn}
-                        </Blueprint>
-                      ) : (
-                        <Redline target={REDLINE_TARGET[slug]}>{drawn}</Redline>
-                      )}
-                    </>
-                  )}
-                  <Specs modules={SPEC_MODULES[slug] ?? []} />
-                </>
-              ),
-          },
-          { id: 'accessibility', label: 'Accessibility', panel: <A11yTab slug={slug} /> },
-          { id: 'code', label: 'Code', panel: api },
-          {
-            id: 'changelog',
-            label: 'Changelog',
-            panel: (
-              <Changelog
-                entries={[
-                  {
-                    version: '0.1.0',
-                    date: 'December 2026',
-                    notes: [m.added, 'First public release.'],
-                  },
-                ]}
-              />
-            ),
-          },
-        ]}
+              ]
+        }
       />
     </>
   );
@@ -439,75 +501,6 @@ export function ButtonPage() {
       }
       overview={
         <>
-          <H2>Which variant</H2>
-          <div className="dx-table" role="region" aria-label="Which variant to use" tabIndex={0}>
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">Variant</th>
-                  <th scope="col">Use it for</th>
-                  <th scope="col">How many</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">Filled</th>
-                  <td>The main action in an area, such as Save or Create.</td>
-                  <td>One per area</td>
-                </tr>
-                <tr>
-                  <th scope="row">Tonal</th>
-                  <td>An important action that is not the main one.</td>
-                  <td>A few</td>
-                </tr>
-                <tr>
-                  <th scope="row">Outline</th>
-                  <td>An alternative next to the main action, such as Cancel.</td>
-                  <td>A few</td>
-                </tr>
-                <tr>
-                  <th scope="row">Text</th>
-                  <td>Low-emphasis actions, such as Learn more, inside dense layouts.</td>
-                  <td>As needed</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <H2>Best practices</H2>
-          <ul>
-            <li>Start the label with a verb: “Save changes”, not “Okay”.</li>
-            <li>Use one filled button per area. Put quieter actions in tonal, outline or text.</li>
-            <li>Keep labels short, ideally one to three words.</li>
-          </ul>
-          <DoDont
-            doIt={{
-              title: 'use one main action and quieter alternatives.',
-              children: (
-                <div className="dx-row">
-                  <Button>Save</Button>
-                  <Button variant="outline">Cancel</Button>
-                </div>
-              ),
-            }}
-            dont={{
-              title: 'make every action the main one.',
-              children: (
-                <div className="dx-row">
-                  <Button>Save</Button>
-                  <Button>Cancel</Button>
-                </div>
-              ),
-            }}
-            caution={{
-              title: 'keep labels short. Long labels wrap on small screens.',
-              children: (
-                <div style={{ width: 140, overflow: 'hidden' }}>
-                  <Button>Save all changes to the project</Button>
-                </div>
-              ),
-            }}
-          />
-
           <H2>Examples</H2>
           <p>
             Common looks and arrangements. Press Styles on any example to see its numbers and
@@ -689,13 +682,89 @@ export function ButtonPage() {
           </ExampleCard>
         </>
       }
+      guidelines={
+        <>
+          <H2>When to use</H2>
+          <p>
+            Use a button to start an action on the page, such as saving, creating or sending. If it
+            takes someone to another page, use a link instead.
+          </p>
+          <H2>Which variant</H2>
+          <div className="dx-table" role="region" aria-label="Which variant to use" tabIndex={0}>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Variant</th>
+                  <th scope="col">Use it for</th>
+                  <th scope="col">How many</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Filled</th>
+                  <td>The main action in an area, such as Save or Create.</td>
+                  <td>One per area</td>
+                </tr>
+                <tr>
+                  <th scope="row">Tonal</th>
+                  <td>An important action that is not the main one.</td>
+                  <td>A few</td>
+                </tr>
+                <tr>
+                  <th scope="row">Outline</th>
+                  <td>An alternative next to the main action, such as Cancel.</td>
+                  <td>A few</td>
+                </tr>
+                <tr>
+                  <th scope="row">Text</th>
+                  <td>Low-emphasis actions, such as Learn more, inside dense layouts.</td>
+                  <td>As needed</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <H2>Best practices</H2>
+          <ul>
+            <li>Start the label with a verb: “Save changes”, not “Okay”.</li>
+            <li>Use one filled button per area. Put quieter actions in tonal, outline or text.</li>
+            <li>Keep labels short, ideally one to three words.</li>
+          </ul>
+          <DoDont
+            doIt={{
+              title: 'use one main action and quieter alternatives.',
+              children: (
+                <div className="dx-row">
+                  <Button>Save</Button>
+                  <Button variant="outline">Cancel</Button>
+                </div>
+              ),
+            }}
+            dont={{
+              title: 'make every action the main one.',
+              children: (
+                <div className="dx-row">
+                  <Button>Save</Button>
+                  <Button>Cancel</Button>
+                </div>
+              ),
+            }}
+            caution={{
+              title: 'keep labels short. Long labels wrap on small screens.',
+              children: (
+                <div style={{ width: 140, overflow: 'hidden' }}>
+                  <Button>Save all changes to the project</Button>
+                </div>
+              ),
+            }}
+          />
+
+          <H2>Accessibility</H2>
+          <A11yTab slug="components/button" />
+        </>
+      }
       properties={<Properties />}
       api={
         <>
-          <H2>Import</H2>
-          <CodeBlock code={`import { Button, IconButton } from '@pixxels/react';`} />
-          <H2>Button props</H2>
-          <PropsTable props={BUTTON_PROPS} />
           <H2>IconButton props</H2>
           <PropsTable
             props={[
