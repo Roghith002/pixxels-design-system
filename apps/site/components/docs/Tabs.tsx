@@ -1,5 +1,7 @@
 'use client';
 import { useEffect, useState, type ReactNode } from 'react';
+import { Tab, TabList, TabPanel, Tabs as PxTabs } from '../ui';
+import { usePathname } from 'next/navigation';
 import { ArrowsClockwise, BookOpen, Code, Cube, Info, Ruler, ShieldCheck } from '../icons';
 
 const TAB_ICONS: Record<string, typeof Info> = {
@@ -40,6 +42,33 @@ export default function Tabs({
   useEffect(() => {
     window.dispatchEvent(new Event('dx-tab'));
   }, [active]);
+  if (toc) {
+    return (
+      <PxTabs value={active} onValueChange={pick} expand className="dx-tabs dx-tabs--toc">
+        <div className="dx-tabs__bar">
+          <TabList aria-label="Page sections">
+            {tabs.map((t) => {
+              const I = TAB_ICONS[t.id];
+              return (
+                <Tab key={t.id} value={t.id}>
+                  {I && <I size={20} aria-hidden="true" />}
+                  {t.label}
+                </Tab>
+              );
+            })}
+          </TabList>
+        </div>
+        {tabs.map((t) => (
+          <TabPanel key={t.id} value={t.id}>
+            <div className="dx-tabs__body">
+              <div className="dx-tabs__main dx-tabs__panel">{t.panel}</div>
+              <InPageToc active={active} />
+            </div>
+          </TabPanel>
+        ))}
+      </PxTabs>
+    );
+  }
   return (
     <div className={`dx-tabs${toc ? ' dx-tabs--toc' : ''}`}>
       <div role="tablist" aria-label="Page sections" className="dx-tabs__list">
@@ -81,5 +110,56 @@ export default function Tabs({
         </div>
       ))}
     </div>
+  );
+}
+
+/** The "On this page" list for a tab: small label, the page title, then the section links. */
+function InPageToc({ active }: { active: string }) {
+  const path = usePathname();
+  const [items, setItems] = useState<{ id: string; text: string; lvl: number }[]>([]);
+  const [title, setTitle] = useState('');
+  const [cur, setCur] = useState('');
+  useEffect(() => {
+    let io: IntersectionObserver | undefined;
+    const id = requestAnimationFrame(() => {
+      const hs = [
+        ...document.querySelectorAll<HTMLElement>('.dx-tabs__main h2[id], .dx-tabs__main h3[id]'),
+      ];
+      setItems(
+        hs.map((h) => ({ id: h.id, text: h.textContent ?? '', lvl: h.tagName === 'H2' ? 2 : 3 })),
+      );
+      setTitle(document.querySelector('.dx-head h1')?.firstChild?.textContent ?? '');
+      io = new IntersectionObserver(
+        (es) => {
+          const vis = es
+            .filter((e) => e.isIntersecting)
+            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+          if (vis) setCur(vis.target.id);
+        },
+        { rootMargin: '-120px 0px -70% 0px' },
+      );
+      hs.forEach((h) => io?.observe(h));
+      setCur('');
+    });
+    return () => {
+      cancelAnimationFrame(id);
+      io?.disconnect();
+    };
+  }, [active, path]);
+  if (items.length < 2) return <div />;
+  return (
+    <nav className="dx-toc dx-toc--in" aria-label="On this page">
+      <b>On this page</b>
+      {title && <strong className="dx-toc__title">{title}</strong>}
+      <ul>
+        {items.map((i) => (
+          <li key={i.id} className={i.lvl === 3 ? 'is-sub' : ''}>
+            <a href={`#${i.id}`} aria-current={cur === i.id ? 'true' : undefined}>
+              {i.text}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }

@@ -286,18 +286,20 @@ export function ComponentPage({
   ];
   return (
     <>
-      <PageHead
-        group="Components"
-        title={p.title}
-        desc={p.desc}
-        status="Stable"
-        meta={{
-          importLine: `import { ${m.names} } from '@pixxels/react';`,
-          source: m.source,
-          slug,
-        }}
-      />
-      {hero}
+      <div className={`dx-top2${hero ? ' dx-top2--hero' : ''}`}>
+        <PageHead
+          group="Components"
+          title={p.title}
+          desc={p.desc}
+          status="Stable"
+          meta={{
+            importLine: `import { ${m.names} } from '@pixxels/react';`,
+            source: m.source,
+            slug,
+          }}
+        />
+        {hero}
+      </div>
       <Tabs
         toc
         tabs={
