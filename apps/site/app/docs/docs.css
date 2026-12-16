@@ -4322,3 +4322,36 @@
   min-width: max-content;
   width: 100%;
 }
+
+/* ===== Header: one edge-to-edge band (grey title side, square hero), no divider ===== */
+.dx-main:has(.dx-tabs--toc) {
+  padding: 0;
+}
+.dx-top2 {
+  gap: 0;
+}
+.dx-top2 .dx-head--card,
+.dx-top2 .dx-bhero {
+  border-radius: 0;
+}
+.dx-top2 .dx-head--card {
+  background: #f4f4f4;
+  padding-left: var(--px-space-32, 32px);
+  padding-right: var(--px-space-32, 32px);
+}
+.dx-tabs--toc {
+  margin-top: 0;
+}
+.dx-tabs__body {
+  padding: 0 var(--px-space-32, 32px);
+}
+@media (max-width: 640px) {
+  .dx-top2 .dx-head--card {
+    padding-left: var(--px-space-24, 24px);
+    padding-right: var(--px-space-24, 24px);
+    min-height: 300px;
+  }
+  .dx-tabs__body {
+    padding: 0 var(--px-space-16, 16px);
+  }
+}
