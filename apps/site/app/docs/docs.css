@@ -3311,3 +3311,179 @@
 .dx-raw[open] > summary {
   margin-bottom: var(--px-space-8);
 }
+
+/* Token names that copy themselves */
+.dx-tokchip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--px-space-8);
+  padding: var(--px-space-4) var(--px-space-12);
+  border: 1px solid var(--dx-line);
+  border-radius: var(--px-radius-full);
+  background: var(--px-color-white);
+  font: inherit;
+  cursor: pointer;
+}
+.dx-tokchip:hover {
+  border-color: var(--px-color-primary-300);
+  background: var(--px-color-primary-50);
+}
+.dx-tokchip:focus-visible {
+  outline: 2px solid var(--px-color-primary-600);
+  outline-offset: 2px;
+}
+.dx-tokchip code {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--px-color-neutral-900);
+}
+.dx-tokchip__hint {
+  font-size: 11px;
+  color: var(--px-color-neutral-600);
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+.dx-tokchip:hover .dx-tokchip__hint,
+.dx-tokchip:focus-visible .dx-tokchip__hint {
+  opacity: 1;
+}
+
+/* ===== Calm page header for component pages ===== */
+.dx-head .dx-meta--quiet {
+  margin-top: var(--px-space-12);
+  gap: var(--px-space-4) var(--px-space-20);
+}
+.dx-head .dx-meta--quiet > a {
+  font-size: 14px;
+  color: var(--px-color-neutral-700);
+  text-decoration: underline;
+  text-decoration-color: var(--dx-line);
+  text-underline-offset: 3px;
+}
+.dx-head .dx-meta--quiet > a:hover {
+  color: var(--px-color-primary-700);
+  text-decoration-color: currentColor;
+}
+.dx-article .dx-head .dx-status {
+  margin: var(--px-space-16) 0 0;
+  padding: 0;
+  border-top: 0;
+  gap: var(--px-space-4) var(--px-space-20);
+}
+.dx-article .dx-head .dx-status li {
+  gap: var(--px-space-8);
+}
+.dx-article .dx-head .dx-status span {
+  font-family: inherit;
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--px-color-neutral-600);
+}
+.dx-article .dx-head .dx-status a,
+.dx-article .dx-head .dx-status em {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--px-color-neutral-700);
+}
+.dx-article .dx-head .dx-status a::before,
+.dx-article .dx-head .dx-status em::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--px-color-neutral-400);
+}
+.dx-article .dx-head .dx-status .is-ok::before {
+  background: var(--px-color-success-500);
+}
+.dx-article .dx-head .dx-status .is-ok {
+  border: 0;
+  background: none;
+  color: var(--px-color-neutral-800);
+}
+/* section numbers stay on the home and guide pages, not inside component tabs */
+.dx-tabs__panel h2::before {
+  display: none;
+}
+
+/* ===== Button specs ===== */
+.dx-bs__lead {
+  margin: var(--px-space-8) 0 0;
+  color: var(--px-color-neutral-700);
+}
+.dx-bs h2 {
+  margin-top: var(--px-space-48);
+}
+.dx-bs h2:first-of-type {
+  margin-top: var(--px-space-24);
+}
+.dx-bs__matrix th[scope='row'] small {
+  display: block;
+  margin-top: 2px;
+  font-weight: 400;
+  font-size: 12px;
+  color: var(--px-color-neutral-600);
+}
+.dx-bs__matrix td {
+  padding-top: var(--px-space-16);
+  padding-bottom: var(--px-space-16);
+}
+.dx-bs__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--px-space-16);
+  margin: var(--px-space-16) 0 var(--px-space-24);
+}
+.dx-bs__fig {
+  margin: 0;
+  min-width: 0;
+}
+.dx-bs__fig figcaption {
+  margin-bottom: var(--px-space-8);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--px-color-neutral-600);
+}
+.dx-bs__fig .dx-bp {
+  margin: 0;
+}
+.dx-bs__note {
+  margin-top: var(--px-space-12);
+  font-size: 14px;
+  color: var(--px-color-neutral-700);
+}
+.dx-bs__sw {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--px-space-8);
+  flex-wrap: wrap;
+}
+.dx-bs__sw i {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid var(--dx-line);
+}
+@media (max-width: 900px) {
+  .dx-bs__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.dx-article .dx-used li {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.dx-bs td.nw,
+.dx-bs .dx-table td.nw {
+  white-space: nowrap;
+}

@@ -173,11 +173,7 @@ export function PageHead({
         </dl>
       )}
       {meta && (
-        <div className="dx-meta">
-          <div className="dx-imp">
-            <code>{meta.importLine}</code>
-            <CopyButton text={meta.importLine} />
-          </div>
+        <div className="dx-meta dx-meta--quiet">
           <a
             href={`${GITHUB}/tree/main/packages/react/src/components/${meta.source}`}
             target="_blank"
@@ -206,7 +202,7 @@ function StatusStrip({ slug }: { slug?: string }) {
     [
       {
         label: 'Figma',
-        value: FIGMA_COMMUNITY_URL ? 'Available' : 'Unavailable',
+        value: FIGMA_COMMUNITY_URL ? 'Available' : 'Not published yet',
         ok: !!FIGMA_COMMUNITY_URL,
         href: FIGMA_COMMUNITY_URL || undefined,
       },

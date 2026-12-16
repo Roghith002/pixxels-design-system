@@ -148,6 +148,7 @@ export default function Blueprint({
   compact = false,
   scale: fixedScale,
   legend = true,
+  table = true,
   textRows = true,
   hideRows = [],
   onRows,
@@ -163,6 +164,8 @@ export default function Blueprint({
   scale?: number;
   /** Show the colour key under the figure. */
   legend?: boolean;
+  /** Show the measurements table under the figure. */
+  table?: boolean;
   /** Include the text-style and colour rows in the table. */
   textRows?: boolean;
   /** Names of spacing rows to leave out (they are shown once elsewhere). */
@@ -646,63 +649,69 @@ export default function Blueprint({
               )}
             </ul>
           )}
-          <div className="dx-table" role="region" aria-label="Measurements" tabIndex={0}>
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">Measure</th>
-                  <th scope="col">Value</th>
-                  <th scope="col">Token</th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows
-                  .filter((r) => !hideRows.includes(r.name))
-                  .map((r) => (
-                    <tr key={r.name}>
-                      <th scope="row">{r.name}</th>
-                      <td>{r.value}</td>
+          {table && (
+            <div className="dx-table" role="region" aria-label="Measurements" tabIndex={0}>
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Measure</th>
+                    <th scope="col">Value</th>
+                    <th scope="col">Token</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows
+                    .filter((r) => !hideRows.includes(r.name))
+                    .map((r) => (
+                      <tr key={r.name}>
+                        <th scope="row">{r.name}</th>
+                        <td>{r.value}</td>
+                        <td>
+                          {r.token ? (
+                            <code>{r.token}</code>
+                          ) : r.name === 'Height' ? (
+                            <span className="dx-mute">Set by the component</span>
+                          ) : (
+                            <span className="dx-mute">No exact token</span>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  {(textRows ? m.parts : []).map((p) => (
+                    <tr key={`tp-${p.name}`}>
+                      <th scope="row">{cap(p.name)} text</th>
                       <td>
-                        {r.token ? (
-                          <code>{r.token}</code>
-                        ) : r.name === 'Height' ? (
-                          <span className="dx-mute">Set by the component</span>
+                        {p.font}, {fmt(p.size)} / {fmt(p.lh)}, {p.weight}
+                      </td>
+                      <td>
+                        {p.style ? (
+                          <code>{p.style}</code>
                         ) : (
-                          <span className="dx-mute">No exact token</span>
+                          <span className="dx-mute">No exact style</span>
                         )}
                       </td>
                     </tr>
                   ))}
-                {(textRows ? m.parts : []).map((p) => (
-                  <tr key={`tp-${p.name}`}>
-                    <th scope="row">{cap(p.name)} text</th>
-                    <td>
-                      {p.font}, {fmt(p.size)} / {fmt(p.lh)}, {p.weight}
-                    </td>
-                    <td>
-                      {p.style ? (
-                        <code>{p.style}</code>
-                      ) : (
-                        <span className="dx-mute">No exact style</span>
-                      )}
-                    </td>
-                  </tr>
-                ))}
-                {(textRows ? cols : []).map((c) => (
-                  <tr key={c.role + c.rgb}>
-                    <th scope="row">
-                      <i className="dx-bp__dot2" style={{ background: c.rgb }} />
-                      {c.role}
-                    </th>
-                    <td>{hex(c.rgb)}</td>
-                    <td>
-                      {c.token ? <code>{c.token}</code> : <span className="dx-mute">No token</span>}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                  {(textRows ? cols : []).map((c) => (
+                    <tr key={c.role + c.rgb}>
+                      <th scope="row">
+                        <i className="dx-bp__dot2" style={{ background: c.rgb }} />
+                        {c.role}
+                      </th>
+                      <td>{hex(c.rgb)}</td>
+                      <td>
+                        {c.token ? (
+                          <code>{c.token}</code>
+                        ) : (
+                          <span className="dx-mute">No token</span>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
         </>
       )}
     </div>

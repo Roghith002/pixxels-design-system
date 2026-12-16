@@ -1,5 +1,6 @@
 import specs from '@/lib/specs.generated.json';
 import { H2 } from './parts';
+import TokenChip from './TokenChip';
 
 type Rule = { selector: string; state: boolean; decls: [string, string, string][] };
 const DATA = specs as unknown as Record<string, Rule[]>;
@@ -39,7 +40,7 @@ const NAMES: Record<string, Record<string, string>> = {
   },
 };
 const label = (selector: string, mod: string) => {
-  const [base, ...pseudo] = selector.split(':');
+  const [base, ...pseudo] = selector.replace(/:not\([^)]*\)/g, '').split(':');
   const parts = base
     .replace(/^\./, '')
     .split(/[.\s›]+/)
@@ -130,7 +131,14 @@ function Table({ rules, caption, mod }: { rules: Rule[]; caption: string; mod: s
 }
 
 /** The Specs tab: real values read from the built stylesheet, so they always match the components. */
-export default function Specs({ modules }: { modules: string[] }) {
+export default function Specs({
+  modules,
+  mode = 'full',
+}: {
+  modules: string[];
+  /** full: everything. tokens: only the token list. raw: only the full list of values. */
+  mode?: 'full' | 'tokens' | 'raw';
+}) {
   const mods = modules.filter((m) => DATA[m]);
   const used = new Set<string>();
   for (const m of mods)
@@ -144,6 +152,49 @@ export default function Specs({ modules }: { modules: string[] }) {
     ['radius', 'Radius'],
     ['shadow', 'Shadow'],
   ];
+  const tokens = (
+    <div className="dx-used">
+      {kinds.map(([k, l]) => {
+        const list = [...used].filter((t) => t.startsWith(`${k}-`)).sort();
+        return list.length ? (
+          <div key={k}>
+            <b>{l}</b>
+            <ul>
+              {list.map((t) => (
+                <li key={t}>
+                  <TokenChip token={t} swatch={k === 'color'} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null;
+      })}
+    </div>
+  );
+  const sections = mods.map((m) => {
+    const all = merge(DATA[m]);
+    const clean = all
+      .map((r) => ({ ...r, decls: r.decls.filter((d) => !EMPTY.test(d[2].trim())) }))
+      .filter((r) => !r.state && r.decls.length);
+    const rawCount = all.reduce((n, r) => n + r.decls.length, 0);
+    const states = all.filter((r) => r.state);
+    const kindsHere = STATE_KINDS.filter(([, re]) => states.some((r) => re.test(r.selector)));
+    const missing = STATE_KINDS.filter(([k]) => !kindsHere.some(([x]) => x === k)).map(([k]) => k);
+    return { m, all, clean, rawCount, states, kindsHere, missing };
+  });
+
+  if (mode === 'tokens') return tokens;
+  if (mode === 'raw')
+    return (
+      <>
+        {sections.map(({ m, all, rawCount }) => (
+          <details className="dx-raw" key={m}>
+            <summary>Every value read from the stylesheet ({rawCount} rows)</summary>
+            <Table caption={`${m} all values`} rules={all} mod={m} />
+          </details>
+        ))}
+      </>
+    );
   return (
     <>
       <p>
@@ -151,65 +202,32 @@ export default function Specs({ modules }: { modules: string[] }) {
         what you see on screen. Each row shows the token, and the value it gives.
       </p>
       <H2>Tokens used</H2>
-      <div className="dx-used">
-        {kinds.map(([k, l]) => {
-          const list = [...used].filter((t) => t.startsWith(`${k}-`)).sort();
-          return list.length ? (
-            <div key={k}>
-              <b>{l}</b>
-              <ul>
-                {list.map((t) => (
-                  <li key={t}>
-                    {k === 'color' && (
-                      <i
-                        className="dx-tok__sw"
-                        style={{ background: `var(--px-${t})` }}
-                        aria-hidden="true"
-                      />
-                    )}
-                    <code>{t}</code>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null;
-        })}
-      </div>
-      {mods.map((m) => {
-        const all = merge(DATA[m]);
-        const clean = all
-          .map((r) => ({ ...r, decls: r.decls.filter((d) => !EMPTY.test(d[2].trim())) }))
-          .filter((r) => !r.state && r.decls.length);
-        const rawCount = all.filter((r) => !r.state).reduce((n, r) => n + r.decls.length, 0);
-        const states = all.filter((r) => r.state);
-        const kinds = STATE_KINDS.filter(([, re]) => states.some((r) => re.test(r.selector)));
-        const missing = STATE_KINDS.filter(([k]) => !kinds.some(([x]) => x === k)).map(([k]) => k);
-        return (
-          <div key={m}>
-            <H2>{mods.length > 1 ? `Measurements: ${m}` : 'Measurements'}</H2>
-            <Table caption={`${m} measurements`} rules={clean} mod={m} />
-            <details className="dx-raw">
-              <summary>Show every value read from the stylesheet ({rawCount} rows)</summary>
-              <Table caption={`${m} all values`} rules={all.filter((r) => !r.state)} mod={m} />
-            </details>
-            <H2>{mods.length > 1 ? `States: ${m}` : 'States'}</H2>
-            {states.length ? (
-              <>
-                <p>
-                  The stylesheet defines these states: {kinds.map(([k]) => k).join(', ')}.
-                  {missing.length > 0 && <> It has no separate look for {missing.join(', ')}.</>}
-                </p>
-                <Table caption={`${m} states`} rules={states} mod={m} />
-              </>
-            ) : (
+      {tokens}
+      {sections.map(({ m, all, clean, rawCount, states, kindsHere, missing }) => (
+        <div key={m}>
+          <H2>{mods.length > 1 ? `Measurements: ${m}` : 'Measurements'}</H2>
+          <Table caption={`${m} measurements`} rules={clean} mod={m} />
+          <details className="dx-raw">
+            <summary>Show every value read from the stylesheet ({rawCount} rows)</summary>
+            <Table caption={`${m} all values`} rules={all.filter((r) => !r.state)} mod={m} />
+          </details>
+          <H2>{mods.length > 1 ? `States: ${m}` : 'States'}</H2>
+          {states.length ? (
+            <>
               <p>
-                This component has no hover, pressed, focus or disabled styles of its own in the
-                stylesheet.
+                The stylesheet defines these states: {kindsHere.map(([k]) => k).join(', ')}.
+                {missing.length > 0 && <> It has no separate look for {missing.join(', ')}.</>}
               </p>
-            )}
-          </div>
-        );
-      })}
+              <Table caption={`${m} states`} rules={states} mod={m} />
+            </>
+          ) : (
+            <p>
+              This component has no hover, pressed, focus or disabled styles of its own in the
+              stylesheet.
+            </p>
+          )}
+        </div>
+      ))}
     </>
   );
 }

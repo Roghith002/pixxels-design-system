@@ -18,7 +18,7 @@ import { Bell, CaretDown, Plus } from '../icons';
 import Blueprint, { type SpecRow } from './Blueprint';
 
 type Extra = { name: string; selector: string };
-type Variant = {
+export type Variant = {
   label: string;
   node: ReactNode;
   target?: string;
@@ -83,7 +83,7 @@ const tab = (
 const checkTarget = '[class*="Checkbox-module__box__"]';
 const radioTarget = '[class*="Radio-module__group__"]';
 
-const SCALE: Record<string, number> = {
+export const SCALE: Record<string, number> = {
   'components/alert': 1,
   'components/toast': 1,
   'components/button': 2.5,
@@ -96,7 +96,7 @@ const SCALE: Record<string, number> = {
 };
 
 /** Every layout that changes the spacing, for the components that have more than one. */
-const VARIANTS: Record<string, Variant[]> = {
+export const VARIANTS: Record<string, Variant[]> = {
   'components/alert': [
     alertVariant('Icon on the left, text only', 'left', false, false),
     alertVariant('Icon on the left, heading and buttons', 'left', true, true),
@@ -141,7 +141,7 @@ const VARIANTS: Record<string, Variant[]> = {
         </Button>
       ),
     },
-    { label: 'Small, label only', node: <Button size="sm">Label</Button> },
+    { label: 'With a count', node: <Button count={3}>Label</Button> },
     { label: 'Icon only', node: <IconButton icon={Plus} label="Add" /> },
   ],
   'components/chip': [
@@ -258,6 +258,23 @@ const VARIANTS: Record<string, Variant[]> = {
   ],
 };
 
+/** The colour key for the redline figures. */
+export function Legend() {
+  return (
+    <ul className="dx-bp__key" aria-label="Key">
+      <li>
+        <i className="dx-bp__sw dx-bp__sw--v" /> Padding, top and bottom
+      </li>
+      <li>
+        <i className="dx-bp__sw dx-bp__sw--h" /> Padding, left and right
+      </li>
+      <li>
+        <i className="dx-bp__sw dx-bp__sw--g" /> Space between parts
+      </li>
+    </ul>
+  );
+}
+
 const isShareable = (n: string) => n.startsWith('Padding') || n === 'Corner radius';
 const same = (a: SpecRow, b: SpecRow) =>
   a.name === b.name && a.value === b.value && a.token === b.token;
@@ -276,17 +293,7 @@ export default function VariantGrid({ slug }: { slug: string }) {
   const hide = shared.map((r) => r.name);
   return (
     <div className="dx-vg">
-      <ul className="dx-bp__key" aria-label="Key">
-        <li>
-          <i className="dx-bp__sw dx-bp__sw--v" /> Padding, top and bottom
-        </li>
-        <li>
-          <i className="dx-bp__sw dx-bp__sw--h" /> Padding, left and right
-        </li>
-        <li>
-          <i className="dx-bp__sw dx-bp__sw--g" /> Space between parts
-        </li>
-      </ul>
+      <Legend />
       {shared.length > 0 && (
         <section className="dx-vg__shared">
           <p className="dx-vg__label">Same in every layout</p>

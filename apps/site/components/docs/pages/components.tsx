@@ -7,6 +7,7 @@ import Specs from '../Specs';
 import Redline from '../Redline';
 import Blueprint from '../Blueprint';
 import VariantGrid from '../VariantGrid';
+import ButtonSpecs from '../ButtonSpecs';
 import { AlertFigure, ButtonFigure, DrawerFigure, TooltipFigure } from '../Figures';
 import A11yTab from '../A11yTab';
 import {
@@ -261,40 +262,49 @@ export function ComponentPage({
           {
             id: 'specs',
             label: 'Specs',
-            panel: (
-              <>
-                {drawn && REDLINE_TARGET[slug] !== '' && (
-                  <>
-                    <H2>Spacing and shape</H2>
-                    <p>
-                      The component enlarged, with its padding, gaps and corner radius drawn on it.
-                      The numbers are measured from the real component, in pixels.
-                    </p>
-                    {VARIANT_SLUGS.includes(slug) ? (
-                      <>
-                        <p>
-                          This component changes layout with its options, so every layout is drawn
-                          below with its own numbers.
-                        </p>
-                        <VariantGrid slug={slug} />
-                      </>
-                    ) : BLUEPRINT.has(slug) ? (
-                      <Blueprint
-                        target={REDLINE_TARGET[slug]}
-                        width={BLUEPRINT.get(slug)?.width}
-                        depth={BLUEPRINT.get(slug)?.depth}
-                        extras={BLUEPRINT.get(slug)?.extras}
-                      >
-                        {FIGURE[slug] ?? drawn}
-                      </Blueprint>
-                    ) : (
-                      <Redline target={REDLINE_TARGET[slug]}>{drawn}</Redline>
-                    )}
-                  </>
-                )}
-                <Specs modules={SPEC_MODULES[slug] ?? []} />
-              </>
-            ),
+            panel:
+              slug === 'components/button' ? (
+                <>
+                  <ButtonSpecs />
+                  <H2>Tokens</H2>
+                  <p>Every token this component uses. Press one to copy its name.</p>
+                  <Specs modules={SPEC_MODULES[slug] ?? []} mode="tokens" />
+                  <Specs modules={SPEC_MODULES[slug] ?? []} mode="raw" />
+                </>
+              ) : (
+                <>
+                  {drawn && REDLINE_TARGET[slug] !== '' && (
+                    <>
+                      <H2>Spacing and shape</H2>
+                      <p>
+                        The component enlarged, with its padding, gaps and corner radius drawn on
+                        it. The numbers are measured from the real component, in pixels.
+                      </p>
+                      {VARIANT_SLUGS.includes(slug) ? (
+                        <>
+                          <p>
+                            This component changes layout with its options, so every layout is drawn
+                            below with its own numbers.
+                          </p>
+                          <VariantGrid slug={slug} />
+                        </>
+                      ) : BLUEPRINT.has(slug) ? (
+                        <Blueprint
+                          target={REDLINE_TARGET[slug]}
+                          width={BLUEPRINT.get(slug)?.width}
+                          depth={BLUEPRINT.get(slug)?.depth}
+                          extras={BLUEPRINT.get(slug)?.extras}
+                        >
+                          {FIGURE[slug] ?? drawn}
+                        </Blueprint>
+                      ) : (
+                        <Redline target={REDLINE_TARGET[slug]}>{drawn}</Redline>
+                      )}
+                    </>
+                  )}
+                  <Specs modules={SPEC_MODULES[slug] ?? []} />
+                </>
+              ),
           },
           { id: 'accessibility', label: 'Accessibility', panel: <A11yTab slug={slug} /> },
           { id: 'code', label: 'Code', panel: api },
@@ -448,6 +458,40 @@ export function ButtonPage() {
             Use a button to start an action on the page, such as saving, creating or sending. If it
             takes someone to another page, use a link instead.
           </p>
+          <H2>Which variant</H2>
+          <div className="dx-table" role="region" aria-label="Which variant to use" tabIndex={0}>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Variant</th>
+                  <th scope="col">Use it for</th>
+                  <th scope="col">How many</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Filled</th>
+                  <td>The main action in an area, such as Save or Create.</td>
+                  <td>One per area</td>
+                </tr>
+                <tr>
+                  <th scope="row">Tonal</th>
+                  <td>An important action that is not the main one.</td>
+                  <td>A few</td>
+                </tr>
+                <tr>
+                  <th scope="row">Outline</th>
+                  <td>An alternative next to the main action, such as Cancel.</td>
+                  <td>A few</td>
+                </tr>
+                <tr>
+                  <th scope="row">Text</th>
+                  <td>Low-emphasis actions, such as Learn more, inside dense layouts.</td>
+                  <td>As needed</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
           <H2>Best practices</H2>
           <ul>
             <li>Start the label with a verb: “Save changes”, not “Okay”.</li>
