@@ -3174,3 +3174,16 @@
   font-size: 12px;
   color: var(--px-color-neutral-700);
 }
+.dx-bp__dot {
+  fill: var(--px-color-neutral-900);
+}
+.dx-bp__chip {
+  stroke: var(--px-color-neutral-400);
+  stroke-width: 1;
+}
+.dx-bp__host {
+  display: block;
+}
+.dx-bp__host > * {
+  width: 100%;
+}

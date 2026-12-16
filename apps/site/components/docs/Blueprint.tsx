@@ -38,9 +38,9 @@ type Tokens = {
   font: string;
 };
 
-const LM = 120; // room on the left for the height line
+const LM = 100; // room on the left for the height line
 const TM = 28;
-const RM = 330; // room on the right for callouts
+const RM = 360; // room on the right for callouts
 const ROW = 34;
 
 const num = (v: string) => (Number.isFinite(parseFloat(v)) ? parseFloat(v) : 0);
@@ -134,7 +134,15 @@ function textStyle(t: Tokens, p: Part): string | undefined {
   return emph ? `${pick.name} · emphasized` : pick.name;
 }
 
-export default function Blueprint({ children, target }: { children: ReactNode; target?: string }) {
+export default function Blueprint({
+  children,
+  target,
+  width,
+}: {
+  children: ReactNode;
+  target?: string;
+  width?: number;
+}) {
   const host = useRef<HTMLDivElement>(null);
   const [m, setM] = useState<Meas | null>(null);
   const [tok, setTok] = useState<Tokens | null>(null);
@@ -260,7 +268,7 @@ export default function Blueprint({ children, target }: { children: ReactNode; t
         borderColor: toRgb(cs.borderTopColor),
         w,
         h: hh,
-        scale: w > 320 ? 1 : w > 160 ? 2 : 3,
+        scale: Math.min(3, Math.max(1, Math.floor((360 / w) * 2) / 2)),
       });
     };
     measure();
@@ -364,54 +372,58 @@ export default function Blueprint({ children, target }: { children: ReactNode; t
   const ordered = [...marks].sort((a, b) => b.mx - a.mx);
   const bottom = m ? Y(m.h) : 0;
   const stageW = m ? LM + m.w * S + RM : undefined;
-  const stageH = m ? bottom + 36 + ordered.length * ROW + 16 : undefined;
 
-  /* ---- right column callouts ---- */
-  type Call = {
-    key: string;
-    ax: number;
-    ay: number;
-    lines: [string, string?, string?];
-    swatch?: string;
-  };
+  /* ---- right column callouts: text styles, colours and corner, with their tokens ---- */
+  type Line = { t: string; k: 'h' | 'tok' | 'sub'; sw?: string };
+  type Call = { key: string; ax: number; ay: number; lines: Line[] };
   const calls: Call[] = [];
+  const colTok = (rgb: string) => tok?.colour.get(rgb)?.replace(/^color-/, '');
   if (m) {
-    const right = Math.max(X(m.el.x + m.el.w), X(m.w));
+    const lines: Line[] = [{ t: 'Field', k: 'h' }];
     if (m.radius > 0) {
       const full = m.radius >= m.el.h / 2;
       const tk = tok?.radius.get(Math.round(m.radius * 2) / 2);
-      calls.push({
-        key: 'r',
-        ax: X(m.el.x + m.el.w),
-        ay: Y(m.el.y),
-        lines: [
-          full ? 'Fully round corner' : `${fmt(m.radius)}px corner radius`,
-          tk,
-          m.border > 0 ? `${fmt(m.border)}px border` : undefined,
-        ],
+      lines.push({
+        t: `${full ? 'Fully round' : `${fmt(m.radius)}px radius`}${tk ? ` · ${tk}` : ''}`,
+        k: 'tok',
       });
     }
+    lines.push({ t: `${colTok(m.bg) ?? hex(m.bg)}`, k: 'tok', sw: m.bg });
+    if (m.border > 0)
+      lines.push({
+        t: `${fmt(m.border)}px border · ${colTok(m.borderColor) ?? hex(m.borderColor)}`,
+        k: 'tok',
+        sw: m.borderColor,
+      });
+    calls.push({ key: 'field', ax: X(m.el.x + m.el.w), ay: Y(m.el.y + 4), lines });
     for (const p of m.parts.slice(0, 4)) {
+      const isPh = p.name === 'input' || p.name === 'textarea';
       calls.push({
         key: `t-${p.name}`,
         ax: X(p.box.x + p.box.w),
         ay: Y(p.box.y + p.box.h / 2),
         lines: [
-          `${cap(p.name)} text`,
-          p.style,
-          `${p.font} · ${fmt(p.size)} / ${fmt(p.lh)} · ${p.weight}`,
+          { t: isPh ? 'Input text' : `${cap(p.name)} text`, k: 'h' },
+          { t: p.style ?? 'No exact text style', k: 'tok' },
+          { t: `${p.font} · ${fmt(p.size)} / ${fmt(p.lh)} · ${p.weight}`, k: 'sub' },
+          { t: colTok(p.color) ?? hex(p.color), k: 'tok', sw: p.color },
         ],
       });
     }
     calls.sort((a, b) => a.ay - b.ay);
-    void right;
   }
+  const CALL_H = 84;
   let lastY = -999;
+  const edge = m ? X(m.el.x + m.el.w) : 0;
   const placed = calls.map((c, i) => {
-    const ty = Math.max(c.ay, lastY + 58);
+    const ty = Math.max(c.ay, lastY + CALL_H);
     lastY = ty;
-    return { ...c, ty, cx: (m ? Math.max(X(m.el.x + m.el.w), X(m.w)) : 0) + 18 + i * 7 };
+    // later callouts turn earlier, so no leader crosses another
+    return { ...c, ty, cx: edge + 84 + (calls.length - 1 - i) * 8 };
   });
+  const callBottom = placed.length ? placed[placed.length - 1].ty + CALL_H : 0;
+
+  const stageH = m ? Math.max(bottom + 36 + ordered.length * ROW + 16, TM + callBottom) : undefined;
 
   /* ---- colours ---- */
   const cols: { role: string; rgb: string; token?: string }[] = [];
@@ -445,6 +457,7 @@ export default function Blueprint({ children, target }: { children: ReactNode; t
         `${k.label}px`,
         k.token,
       ]);
+    for (const c of cols) rows.push([c.role, hex(c.rgb), c.token]);
     if (m.radius > 0)
       rows.push([
         'Corner radius',
@@ -460,7 +473,7 @@ export default function Blueprint({ children, target }: { children: ReactNode; t
       <div className="dx-bp__scroll">
         <div className="dx-bp__stage" style={{ width: stageW, height: stageH }}>
           <div className="dx-bp__zoom" style={{ left: LM, top: TM, transform: `scale(${S})` }}>
-            <div ref={host} className="dx-bp__host" inert>
+            <div ref={host} className="dx-bp__host" style={width ? { width } : undefined} inert>
               {children}
             </div>
             {m && (
@@ -581,23 +594,32 @@ export default function Blueprint({ children, target }: { children: ReactNode; t
               {/* right-hand callouts */}
               {placed.map((c) => (
                 <g key={c.key}>
+                  <circle className="dx-bp__dot" cx={c.ax} cy={c.ay} r="3" />
                   <path
                     className="dx-bp__leader"
                     d={`M${c.ax} ${c.ay} H${c.cx} V${c.ty} H${c.cx + 14}`}
                   />
-                  <text className="dx-bp__val" x={c.cx + 22} y={c.ty - 10}>
-                    {c.lines[0]}
-                  </text>
-                  {c.lines[1] && (
-                    <text className="dx-bp__tok" x={c.cx + 22} y={c.ty + 6}>
-                      {c.lines[1]}
-                    </text>
-                  )}
-                  {c.lines[2] && (
-                    <text className="dx-bp__sub" x={c.cx + 22} y={c.ty + 22}>
-                      {c.lines[2]}
-                    </text>
-                  )}
+                  {c.lines.map((l, j) => {
+                    const y = c.ty + 5 + j * 18 - 4;
+                    const tx = c.cx + 22 + (l.sw ? 20 : 0);
+                    return (
+                      <g key={j}>
+                        {l.sw && (
+                          <rect
+                            className="dx-bp__chip"
+                            x={c.cx + 22}
+                            y={y - 11}
+                            width="14"
+                            height="14"
+                            fill={l.sw}
+                          />
+                        )}
+                        <text className={`dx-bp__${l.k === 'h' ? 'val' : l.k}`} x={tx} y={y}>
+                          {l.t}
+                        </text>
+                      </g>
+                    );
+                  })}
                 </g>
               ))}
             </svg>
@@ -618,18 +640,6 @@ export default function Blueprint({ children, target }: { children: ReactNode; t
                 <i className="dx-bp__sw dx-bp__sw--g" /> Space between parts
               </li>
             )}
-          </ul>
-          <ul className="dx-bp__cols" aria-label="Colours used">
-            {cols.map((c) => (
-              <li key={c.role + c.rgb}>
-                <i style={{ background: c.rgb }} />
-                <span>
-                  <b>{c.role}</b>
-                  <code>{c.token ?? 'No token'}</code>
-                  <small>{hex(c.rgb)}</small>
-                </span>
-              </li>
-            ))}
           </ul>
           <div className="dx-table" role="region" aria-label="Measurements" tabIndex={0}>
             <table>

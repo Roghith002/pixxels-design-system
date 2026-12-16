@@ -1,4 +1,4 @@
-import { isValidElement, type ReactNode } from 'react';
+import { cloneElement, isValidElement, type ReactElement, type ReactNode } from 'react';
 import Link from 'next/link';
 import Tabs from '../Tabs';
 import CodeBlock from '../CodeBlock';
@@ -187,7 +187,13 @@ export function ComponentPage({
                       The numbers are measured from the real component, in pixels.
                     </p>
                     {BLUEPRINT.has(slug) ? (
-                      <Blueprint target={REDLINE_TARGET[slug]}>{drawn}</Blueprint>
+                      <Blueprint target={REDLINE_TARGET[slug]} width={240}>
+                        {isValidElement(drawn) && slug === 'components/text-field'
+                          ? cloneElement(drawn as ReactElement<Record<string, unknown>>, {
+                              placeholder: 'Enter your name',
+                            })
+                          : drawn}
+                      </Blueprint>
                     ) : (
                       <Redline target={REDLINE_TARGET[slug]}>{drawn}</Redline>
                     )}
