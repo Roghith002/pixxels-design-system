@@ -22,7 +22,10 @@ type Meas = {
   pad: [number, number, number, number];
   radius: number;
   border: number;
-  gaps: Box[];
+  gaps: (Box & { axis: 'v' | 'h' })[];
+  root: Box;
+  rootRadius: number;
+  extras: { name: string; box: Box; pad: [number, number, number, number] }[];
   parts: Part[];
   bg: string;
   borderColor: string;
@@ -38,10 +41,10 @@ type Tokens = {
   font: string;
 };
 
-const LM = 100; // room on the left for the height line
+const LM = 110; // room on the left for the height line
 const TM = 28;
-const RM = 360; // room on the right for callouts
-const ROW = 34;
+const RM = 150; // room on the right for the vertical-spacing labels
+const ROW = 28;
 
 const num = (v: string) => (Number.isFinite(parseFloat(v)) ? parseFloat(v) : 0);
 const fmt = (n: number) =>
@@ -138,10 +141,14 @@ export default function Blueprint({
   children,
   target,
   width,
+  depth = 99,
+  extras = [],
 }: {
   children: ReactNode;
   target?: string;
   width?: number;
+  depth?: number;
+  extras?: { name: string; selector: string }[];
 }) {
   const host = useRef<HTMLDivElement>(null);
   const [m, setM] = useState<Meas | null>(null);
@@ -151,8 +158,9 @@ export default function Blueprint({
     const h = host.current;
     if (!h) return;
     const measure = () => {
-      const el = ((target && h.querySelector(target)) || h.firstElementChild) as HTMLElement | null;
-      if (!el) return;
+      const root = h.firstElementChild as HTMLElement | null;
+      const el = ((target && h.querySelector(target)) || root) as HTMLElement | null;
+      if (!el || !root) return;
       const t = readTokens();
       const ib = h.getBoundingClientRect();
       const cur = ib.width / (h.offsetWidth || 1) || 1;
@@ -164,11 +172,17 @@ export default function Blueprint({
       });
       const cs = getComputedStyle(el);
       const eb = box(el.getBoundingClientRect());
+      const rb = box(root.getBoundingClientRect());
+      const rootRadius = Math.max(
+        num(cs.borderTopLeftRadius),
+        num(getComputedStyle(root).borderTopRightRadius),
+      );
+
       // text parts
       const parts: Part[] = [];
       const seen = new Set<string>();
       for (const n of Array.from(h.querySelectorAll<HTMLElement>('*'))) {
-        if (n.closest('svg') || n.tagName === 'svg') continue;
+        if (n.closest('svg')) continue;
         const own = Array.from(n.childNodes).some((c) => c.nodeType === 3 && c.textContent?.trim());
         const isField = n.tagName === 'INPUT' || n.tagName === 'TEXTAREA';
         if (!own && !isField) continue;
@@ -194,81 +208,96 @@ export default function Blueprint({
         part.style = textStyle(t, part);
         parts.push(part);
       }
-      // gaps between neighbouring parts of the measured element
-      const flex = /flex|grid/.test(cs.display);
-      const row = !cs.flexDirection.startsWith('column');
-      const kids: DOMRect[] = [];
-      for (const n of Array.from(el.childNodes)) {
-        if (n.nodeType === 1) {
-          const b = (n as HTMLElement).getBoundingClientRect();
-          if (
-            b.width > 0 &&
-            b.height > 0 &&
-            getComputedStyle(n as HTMLElement).position !== 'absolute'
-          )
-            kids.push(b);
-        } else if (n.nodeType === 3 && n.textContent?.trim()) {
-          const rg = document.createRange();
-          rg.selectNodeContents(n);
-          const b = rg.getBoundingClientRect();
-          if (b.width > 0) kids.push(b);
+
+      // spaces between neighbouring parts, found anywhere inside (and just around) the component
+      const gaps: (Box & { axis: 'v' | 'h' })[] = [];
+      const containers: HTMLElement[] = [];
+      for (let a = el.parentElement; a && h.contains(a) && a !== h; a = a.parentElement)
+        containers.push(a);
+      const levels = (n: HTMLElement) => {
+        let d = 0;
+        for (let p: HTMLElement | null = n; p && p !== el; p = p.parentElement) d++;
+        return d;
+      };
+      containers.push(
+        el,
+        ...Array.from(el.querySelectorAll<HTMLElement>('*')).filter((n) => levels(n) <= depth),
+      );
+      for (const c of containers) {
+        if (c.closest('svg')) continue;
+        const kids: DOMRect[] = [];
+        for (const n of Array.from(c.childNodes)) {
+          if (n.nodeType === 1) {
+            const k = n as HTMLElement;
+            const b = k.getBoundingClientRect();
+            if (b.width > 0 && b.height > 0 && getComputedStyle(k).position !== 'absolute')
+              kids.push(b);
+          } else if (n.nodeType === 3 && n.textContent?.trim()) {
+            const rg = document.createRange();
+            rg.selectNodeContents(n);
+            const b = rg.getBoundingClientRect();
+            if (b.width > 0) kids.push(b);
+          }
         }
-      }
-      const gaps: Box[] = [];
-      if (flex) {
         for (let i = 0; i < kids.length - 1; i++) {
           const a = box(kids[i]);
           const b2 = box(kids[i + 1]);
-          const d = row ? b2.x - (a.x + a.w) : b2.y - (a.y + a.h);
-          if (d > 0.5 && d <= 64) {
-            gaps.push(
-              row
-                ? {
-                    x: a.x + a.w,
-                    y: eb.y + num(cs.paddingTop),
-                    w: d,
-                    h: eb.h - num(cs.paddingTop) - num(cs.paddingBottom),
-                  }
-                : {
-                    x: eb.x + num(cs.paddingLeft),
-                    y: a.y + a.h,
-                    w: eb.w - num(cs.paddingLeft) - num(cs.paddingRight),
-                    h: d,
-                  },
-            );
-          }
+          const xo = Math.min(a.x + a.w, b2.x + b2.w) - Math.max(a.x, b2.x);
+          const yo = Math.min(a.y + a.h, b2.y + b2.h) - Math.max(a.y, b2.y);
+          const dv = b2.y - (a.y + a.h);
+          const dh = b2.x - (a.x + a.w);
+          let g: (Box & { axis: 'v' | 'h' }) | null = null;
+          if (xo >= 0.3 * Math.min(a.w, b2.w) && dv >= 1 && dv <= 64)
+            g = { x: Math.max(a.x, b2.x), y: a.y + a.h, w: xo, h: dv, axis: 'v' };
+          else if (yo >= 0.3 * Math.min(a.h, b2.h) && dh >= 1 && dh <= 64)
+            g = { x: a.x + a.w, y: Math.max(a.y, b2.y), w: dh, h: yo, axis: 'h' };
+          if (!g) continue;
+          const dup = gaps.some(
+            (o) =>
+              o.axis === g!.axis &&
+              Math.abs(o.x - g!.x) < 1 &&
+              Math.abs(o.y - g!.y) < 1 &&
+              Math.abs(o.w - g!.w) < 1 &&
+              Math.abs(o.h - g!.h) < 1,
+          );
+          if (!dup) gaps.push(g);
         }
       }
-      const par = el.parentElement;
-      if (par && par !== h.parentElement) {
-        const sib = Array.from(par.children)
-          .map((c) => c as HTMLElement)
-          .filter((c) => {
-            const b = c.getBoundingClientRect();
-            return b.width > 0 && b.height > 0 && getComputedStyle(c).position !== 'absolute';
-          });
-        for (let i = 0; i < sib.length - 1; i++) {
-          const a = box(sib[i].getBoundingClientRect());
-          const b2 = box(sib[i + 1].getBoundingClientRect());
-          const d = b2.y - (a.y + a.h);
-          if (d > 0.5 && d <= 64) gaps.push({ x: eb.x, y: a.y + a.h, w: eb.w, h: d });
-        }
-      }
-      const w = h.offsetWidth;
-      const hh = h.offsetHeight;
+      gaps.sort((a, b) => a.y - b.y || a.x - b.x);
+
+      const ex = extras.flatMap((x) => {
+        const n = h.querySelector<HTMLElement>(x.selector);
+        if (!n) return [];
+        const c = getComputedStyle(n);
+        return [
+          {
+            name: x.name,
+            box: box(n.getBoundingClientRect()),
+            pad: [
+              num(c.paddingTop),
+              num(c.paddingRight),
+              num(c.paddingBottom),
+              num(c.paddingLeft),
+            ] as [number, number, number, number],
+          },
+        ];
+      });
       setTok(t);
       setM({
+        extras: ex,
         el: eb,
+        root: rb,
+        rootRadius,
         pad: [num(cs.paddingTop), num(cs.paddingRight), num(cs.paddingBottom), num(cs.paddingLeft)],
-        radius: num(cs.borderTopLeftRadius),
+        radius: rootRadius,
         border: num(cs.borderTopWidth),
-        gaps,
-        parts,
+        gaps: gaps.slice(0, 8),
+        parts: parts.slice(0, 6),
         bg: toRgb(cs.backgroundColor),
         borderColor: toRgb(cs.borderTopColor),
-        w,
-        h: hh,
-        scale: Math.min(3, Math.max(1, Math.floor((360 / w) * 2) / 2)),
+        w: h.offsetWidth,
+        h: h.offsetHeight,
+        scale: Math.min(3, Math.max(1, Math.floor((460 / Math.max(rb.w, 1)) * 2) / 2)),
       });
     };
     measure();
@@ -276,156 +305,84 @@ export default function Blueprint({
     ro.observe(h);
     document.fonts?.ready.then(measure);
     return () => ro.disconnect();
-  }, [target]);
+  }, [target, depth, extras.map((x) => x.selector).join('|')]);
 
   const S = m?.scale ?? 1;
   const X = (v: number) => LM + v * S;
   const Y = (v: number) => TM + v * S;
+  const tspace = (px: number) => tok?.space.get(Math.round(px * 2) / 2);
 
-  /* ---- spacing markers ---- */
+  /* ---- spacing numbers: the only things drawn on the figure ---- */
   type Mark = {
     key: string;
+    name: string;
     label: string;
     token?: string;
     mx: number;
     my: number;
     cap: 'v' | 'h';
     len: number;
-    colour: string;
   };
   const marks: Mark[] = [];
-  const tspace = (px: number) => tok?.space.get(Math.round(px * 2) / 2);
   if (m) {
     const [pt, pr, pb, pl] = m.pad;
     const e = m.el;
-    if (pt > 0)
+    const add = (name: string, v: number, mx: number, my: number, cap: 'v' | 'h') =>
+      v > 0 &&
       marks.push({
-        key: 'pt',
-        label: fmt(pt),
-        token: tspace(pt),
-        mx: e.x + e.w * 0.5,
-        my: e.y + pt / 2,
-        cap: 'v',
-        len: pt * S,
-        colour: 'v',
-      });
-    if (pb > 0 && pb !== pt)
-      marks.push({
-        key: 'pb',
-        label: fmt(pb),
-        token: tspace(pb),
-        mx: e.x + e.w * 0.62,
-        my: e.y + e.h - pb / 2,
-        cap: 'v',
-        len: pb * S,
-        colour: 'v',
-      });
-    if (pl > 0)
-      marks.push({
-        key: 'pl',
-        label: fmt(pl),
-        token: tspace(pl),
-        mx: e.x + pl / 2,
-        my: e.y + e.h / 2,
-        cap: 'h',
-        len: pl * S,
-        colour: 'h',
-      });
-    if (pr > 0 && pr !== pl)
-      marks.push({
-        key: 'pr',
-        label: fmt(pr),
-        token: tspace(pr),
-        mx: e.x + e.w - pr / 2,
-        my: e.y + e.h / 2,
-        cap: 'h',
-        len: pr * S,
-        colour: 'h',
-      });
-    if (pr > 0 && pr === pl)
-      marks.push({
-        key: 'prr',
-        label: fmt(pr),
-        token: tspace(pr),
-        mx: e.x + e.w - pr / 2,
-        my: e.y + e.h / 2,
-        cap: 'h',
-        len: pr * S,
-        colour: 'h',
-      });
-    m.gaps.forEach((g, i) => {
-      const row = g.w < g.h;
-      const v = row ? g.w : g.h;
-      marks.push({
-        key: `gap${i}`,
+        key: `${marks.length}`,
+        name,
         label: fmt(v),
         token: tspace(v),
-        mx: g.x + (row ? g.w / 2 : g.w * (0.3 + 0.12 * i)),
-        my: g.y + g.h / 2,
-        cap: row ? 'h' : 'v',
+        mx,
+        my,
+        cap,
         len: v * S,
-        colour: 'g',
       });
+    add('Padding, top', pt, e.x + e.w * 0.5, e.y + pt / 2, 'v');
+    add('Padding, bottom', pb, e.x + e.w * 0.5, e.y + e.h - pb / 2, 'v');
+    add('Padding, left', pl, e.x + pl / 2, e.y + e.h / 2, 'h');
+    add('Padding, right', pr, e.x + e.w - pr / 2, e.y + e.h / 2, 'h');
+    m.extras.forEach((x) => {
+      const [t2, r2, b2, l2] = x.pad;
+      const bx = x.box;
+      add(`${x.name} padding, top`, t2, bx.x + bx.w * 0.5, bx.y + t2 / 2, 'v');
+      add(`${x.name} padding, bottom`, b2, bx.x + bx.w * 0.5, bx.y + bx.h - b2 / 2, 'v');
+      add(`${x.name} padding, left`, l2, bx.x + l2 / 2, bx.y + bx.h / 2, 'h');
+      add(`${x.name} padding, right`, r2, bx.x + bx.w - r2 / 2, bx.y + bx.h / 2, 'h');
+    });
+    m.gaps.forEach((g, i) => {
+      const v = g.axis === 'v' ? g.h : g.w;
+      add(
+        `Space between parts ${i + 1}`,
+        v,
+        g.axis === 'v' ? g.x + g.w * (0.3 + 0.1 * (i % 3)) : g.x + g.w / 2,
+        g.axis === 'v' ? g.y + g.h / 2 : g.y + g.h / 2,
+        g.axis === 'v' ? 'v' : 'h',
+      );
     });
   }
-  // deeper rows go to the markers further left, so no leader line crosses another label
-  const ordered = [...marks].sort((a, b) => b.mx - a.mx);
-  const bottom = m ? Y(m.h) : 0;
+  const vMarks = marks.filter((k) => k.cap === 'v');
+  const hMarks = marks.filter((k) => k.cap === 'h').sort((a, b) => b.mx - a.mx);
+  const rightEdge = m ? X(m.el.x + m.el.w) : 0;
+  const bottom = m ? Y(Math.max(m.el.y + m.el.h, m.root.y + m.root.h)) : 0;
+  // vertical-spacing labels go in a column on the right, pushed apart where they would touch
+  let lastTy = m && m.radius > 0 ? Y(m.el.y) - 14 : -999;
+  const vPlaced = [...vMarks]
+    .sort((a, b) => a.my - b.my)
+    .map((k, i, arr) => {
+      const ty = Math.max(Y(k.my), lastTy + 24);
+      lastTy = ty;
+      return { ...k, ty, cx: rightEdge + 14 + (arr.length - 1 - i) * 5 };
+    });
+  const radiusCall = m && m.radius > 0 ? { y: Y(m.el.y) + 0 } : null;
+  const rightBottom = Math.max(
+    vPlaced.length ? vPlaced[vPlaced.length - 1].ty + 20 : 0,
+    radiusCall ? radiusCall.y + 24 : 0,
+  );
   const stageW = m ? LM + m.w * S + RM : undefined;
+  const stageH = m ? Math.max(bottom + 30 + hMarks.length * ROW + 16, rightBottom + 16) : undefined;
 
-  /* ---- right column callouts: text styles, colours and corner, with their tokens ---- */
-  type Line = { t: string; k: 'h' | 'tok' | 'sub'; sw?: string };
-  type Call = { key: string; ax: number; ay: number; lines: Line[] };
-  const calls: Call[] = [];
-  const colTok = (rgb: string) => tok?.colour.get(rgb)?.replace(/^color-/, '');
-  if (m) {
-    const lines: Line[] = [{ t: 'Field', k: 'h' }];
-    if (m.radius > 0) {
-      const full = m.radius >= m.el.h / 2;
-      const tk = tok?.radius.get(Math.round(m.radius * 2) / 2);
-      lines.push({
-        t: `${full ? 'Fully round' : `${fmt(m.radius)}px radius`}${tk ? ` · ${tk}` : ''}`,
-        k: 'tok',
-      });
-    }
-    lines.push({ t: `${colTok(m.bg) ?? hex(m.bg)}`, k: 'tok', sw: m.bg });
-    if (m.border > 0)
-      lines.push({
-        t: `${fmt(m.border)}px border · ${colTok(m.borderColor) ?? hex(m.borderColor)}`,
-        k: 'tok',
-        sw: m.borderColor,
-      });
-    calls.push({ key: 'field', ax: X(m.el.x + m.el.w), ay: Y(m.el.y + 4), lines });
-    for (const p of m.parts.slice(0, 4)) {
-      const isPh = p.name === 'input' || p.name === 'textarea';
-      calls.push({
-        key: `t-${p.name}`,
-        ax: X(p.box.x + p.box.w),
-        ay: Y(p.box.y + p.box.h / 2),
-        lines: [
-          { t: isPh ? 'Input text' : `${cap(p.name)} text`, k: 'h' },
-          { t: p.style ?? 'No exact text style', k: 'tok' },
-          { t: `${p.font} · ${fmt(p.size)} / ${fmt(p.lh)} · ${p.weight}`, k: 'sub' },
-          { t: colTok(p.color) ?? hex(p.color), k: 'tok', sw: p.color },
-        ],
-      });
-    }
-    calls.sort((a, b) => a.ay - b.ay);
-  }
-  const CALL_H = 84;
-  let lastY = -999;
-  const edge = m ? X(m.el.x + m.el.w) : 0;
-  const placed = calls.map((c, i) => {
-    const ty = Math.max(c.ay, lastY + CALL_H);
-    lastY = ty;
-    // later callouts turn earlier, so no leader crosses another
-    return { ...c, ty, cx: edge + 84 + (calls.length - 1 - i) * 8 };
-  });
-  const callBottom = placed.length ? placed[placed.length - 1].ty + CALL_H : 0;
-
-  const stageH = m ? Math.max(bottom + 36 + ordered.length * ROW + 16, TM + callBottom) : undefined;
-
-  /* ---- colours ---- */
   const cols: { role: string; rgb: string; token?: string }[] = [];
   if (m && tok) {
     const add = (role: string, rgb: string) => {
@@ -439,84 +396,74 @@ export default function Blueprint({
     };
     add('Background', m.bg);
     if (m.border > 0) add('Border', m.borderColor);
-    for (const p of m.parts.slice(0, 4)) add(`${cap(p.name)} text`, p.color);
-  }
-
-  const rows: [string, string, string?][] = [];
-  if (m) {
-    rows.push(['Height', `${fmt(m.el.h)}px`]);
-    for (const k of marks)
-      rows.push([
-        {
-          pt: 'Padding, top',
-          pb: 'Padding, bottom',
-          pl: 'Padding, left',
-          pr: 'Padding, right',
-          prr: 'Padding, right',
-        }[k.key] ?? `Space between parts ${Number(k.key.slice(3)) + 1}`,
-        `${k.label}px`,
-        k.token,
-      ]);
-    for (const c of cols) rows.push([c.role, hex(c.rgb), c.token]);
-    if (m.radius > 0)
-      rows.push([
-        'Corner radius',
-        m.radius >= m.el.h / 2 ? 'Fully round' : `${fmt(m.radius)}px`,
-        tok?.radius.get(Math.round(m.radius * 2) / 2),
-      ]);
+    for (const p of m.parts) add(`${cap(p.name)} text`, p.color);
   }
 
   const fillOf = (c: string) => `dx-bp__band dx-bp__band--${c}`;
+  const tr = m ? Math.min(m.radius, m.el.h / 2) : 0;
 
   return (
     <div className="dx-bp">
       <div className="dx-bp__scroll">
         <div className="dx-bp__stage" style={{ width: stageW, height: stageH }}>
           <div className="dx-bp__zoom" style={{ left: LM, top: TM, transform: `scale(${S})` }}>
-            <div ref={host} className="dx-bp__host" style={width ? { width } : undefined} inert>
+            <div
+              ref={host}
+              className={`dx-bp__host${width ? ' dx-bp__host--w' : ''}`}
+              style={width ? { width } : undefined}
+              inert
+            >
               {children}
             </div>
             {m && (
               <div className="dx-bp__over" aria-hidden="true">
-                {m.pad[0] > 0 && (
-                  <i
-                    className={fillOf('v')}
-                    style={{ left: m.el.x, top: m.el.y, width: m.el.w, height: m.pad[0] }}
-                  />
-                )}
-                {m.pad[2] > 0 && (
-                  <i
-                    className={fillOf('v')}
-                    style={{
-                      left: m.el.x,
-                      top: m.el.y + m.el.h - m.pad[2],
-                      width: m.el.w,
-                      height: m.pad[2],
-                    }}
-                  />
-                )}
-                {m.pad[3] > 0 && (
-                  <i
-                    className={fillOf('h')}
-                    style={{
-                      left: m.el.x,
-                      top: m.el.y + m.pad[0],
-                      width: m.pad[3],
-                      height: m.el.h - m.pad[0] - m.pad[2],
-                    }}
-                  />
-                )}
-                {m.pad[1] > 0 && (
-                  <i
-                    className={fillOf('h')}
-                    style={{
-                      left: m.el.x + m.el.w - m.pad[1],
-                      top: m.el.y + m.pad[0],
-                      width: m.pad[1],
-                      height: m.el.h - m.pad[0] - m.pad[2],
-                    }}
-                  />
-                )}
+                {[{ name: '', box: m.el, pad: m.pad }, ...m.extras].flatMap((set, si) => {
+                  const { box: bx, pad: pd } = set;
+                  const out: ReactNode[] = [];
+                  if (pd[0] > 0)
+                    out.push(
+                      <i
+                        key={`${si}t`}
+                        className={fillOf('v')}
+                        style={{ left: bx.x, top: bx.y, width: bx.w, height: pd[0] }}
+                      />,
+                    );
+                  if (pd[2] > 0)
+                    out.push(
+                      <i
+                        key={`${si}b`}
+                        className={fillOf('v')}
+                        style={{ left: bx.x, top: bx.y + bx.h - pd[2], width: bx.w, height: pd[2] }}
+                      />,
+                    );
+                  if (pd[3] > 0)
+                    out.push(
+                      <i
+                        key={`${si}l`}
+                        className={fillOf('h')}
+                        style={{
+                          left: bx.x,
+                          top: bx.y + pd[0],
+                          width: pd[3],
+                          height: bx.h - pd[0] - pd[2],
+                        }}
+                      />,
+                    );
+                  if (pd[1] > 0)
+                    out.push(
+                      <i
+                        key={`${si}r`}
+                        className={fillOf('h')}
+                        style={{
+                          left: bx.x + bx.w - pd[1],
+                          top: bx.y + pd[0],
+                          width: pd[1],
+                          height: bx.h - pd[0] - pd[2],
+                        }}
+                      />,
+                    );
+                  return out;
+                })}
                 {m.gaps.map((g, i) => (
                   <i
                     key={i}
@@ -529,7 +476,7 @@ export default function Blueprint({
           </div>
           {m && (
             <svg className="dx-bp__svg" width={stageW} height={stageH} aria-hidden="true">
-              {/* height line */}
+              {/* height */}
               <g className="dx-bp__dim">
                 <line
                   x1={X(m.el.x) - 36}
@@ -547,81 +494,79 @@ export default function Blueprint({
               </g>
               <text
                 className="dx-bp__val"
-                x={X(m.el.x) - 48}
+                x={X(m.el.x) - 50}
                 y={Y(m.el.y + m.el.h / 2) + 5}
                 textAnchor="end"
               >
                 {fmt(m.el.h)}px
               </text>
-              {/* spacing markers and leaders */}
-              {ordered.map((k, i) => {
+              {/* corner radius */}
+              {radiusCall && (
+                <g>
+                  <path
+                    className="dx-bp__arc"
+                    d={`M${X(m.el.x + m.el.w) - tr * S} ${Y(m.el.y)} A${tr * S} ${tr * S} 0 0 1 ${X(m.el.x + m.el.w)} ${Y(m.el.y) + tr * S}`}
+                  />
+                  <path
+                    className="dx-bp__leader"
+                    d={`M${X(m.el.x + m.el.w) - tr * S * 0.3} ${Y(m.el.y) + tr * S * 0.3} L${rightEdge + 26} ${Y(m.el.y) - 14}`}
+                  />
+                  <text className="dx-bp__val" x={rightEdge + 32} y={Y(m.el.y) - 9}>
+                    {fmt(m.radius)}px radius
+                  </text>
+                </g>
+              )}
+              {/* spacing along the top-to-bottom direction: labelled on the right */}
+              {vPlaced.map((k) => {
                 const mx = X(k.mx);
                 const my = Y(k.my);
-                const ry = bottom + 30 + i * ROW;
                 const half = k.len / 2;
                 return (
                   <g key={k.key}>
                     <g className="dx-bp__dim">
-                      {k.cap === 'v' ? (
-                        <>
-                          <line x1={mx} x2={mx} y1={my - half} y2={my + half} />
-                          <line x1={mx - 6} x2={mx + 6} y1={my - half} y2={my - half} />
-                          <line x1={mx - 6} x2={mx + 6} y1={my + half} y2={my + half} />
-                        </>
-                      ) : (
-                        <>
-                          <line x1={mx - half} x2={mx + half} y1={my} y2={my} />
-                          <line x1={mx - half} x2={mx - half} y1={my - 6} y2={my + 6} />
-                          <line x1={mx + half} x2={mx + half} y1={my - 6} y2={my + 6} />
-                        </>
-                      )}
+                      <line x1={mx} x2={mx} y1={my - half} y2={my + half} />
+                      <line x1={mx - 6} x2={mx + 6} y1={my - half} y2={my - half} />
+                      <line x1={mx - 6} x2={mx + 6} y1={my + half} y2={my + half} />
                     </g>
                     <path
                       className="dx-bp__leader"
-                      d={`M${mx} ${my + (k.cap === 'v' ? half : 6)} V${ry} H${mx + 18}`}
+                      d={`M${mx} ${my} H${k.cx} V${k.ty} H${k.cx + 10}`}
                     />
-                    <text className="dx-bp__val" x={mx + 26} y={ry + (k.token ? -2 : 5)}>
+                    <text className="dx-bp__val" x={k.cx + 16} y={k.ty + 5}>
                       {k.label}px
                     </text>
-                    {k.token && (
-                      <text className="dx-bp__tok" x={mx + 26} y={ry + 13}>
-                        {k.token}
-                      </text>
-                    )}
                   </g>
                 );
               })}
-              {/* right-hand callouts */}
-              {placed.map((c) => (
-                <g key={c.key}>
-                  <circle className="dx-bp__dot" cx={c.ax} cy={c.ay} r="3" />
-                  <path
-                    className="dx-bp__leader"
-                    d={`M${c.ax} ${c.ay} H${c.cx} V${c.ty} H${c.cx + 14}`}
-                  />
-                  {c.lines.map((l, j) => {
-                    const y = c.ty + 5 + j * 18 - 4;
-                    const tx = c.cx + 22 + (l.sw ? 20 : 0);
-                    return (
-                      <g key={j}>
-                        {l.sw && (
-                          <rect
-                            className="dx-bp__chip"
-                            x={c.cx + 22}
-                            y={y - 11}
-                            width="14"
-                            height="14"
-                            fill={l.sw}
-                          />
-                        )}
-                        <text className={`dx-bp__${l.k === 'h' ? 'val' : l.k}`} x={tx} y={y}>
-                          {l.t}
-                        </text>
-                      </g>
-                    );
-                  })}
-                </g>
-              ))}
+              {/* spacing along the left-to-right direction: labelled underneath */}
+              {hMarks.map((k, i) => {
+                const mx = X(k.mx);
+                const my = Y(k.my);
+                const ry = bottom + 28 + i * ROW;
+                const left = k.mx > m.el.x + m.el.w * 0.6;
+                const half = k.len / 2;
+                return (
+                  <g key={k.key}>
+                    <g className="dx-bp__dim">
+                      <line x1={mx - half} x2={mx + half} y1={my} y2={my} />
+                      <line x1={mx - half} x2={mx - half} y1={my - 6} y2={my + 6} />
+                      <line x1={mx + half} x2={mx + half} y1={my - 6} y2={my + 6} />
+                    </g>
+                    <path
+                      className="dx-bp__leader"
+                      d={`M${mx} ${my + 6} V${ry} H${left ? mx - 16 : mx + 16}`}
+                    />
+                    <text
+                      className="dx-bp__val"
+                      x={left ? mx - 22 : mx + 22}
+                      y={ry + 5}
+                      textAnchor={left ? 'end' : 'start'}
+                    >
+                      {k.label}px
+                    </text>
+                  </g>
+                );
+              })}
             </svg>
           )}
         </div>
@@ -630,10 +575,10 @@ export default function Blueprint({
         <>
           <ul className="dx-bp__key" aria-label="Key">
             <li>
-              <i className="dx-bp__sw dx-bp__sw--v" /> Vertical padding
+              <i className="dx-bp__sw dx-bp__sw--v" /> Padding, top and bottom
             </li>
             <li>
-              <i className="dx-bp__sw dx-bp__sw--h" /> Horizontal padding
+              <i className="dx-bp__sw dx-bp__sw--h" /> Padding, left and right
             </li>
             {m.gaps.length > 0 && (
               <li>
@@ -651,22 +596,40 @@ export default function Blueprint({
                 </tr>
               </thead>
               <tbody>
-                {rows.map((r) => (
-                  <tr key={r[0]}>
-                    <th scope="row">{r[0]}</th>
-                    <td>{r[1]}</td>
+                <tr>
+                  <th scope="row">Height</th>
+                  <td>{fmt(m.el.h)}px</td>
+                  <td>
+                    <span className="dx-mute">Set by the component</span>
+                  </td>
+                </tr>
+                {marks.map((k) => (
+                  <tr key={`m${k.key}`}>
+                    <th scope="row">{k.name}</th>
+                    <td>{k.label}px</td>
                     <td>
-                      {r[2] ? (
-                        <code>{r[2]}</code>
+                      {k.token ? (
+                        <code>{k.token}</code>
                       ) : (
-                        <span className="dx-mute">
-                          {r[0] === 'Height' ? 'Set by the component' : 'No exact token'}
-                        </span>
+                        <span className="dx-mute">No exact token</span>
                       )}
                     </td>
                   </tr>
                 ))}
-                {m.parts.slice(0, 4).map((p) => (
+                {m.radius > 0 && (
+                  <tr>
+                    <th scope="row">Corner radius</th>
+                    <td>{m.radius >= m.el.h / 2 ? 'Fully round' : `${fmt(m.radius)}px`}</td>
+                    <td>
+                      {tok?.radius.get(Math.round(m.radius * 2) / 2) ? (
+                        <code>{tok?.radius.get(Math.round(m.radius * 2) / 2)}</code>
+                      ) : (
+                        <span className="dx-mute">No exact token</span>
+                      )}
+                    </td>
+                  </tr>
+                )}
+                {m.parts.map((p) => (
                   <tr key={`tp-${p.name}`}>
                     <th scope="row">{cap(p.name)} text</th>
                     <td>
@@ -678,6 +641,18 @@ export default function Blueprint({
                       ) : (
                         <span className="dx-mute">No exact style</span>
                       )}
+                    </td>
+                  </tr>
+                ))}
+                {cols.map((c) => (
+                  <tr key={c.role + c.rgb}>
+                    <th scope="row">
+                      <i className="dx-bp__dot2" style={{ background: c.rgb }} />
+                      {c.role}
+                    </th>
+                    <td>{hex(c.rgb)}</td>
+                    <td>
+                      {c.token ? <code>{c.token}</code> : <span className="dx-mute">No token</span>}
                     </td>
                   </tr>
                 ))}

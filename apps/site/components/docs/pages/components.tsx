@@ -1,4 +1,4 @@
-import { cloneElement, isValidElement, type ReactElement, type ReactNode } from 'react';
+import { isValidElement, type ReactNode } from 'react';
 import Link from 'next/link';
 import Tabs from '../Tabs';
 import CodeBlock from '../CodeBlock';
@@ -6,6 +6,7 @@ import Playground from '../PlaygroundMore';
 import Specs from '../Specs';
 import Redline from '../Redline';
 import Blueprint from '../Blueprint';
+import { AlertFigure, ButtonFigure } from '../Figures';
 import A11yTab from '../A11yTab';
 import {
   Anatomy,
@@ -57,7 +58,42 @@ const META: Record<string, { names: string; source: string; kind: string; added:
 
 /** Which inner part to measure when the outer wrapper has no padding of its own. */
 /** Components that already use the full anatomy figure (spacing, text and colour tokens). */
-const BLUEPRINT = new Set(['components/text-field']);
+const BLUEPRINT = new Map<
+  string,
+  { width?: number; depth?: number; extras?: { name: string; selector: string }[] } | undefined
+>([
+  ['components/text-field', { width: 240 }],
+  ['components/alert', { width: 520 }],
+  ['components/button', undefined],
+  ['components/select', { width: 280 }],
+  [
+    'components/table',
+    {
+      width: 540,
+      depth: 1,
+      extras: [
+        { name: 'Heading', selector: '[class*="Table-module__heading__"]' },
+        { name: 'Header cell', selector: '[class*="Table-module__th__"]:not(:first-child)' },
+        { name: 'Row cell', selector: '[class*="Table-module__td__"]:not(:first-child)' },
+      ],
+    },
+  ],
+  ['components/tabs', undefined],
+  ['components/checkbox', { width: 220 }],
+]);
+
+/** The figure shows the full-featured component exactly as it looks in the design system. */
+const FIGURE: Record<string, ReactNode> = {
+  'components/text-field': (
+    <TextField
+      label="Project name"
+      placeholder="Enter your name"
+      supportingText="Shown on your dashboard."
+    />
+  ),
+  'components/alert': <AlertFigure />,
+  'components/button': <ButtonFigure />,
+};
 
 const REDLINE_TARGET: Record<string, string> = {
   'components/alert': '[class*="Alert-module__body__"]',
@@ -187,12 +223,13 @@ export function ComponentPage({
                       The numbers are measured from the real component, in pixels.
                     </p>
                     {BLUEPRINT.has(slug) ? (
-                      <Blueprint target={REDLINE_TARGET[slug]} width={240}>
-                        {isValidElement(drawn) && slug === 'components/text-field'
-                          ? cloneElement(drawn as ReactElement<Record<string, unknown>>, {
-                              placeholder: 'Enter your name',
-                            })
-                          : drawn}
+                      <Blueprint
+                        target={REDLINE_TARGET[slug]}
+                        width={BLUEPRINT.get(slug)?.width}
+                        depth={BLUEPRINT.get(slug)?.depth}
+                        extras={BLUEPRINT.get(slug)?.extras}
+                      >
+                        {FIGURE[slug] ?? drawn}
                       </Blueprint>
                     ) : (
                       <Redline target={REDLINE_TARGET[slug]}>{drawn}</Redline>

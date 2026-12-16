@@ -3181,9 +3181,19 @@
   stroke: var(--px-color-neutral-400);
   stroke-width: 1;
 }
-.dx-bp__host {
-  display: block;
-}
-.dx-bp__host > * {
+.dx-bp__host--w > * {
   width: 100%;
+}
+.dx-bp__dot2 {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 8px;
+  border: 1px solid var(--dx-line);
+  vertical-align: -1px;
+}
+.dx-bp__arc {
+  fill: none;
+  stroke: var(--px-color-error-500);
+  stroke-width: 2;
 }
