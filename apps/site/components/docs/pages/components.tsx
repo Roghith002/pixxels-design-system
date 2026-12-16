@@ -1,9 +1,10 @@
-import type { ReactNode } from 'react';
+import { isValidElement, type ReactNode } from 'react';
 import Link from 'next/link';
 import Tabs from '../Tabs';
 import CodeBlock from '../CodeBlock';
 import Playground from '../PlaygroundMore';
 import Specs from '../Specs';
+import Redline from '../Redline';
 import A11yTab from '../A11yTab';
 import {
   Anatomy,
@@ -51,6 +52,29 @@ const META: Record<string, { names: string; source: string; kind: string; added:
     kind: 'alert',
     added: 'Alert, in five statuses, tonal and filled.',
   },
+};
+
+/** Which inner part to measure when the outer wrapper has no padding of its own. */
+const REDLINE_TARGET: Record<string, string> = {
+  'components/alert': '[class*="Alert-module__body__"]',
+  'components/text-field': '[class*="Field-module__box__"]',
+  'components/text-area': '[class*="Field-module__box__"]',
+  'components/chip-input': '[class*="Field-module__box__"]',
+  'components/select': '[class*="Field-module__box__"]',
+  'components/multi-select': '[class*="Field-module__box__"]',
+  'components/date-picker': '[class*="Field-module__box__"]',
+  'components/search-field': '[class*="SearchField-module__inner__"]',
+  'components/number-stepper': '[class*="NumberStepper-module__row__"]',
+  'components/button-dropdown': 'button',
+  'components/checkbox': '[class*="Checkbox-module__box__"]',
+  'components/radio': '[class*="Radio-module__group__"]',
+  'components/tabs': '[class*="Tabs-module__tab__"]',
+  'components/breadcrumbs': '[class*="Breadcrumbs-module__list__"]',
+  'components/advanced-search': '[class*="AdvancedSearch-module__input__"]',
+  'components/file-upload': '[class*="FileUpload-module__zone__"]',
+  'components/table': '[class*="Table-module__card__"]',
+  'components/pagination': '[class*="Table-module__pagination__"]',
+  'components/tooltip': '',
 };
 
 const SPEC_MODULES: Record<string, string[]> = {
@@ -101,6 +125,9 @@ export function ComponentPage({
 }) {
   const p = pageFor(slug)!;
   const m = meta ?? META[slug];
+  const drawn = isValidElement(anatomy)
+    ? (anatomy.props as { children?: ReactNode }).children
+    : null;
   return (
     <>
       <PageHead
@@ -143,7 +170,25 @@ export function ComponentPage({
               </>
             ),
           },
-          { id: 'specs', label: 'Specs', panel: <Specs modules={SPEC_MODULES[slug] ?? []} /> },
+          {
+            id: 'specs',
+            label: 'Specs',
+            panel: (
+              <>
+                {drawn && REDLINE_TARGET[slug] !== '' && (
+                  <>
+                    <H2>Spacing and shape</H2>
+                    <p>
+                      The component enlarged, with its padding, gaps and corner radius drawn on it.
+                      The numbers are measured from the real component, in pixels.
+                    </p>
+                    <Redline target={REDLINE_TARGET[slug]}>{drawn}</Redline>
+                  </>
+                )}
+                <Specs modules={SPEC_MODULES[slug] ?? []} />
+              </>
+            ),
+          },
           { id: 'accessibility', label: 'Accessibility', panel: <A11yTab slug={slug} /> },
           { id: 'code', label: 'Code', panel: api },
           {
