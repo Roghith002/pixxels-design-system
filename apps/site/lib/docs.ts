@@ -13,6 +13,11 @@ export const DOC_GROUPS: DocGroup[] = [
         title: 'Develop',
         desc: 'Set up the tokens and components in a React project.',
       },
+      {
+        slug: 'get-started/about',
+        title: 'About',
+        desc: 'What Pixxels is, who makes it, and how it is licensed.',
+      },
     ],
   },
   {
@@ -182,6 +187,31 @@ export const DOC_GROUPS: DocGroup[] = [
       { slug: 'components/toast', title: 'Toast', desc: 'A short message that hides by itself.' },
       { slug: 'components/toggle', title: 'Toggle', desc: 'Switches one setting on or off.' },
       { slug: 'components/tooltip', title: 'Tooltip', desc: 'A short hint on hover or focus.' },
+    ],
+  },
+  {
+    title: 'Resources',
+    pages: [
+      {
+        slug: 'resources/release-phases',
+        title: 'Release phases',
+        desc: 'What Beta, Stable, Caution and Deprecated mean.',
+      },
+      {
+        slug: 'resources/whats-new',
+        title: 'What’s new',
+        desc: 'Releases and documentation updates.',
+      },
+      {
+        slug: 'resources/contributing',
+        title: 'Contributing',
+        desc: 'Report a problem, suggest a change, or run the project locally.',
+      },
+      {
+        slug: 'resources/contact',
+        title: 'Contact',
+        desc: 'How to reach the person who maintains Pixxels.',
+      },
     ],
   },
 ];
