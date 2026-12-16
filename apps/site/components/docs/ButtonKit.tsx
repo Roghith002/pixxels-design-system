@@ -439,15 +439,20 @@ export function ExampleCard({
   );
 }
 
-/** Large calm preview at the top of the Overview tab. */
+/** The hero under the header: buttons in a small real screen. */
 export function Hero() {
   return (
-    <div className="dx-bhero">
-      <div className="dx-bhero__stage">
-        <Button variant="filled">Filled</Button>
-        <Button variant="tonal">Tonal</Button>
-        <Button variant="outline">Outline</Button>
-        <Button variant="text">Text</Button>
+    <div className="dx-bhero" aria-label="Buttons in a dialog, for illustration">
+      <i className="dx-bhero__a" aria-hidden="true" />
+      <i className="dx-bhero__b" aria-hidden="true" />
+      <div className="dx-bhero__card" inert>
+        <b>Invite a teammate</b>
+        <p>They will get an email with a link to join your project.</p>
+        <div className="dx-bhero__row">
+          <Button variant="text">Learn more</Button>
+          <Button variant="outline">Cancel</Button>
+          <Button leftIcon={Plus}>Send invite</Button>
+        </div>
       </div>
     </div>
   );

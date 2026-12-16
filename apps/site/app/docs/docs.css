@@ -3961,9 +3961,6 @@
     line-height: 44px;
   }
 }
-.dx-body:has(.dx-tabs--toc) .dx-toc {
-  display: none;
-}
 
 /* ===== Quiet code blocks: tinted surface, no window dots ===== */
 .dx-article .dx-code {
@@ -4014,4 +4011,234 @@
 }
 .dx-article .tk-v {
   color: var(--px-color-primary-700);
+}
+
+/* ===== Material-style header: title card, Resources chip, hero, pill tabs ===== */
+.dx-head--card {
+  position: relative;
+  padding: 64px 56px 48px;
+  margin-bottom: var(--px-space-16);
+  border-radius: 28px;
+}
+.dx-head--card h1 {
+  margin: 0 0 var(--px-space-16);
+  font-size: 72px;
+  line-height: 76px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.dx-head--card p {
+  font-size: 22px;
+  line-height: 32px;
+  max-width: 40ch;
+}
+.dx-res {
+  position: relative;
+  display: inline-block;
+  margin-top: var(--px-space-24);
+}
+.dx-res__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--px-radius-sm);
+  background: var(--px-color-primary-100);
+  color: var(--px-color-primary-800);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.dx-res__chip:hover {
+  background: var(--px-color-primary-200);
+}
+.dx-res__chip:focus-visible {
+  outline: 2px solid var(--px-color-primary);
+  outline-offset: 2px;
+}
+.dx-res__icons {
+  display: inline-flex;
+  gap: 4px;
+}
+.dx-res__menu {
+  position: absolute;
+  z-index: 20;
+  left: 0;
+  top: calc(100% + 6px);
+  min-width: 340px;
+  margin: 0;
+  padding: var(--px-space-8) 0;
+  list-style: none;
+  border: 1px solid var(--dx-line);
+  border-radius: var(--px-radius-md);
+  background: var(--px-color-surface-container-lowest);
+  box-shadow: var(--px-shadow-down-md);
+}
+.dx-res__menu li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  font-size: 14px;
+}
+.dx-res__menu li > :nth-child(2) {
+  flex: 1;
+}
+.dx-res__menu a {
+  color: var(--px-color-primary-700);
+  font-weight: 600;
+}
+.dx-res__menu em {
+  font-style: normal;
+  color: var(--px-color-neutral-600);
+}
+.dx-res__menu em.is-ok {
+  color: var(--px-color-neutral-800);
+}
+.dx-res__menu li > span:first-child {
+  color: var(--px-color-neutral-600);
+  flex: 1;
+}
+
+.dx-bhero {
+  position: relative;
+  margin: 0 0 var(--px-space-16);
+  min-height: 340px;
+  display: grid;
+  place-items: center;
+  padding: var(--px-space-40);
+  border-radius: 28px;
+  background: var(--px-color-primary-100);
+  overflow: hidden;
+}
+.dx-bhero__a,
+.dx-bhero__b {
+  position: absolute;
+  border-radius: 50%;
+}
+.dx-bhero__a {
+  width: 380px;
+  height: 380px;
+  left: -90px;
+  top: 60px;
+  background: var(--px-color-primary-200);
+}
+.dx-bhero__b {
+  width: 260px;
+  height: 260px;
+  right: -50px;
+  top: -80px;
+  background: var(--px-color-primary-300);
+}
+.dx-bhero__card {
+  position: relative;
+  width: min(100%, 460px);
+  padding: var(--px-space-24);
+  border-radius: var(--px-radius-lg, 16px);
+  background: var(--px-color-surface-container-lowest);
+  box-shadow: var(--px-shadow-down-md);
+}
+.dx-bhero__card b {
+  font-size: 20px;
+}
+.dx-bhero__card p {
+  margin: 6px 0 var(--px-space-24);
+  font-size: 15px;
+  color: var(--px-color-neutral-700);
+}
+.dx-bhero__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--px-space-8);
+}
+
+.dx-tabs--toc .dx-tabs__list {
+  gap: var(--px-space-4);
+  margin: var(--px-space-8) 0 0;
+  padding: 6px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--px-color-surface);
+  box-shadow: 0 0 0 6px var(--px-color-surface-container-lowest);
+}
+.dx-tabs--toc .dx-tabs__list button {
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 999px;
+  color: var(--px-color-neutral-800);
+}
+.dx-tabs--toc .dx-tabs__list button:hover {
+  background: var(--px-color-primary-50, var(--px-color-primary-100));
+}
+.dx-tabs--toc .dx-tabs__list button.is-on {
+  background: var(--px-color-primary-100);
+  color: var(--px-color-primary-800);
+  border: 0;
+}
+.dx-tabs__ic {
+  display: inline-flex;
+}
+@media (max-width: 760px) {
+  .dx-head--card {
+    padding: 32px 24px;
+  }
+  .dx-head--card h1 {
+    font-size: 48px;
+    line-height: 52px;
+  }
+  .dx-tabs--toc .dx-tabs__ic {
+    display: none;
+  }
+  .dx-tabs--toc .dx-tabs__list button {
+    padding: 10px 12px;
+  }
+}
+
+/* ===== On this page, Material style: small label, the page title, then plain links ===== */
+.dx-body:has(.dx-tabs--toc) .dx-toc {
+  padding-top: 96px;
+  padding-right: var(--px-space-24);
+}
+.dx-body:has(.dx-tabs--toc) .dx-toc b {
+  margin-bottom: 6px;
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: none;
+  font-weight: 600;
+}
+.dx-toc__title {
+  display: block;
+  margin-bottom: var(--px-space-16);
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 500;
+  color: var(--px-color-neutral-900);
+}
+.dx-body:has(.dx-tabs--toc) .dx-toc ul {
+  border-left: 0;
+}
+.dx-body:has(.dx-tabs--toc) .dx-toc a {
+  padding: 6px 0;
+  margin-left: 0;
+  border-left: 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+.dx-body:has(.dx-tabs--toc) .dx-toc .is-sub a {
+  padding-left: var(--px-space-12);
+  font-size: 13px;
+}
+.dx-body:has(.dx-tabs--toc) .dx-toc a[aria-current='true'] {
+  color: var(--px-color-primary-700);
+  font-weight: 600;
 }

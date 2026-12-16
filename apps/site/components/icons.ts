@@ -30,4 +30,12 @@ export {
   Copy,
   DotsThreeVertical,
   Bell,
+  Info,
+  Ruler,
+  BookOpen,
+  Code,
+  GithubLogo,
+  FigmaLogo,
+  Package,
+  Stack,
 } from '@pixxels/icons';

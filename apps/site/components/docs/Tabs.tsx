@@ -1,5 +1,17 @@
 'use client';
 import { useEffect, useState, type ReactNode } from 'react';
+import { ArrowsClockwise, BookOpen, Code, Cube, Info, Ruler, ShieldCheck } from '../icons';
+
+const TAB_ICONS: Record<string, typeof Info> = {
+  overview: Info,
+  examples: Cube,
+  usage: BookOpen,
+  guidelines: BookOpen,
+  specs: Ruler,
+  accessibility: ShieldCheck,
+  code: Code,
+  changelog: ArrowsClockwise,
+};
 
 /** Examples / Usage / Code tabs. All three panels are in the page; the others are hidden until chosen. */
 export default function Tabs({
@@ -9,7 +21,6 @@ export default function Tabs({
   tabs: { id: string; label: string; panel: ReactNode }[];
   toc?: boolean;
 }) {
-  const [links, setLinks] = useState<{ id: string; text: string }[]>([]);
   const [active, setActive] = useState(tabs[0].id);
   useEffect(() => {
     const h = location.hash.slice(1);
@@ -28,10 +39,7 @@ export default function Tabs({
   };
   useEffect(() => {
     window.dispatchEvent(new Event('dx-tab'));
-    if (!toc) return;
-    const hs = document.querySelectorAll<HTMLElement>(`#panel-${active} h2[id]`);
-    setLinks([...hs].map((h) => ({ id: h.id, text: h.textContent ?? '' })));
-  }, [active, toc]);
+  }, [active]);
   return (
     <div className={`dx-tabs${toc ? ' dx-tabs--toc' : ''}`}>
       <div role="tablist" aria-label="Page sections" className="dx-tabs__list">
@@ -48,20 +56,18 @@ export default function Tabs({
             onClick={() => pick(t.id)}
             onKeyDown={(e) => onKey(e, i)}
           >
+            {toc && TAB_ICONS[t.id] && (
+              <span className="dx-tabs__ic" aria-hidden="true">
+                {(() => {
+                  const I = TAB_ICONS[t.id];
+                  return <I size={20} />;
+                })()}
+              </span>
+            )}
             {t.label}
           </button>
         ))}
       </div>
-      {toc && links.length > 1 && (
-        <nav className="dx-tabs__toc" aria-label="On this page">
-          <span>On this page</span>
-          {links.map((l) => (
-            <a key={l.id} href={`#${l.id}`}>
-              {l.text}
-            </a>
-          ))}
-        </nav>
-      )}
       {tabs.map((t) => (
         <div
           key={t.id}

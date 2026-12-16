@@ -15,8 +15,12 @@ function Toc() {
   const path = usePathname();
   const [items, setItems] = useState<{ id: string; text: string; lvl: number }[]>([]);
   const [active, setActive] = useState('');
+  const [title, setTitle] = useState('');
   useEffect(() => {
     const scan = () => {
+      setTitle(
+        document.querySelector('.dx-article:has(.dx-tabs--toc) h1')?.firstChild?.textContent ?? '',
+      );
       const hs = [
         ...document.querySelectorAll<HTMLElement>('.dx-article h2[id], .dx-article h3[id]'),
       ].filter((h) => !h.closest('[hidden]'));
@@ -55,6 +59,7 @@ function Toc() {
   return (
     <nav className="dx-toc" aria-label="On this page">
       <b>On this page</b>
+      {title && <strong className="dx-toc__title">{title}</strong>}
       <ul>
         {items.map((i) => (
           <li key={i.id} className={i.lvl === 3 ? 'is-sub' : ''}>

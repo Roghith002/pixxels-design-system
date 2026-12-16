@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import CodeBlock from './CodeBlock';
 import CopyButton from './CopyButton';
+import Resources, { type Resource } from './Resources';
 import { FIGMA_COMMUNITY_URL, GITHUB } from '@/lib/base';
 import { STORYBOOK_URL, storyUrl } from '@/lib/storybook';
 
@@ -146,7 +147,7 @@ export function PageHead({
           <i className="dx-x dx-x--br" aria-hidden="true" />
         </>
       )}
-      <span className="dx-head__crumb">{group}</span>
+      {!meta && <span className="dx-head__crumb">{group}</span>}
       <h1>
         {title}
         {!hero && !meta && status && (
@@ -172,38 +173,40 @@ export function PageHead({
           </div>
         </dl>
       )}
-      {meta && <StatusStrip slug={meta.slug} status={status} />}
+      {meta && <StatusStrip slug={meta.slug} status={status} source={meta.source} />}
     </header>
   );
 }
 
-/** Where a component is available, at a glance. Only says what is true today. */
-function StatusStrip({ slug, status }: { slug?: string; status?: string }) {
-  const chip = (label: string, href?: string, external?: boolean) =>
-    href ? (
-      <a
-        key={label}
-        className="dx-hchip"
-        href={href}
-        {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
-      >
-        {label}
-      </a>
-    ) : (
-      <span key={label} className="dx-hchip">
-        {label}
-      </span>
-    );
-  return (
-    <div className="dx-hchips" aria-label="Availability">
-      {status && <span className="dx-hchip dx-hchip--status">{status}</span>}
-      {chip('React: available', 'https://www.npmjs.com/package/@pixxels/react', true)}
-      {chip('Storybook: available', slug ? storyUrl(slug) : STORYBOOK_URL, true)}
-      {FIGMA_COMMUNITY_URL
-        ? chip('Figma: available', FIGMA_COMMUNITY_URL, true)
-        : chip('Figma: not published yet')}
-    </div>
-  );
+/** Where a component lives, in one chip that opens a list. Only says what is true today. */
+function StatusStrip({ slug, status, source }: { slug?: string; status?: string; source: string }) {
+  const items: Resource[] = [
+    {
+      id: 'react',
+      label: 'React (@pixxels/react)',
+      href: 'https://www.npmjs.com/package/@pixxels/react',
+      status: 'Available',
+    },
+    {
+      id: 'storybook',
+      label: 'Storybook',
+      href: slug ? storyUrl(slug) : STORYBOOK_URL,
+      status: 'Available',
+    },
+    {
+      id: 'figma',
+      label: 'Design kit (Figma)',
+      href: FIGMA_COMMUNITY_URL || undefined,
+      status: FIGMA_COMMUNITY_URL ? 'Available' : 'Not published yet',
+    },
+    {
+      id: 'source',
+      label: 'Source code',
+      href: `${GITHUB}/tree/main/packages/react/src/components/${source}`,
+      status: 'Available',
+    },
+  ];
+  return <Resources items={items} stable={status} />;
 }
 
 /** The parts of a component: the real thing with numbered markers, and a numbered list. */

@@ -209,7 +209,9 @@ export function ComponentPage({
   overview,
   properties,
   guidelines,
+  hero,
 }: {
+  hero?: ReactNode;
   guidelines?: ReactNode;
   lead?: ReactNode;
   overview?: ReactNode;
@@ -295,6 +297,7 @@ export function ComponentPage({
           slug,
         }}
       />
+      {hero}
       <Tabs
         toc
         tabs={
@@ -488,9 +491,9 @@ export function ButtonPage() {
           <Button leftIcon={Plus}>Create</Button>
         </Anatomy>
       }
+      hero={<Hero />}
       lead={
         <>
-          <Hero />
           <H2>Usage</H2>
           <p>
             Use a button to start an action on the page, such as saving, creating or sending. If it
