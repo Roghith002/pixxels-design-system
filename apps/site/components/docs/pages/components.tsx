@@ -5,6 +5,7 @@ import CodeBlock from '../CodeBlock';
 import Playground from '../PlaygroundMore';
 import Specs from '../Specs';
 import Redline from '../Redline';
+import Blueprint from '../Blueprint';
 import A11yTab from '../A11yTab';
 import {
   Anatomy,
@@ -55,6 +56,9 @@ const META: Record<string, { names: string; source: string; kind: string; added:
 };
 
 /** Which inner part to measure when the outer wrapper has no padding of its own. */
+/** Components that already use the full anatomy figure (spacing, text and colour tokens). */
+const BLUEPRINT = new Set(['components/text-field']);
+
 const REDLINE_TARGET: Record<string, string> = {
   'components/alert': '[class*="Alert-module__body__"]',
   'components/text-field': '[class*="Field-module__box__"]',
@@ -182,7 +186,11 @@ export function ComponentPage({
                       The component enlarged, with its padding, gaps and corner radius drawn on it.
                       The numbers are measured from the real component, in pixels.
                     </p>
-                    <Redline target={REDLINE_TARGET[slug]}>{drawn}</Redline>
+                    {BLUEPRINT.has(slug) ? (
+                      <Blueprint target={REDLINE_TARGET[slug]}>{drawn}</Blueprint>
+                    ) : (
+                      <Redline target={REDLINE_TARGET[slug]}>{drawn}</Redline>
+                    )}
                   </>
                 )}
                 <Specs modules={SPEC_MODULES[slug] ?? []} />
