@@ -41,9 +41,9 @@ type Tokens = {
   font: string;
 };
 
-const LM = 110; // room on the left for the height line
+const LM_FULL = 110; // room on the left for the height line
 const TM = 28;
-const RM = 150; // room on the right for the vertical-spacing labels
+const RM_FULL = 150; // room on the right for the vertical-spacing labels
 const ROW = 28;
 
 const num = (v: string) => (Number.isFinite(parseFloat(v)) ? parseFloat(v) : 0);
@@ -143,13 +143,22 @@ export default function Blueprint({
   width,
   depth = 99,
   extras = [],
+  compact = false,
+  scale: fixedScale,
 }: {
   children: ReactNode;
   target?: string;
   width?: number;
   depth?: number;
   extras?: { name: string; selector: string }[];
+  /** Narrower margins and a smaller scale, for figures shown side by side. */
+  compact?: boolean;
+  /** Use this scale instead of working one out, so side-by-side figures match. */
+  scale?: number;
 }) {
+  const LM = compact ? 88 : LM_FULL;
+  const RM = compact ? 112 : RM_FULL;
+  const HO = compact ? 24 : 36; // distance of the height line from the component
   const host = useRef<HTMLDivElement>(null);
   const [m, setM] = useState<Meas | null>(null);
   const [tok, setTok] = useState<Tokens | null>(null);
@@ -297,7 +306,9 @@ export default function Blueprint({
         borderColor: toRgb(cs.borderTopColor),
         w: h.offsetWidth,
         h: h.offsetHeight,
-        scale: Math.min(3, Math.max(1, Math.floor((460 / Math.max(rb.w, 1)) * 2) / 2)),
+        scale:
+          fixedScale ??
+          Math.min(3, Math.max(1, Math.floor(((compact ? 190 : 460) / Math.max(rb.w, 1)) * 2) / 2)),
       });
     };
     measure();
@@ -305,7 +316,7 @@ export default function Blueprint({
     ro.observe(h);
     document.fonts?.ready.then(measure);
     return () => ro.disconnect();
-  }, [target, depth, extras.map((x) => x.selector).join('|')]);
+  }, [target, depth, compact, fixedScale, extras.map((x) => x.selector).join('|')]);
 
   const S = m?.scale ?? 1;
   const X = (v: number) => LM + v * S;
@@ -490,27 +501,27 @@ export default function Blueprint({
               {/* height */}
               <g className="dx-bp__dim">
                 <line
-                  x1={X(Math.min(m.el.x, m.root.x)) - 36}
-                  x2={X(Math.min(m.el.x, m.root.x)) - 36}
+                  x1={X(Math.min(m.el.x, m.root.x)) - HO}
+                  x2={X(Math.min(m.el.x, m.root.x)) - HO}
                   y1={Y(m.el.y)}
                   y2={Y(m.el.y + m.el.h)}
                 />
                 <line
-                  x1={X(Math.min(m.el.x, m.root.x)) - 44}
-                  x2={X(Math.min(m.el.x, m.root.x)) - 28}
+                  x1={X(Math.min(m.el.x, m.root.x)) - (HO + 8)}
+                  x2={X(Math.min(m.el.x, m.root.x)) - (HO - 8)}
                   y1={Y(m.el.y)}
                   y2={Y(m.el.y)}
                 />
                 <line
-                  x1={X(Math.min(m.el.x, m.root.x)) - 44}
-                  x2={X(Math.min(m.el.x, m.root.x)) - 28}
+                  x1={X(Math.min(m.el.x, m.root.x)) - (HO + 8)}
+                  x2={X(Math.min(m.el.x, m.root.x)) - (HO - 8)}
                   y1={Y(m.el.y + m.el.h)}
                   y2={Y(m.el.y + m.el.h)}
                 />
               </g>
               <text
                 className="dx-bp__val"
-                x={X(Math.min(m.el.x, m.root.x)) - 50}
+                x={X(Math.min(m.el.x, m.root.x)) - (HO + 14)}
                 y={Y(m.el.y + m.el.h / 2) + 5}
                 textAnchor="end"
               >
@@ -645,7 +656,7 @@ export default function Blueprint({
                     </td>
                   </tr>
                 )}
-                {m.parts.map((p) => (
+                {(compact ? [] : m.parts).map((p) => (
                   <tr key={`tp-${p.name}`}>
                     <th scope="row">{cap(p.name)} text</th>
                     <td>
@@ -660,7 +671,7 @@ export default function Blueprint({
                     </td>
                   </tr>
                 ))}
-                {cols.map((c) => (
+                {(compact ? [] : cols).map((c) => (
                   <tr key={c.role + c.rgb}>
                     <th scope="row">
                       <i className="dx-bp__dot2" style={{ background: c.rgb }} />

@@ -6,6 +6,7 @@ import Playground from '../PlaygroundMore';
 import Specs from '../Specs';
 import Redline from '../Redline';
 import Blueprint from '../Blueprint';
+import VariantGrid from '../VariantGrid';
 import { AlertFigure, ButtonFigure, DrawerFigure, TooltipFigure } from '../Figures';
 import A11yTab from '../A11yTab';
 import {
@@ -55,6 +56,19 @@ const META: Record<string, { names: string; source: string; kind: string; added:
     added: 'Alert, in five statuses, tonal and filled.',
   },
 };
+
+/** Components shown as a grid of layouts (see VariantGrid). */
+const VARIANT_SLUGS = [
+  'components/alert',
+  'components/toast',
+  'components/button',
+  'components/chip',
+  'components/badge',
+  'components/tabs',
+  'components/tooltip',
+  'components/checkbox',
+  'components/radio',
+];
 
 /** Which inner part to measure when the outer wrapper has no padding of its own. */
 /** Components that already use the full anatomy figure (spacing, text and colour tokens). */
@@ -256,7 +270,15 @@ export function ComponentPage({
                       The component enlarged, with its padding, gaps and corner radius drawn on it.
                       The numbers are measured from the real component, in pixels.
                     </p>
-                    {BLUEPRINT.has(slug) ? (
+                    {VARIANT_SLUGS.includes(slug) ? (
+                      <>
+                        <p>
+                          This component changes layout with its options, so every layout is drawn
+                          below with its own numbers.
+                        </p>
+                        <VariantGrid slug={slug} />
+                      </>
+                    ) : BLUEPRINT.has(slug) ? (
                       <Blueprint
                         target={REDLINE_TARGET[slug]}
                         width={BLUEPRINT.get(slug)?.width}
