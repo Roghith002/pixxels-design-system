@@ -3,7 +3,6 @@ import { useEffect, useState, type CSSProperties } from 'react';
 import { Button } from '../ui';
 import Blueprint, { type SpecRow } from './Blueprint';
 import { Legend, VARIANTS } from './VariantGrid';
-import { Tile, openStudio, useStudio } from './ButtonStudio';
 
 type Variant = 'filled' | 'tonal' | 'outline' | 'text';
 const VARIANT_LIST: { id: Variant; label: string }[] = [
@@ -81,7 +80,6 @@ const pick = (rows: Row[] | undefined, name: string) => rows?.find((r) => r.name
 
 /** The Button Specs tab: real buttons, measured layouts, states and tokens. */
 export default function ButtonSpecs() {
-  const studio = useStudio();
   const layouts = VARIANTS['components/button'];
   const [seen, setSeen] = useState<Record<string, Row[]>>({});
   const gap = (rows?: Row[]) => rows?.find((r) => r.name.startsWith('Space between parts'));
@@ -122,18 +120,11 @@ export default function ButtonSpecs() {
                 </th>
                 {VARIANT_LIST.map((v) => (
                   <td key={v.id}>
-                    <Tile
-                      className="dx-st__pick"
-                      label={`Inspect ${v.label}, ${s.label} in the studio`}
-                      onPick={() => {
-                        studio.set({ variant: v.id, size: s.id, layout: 'label', state: 'rest' });
-                        openStudio();
-                      }}
-                    >
+                    <span inert>
                       <Button variant={v.id} size={s.id}>
                         Create
                       </Button>
-                    </Tile>
+                    </span>
                   </td>
                 ))}
               </tr>

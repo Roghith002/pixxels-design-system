@@ -1,9 +1,9 @@
-import { Fragment, isValidElement, type ReactNode } from 'react';
+import { isValidElement, type ReactNode } from 'react';
 import Link from 'next/link';
 import Tabs from '../Tabs';
 import CodeBlock from '../CodeBlock';
 import Playground from '../PlaygroundMore';
-import { Studio, StudioProvider } from '../ButtonStudio';
+import { ExampleCard, Hero, Properties } from '../ButtonKit';
 import Specs from '../Specs';
 import Redline from '../Redline';
 import Blueprint from '../Blueprint';
@@ -23,7 +23,7 @@ import {
   type Prop,
 } from '../parts';
 import { Alert, Button, Checkbox, CheckboxGroup, IconButton, TextField, Toggle } from '../../ui';
-import { Plus, X, MagnifyingGlass, Bell } from '../../icons';
+import { CaretDown, Plus, X, MagnifyingGlass, Bell } from '../../icons';
 import { pageFor } from '@/lib/docs';
 
 const META: Record<string, { names: string; source: string; kind: string; added: string }> = {
@@ -205,23 +205,28 @@ export function ComponentPage({
   api,
   anatomy,
   meta,
+  lead,
+  overview,
+  properties,
 }: {
+  lead?: ReactNode;
+  overview?: ReactNode;
+  properties?: ReactNode;
   slug: string;
   meta?: { names: string; source: string; kind: string; added: string };
-  examples: ReactNode;
-  usage: ReactNode;
+  examples?: ReactNode;
+  usage?: ReactNode;
   api: ReactNode;
   anatomy?: ReactNode;
 }) {
   const p = pageFor(slug)!;
   const m = meta ?? META[slug];
-  const isButton = slug === 'components/button';
+  const isButton = Boolean(overview);
   const drawn = isValidElement(anatomy)
     ? (anatomy.props as { children?: ReactNode }).children
     : null;
-  const Wrap = isButton ? StudioProvider : Fragment;
   return (
-    <Wrap>
+    <>
       <PageHead
         group="Components"
         title={p.title}
@@ -233,46 +238,57 @@ export function ComponentPage({
           slug,
         }}
       />
-      {isButton && <Studio />}
       <Tabs
         tabs={[
-          {
-            id: 'examples',
-            label: 'Examples',
-            panel: (
-              <>
-                {!isButton && (
-                  <>
-                    <H2>Playground</H2>
-                    <p>Change the switches. The preview and the code update together.</p>
-                    <Playground kind={m.kind} />
-                  </>
-                )}
-                {isButton && (
-                  <p className="dx-bs__note">
-                    The playground is the studio above. Choose a variant, size, layout and state,
-                    then read the numbers, copy the code and check the contrast there.
-                  </p>
-                )}
-                {examples}
-              </>
-            ),
-          },
-          {
-            id: 'usage',
-            label: 'Usage',
-            panel: (
-              <>
-                {anatomy && (
-                  <>
-                    <H2>Anatomy</H2>
-                    {anatomy}
-                  </>
-                )}
-                {usage}
-              </>
-            ),
-          },
+          ...(isButton
+            ? [
+                {
+                  id: 'overview',
+                  label: 'Overview',
+                  panel: (
+                    <>
+                      {lead}
+                      {anatomy && (
+                        <>
+                          <H2>Anatomy</H2>
+                          {anatomy}
+                        </>
+                      )}
+                      {overview}
+                    </>
+                  ),
+                },
+                { id: 'properties', label: 'Properties', panel: properties },
+              ]
+            : [
+                {
+                  id: 'examples',
+                  label: 'Examples',
+                  panel: (
+                    <>
+                      <H2>Playground</H2>
+                      <p>Change the switches. The preview and the code update together.</p>
+                      <Playground kind={m.kind} />
+                      {examples}
+                    </>
+                  ),
+                },
+                {
+                  id: 'usage',
+                  label: 'Usage',
+                  panel: (
+                    <>
+                      {anatomy && (
+                        <>
+                          <H2>Anatomy</H2>
+                          {anatomy}
+                        </>
+                      )}
+                      {usage}
+                    </>
+                  ),
+                },
+              ]),
           {
             id: 'specs',
             label: 'Specs',
@@ -339,7 +355,7 @@ export function ComponentPage({
           },
         ]}
       />
-    </Wrap>
+    </>
   );
 }
 
@@ -410,68 +426,19 @@ export function ButtonPage() {
           <Button leftIcon={Plus}>Create</Button>
         </Anatomy>
       }
-      examples={
+      lead={
         <>
-          <Example
-            title="Variants"
-            desc="Use one filled button per area for the main action."
-            code={`<Button variant="filled">Create</Button>
-<Button variant="tonal">Save</Button>
-<Button variant="outline">Cancel</Button>
-<Button variant="text">Learn more</Button>`}
-          >
-            <div className="dx-row">
-              <Button variant="filled">Create</Button>
-              <Button variant="tonal">Save</Button>
-              <Button variant="outline">Cancel</Button>
-              <Button variant="text">Learn more</Button>
-            </div>
-          </Example>
-          <Example
-            title="Sizes"
-            code={`<Button size="lg">Large</Button>
-<Button size="md">Medium</Button>
-<Button size="sm">Small</Button>`}
-          >
-            <div className="dx-row">
-              <Button size="lg">Large</Button>
-              <Button size="md">Medium</Button>
-              <Button size="sm">Small</Button>
-            </div>
-          </Example>
-          <Example
-            title="With an icon"
-            code={`import { Plus } from '@phosphor-icons/react';
-
-<Button leftIcon={Plus}>Create</Button>`}
-          >
-            <div className="dx-row">
-              <Button leftIcon={Plus}>Create</Button>
-            </div>
-          </Example>
-          <Example title="Disabled" code={`<Button disabled>Create</Button>`}>
-            <div className="dx-row">
-              <Button disabled>Create</Button>
-            </div>
-          </Example>
-          <Example
-            title="Icon button"
-            desc="A button with no visible text. It needs a label so everyone knows what it does."
-            code={`<IconButton icon={X} label="Close" variant="outline" />`}
-          >
-            <div className="dx-row">
-              <IconButton icon={X} label="Close" variant="outline" />
-            </div>
-          </Example>
-        </>
-      }
-      usage={
-        <>
-          <H2>When to use</H2>
+          <Hero />
+          <H2>Usage</H2>
           <p>
             Use a button to start an action on the page, such as saving, creating or sending. If it
             takes someone to another page, use a link instead.
           </p>
+          <CodeBlock code={`import { Button, IconButton } from '@pixxels/react';`} />
+        </>
+      }
+      overview={
+        <>
           <H2>Which variant</H2>
           <div className="dx-table" role="region" aria-label="Which variant to use" tabIndex={0}>
             <table>
@@ -540,8 +507,189 @@ export function ButtonPage() {
               ),
             }}
           />
+
+          <H2>Examples</H2>
+          <p>
+            Common looks and arrangements. Press Styles on any example to see its numbers and
+            tokens.
+          </p>
+          <ExampleCard
+            id="default"
+            title="Default"
+            guidance={
+              <>
+                Use a filled button for the main action of a page or area. Keep it to one per area.
+              </>
+            }
+            sel={{ variant: 'filled', size: 'md', layout: 'label', state: 'rest' }}
+            code={`<Button>Create</Button>`}
+          >
+            <div className="dx-row">
+              <Button>Create</Button>
+            </div>
+          </ExampleCard>
+          <ExampleCard
+            id="filled"
+            title="Filled"
+            guidance={
+              <>
+                The strongest look. Use it for the one action you most want people to take, such as
+                Save or Create.
+              </>
+            }
+            sel={{ variant: 'filled', size: 'md', layout: 'label', state: 'rest' }}
+            code={`<Button variant="filled">Create</Button>`}
+          >
+            <div className="dx-row">
+              <Button variant="filled">Create</Button>
+            </div>
+          </ExampleCard>
+          <ExampleCard
+            id="tonal"
+            title="Tonal"
+            guidance={
+              <>
+                For an important action that is not the main one, such as Save draft next to
+                Publish.
+              </>
+            }
+            sel={{ variant: 'tonal', size: 'md', layout: 'label', state: 'rest' }}
+            code={`<Button variant="tonal">Save draft</Button>`}
+          >
+            <div className="dx-row">
+              <Button variant="tonal">Save draft</Button>
+            </div>
+          </ExampleCard>
+          <ExampleCard
+            id="outline"
+            title="Outline"
+            guidance={<>For an alternative next to the main action, such as Cancel.</>}
+            sel={{ variant: 'outline', size: 'md', layout: 'label', state: 'rest' }}
+            code={`<Button variant="outline">Cancel</Button>`}
+          >
+            <div className="dx-row">
+              <Button variant="outline">Cancel</Button>
+            </div>
+          </ExampleCard>
+          <ExampleCard
+            id="text"
+            title="Text"
+            guidance={
+              <>
+                The quietest look. Use it for low-emphasis actions in dense layouts, such as Learn
+                more.
+              </>
+            }
+            sel={{ variant: 'text', size: 'md', layout: 'label', state: 'rest' }}
+            code={`<Button variant="text">Learn more</Button>`}
+          >
+            <div className="dx-row">
+              <Button variant="text">Learn more</Button>
+            </div>
+          </ExampleCard>
+          <ExampleCard
+            id="sizes"
+            title="Sizes"
+            guidance={
+              <>
+                Use medium for most places, small in dense layouts such as toolbars, and large for a
+                prominent call to action.
+              </>
+            }
+            sel={{ variant: 'filled', size: 'lg', layout: 'label', state: 'rest' }}
+            code={`<Button size="lg">Large</Button>\n<Button size="md">Medium</Button>\n<Button size="sm">Small</Button>`}
+          >
+            <div className="dx-row">
+              <Button size="lg">Large</Button>
+              <Button size="md">Medium</Button>
+              <Button size="sm">Small</Button>
+            </div>
+          </ExampleCard>
+          <ExampleCard
+            id="icon-before"
+            title="Icon before the label"
+            guidance={
+              <>
+                An icon helps people spot the action faster, like a plus on Create. Use it when the
+                icon is well known.
+              </>
+            }
+            sel={{ variant: 'filled', size: 'md', layout: 'left', state: 'rest' }}
+            code={`<Button leftIcon={Plus}>Create</Button>`}
+          >
+            <div className="dx-row">
+              <Button leftIcon={Plus}>Create</Button>
+            </div>
+          </ExampleCard>
+          <ExampleCard
+            id="icon-after"
+            title="Icon after the label"
+            guidance={
+              <>
+                Put the icon after the label for something that opens or continues, such as a menu
+                arrow.
+              </>
+            }
+            sel={{ variant: 'filled', size: 'md', layout: 'right', state: 'rest' }}
+            code={`<Button rightIcon={CaretDown}>Options</Button>`}
+          >
+            <div className="dx-row">
+              <Button rightIcon={CaretDown}>Options</Button>
+            </div>
+          </ExampleCard>
+          <ExampleCard
+            id="count"
+            title="With a count"
+            guidance={
+              <>
+                Add a small number for unread items or results. Keep it short; it is not for long
+                text.
+              </>
+            }
+            sel={{ variant: 'tonal', size: 'md', layout: 'count', state: 'rest' }}
+            code={`<Button variant="tonal" count={3}>Messages</Button>`}
+          >
+            <div className="dx-row">
+              <Button variant="tonal" count={3}>
+                Messages
+              </Button>
+            </div>
+          </ExampleCard>
+          <ExampleCard
+            id="icon-button"
+            title="Icon button"
+            guidance={
+              <>
+                A button with no visible text. Give it a label, because that label is its name for
+                screen readers.
+              </>
+            }
+            sel={{ variant: 'outline', size: 'md', layout: 'icon', state: 'rest' }}
+            code={`<IconButton icon={X} label="Close" variant="outline" />`}
+          >
+            <div className="dx-row">
+              <IconButton icon={X} label="Close" variant="outline" />
+            </div>
+          </ExampleCard>
+          <ExampleCard
+            id="disabled"
+            title="Disabled"
+            guidance={
+              <>
+                Use it when an action is not available yet. Say why nearby, because a disabled
+                button cannot explain itself.
+              </>
+            }
+            sel={{ variant: 'filled', size: 'md', layout: 'label', state: 'disabled' }}
+            code={`<Button disabled>Create</Button>`}
+          >
+            <div className="dx-row">
+              <Button disabled>Create</Button>
+            </div>
+          </ExampleCard>
         </>
       }
+      properties={<Properties />}
       api={
         <>
           <H2>Import</H2>
