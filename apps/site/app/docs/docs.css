@@ -3271,36 +3271,43 @@
   color: var(--px-color-white-a80, rgb(255 255 255 / 0.8));
 }
 
-/* Variants drawn side by side, two to a row */
+/* Layouts of one component, one under the other */
 .dx-vg {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--px-space-16);
   margin: var(--px-space-16) 0 var(--px-space-24);
-  align-items: start;
 }
-.dx-vg__cell {
-  min-width: 0;
+.dx-vg__cell,
+.dx-vg__shared {
+  margin-top: var(--px-space-24);
 }
 .dx-vg__cell .dx-bp {
   margin: 0;
 }
-.dx-vg__label {
+.dx-vg__label,
+.dx-article h3.dx-vg__label {
   margin: 0 0 var(--px-space-8);
   font-family: var(--mono);
   font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--px-color-neutral-600);
 }
-@media (max-width: 900px) {
-  .dx-vg {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
 .dx-vg__note {
-  grid-column: 1 / -1;
-  margin: 0;
+  margin: var(--px-space-24) 0 0;
   color: var(--px-color-neutral-600);
   font-size: 14px;
+}
+
+.dx-raw {
+  margin: var(--px-space-12) 0 var(--px-space-24);
+}
+.dx-raw > summary {
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--px-color-primary);
+  padding: var(--px-space-8) 0;
+}
+.dx-raw[open] > summary {
+  margin-bottom: var(--px-space-8);
 }

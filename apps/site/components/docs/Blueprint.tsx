@@ -41,6 +41,8 @@ type Tokens = {
   font: string;
 };
 
+export type SpecRow = { name: string; value: string; token?: string };
+
 const LM_FULL = 110; // room on the left for the height line
 const TM = 28;
 const RM_FULL = 150; // room on the right for the vertical-spacing labels
@@ -145,6 +147,10 @@ export default function Blueprint({
   extras = [],
   compact = false,
   scale: fixedScale,
+  legend = true,
+  textRows = true,
+  hideRows = [],
+  onRows,
 }: {
   children: ReactNode;
   target?: string;
@@ -155,6 +161,14 @@ export default function Blueprint({
   compact?: boolean;
   /** Use this scale instead of working one out, so side-by-side figures match. */
   scale?: number;
+  /** Show the colour key under the figure. */
+  legend?: boolean;
+  /** Include the text-style and colour rows in the table. */
+  textRows?: boolean;
+  /** Names of spacing rows to leave out (they are shown once elsewhere). */
+  hideRows?: string[];
+  /** Called with the spacing rows once they are measured. */
+  onRows?: (rows: SpecRow[]) => void;
 }) {
   const LM = compact ? 88 : LM_FULL;
   const RM = compact ? 112 : RM_FULL;
@@ -421,6 +435,23 @@ export default function Blueprint({
     for (const p of m.parts) add(`${cap(p.name)} text`, p.color);
   }
 
+  const rows: SpecRow[] = [];
+  if (m) {
+    rows.push({ name: 'Height', value: `${fmt(m.el.h)}px` });
+    for (const k of marks) rows.push({ name: k.name, value: `${k.label}px`, token: k.token });
+    if (m.radius > 0)
+      rows.push({
+        name: 'Corner radius',
+        value: m.radius >= m.el.h / 2 ? 'Fully round' : `${fmt(m.radius)}px`,
+        token: tok?.radius.get(Math.round(m.radius * 2) / 2),
+      });
+  }
+  const rowSig = rows.map((r) => `${r.name}|${r.value}|${r.token ?? ''}`).join(';');
+  useEffect(() => {
+    if (onRows && rowSig) onRows(rows);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [rowSig]);
+
   const fillOf = (c: string) => `dx-bp__band dx-bp__band--${c}`;
   const tr = m ? Math.min(m.radius, m.el.h / 2) : 0;
 
@@ -600,19 +631,21 @@ export default function Blueprint({
       </div>
       {m && (
         <>
-          <ul className="dx-bp__key" aria-label="Key">
-            <li>
-              <i className="dx-bp__sw dx-bp__sw--v" /> Padding, top and bottom
-            </li>
-            <li>
-              <i className="dx-bp__sw dx-bp__sw--h" /> Padding, left and right
-            </li>
-            {m.gaps.length > 0 && (
+          {legend && (
+            <ul className="dx-bp__key" aria-label="Key">
               <li>
-                <i className="dx-bp__sw dx-bp__sw--g" /> Space between parts
+                <i className="dx-bp__sw dx-bp__sw--v" /> Padding, top and bottom
               </li>
-            )}
-          </ul>
+              <li>
+                <i className="dx-bp__sw dx-bp__sw--h" /> Padding, left and right
+              </li>
+              {m.gaps.length > 0 && (
+                <li>
+                  <i className="dx-bp__sw dx-bp__sw--g" /> Space between parts
+                </li>
+              )}
+            </ul>
+          )}
           <div className="dx-table" role="region" aria-label="Measurements" tabIndex={0}>
             <table>
               <thead>
@@ -623,40 +656,24 @@ export default function Blueprint({
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <th scope="row">Height</th>
-                  <td>{fmt(m.el.h)}px</td>
-                  <td>
-                    <span className="dx-mute">Set by the component</span>
-                  </td>
-                </tr>
-                {marks.map((k) => (
-                  <tr key={`m${k.key}`}>
-                    <th scope="row">{k.name}</th>
-                    <td>{k.label}px</td>
-                    <td>
-                      {k.token ? (
-                        <code>{k.token}</code>
-                      ) : (
-                        <span className="dx-mute">No exact token</span>
-                      )}
-                    </td>
-                  </tr>
-                ))}
-                {m.radius > 0 && (
-                  <tr>
-                    <th scope="row">Corner radius</th>
-                    <td>{m.radius >= m.el.h / 2 ? 'Fully round' : `${fmt(m.radius)}px`}</td>
-                    <td>
-                      {tok?.radius.get(Math.round(m.radius * 2) / 2) ? (
-                        <code>{tok?.radius.get(Math.round(m.radius * 2) / 2)}</code>
-                      ) : (
-                        <span className="dx-mute">No exact token</span>
-                      )}
-                    </td>
-                  </tr>
-                )}
-                {(compact ? [] : m.parts).map((p) => (
+                {rows
+                  .filter((r) => !hideRows.includes(r.name))
+                  .map((r) => (
+                    <tr key={r.name}>
+                      <th scope="row">{r.name}</th>
+                      <td>{r.value}</td>
+                      <td>
+                        {r.token ? (
+                          <code>{r.token}</code>
+                        ) : r.name === 'Height' ? (
+                          <span className="dx-mute">Set by the component</span>
+                        ) : (
+                          <span className="dx-mute">No exact token</span>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                {(textRows ? m.parts : []).map((p) => (
                   <tr key={`tp-${p.name}`}>
                     <th scope="row">{cap(p.name)} text</th>
                     <td>
@@ -671,7 +688,7 @@ export default function Blueprint({
                     </td>
                   </tr>
                 ))}
-                {(compact ? [] : cols).map((c) => (
+                {(textRows ? cols : []).map((c) => (
                   <tr key={c.role + c.rgb}>
                     <th scope="row">
                       <i className="dx-bp__dot2" style={{ background: c.rgb }} />

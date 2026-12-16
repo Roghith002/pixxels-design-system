@@ -1,5 +1,5 @@
 'use client';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import {
   Alert,
   Badge,
@@ -15,7 +15,7 @@ import {
   Toast,
 } from '../ui';
 import { Bell, CaretDown, Plus } from '../icons';
-import Blueprint from './Blueprint';
+import Blueprint, { type SpecRow } from './Blueprint';
 
 type Extra = { name: string; selector: string };
 type Variant = {
@@ -28,7 +28,8 @@ type Variant = {
 };
 
 const noop = () => undefined;
-const BODY = 'Lorem ipsum dolor sit amet consectetur. Urna semper dolor.';
+const BODY =
+  'Lorem ipsum dolor sit amet consectetur. Urna semper dolor congue lobortis justo adipiscing.';
 
 const alertActions = (
   <>
@@ -48,7 +49,7 @@ const alertVariant = (
 ): Variant => ({
   label,
   target: alertTarget,
-  width: 204,
+  width: 520,
   node: (
     <Alert
       status="info"
@@ -84,14 +85,14 @@ const radioTarget = '[class*="Radio-module__group__"]';
 
 const SCALE: Record<string, number> = {
   'components/alert': 1,
-  'components/toast': 0.75,
-  'components/button': 1.5,
-  'components/chip': 1.5,
-  'components/badge': 2,
-  'components/tabs': 1,
-  'components/tooltip': 1,
-  'components/checkbox': 1.5,
-  'components/radio': 1.5,
+  'components/toast': 1,
+  'components/button': 2.5,
+  'components/chip': 2.5,
+  'components/badge': 3,
+  'components/tabs': 1.5,
+  'components/tooltip': 1.5,
+  'components/checkbox': 3,
+  'components/radio': 3,
 };
 
 /** Every layout that changes the spacing, for the components that have more than one. */
@@ -257,21 +258,84 @@ const VARIANTS: Record<string, Variant[]> = {
   ],
 };
 
-/** All the layouts of one component at once, two to a row, each with its own numbers. */
+const isShareable = (n: string) => n.startsWith('Padding') || n === 'Corner radius';
+const same = (a: SpecRow, b: SpecRow) =>
+  a.name === b.name && a.value === b.value && a.token === b.token;
+
+/** All the layouts of one component, one under the other at full width, each with its own numbers. */
 export default function VariantGrid({ slug }: { slug: string }) {
   const list = VARIANTS[slug] ?? [];
+  const [seen, setSeen] = useState<Record<string, SpecRow[]>>({});
+  const ready = list.length > 0 && list.every((v) => seen[v.label]);
+  // Padding and radius rows that are identical in every layout are shown once, up here.
+  const shared: SpecRow[] = ready
+    ? seen[list[0].label].filter(
+        (r) => isShareable(r.name) && list.every((v) => seen[v.label].some((x) => same(x, r))),
+      )
+    : [];
+  const hide = shared.map((r) => r.name);
   return (
     <div className="dx-vg">
+      <ul className="dx-bp__key" aria-label="Key">
+        <li>
+          <i className="dx-bp__sw dx-bp__sw--v" /> Padding, top and bottom
+        </li>
+        <li>
+          <i className="dx-bp__sw dx-bp__sw--h" /> Padding, left and right
+        </li>
+        <li>
+          <i className="dx-bp__sw dx-bp__sw--g" /> Space between parts
+        </li>
+      </ul>
+      {shared.length > 0 && (
+        <section className="dx-vg__shared">
+          <p className="dx-vg__label">Same in every layout</p>
+          <div
+            className="dx-table"
+            role="region"
+            aria-label="Values shared by every layout"
+            tabIndex={0}
+          >
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Measure</th>
+                  <th scope="col">Value</th>
+                  <th scope="col">Token</th>
+                </tr>
+              </thead>
+              <tbody>
+                {shared.map((r) => (
+                  <tr key={r.name}>
+                    <th scope="row">{r.name}</th>
+                    <td>{r.value}</td>
+                    <td>
+                      {r.token ? (
+                        <code>{r.token}</code>
+                      ) : (
+                        <span className="dx-mute">No exact token</span>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
       {list.map((v) => (
         <section className="dx-vg__cell" key={v.label}>
-          <p className="dx-vg__label">{v.label}</p>
+          <h3 className="dx-vg__label">{v.label}</h3>
           <Blueprint
-            compact
             scale={SCALE[slug]}
             target={v.target}
             width={v.width}
             depth={v.depth}
             extras={v.extras}
+            legend={false}
+            textRows={false}
+            hideRows={hide}
+            onRows={(rows) => setSeen((o) => ({ ...o, [v.label]: rows }))}
           >
             {v.node}
           </Blueprint>

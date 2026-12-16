@@ -7,7 +7,72 @@ const DATA = specs as unknown as Record<string, Rule[]>;
 const TOKEN = /\b((?:color|space|radius|shadow|text|font)-[a-z0-9-]+)/g;
 const COLOUR_PROP = /^(background|background-color|color|border-color|fill|stroke)$/;
 const isColour = (v: string) => /^(#|rgb)/.test(v.trim());
-const label = (s: string) => s.replace(/^\./, '').replace(/\./g, ' · ');
+const words = (s: string) => {
+  const t = s
+    .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+    .replace(/[-_]/g, ' ')
+    .toLowerCase();
+  return t[0].toUpperCase() + t.slice(1);
+};
+/** Names a designer would recognise, for the class names in the stylesheet. */
+const COMMON: Record<string, string> = {
+  root: 'Container',
+  icon: 'Icon',
+  label: 'Label',
+  title: 'Title',
+  heading: 'Heading',
+  message: 'Message',
+  description: 'Description',
+  close: 'Close button',
+};
+const NAMES: Record<string, Record<string, string>> = {
+  Alert: {
+    stripe: 'Status stripe',
+    body: 'Content area',
+    top: 'Icon on top',
+    content: 'Text block',
+    main: 'Text and buttons',
+    leftLayout: 'Icon on the left',
+    actions: 'Buttons',
+    tonal: 'Tonal style',
+    filled: 'Filled style',
+  },
+};
+const label = (selector: string, mod: string) => {
+  const [base, ...pseudo] = selector.split(':');
+  const parts = base
+    .replace(/^\./, '')
+    .split(/[.\s›]+/)
+    .filter(Boolean)
+    .map((c) => NAMES[mod]?.[c] ?? COMMON[c] ?? words(c));
+  return parts.join(' · ') + (pseudo.length ? ` (${pseudo.join(', ')})` : '');
+};
+/** Rules with the same selector become one, and the last value of a property wins. */
+const merge = (rules: Rule[]): Rule[] => {
+  const map = new Map<string, Rule>();
+  for (const r of rules) {
+    const key = `${r.selector}|${r.state}`;
+    const have = map.get(key);
+    if (!have) {
+      map.set(key, { ...r, decls: [...r.decls] });
+      continue;
+    }
+    for (const d of r.decls) {
+      const i = have.decls.findIndex((x) => x[0] === d[0]);
+      if (i >= 0) have.decls[i] = d;
+      else have.decls.push(d);
+    }
+  }
+  return [...map.values()];
+};
+/** Values that say "nothing here", so they are left out of the main table. */
+const EMPTY = /^(0|0px|0 0|none|inherit|auto|normal|transparent)$/;
+const STATE_KINDS: [string, RegExp][] = [
+  ['hover', /:hover/],
+  ['pressed', /:active/],
+  ['focus', /:focus/],
+  ['disabled', /:disabled|\[disabled\]|aria-disabled|data-disabled/],
+];
 const PROP: Record<string, string> = {
   'font-size': 'Font size',
   'line-height': 'Line height',
@@ -26,7 +91,7 @@ const PROP: Record<string, string> = {
 };
 const pretty = (p: string) => PROP[p] ?? p[0].toUpperCase() + p.slice(1).replace(/-/g, ' ');
 
-function Table({ rules, caption }: { rules: Rule[]; caption: string }) {
+function Table({ rules, caption, mod }: { rules: Rule[]; caption: string; mod: string }) {
   const rows = rules.flatMap((r) =>
     r.decls.map(([p, raw, val], i) => ({ r, p, raw, val, first: i === 0 })),
   );
@@ -45,7 +110,7 @@ function Table({ rules, caption }: { rules: Rule[]; caption: string }) {
         <tbody>
           {rows.map((x, i) => (
             <tr key={i}>
-              <th scope="row">{x.first ? <code>{label(x.r.selector)}</code> : null}</th>
+              <th scope="row">{x.first ? <code>{label(x.r.selector, mod)}</code> : null}</th>
               <td>{pretty(x.p)}</td>
               <td>
                 <code>{x.raw}</code>
@@ -110,15 +175,41 @@ export default function Specs({ modules }: { modules: string[] }) {
           ) : null;
         })}
       </div>
-      {mods.map((m) => (
-        <div key={m}>
-          <H2>{mods.length > 1 ? `Measurements: ${m}` : 'Measurements'}</H2>
-          <Table caption={`${m} measurements`} rules={DATA[m].filter((r) => !r.state)} />
-          <H2>{mods.length > 1 ? `States: ${m}` : 'States'}</H2>
-          <p>How the look changes on hover, press, focus and when disabled.</p>
-          <Table caption={`${m} states`} rules={DATA[m].filter((r) => r.state)} />
-        </div>
-      ))}
+      {mods.map((m) => {
+        const all = merge(DATA[m]);
+        const clean = all
+          .map((r) => ({ ...r, decls: r.decls.filter((d) => !EMPTY.test(d[2].trim())) }))
+          .filter((r) => !r.state && r.decls.length);
+        const rawCount = all.filter((r) => !r.state).reduce((n, r) => n + r.decls.length, 0);
+        const states = all.filter((r) => r.state);
+        const kinds = STATE_KINDS.filter(([, re]) => states.some((r) => re.test(r.selector)));
+        const missing = STATE_KINDS.filter(([k]) => !kinds.some(([x]) => x === k)).map(([k]) => k);
+        return (
+          <div key={m}>
+            <H2>{mods.length > 1 ? `Measurements: ${m}` : 'Measurements'}</H2>
+            <Table caption={`${m} measurements`} rules={clean} mod={m} />
+            <details className="dx-raw">
+              <summary>Show every value read from the stylesheet ({rawCount} rows)</summary>
+              <Table caption={`${m} all values`} rules={all.filter((r) => !r.state)} mod={m} />
+            </details>
+            <H2>{mods.length > 1 ? `States: ${m}` : 'States'}</H2>
+            {states.length ? (
+              <>
+                <p>
+                  The stylesheet defines these states: {kinds.map(([k]) => k).join(', ')}.
+                  {missing.length > 0 && <> It has no separate look for {missing.join(', ')}.</>}
+                </p>
+                <Table caption={`${m} states`} rules={states} mod={m} />
+              </>
+            ) : (
+              <p>
+                This component has no hover, pressed, focus or disabled styles of its own in the
+                stylesheet.
+              </p>
+            )}
+          </div>
+        );
+      })}
     </>
   );
 }
