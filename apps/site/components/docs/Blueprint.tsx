@@ -343,16 +343,27 @@ export default function Blueprint({
     add('Padding, bottom', pb, e.x + e.w * 0.5, e.y + e.h - pb / 2, 'v');
     add('Padding, left', pl, e.x + pl / 2, e.y + e.h / 2, 'h');
     add('Padding, right', pr, e.x + e.w - pr / 2, e.y + e.h / 2, 'h');
+    const seenPad = new Set<string>();
     m.extras.forEach((x) => {
       const [t2, r2, b2, l2] = x.pad;
       const bx = x.box;
-      add(`${x.name} padding, top`, t2, bx.x + bx.w * 0.5, bx.y + t2 / 2, 'v');
-      add(`${x.name} padding, bottom`, b2, bx.x + bx.w * 0.5, bx.y + bx.h - b2 / 2, 'v');
-      add(`${x.name} padding, left`, l2, bx.x + l2 / 2, bx.y + bx.h / 2, 'h');
-      add(`${x.name} padding, right`, r2, bx.x + bx.w - r2 / 2, bx.y + bx.h / 2, 'h');
+      const once = (side: string, v: number) => {
+        const k = `${side}${v}`;
+        if (seenPad.has(k)) return 0;
+        seenPad.add(k);
+        return v;
+      };
+      add(`${x.name} padding, top`, once('t', t2), bx.x + bx.w * 0.5, bx.y + t2 / 2, 'v');
+      add(`${x.name} padding, bottom`, once('b', b2), bx.x + bx.w * 0.5, bx.y + bx.h - b2 / 2, 'v');
+      add(`${x.name} padding, left`, once('l', l2), bx.x + l2 / 2, bx.y + bx.h / 2, 'h');
+      add(`${x.name} padding, right`, once('r', r2), bx.x + bx.w - r2 / 2, bx.y + bx.h / 2, 'h');
     });
+    const seenGap = new Set<string>();
     m.gaps.forEach((g, i) => {
       const v = g.axis === 'v' ? g.h : g.w;
+      const gk = `${g.axis}${Math.round(v * 2)}`;
+      if (seenGap.has(gk)) return;
+      seenGap.add(gk);
       add(
         `Space between parts ${i + 1}`,
         v,
@@ -479,22 +490,27 @@ export default function Blueprint({
               {/* height */}
               <g className="dx-bp__dim">
                 <line
-                  x1={X(m.el.x) - 36}
-                  x2={X(m.el.x) - 36}
+                  x1={X(Math.min(m.el.x, m.root.x)) - 36}
+                  x2={X(Math.min(m.el.x, m.root.x)) - 36}
                   y1={Y(m.el.y)}
                   y2={Y(m.el.y + m.el.h)}
                 />
-                <line x1={X(m.el.x) - 44} x2={X(m.el.x) - 28} y1={Y(m.el.y)} y2={Y(m.el.y)} />
                 <line
-                  x1={X(m.el.x) - 44}
-                  x2={X(m.el.x) - 28}
+                  x1={X(Math.min(m.el.x, m.root.x)) - 44}
+                  x2={X(Math.min(m.el.x, m.root.x)) - 28}
+                  y1={Y(m.el.y)}
+                  y2={Y(m.el.y)}
+                />
+                <line
+                  x1={X(Math.min(m.el.x, m.root.x)) - 44}
+                  x2={X(Math.min(m.el.x, m.root.x)) - 28}
                   y1={Y(m.el.y + m.el.h)}
                   y2={Y(m.el.y + m.el.h)}
                 />
               </g>
               <text
                 className="dx-bp__val"
-                x={X(m.el.x) - 50}
+                x={X(Math.min(m.el.x, m.root.x)) - 50}
                 y={Y(m.el.y + m.el.h / 2) + 5}
                 textAnchor="end"
               >
@@ -512,7 +528,7 @@ export default function Blueprint({
                     d={`M${X(m.el.x + m.el.w) - tr * S * 0.3} ${Y(m.el.y) + tr * S * 0.3} L${rightEdge + 26} ${Y(m.el.y) - 14}`}
                   />
                   <text className="dx-bp__val" x={rightEdge + 32} y={Y(m.el.y) - 9}>
-                    {fmt(m.radius)}px radius
+                    {m.radius >= m.el.h / 2 ? 'Fully round' : `${fmt(m.radius)}px radius`}
                   </text>
                 </g>
               )}

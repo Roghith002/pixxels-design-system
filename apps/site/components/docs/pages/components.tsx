@@ -6,7 +6,7 @@ import Playground from '../PlaygroundMore';
 import Specs from '../Specs';
 import Redline from '../Redline';
 import Blueprint from '../Blueprint';
-import { AlertFigure, ButtonFigure } from '../Figures';
+import { AlertFigure, ButtonFigure, DrawerFigure, TooltipFigure } from '../Figures';
 import A11yTab from '../A11yTab';
 import {
   Anatomy,
@@ -80,6 +80,37 @@ const BLUEPRINT = new Map<
   ],
   ['components/tabs', undefined],
   ['components/checkbox', { width: 220 }],
+  ['components/text-area', { width: 280 }],
+  ['components/chip-input', { width: 300 }],
+  ['components/multi-select', { width: 300 }],
+  ['components/date-picker', { width: 280 }],
+  ['components/search-field', { width: 280 }],
+  ['components/number-stepper', undefined],
+  ['components/button-dropdown', undefined],
+  ['components/radio', undefined],
+  ['components/toggle', undefined],
+  ['components/file-upload', { width: 440 }],
+  ['components/breadcrumbs', undefined],
+  ['components/sidebar', undefined],
+  ['components/pagination', { width: 520 }],
+  ['components/advanced-search', { width: 440 }],
+  ['components/badge', undefined],
+  ['components/avatar', undefined],
+  ['components/chip', undefined],
+  ['components/carousel-banner', { width: 520 }],
+  ['components/toast', undefined],
+  ['components/tooltip', undefined],
+  [
+    'components/drawer',
+    {
+      width: 400,
+      extras: [
+        { name: 'Header', selector: '.dx-fd__header' },
+        { name: 'Body', selector: '.dx-fd__body' },
+        { name: 'Footer', selector: '.dx-fd__footer' },
+      ],
+    },
+  ],
 ]);
 
 /** The figure shows the full-featured component exactly as it looks in the design system. */
@@ -93,6 +124,8 @@ const FIGURE: Record<string, ReactNode> = {
   ),
   'components/alert': <AlertFigure />,
   'components/button': <ButtonFigure />,
+  'components/drawer': <DrawerFigure />,
+  'components/tooltip': <TooltipFigure />,
 };
 
 const REDLINE_TARGET: Record<string, string> = {
@@ -114,7 +147,8 @@ const REDLINE_TARGET: Record<string, string> = {
   'components/file-upload': '[class*="FileUpload-module__zone__"]',
   'components/table': '[class*="Table-module__card__"]',
   'components/pagination': '[class*="Table-module__pagination__"]',
-  'components/tooltip': '',
+  'components/drawer': '.dx-fd__panel',
+  'components/tooltip': '.dx-ft__bubble',
 };
 
 const SPEC_MODULES: Record<string, string[]> = {
