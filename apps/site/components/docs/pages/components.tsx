@@ -1,8 +1,9 @@
-import { isValidElement, type ReactNode } from 'react';
+import { Fragment, isValidElement, type ReactNode } from 'react';
 import Link from 'next/link';
 import Tabs from '../Tabs';
 import CodeBlock from '../CodeBlock';
 import Playground from '../PlaygroundMore';
+import { Studio, StudioProvider } from '../ButtonStudio';
 import Specs from '../Specs';
 import Redline from '../Redline';
 import Blueprint from '../Blueprint';
@@ -214,11 +215,13 @@ export function ComponentPage({
 }) {
   const p = pageFor(slug)!;
   const m = meta ?? META[slug];
+  const isButton = slug === 'components/button';
   const drawn = isValidElement(anatomy)
     ? (anatomy.props as { children?: ReactNode }).children
     : null;
+  const Wrap = isButton ? StudioProvider : Fragment;
   return (
-    <>
+    <Wrap>
       <PageHead
         group="Components"
         title={p.title}
@@ -230,6 +233,7 @@ export function ComponentPage({
           slug,
         }}
       />
+      {isButton && <Studio />}
       <Tabs
         tabs={[
           {
@@ -237,9 +241,19 @@ export function ComponentPage({
             label: 'Examples',
             panel: (
               <>
-                <H2>Playground</H2>
-                <p>Change the switches. The preview and the code update together.</p>
-                <Playground kind={m.kind} />
+                {!isButton && (
+                  <>
+                    <H2>Playground</H2>
+                    <p>Change the switches. The preview and the code update together.</p>
+                    <Playground kind={m.kind} />
+                  </>
+                )}
+                {isButton && (
+                  <p className="dx-bs__note">
+                    The playground is the studio above. Choose a variant, size, layout and state,
+                    then read the numbers, copy the code and check the contrast there.
+                  </p>
+                )}
                 {examples}
               </>
             ),
@@ -325,7 +339,7 @@ export function ComponentPage({
           },
         ]}
       />
-    </>
+    </Wrap>
   );
 }
 
