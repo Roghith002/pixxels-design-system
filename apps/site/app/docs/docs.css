@@ -4355,3 +4355,61 @@
     padding: 0 var(--px-space-16, 16px);
   }
 }
+
+/* ===== Hero scenes for every component ===== */
+.dx-bhero__scene {
+  position: relative;
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+.dx-bhero__card--form {
+  width: min(100%, 420px);
+}
+.dx-bhero__card--form p {
+  margin-bottom: var(--px-space-16);
+}
+.dx-bhero__stack {
+  display: grid;
+  gap: var(--px-space-12);
+}
+.dx-bhero__line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--px-space-12);
+}
+.dx-bhero__bare {
+  width: min(100%, 480px);
+}
+.dx-bhero__bare--wide {
+  width: min(100%, 560px);
+}
+.dx-bhero__bare--fit {
+  width: max-content;
+  max-width: 100%;
+}
+.dx-bhero__bare--side {
+  width: 240px;
+  height: 260px;
+}
+.dx-bhero__tip {
+  display: grid;
+  place-items: center;
+  padding-top: 72px;
+  padding-bottom: 24px;
+}
+.dx-bhero__scene {
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+.dx-bhero__bare,
+.dx-bhero__bare--wide {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--px-radius-lg, 16px);
+}
+.dx-bhero__bare--fit,
+.dx-bhero__bare--side {
+  overflow: visible;
+}

@@ -11,6 +11,7 @@ import VariantGrid from '../VariantGrid';
 import ButtonSpecs from '../ButtonSpecs';
 import { AlertFigure, ButtonFigure, DrawerFigure, TooltipFigure } from '../Figures';
 import A11yTab from '../A11yTab';
+import ComponentHero from '../Heroes';
 import {
   Anatomy,
   Changelog,
@@ -286,7 +287,7 @@ export function ComponentPage({
   ];
   return (
     <>
-      <div className={`dx-top2${hero ? ' dx-top2--hero' : ''}`}>
+      <div className="dx-top2 dx-top2--hero">
         <PageHead
           group="Components"
           title={p.title}
@@ -298,7 +299,7 @@ export function ComponentPage({
             slug,
           }}
         />
-        {hero}
+        {hero ?? <ComponentHero slug={slug} title={p.title} />}
       </div>
       <Tabs
         toc
