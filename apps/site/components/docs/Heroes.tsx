@@ -36,7 +36,17 @@ import {
   Toggle,
   Tooltip,
 } from '../ui';
-import { Cube, Dashboard, GearSix, House, Plus, PxIcon, UsersThree, X } from '../icons';
+import {
+  Cube,
+  Dashboard,
+  GearSix,
+  House,
+  MagnifyingGlass,
+  Plus,
+  PxIcon,
+  UsersThree,
+  X,
+} from '../icons';
 
 const noop = () => {};
 const OPTS = [
@@ -87,304 +97,452 @@ const slide = (n: number, c: string) => (
   </div>
 );
 
-/** A dialog built the way the design system builds its panels: header, body, footer, same tokens. */
-function Modal({
+const NAV = [
+  [House, 'Home'],
+  [Dashboard, 'Projects'],
+  [UsersThree, 'Team'],
+  [GearSix, 'Settings'],
+] as const;
+
+/** A web dashboard: left navigation, top bar, page header with actions, then the page. */
+function Dash({
   title,
+  active = 'Projects',
+  actions,
+  crumbs,
   children,
-  primary = 'Save',
-  secondary = 'Cancel',
-  width = 440,
-  footer,
+  over,
+  cols,
+  side,
 }: {
   title: string;
-  children: ReactNode;
-  primary?: string;
-  secondary?: string | null;
-  width?: number;
-  footer?: ReactNode;
+  active?: string;
+  actions?: ReactNode;
+  crumbs?: ReactNode;
+  children?: ReactNode;
+  over?: ReactNode;
+  cols?: boolean;
+  side?: ReactNode;
 }) {
   return (
-    <div className="dx-md" style={{ width: `min(100%, ${width}px)` }}>
-      <div className="dx-md__header">
-        <p className="dx-md__title">{title}</p>
-        <span className="dx-md__close">
-          <PxIcon icon={X} size={24} />
-        </span>
+    <div className="dx-sd">
+      {side ?? (
+        <div className="dx-sd__nav" aria-hidden="true">
+          <span className="dx-sd__logo">
+            <Cube size={18} weight="fill" /> Pixxels
+          </span>
+          {NAV.map(([Ic, l]) => (
+            <span key={l} className={`dx-sd__link${l === active ? ' is-on' : ''}`}>
+              <PxIcon icon={Ic} size={18} /> {l}
+            </span>
+          ))}
+        </div>
+      )}
+      <div className="dx-sd__main">
+        <div className="dx-sd__top">
+          <span className="dx-sd__crumb">{crumbs ?? `Workspace / ${title}`}</span>
+          <Avatar name="Ada Lovelace" size="sm" />
+        </div>
+        <div className="dx-sd__pagehead">
+          <h3>{title}</h3>
+          <div className="dx-sd__acts">{actions}</div>
+        </div>
+        <div className={`dx-sd__body${cols ? ' dx-sd__body--cols' : ''}`}>{children}</div>
       </div>
-      <div className="dx-md__body">{children}</div>
-      <div className="dx-md__footer">
-        {footer ?? (
-          <>
-            {secondary && <Button variant="outline">{secondary}</Button>}
-            <Button>{primary}</Button>
-          </>
-        )}
+      {over}
+    </div>
+  );
+}
+
+/** A website: top navigation, then a centred section. */
+function Site({ heading, sub, children }: { heading: string; sub?: string; children?: ReactNode }) {
+  return (
+    <div className="dx-sd dx-sd--site">
+      <div className="dx-sd__sitebar">
+        <span className="dx-sd__logo" style={{ padding: 0 }}>
+          <Cube size={18} weight="fill" /> Pixxels
+        </span>
+        <nav aria-hidden="true">
+          <span>Product</span>
+          <span>Pricing</span>
+          <span>Docs</span>
+        </nav>
+        <Button variant="text" size="sm">
+          Sign in
+        </Button>
+        <Button size="sm">Get started</Button>
+      </div>
+      <div className="dx-sd__sec">
+        <h3>{heading}</h3>
+        {sub && <p>{sub}</p>}
+        {children}
       </div>
     </div>
   );
 }
-const P = ({ children }: { children: ReactNode }) => <p className="dx-md__text">{children}</p>;
 
-const PEOPLE = ['Ada Lovelace', 'Grace Hopper', 'Alan Turing'];
+function Row({
+  lead,
+  title,
+  sub,
+  trail,
+}: {
+  lead?: ReactNode;
+  title: string;
+  sub?: string;
+  trail?: ReactNode;
+}) {
+  return (
+    <div className="dx-sd__row">
+      {lead}
+      <span className="dx-sd__txt">
+        <b>{title}</b>
+        {sub && <small>{sub}</small>}
+      </span>
+      {trail}
+    </div>
+  );
+}
+const Lbl = ({ children }: { children: ReactNode }) => <p className="dx-sd__label">{children}</p>;
+const PEOPLE = ['Ada Lovelace', 'Grace Hopper', 'Alan Turing', 'Katherine Johnson'];
+const PROJECTS = ['Website redesign', 'Mobile app', 'Brand guidelines'];
+const Stats = () => (
+  <div className="dx-sd__stats">
+    {[
+      ['Open', '24'],
+      ['Done', '112'],
+      ['Overdue', '3'],
+    ].map(([l, v]) => (
+      <span className="dx-sd__stat" key={l}>
+        <small>{l}</small>
+        <b>{v}</b>
+      </span>
+    ))}
+  </div>
+);
+const NewBtn = () => (
+  <Button size="sm" leftIcon={Plus}>
+    New
+  </Button>
+);
 
-/** The scene for each component page: the component, inside a dialog, as it would appear in an app. */
+/** The scene for each component page: a web screen from a product or site, with the real component on it. */
 const SCENES: Record<string, ReactNode> = {
   button: (
-    <Modal
-      title="Invite a teammate"
-      footer={
-        <>
-          <Button variant="text">Learn more</Button>
-          <Button variant="outline">Cancel</Button>
-          <Button leftIcon={Plus}>Send invite</Button>
-        </>
-      }
+    <Site
+      heading="Build faster with Pixxels"
+      sub="A design system of ready-made components that follow your brand."
     >
-      <P>They will get an email with a link to join your project.</P>
-    </Modal>
+      <div className="dx-bhero__line" style={{ justifyContent: 'center' }}>
+        <Button size="lg" leftIcon={Plus}>
+          Get started
+        </Button>
+        <Button size="lg" variant="outline">
+          View docs
+        </Button>
+        <Button size="lg" variant="text">
+          Learn more
+        </Button>
+      </div>
+    </Site>
   ),
   alert: (
-    <Modal title="Delete project" primary="Delete">
-      <Alert status="warning" heading="This can't be undone">
-        All files and comments in this project will be removed.
+    <Dash title="Projects" actions={<NewBtn />}>
+      <Alert status="info" heading="Your trial ends in 3 days">
+        Add a payment method to keep your projects.
       </Alert>
-      <P>Type the project name to confirm that you want to delete it.</P>
-    </Modal>
+      <Stats />
+      {PROJECTS.slice(0, 2).map((n) => (
+        <Row key={n} title={n} sub="Edited yesterday" />
+      ))}
+    </Dash>
   ),
   avatar: (
-    <Modal title="Share project" primary="Done" secondary={null}>
-      <P>People with access to this project.</P>
+    <Dash
+      title="Team"
+      active="Team"
+      actions={
+        <AvatarGroup>
+          {PEOPLE.slice(0, 3).map((n) => (
+            <Avatar key={n} name={n} />
+          ))}
+        </AvatarGroup>
+      }
+    >
+      <Lbl>Members</Lbl>
       {PEOPLE.map((n, i) => (
-        <div className="dx-md__person" key={n}>
-          <Avatar name={n} />
-          <span>
-            <b>{n}</b>
-            <small>{i === 0 ? 'Owner' : 'Can edit'}</small>
-          </span>
-        </div>
+        <Row key={n} lead={<Avatar name={n} />} title={n} sub={i === 0 ? 'Owner' : 'Can edit'} />
       ))}
-    </Modal>
+    </Dash>
   ),
   badge: (
-    <Modal title="Order #1042" primary="Close" secondary={null}>
-      <div className="dx-md__row">
-        <span>Payment</span>
-        <Badge type="success" icon={Plus}>
-          Paid
-        </Badge>
-      </div>
-      <div className="dx-md__row">
-        <span>Shipping</span>
-        <Badge type="warning">Pending</Badge>
-      </div>
-      <div className="dx-md__row">
-        <span>Unread messages</span>
-        <IndicatorBadge size="lg" count={12} />
-      </div>
-    </Modal>
-  ),
-  breadcrumbs: (
-    <Modal title="Move to folder" primary="Move here">
-      <P>Choose where to put this file.</P>
-      <Breadcrumbs items={TRAIL} />
-    </Modal>
+    <Dash title="Orders" active="Home" actions={<NewBtn />}>
+      <Stats />
+      {[
+        ['Order #1042', 'Paid', 'success'],
+        ['Order #1041', 'Pending', 'warning'],
+        ['Order #1040', 'Failed', 'error'],
+      ].map(([t, b, ty]) => (
+        <Row
+          key={t}
+          title={t}
+          sub="14 March"
+          trail={<Badge type={ty as 'success' | 'warning' | 'error'}>{b}</Badge>}
+        />
+      ))}
+    </Dash>
   ),
   'button-dropdown': (
-    <Modal
-      title="Export report"
-      footer={
+    <Dash
+      title="Weekly report"
+      actions={
         <>
-          <Button variant="outline">Cancel</Button>
-          <ButtonDropdown items={ITEMS} onSelect={noop}>
+          <ButtonDropdown size="sm" variant="outline" items={ITEMS} onSelect={noop}>
             Export as
           </ButtonDropdown>
+          <Button size="sm">Share</Button>
         </>
       }
     >
-      <P>Your weekly report will include all charts and tables.</P>
-    </Modal>
+      <Stats />
+      <Row title="Visitors" sub="12,480 this week" />
+      <Row title="Sign-ups" sub="842 this week" />
+    </Dash>
   ),
   'carousel-banner': (
-    <Modal title="What's new" primary="Got it" secondary={null} width={480}>
-      <CarouselBanner
-        slides={[slide(1, 'primary-500'), slide(2, 'info-500'), slide(3, 'success-500')]}
-        autoPlay={false}
-        label="Announcements"
-      />
-    </Modal>
+    <Site heading="Everything you need to ship">
+      <div style={{ width: '100%' }}>
+        <CarouselBanner
+          slides={[slide(1, 'primary-500'), slide(2, 'info-500'), slide(3, 'success-500')]}
+          autoPlay={false}
+          label="Promotions"
+        />
+      </div>
+    </Site>
   ),
   checkbox: (
-    <Modal title="Before you continue" primary="Continue">
-      <Checkbox label="I agree to the terms of service" defaultChecked />
-      <Checkbox label="Send me product updates" />
-    </Modal>
+    <Site heading="Create your account" sub="Free for teams of up to five.">
+      <div className="dx-sd__form">
+        <TextField label="Work email" placeholder="name@company.com" />
+        <Checkbox label="I agree to the terms of service" defaultChecked />
+        <Checkbox label="Send me product updates" />
+        <Button>Create account</Button>
+      </div>
+    </Site>
   ),
   chip: (
-    <Modal title="Filter results" primary="Apply">
-      <P>Show projects tagged with:</P>
+    <Dash title="Projects" actions={<NewBtn />}>
       <div className="dx-bhero__line">
         <Chip leadingIcon={Plus} onRemove={noop}>
           Design
         </Chip>
         <Chip onRemove={noop}>Code</Chip>
         <Chip>Research</Chip>
+        <Chip>Writing</Chip>
       </div>
-    </Modal>
+      {PROJECTS.map((n) => (
+        <Row key={n} title={n} sub="Edited yesterday" />
+      ))}
+    </Dash>
   ),
   'chip-input': (
-    <Modal title="Add tags" primary="Save">
+    <Dash title="New post" actions={<Button size="sm">Publish</Button>}>
+      <TextField label="Title" placeholder="Give it a name" />
       <ChipInput label="Tags" value={['Design', 'Code']} onChange={noop} />
-    </Modal>
+      <TextArea label="Summary" rows={2} />
+    </Dash>
   ),
   'date-picker': (
-    <Modal title="Schedule post" primary="Schedule" width={400}>
+    <Dash title="Schedule post" actions={<Button size="sm">Schedule</Button>}>
+      <Lbl>Publish on</Lbl>
       <DatePicker value={null} onChange={noop} />
-    </Modal>
+    </Dash>
   ),
   drawer: (
-    <div className="dx-md dx-md--drawer">
-      <div className="dx-md__header">
-        <p className="dx-md__title">Edit profile</p>
-        <span className="dx-md__close">
-          <PxIcon icon={X} size={24} />
-        </span>
-      </div>
-      <div className="dx-md__body">
-        <TextField label="Full name" placeholder="Ada Lovelace" />
-        <P>Your changes are saved when you press Save.</P>
-      </div>
-      <div className="dx-md__footer dx-md__footer--end">
-        <Button variant="outline">Cancel</Button>
-        <Button>Save</Button>
-      </div>
-    </div>
+    <Dash
+      title="Team"
+      active="Team"
+      actions={<NewBtn />}
+      over={
+        <>
+          <div className="dx-sd__dim" />
+          <div className="dx-sd__drawer">
+            <div className="dx-sd__dh">
+              Edit profile <PxIcon icon={X} size={24} />
+            </div>
+            <div className="dx-sd__body">
+              <TextField label="Full name" placeholder="Ada Lovelace" />
+              <TextField label="Role" placeholder="Engineer" />
+            </div>
+          </div>
+        </>
+      }
+    >
+      {PEOPLE.map((n) => (
+        <Row key={n} lead={<Avatar name={n} />} title={n} sub="Engineering" />
+      ))}
+    </Dash>
   ),
   'file-upload': (
-    <Modal title="Upload files" primary="Upload">
+    <Dash title="Documents" actions={<NewBtn />}>
       <FileUpload onFilesSelected={noop} helpText="PNG or PDF, up to 5 MB" />
-    </Modal>
+    </Dash>
   ),
   'multi-select': (
-    <Modal title="Invite teams" primary="Send invites">
+    <Dash title="Invite people" actions={<Button size="sm">Send invites</Button>}>
       <MultiSelect label="Teams" options={OPTS} value={['design', 'ship']} onChange={noop} />
-    </Modal>
+      <TextField label="Message" placeholder="Add a note" />
+    </Dash>
   ),
   'number-stepper': (
-    <Modal title="Add seats" primary="Update plan">
-      <NumberStepper label="Seats" value={3} onChange={noop} />
-      <P>Each seat is billed monthly.</P>
-    </Modal>
+    <Site heading="Pick the number of seats" sub="Each seat is billed monthly.">
+      <div className="dx-sd__form">
+        <NumberStepper label="Seats" value={3} onChange={noop} />
+        <Row title="Team plan" sub="3 seats x $12" trail={<b>$36</b>} />
+        <Button>Continue</Button>
+      </div>
+    </Site>
   ),
   pagination: (
-    <Modal title="Activity log" primary="Close" secondary={null} width={480}>
-      {['Ada edited Home', 'Grace added a comment', 'Alan renamed a file'].map((t) => (
-        <div className="dx-md__row" key={t}>
-          <span>{t}</span>
-        </div>
+    <Dash title="Customers" actions={<NewBtn />}>
+      {['Ada Lovelace', 'Grace Hopper'].map((n) => (
+        <Row key={n} lead={<Avatar name={n} />} title={n} sub="Joined in March" />
       ))}
       <Pagination page={2} pageCount={4} onPageChange={noop} />
-    </Modal>
+    </Dash>
   ),
   radio: (
-    <Modal title="Choose a plan" primary="Continue">
-      <RadioGroup label="Plan" value="b" onChange={noop}>
-        <Radio value="a" label="Free" />
-        <Radio value="b" label="Team" />
-        <Radio value="c" label="Business" />
-      </RadioGroup>
-    </Modal>
+    <Site heading="Choose a plan" sub="You can change it later.">
+      <div className="dx-sd__form">
+        <RadioGroup label="Plan" value="b" onChange={noop}>
+          <Radio value="a" label="Free" />
+          <Radio value="b" label="Team" />
+          <Radio value="c" label="Business" />
+        </RadioGroup>
+        <Button>Continue</Button>
+      </div>
+    </Site>
   ),
   'search-field': (
-    <Modal title="Search projects" primary="Open" secondary="Close">
-      <SearchField value="" onChange={noop} withButton placeholder="Search" />
-    </Modal>
+    <Dash title="Search" active="Home">
+      <SearchField value="Ada" onChange={noop} placeholder="Search" />
+      {PEOPLE.slice(0, 3).map((n) => (
+        <Row key={n} lead={<Avatar name={n} />} title={n} sub="Engineering" />
+      ))}
+    </Dash>
   ),
   select: (
-    <Modal title="Move project" primary="Move">
+    <Dash title="Settings" active="Settings" actions={<Button size="sm">Save</Button>}>
       <Select label="Team" options={OPTS} value="build" onChange={noop} />
-    </Modal>
+      <Select label="Default folder" options={OPTS} value="ship" onChange={noop} />
+      <TextField label="Display name" placeholder="Ada Lovelace" />
+    </Dash>
   ),
   sidebar: (
-    <Modal title="Navigation" primary="Done" secondary={null} width={360}>
-      <div className="dx-bhero__bare--side">
-        <Sidebar
-          header={<SidebarToggle logo={<Cube size={20} weight="fill" />} title="Pixxels" />}
-          footer={<SidebarItem icon={GearSix} label="Settings" />}
-        >
-          <SidebarItem icon={House} label="Home" selected />
-          <SidebarItem icon={Dashboard} label="Dashboard" />
-          <SidebarItem icon={UsersThree} label="Team" />
-        </Sidebar>
-      </div>
-    </Modal>
+    <Dash
+      title="Dashboard"
+      active="Home"
+      actions={<NewBtn />}
+      side={
+        <div className="dx-sd__side">
+          <Sidebar
+            header={<SidebarToggle logo={<Cube size={20} weight="fill" />} title="Pixxels" />}
+            footer={<SidebarItem icon={GearSix} label="Settings" />}
+          >
+            <SidebarItem icon={House} label="Home" selected />
+            <SidebarItem icon={Dashboard} label="Dashboard" />
+            <SidebarItem icon={UsersThree} label="Team" />
+          </Sidebar>
+        </div>
+      }
+    >
+      <Stats />
+      <Row title="Welcome back" sub="Here is what happened today." />
+    </Dash>
   ),
   table: (
-    <Modal title="Team members" primary="Invite" secondary="Close" width={520}>
+    <Dash title="Customers" actions={<NewBtn />}>
       <Table<Row> columns={COLS} rows={ROWS} getRowId={(r) => r.id} selectable />
-    </Modal>
+    </Dash>
   ),
   tabs: (
-    <Modal title="Project settings" primary="Save">
+    <Dash title="Website redesign" actions={<Button size="sm">Share</Button>}>
       <Tabs defaultValue="a">
-        <TabList aria-label="Settings">
-          <Tab value="a">General</Tab>
+        <TabList aria-label="Project">
+          <Tab value="a">Overview</Tab>
           <Tab value="b" badge={3}>
-            Members
+            Activity
           </Tab>
-          <Tab value="c">Billing</Tab>
+          <Tab value="c">Files</Tab>
         </TabList>
       </Tabs>
-      <P>Change the name and description of this project.</P>
-    </Modal>
+      <Stats />
+      <Row title="Next milestone" sub="Launch on 30 March" />
+    </Dash>
   ),
   'text-area': (
-    <Modal title="Send feedback" primary="Send">
-      <TextArea label="Your feedback" supportingText="We read every message." rows={3} />
-    </Modal>
+    <Site heading="Talk to our team" sub="We reply within one working day.">
+      <div className="dx-sd__form dx-sd__form--wide">
+        <TextField label="Your name" placeholder="Ada Lovelace" />
+        <TextArea label="How can we help?" rows={3} supportingText="We read every message." />
+        <Button>Send message</Button>
+      </div>
+    </Site>
   ),
   'text-field': (
-    <Modal title="Create project" primary="Create">
-      <TextField
-        label="Project name"
-        placeholder="Enter a name"
-        supportingText="You can rename it later."
-      />
-    </Modal>
+    <Site heading="Sign in to Pixxels" sub="Welcome back.">
+      <div className="dx-sd__form">
+        <TextField label="Email" placeholder="name@company.com" />
+        <TextField label="Password" placeholder="Enter your password" />
+        <Button>Sign in</Button>
+      </div>
+    </Site>
   ),
   toast: (
-    <Modal title="After you save" primary="Got it" secondary={null}>
-      <P>A short message confirms the action and offers an undo.</P>
-      <Toast
-        status="success"
-        action={
-          <Button size="sm" variant="text">
-            Undo
-          </Button>
-        }
-        onClose={noop}
-      >
-        Changes saved
-      </Toast>
-    </Modal>
+    <Dash
+      title="Documents"
+      actions={<NewBtn />}
+      over={
+        <div className="dx-sd__toast">
+          <Toast
+            status="success"
+            action={
+              <Button size="sm" variant="text">
+                Undo
+              </Button>
+            }
+            onClose={noop}
+          >
+            Changes saved
+          </Toast>
+        </div>
+      }
+    >
+      <Stats />
+      {['Roadmap', 'Meeting notes'].map((n) => (
+        <Row key={n} title={n} sub="Edited today" />
+      ))}
+    </Dash>
   ),
   toggle: (
-    <Modal title="Notifications" primary="Save">
-      <Toggle label="Email alerts" defaultChecked />
-      <Toggle label="Push notifications" />
-    </Modal>
+    <Dash title="Notifications" active="Settings" actions={<Button size="sm">Save</Button>}>
+      <Row title="Email alerts" sub="Daily summary" trail={<Toggle label="" defaultChecked />} />
+      <Row title="Push notifications" sub="Mentions and replies" trail={<Toggle label="" />} />
+      <Row title="Weekly digest" sub="Sent on Mondays" trail={<Toggle label="" defaultChecked />} />
+    </Dash>
   ),
   tooltip: (
-    <Modal title="Share page" primary="Copy link">
-      <P>Give someone view access to this page.</P>
-      <div className="dx-bhero__tip">
+    <Dash title="Release notes" actions={<Button size="sm">Edit</Button>}>
+      <div style={{ paddingTop: 56 }}>
         <Tooltip content="Copy the link" description="Anyone with the link can view." open>
           <Button variant="outline">Share</Button>
         </Tooltip>
       </div>
-    </Modal>
+      <Row title="Version 0.1.0" sub="First public release." />
+    </Dash>
   ),
   'advanced-search': (
-    <Modal title="Find people" primary="Search" secondary="Clear">
+    <Dash title="People" active="Team" actions={<NewBtn />}>
       <AdvancedSearch
         categories={CATS}
         category="name"
@@ -392,7 +550,21 @@ const SCENES: Record<string, ReactNode> = {
         value=""
         onChange={noop}
       />
-    </Modal>
+      {PEOPLE.slice(0, 3).map((n) => (
+        <Row key={n} lead={<Avatar name={n} />} title={n} sub="Engineering" />
+      ))}
+    </Dash>
+  ),
+  breadcrumbs: (
+    <Dash
+      title="Button"
+      active="Home"
+      crumbs={<Breadcrumbs items={TRAIL} />}
+      actions={<Button size="sm">Edit</Button>}
+    >
+      <Row title="Overview" sub="How and when to use a button." />
+      <Row title="Examples" sub="Eleven common looks." />
+    </Dash>
   ),
 };
 
@@ -405,9 +577,7 @@ export default function ComponentHero({ slug, title }: { slug: string; title: st
   const scene = SCENES[slug.replace('components/', '')];
   if (!scene) return null;
   return (
-    <div className="dx-bhero" aria-label={`${title}, shown in use`}>
-      <i className="dx-bhero__a" aria-hidden="true" />
-      <i className="dx-bhero__b" aria-hidden="true" />
+    <div className="dx-bhero dx-bhero--mesh" aria-label={`${title}, shown in use`}>
       <div className="dx-bhero__scene" inert>
         {scene}
       </div>
