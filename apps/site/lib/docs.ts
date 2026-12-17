@@ -11,7 +11,7 @@ export const DOC_GROUPS: DocGroup[] = [
       {
         slug: 'get-started/develop',
         title: 'Develop',
-        desc: 'Set up the tokens and components in a React project.',
+        desc: 'Set up the tokens and components in React, Vue, Angular or plain HTML.',
       },
       {
         slug: 'get-started/about',

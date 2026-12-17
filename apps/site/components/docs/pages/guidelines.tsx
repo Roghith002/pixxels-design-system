@@ -182,8 +182,8 @@ export function AccessibilityGuide() {
 
       <H2>Target size</H2>
       <p>
-        Buttons and fields come in 32, 40 and 48 pixel heights. Use 40 or 48 for touch screens, so
-        fingers can hit them easily.
+        Buttons and fields come in 32, 40 and 48 pixel heights. Use 40 for most screens, and 32
+        where space is tight.
       </p>
 
       <H2>Motion</H2>
@@ -254,13 +254,12 @@ export function LayoutGrid() {
   const rows = [
     { n: 'Desktop', key: 'desktop', extra: `Margin ${g('desktop', 'margin')}` },
     { n: 'Tablet', key: 'tablet', extra: `Column width ${g('tablet', 'column-width')}` },
-    { n: 'Mobile', key: 'mobile', extra: `Margin ${g('mobile', 'margin')}` },
   ].map((r) => ({ ...r, cols: Number(g(r.key, 'columns')), gutter: g(r.key, 'gutter') }));
   return (
     <PageFrame
       group="Guidelines"
       title="Layout and grid"
-      desc="A column grid that adapts from phones to wide screens."
+      desc="A column grid that adapts from tablets to wide screens."
       scene="layout"
     >
       <p>

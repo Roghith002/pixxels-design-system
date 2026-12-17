@@ -1,0 +1,55 @@
+{
+  "name": "@pixxels/web",
+  "version": "0.0.0",
+  "description": "Pixxels web components. Use the same components in plain HTML, Vue, Angular, or any other framework.",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Roghith JM",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./vue": {
+      "types": "./dist/vue.d.ts",
+      "import": "./dist/vue.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./standalone": "./dist/standalone/pixxels-web.js",
+    "./package.json": "./package.json",
+    "./font.css": "./dist/font.css"
+  },
+  "sideEffects": [
+    "*.css",
+    "./dist/index.js",
+    "./dist/standalone/pixxels-web.js"
+  ],
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "vite build && node scripts/copy-font.mjs && vite build --config vite.standalone.config.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/nunito-sans": "^5.2.0",
+    "@pixxels/tokens": "workspace:*",
+    "lit": "^3.2.0"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0",
+    "typescript": "^5.8.0",
+    "vite": "^7.0.0",
+    "vite-plugin-dts": "^4.5.4",
+    "vitest": "^3.2.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

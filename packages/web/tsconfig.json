@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "jsx": "preserve",
+    "useDefineForClassFields": false,
+    "types": ["vitest/globals", "vite/client"]
+  },
+  "include": ["src", "tests", "vite.config.ts", "vite.standalone.config.ts"]
+}

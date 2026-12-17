@@ -115,13 +115,48 @@ export function Design() {
   );
 }
 
+const WebSetup = () => (
+  <>
+    <Note>
+      This package is in beta. It has six components so far, with no dark mode yet. Use the React
+      library for anything not listed here.
+    </Note>
+    <CodeBlock lang="bash" code={`npm install @pixxels/web`} />
+    <p>
+      Import the components and the two stylesheets once, at the start of your app. The first
+      stylesheet holds the tokens. The second loads the Nunito Sans font.
+    </p>
+    <CodeBlock
+      file="main.js"
+      code={`import '@pixxels/web';
+import '@pixxels/web/styles.css';
+import '@pixxels/web/font.css';`}
+    />
+  </>
+);
+
 export function Develop() {
   return (
     <PageFrame
       group="Get started"
       title="Develop"
-      desc="Set up the Pixxels tokens and components in a React project."
+      desc="Set up the Pixxels tokens and components in React, Vue, Angular or plain HTML."
       scene="develop"
+      tabs={[
+        {
+          id: 'react',
+          label: 'React',
+          h2: ['Install', 'Load the styles', 'Use a component', 'Next.js'],
+        },
+        { id: 'vue', label: 'Vue', h2: ['Install for Vue', 'Set up Vue', 'Use in Vue'] },
+        { id: 'angular', label: 'Angular', h2: ['Install for Angular', 'Use in Angular'] },
+        {
+          id: 'html',
+          label: 'Plain HTML',
+          h2: ['Install for plain HTML', 'Use in plain HTML', 'Forms and events'],
+        },
+        { id: 'tokens', label: 'Tokens and Tailwind', h2: ['Use a token', 'Use with Tailwind'] },
+      ]}
     >
       <H2>Install</H2>
       <CodeBlock lang="bash" code={`npm install @pixxels/react @pixxels/tokens react react-dom`} />
@@ -155,6 +190,144 @@ export function Save() {
 'use client';
 export * from '@pixxels/react';`}
       />
+      <H2>Install for Vue</H2>
+      <WebSetup />
+      <H2>Set up Vue</H2>
+      <p>
+        Tell Vue that tags starting with <code>px-</code> are not Vue components. Add this once in
+        your Vite config.
+      </p>
+      <CodeBlock
+        file="vite.config.ts"
+        code={`// vite.config.ts
+import vue from '@vitejs/plugin-vue';
+import { isPixxelsElement } from '@pixxels/web/vue';
+
+export default {
+  plugins: [
+    vue({ template: { compilerOptions: { isCustomElement: isPixxelsElement } } }),
+  ],
+};`}
+      />
+      <H2>Use in Vue</H2>
+      <p>
+        Bind the value with <code>:value</code> or <code>:checked</code>, and listen with{' '}
+        <code>@input</code> or <code>@change</code>.
+      </p>
+      <CodeBlock
+        file="App.vue"
+        code={`<script setup>
+import '@pixxels/web';
+import { ref } from 'vue';
+const name = ref('');
+const agree = ref(false);
+</script>
+
+<template>
+  <px-text-field label="Name" :value="name" @input="name = $event.target.value" />
+  <px-checkbox :checked="agree" @change="agree = $event.target.checked">Agree</px-checkbox>
+  <px-button :disabled="!agree">Continue</px-button>
+</template>`}
+      />
+      <H2>Install for Angular</H2>
+      <WebSetup />
+      <H2>Use in Angular</H2>
+      <p>
+        Add <code>CUSTOM_ELEMENTS_SCHEMA</code> to the component that uses the tags, and import the
+        package once in <code>main.ts</code>.
+      </p>
+      <CodeBlock
+        file="form.component.ts"
+        code={`// main.ts
+import '@pixxels/web';
+
+// my.component.ts
+import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+
+@Component({
+  selector: 'app-form',
+  standalone: true,
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
+  template: \`
+    <px-text-field label="Name" [value]="name" (input)="name = $any($event.target).value" />
+    <px-button (click)="save()">Save</px-button>
+  \`,
+})
+export class FormComponent {
+  name = '';
+  save() {}
+}`}
+      />
+      <p>
+        To use <code>[(ngModel)]</code> or reactive forms with Checkbox and Toggle, add this small
+        directive to your project.
+      </p>
+      <CodeBlock
+        file="px-switch-accessor.directive.ts"
+        code={`import { Directive, ElementRef, HostListener, forwardRef } from '@angular/core';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
+
+@Directive({
+  selector: 'px-checkbox[ngModel], px-checkbox[formControlName], px-toggle[ngModel], px-toggle[formControlName]',
+  standalone: true,
+  providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => PxSwitchAccessor), multi: true }],
+})
+export class PxSwitchAccessor implements ControlValueAccessor {
+  private onChange: (v: boolean) => void = () => {};
+  constructor(private el: ElementRef<HTMLInputElement>) {}
+  writeValue(v: boolean) { this.el.nativeElement.checked = !!v; }
+  registerOnChange(fn: (v: boolean) => void) { this.onChange = fn; }
+  registerOnTouched() {}
+  setDisabledState(d: boolean) { this.el.nativeElement.disabled = d; }
+  @HostListener('change', ['$event.target.checked']) changed(v: boolean) { this.onChange(v); }
+}`}
+      />
+      <H2>Install for plain HTML</H2>
+      <Note>
+        This package is in beta. It has six components so far, with no dark mode yet. Use the React
+        library for anything not listed here.
+      </Note>
+      <CodeBlock lang="bash" code={`npm install @pixxels/web`} />
+      <H2>Use in plain HTML</H2>
+      <p>
+        With no build step, load one script and one stylesheet from the installed package. The
+        script has everything bundled inside.
+      </p>
+      <CodeBlock
+        file="index.html"
+        code={`<link rel="stylesheet" href="node_modules/@pixxels/web/dist/styles.css" />
+<script type="module" src="node_modules/@pixxels/web/dist/standalone/pixxels-web.js"></script>
+
+<px-button variant="filled">Save</px-button>
+<px-badge type="success">Active</px-badge>
+<px-alert status="info" heading="Heads up">Your trial ends soon.</px-alert>`}
+      />
+      <H2>Forms and events</H2>
+      <p>
+        Text field, Checkbox and Toggle work inside a normal <code>&lt;form&gt;</code>. Give them a{' '}
+        <code>name</code> and their value is sent with the form. A Button with{' '}
+        <code>type=&quot;submit&quot;</code> submits it, and <code>required</code> blocks the submit
+        until the field is filled.
+      </p>
+      <CodeBlock
+        file="signup.html"
+        code={`<form id="signup">
+  <px-text-field name="email" label="Email" type="email" required></px-text-field>
+  <px-checkbox name="terms" value="yes">Accept terms</px-checkbox>
+  <px-button type="submit">Create account</px-button>
+</form>
+
+<script>
+  const field = document.querySelector('px-text-field');
+  field.addEventListener('input', () => console.log(field.value));
+  document.querySelector('px-checkbox').addEventListener('change', (e) => console.log(e.target.checked));
+  document.querySelector('px-alert')?.addEventListener('px-close', () => console.log('closed'));
+</script>`}
+      />
+      <p>
+        Events: <code>input</code> and <code>change</code> on fields, <code>change</code> on
+        Checkbox and Toggle, and <code>px-close</code> on a dismissible Alert.
+      </p>
       <H2>Use a token</H2>
       <p>
         Tokens are CSS variables. Use them in your own styles so your screens stay on the system.

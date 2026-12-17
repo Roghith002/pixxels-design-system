@@ -1,0 +1,3 @@
+/* Entry stylesheet: the Pixxels tokens and text styles. Load it once, then use the elements. */
+@import '@pixxels/tokens/tokens.css';
+@import '@pixxels/tokens/utilities.css';
