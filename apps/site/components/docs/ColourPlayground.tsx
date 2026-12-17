@@ -6,6 +6,9 @@ import {
   contrast,
   familyVars,
   isHex,
+  neutralRamp,
+  ramp,
+  STEPS,
   onColour,
   randomSeed,
   roleVars,
@@ -38,6 +41,7 @@ function Row({
   badge,
   onRemove,
   check,
+  strip,
 }: {
   label: string;
   hint: string;
@@ -46,6 +50,7 @@ function Row({
   badge?: string;
   onRemove?: () => void;
   check?: { ok: boolean; text: string };
+  strip?: string[];
 }) {
   const [draft, setDraft] = useState(value);
   const [seen, setSeen] = useState(value);
@@ -84,18 +89,29 @@ function Row({
         }}
         onBlur={() => setDraft(value)}
       />
-      {check && (
-        <span
-          className={`cpl__chk ${check.ok ? 'is-ok' : 'is-low'}`}
-          title="Contrast of text on this colour"
-        >
-          {check.text}
-        </span>
-      )}
       {onRemove && (
         <button type="button" className="cpl__x" onClick={onRemove} aria-label={`Remove ${label}`}>
           ×
         </button>
+      )}
+      {(strip || check) && (
+        <div className="cpl__line">
+          {strip && (
+            <div className="cpl__strip" aria-hidden="true">
+              {strip.map((c, i) => (
+                <i key={i} style={{ background: c }} />
+              ))}
+            </div>
+          )}
+          {check && (
+            <span
+              className={`cpl__chk ${check.ok ? 'is-ok' : 'is-low'}`}
+              title="Contrast of text on this colour"
+            >
+              {check.text}
+            </span>
+          )}
+        </div>
       )}
     </div>
   );
@@ -106,9 +122,33 @@ export default function ColourPlayground() {
     () => Object.fromEntries(SEEDS.map((s) => [s.id, s.def])) as Record<Family, string>,
   );
   const [extra, setExtra] = useState<Partial<Record<Extra, string>>>({});
+  const [brand, setBrand] = useState('#7a3eed');
   const [screen, setScreen] = useState<ScreenId>('table');
 
   const set = (id: Family, v: string) => setVals((p) => ({ ...p, [id]: v }));
+
+  /** One brand colour fills Primary and gives Neutral a soft tint of the same hue. */
+  const setBrandColour = (v: string) => {
+    setBrand(v);
+    setVals((p) => ({
+      ...p,
+      primary: v,
+      neutral: v.toLowerCase() === '#7a3eed' ? '#6b6b6b' : tintedGrey(v),
+    }));
+  };
+
+  const strip = (id: Family): string[] => {
+    const steps = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900];
+    const def = SEEDS.find((x) => x.id === id)?.def;
+    if (def && vals[id].toLowerCase() === def)
+      return steps.map((n) => `var(--px-color-${id}-${n})`);
+    const r = id === 'neutral' ? neutralRamp(vals[id]) : ramp(vals[id]);
+    return steps.map((n) => r[n]);
+  };
+  const stripOf = (c: string) => {
+    const r = ramp(c);
+    return STEPS.map((n) => r[n]);
+  };
 
   const { style, css } = useMemo(() => {
     const vars: Record<string, string> = {};
@@ -155,6 +195,7 @@ export default function ColourPlayground() {
 
   const shuffle = () => {
     const p = randomSeed();
+    setBrand(p);
     setVals((v) => ({ ...v, primary: p, neutral: tintedGrey(p) }));
     setExtra((e) => ({
       ...(e.secondary ? { secondary: shiftHue(p, 40) } : {}),
@@ -162,6 +203,7 @@ export default function ColourPlayground() {
     }));
   };
   const reset = () => {
+    setBrand('#7a3eed');
     setVals(Object.fromEntries(SEEDS.map((s) => [s.id, s.def])) as Record<Family, string>);
     setExtra({});
   };
@@ -183,6 +225,14 @@ export default function ColourPlayground() {
             </button>
           </div>
         </div>
+        <div className="cpl__brand">
+          <Row
+            label="Brand colour"
+            hint="Fills Primary and softly tints Neutral. Change any colour below to override it."
+            value={brand}
+            onChange={setBrandColour}
+          />
+        </div>
         <div className="cpl__rows">
           {SEEDS.map((s) => (
             <Row
@@ -192,6 +242,7 @@ export default function ColourPlayground() {
               value={vals[s.id]}
               onChange={(v) => set(s.id, v)}
               check={check(s.id)}
+              strip={strip(s.id)}
             />
           ))}
           {(Object.keys(extra) as Extra[]).map((k) => (
@@ -204,6 +255,7 @@ export default function ColourPlayground() {
                   : 'Hover, selection and focus tints'
               }
               badge="Preview only"
+              strip={stripOf(extra[k] as string)}
               value={extra[k] as string}
               onChange={(v) => setExtra((p) => ({ ...p, [k]: v }))}
               onRemove={() =>
