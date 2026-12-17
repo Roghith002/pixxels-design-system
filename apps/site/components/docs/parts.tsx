@@ -129,6 +129,7 @@ export function PageHead({
   status,
   meta,
   hero,
+  card,
 }: {
   group: string;
   title: string;
@@ -136,9 +137,13 @@ export function PageHead({
   status?: string;
   meta?: { importLine: string; source: string; slug?: string };
   hero?: boolean;
+  /** The grey title card used next to a hero (component pages and framed pages). */
+  card?: boolean;
 }) {
   return (
-    <header className={`dx-head${hero ? ' dx-head--hero' : ''}${meta ? ' dx-head--card' : ''}`}>
+    <header
+      className={`dx-head${hero ? ' dx-head--hero' : ''}${meta || card ? ' dx-head--card' : ''}`}
+    >
       {hero && (
         <>
           <i className="dx-x dx-x--tl" aria-hidden="true" />
@@ -150,7 +155,7 @@ export function PageHead({
       {!meta && <span className="dx-head__crumb">{group}</span>}
       <h1>
         {title}
-        {!hero && !meta && status && (
+        {!hero && !meta && !card && status && (
           <em className={`dx-chip dx-chip--${status.toLowerCase()}`}>{status}</em>
         )}
       </h1>

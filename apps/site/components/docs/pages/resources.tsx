@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import CodeBlock from '../CodeBlock';
-import { Changelog, H2, Note, PageHead } from '../parts';
+import { Changelog, H2, Note } from '../parts';
+import PageFrame from '../PageFrame';
 import { GITHUB } from '@/lib/base';
 
 const Table = ({ label, head, rows }: { label: string; head: string[]; rows: string[][] }) => (
@@ -30,12 +31,12 @@ const Table = ({ label, head, rows }: { label: string; head: string[]; rows: str
 /* ------------------------------------------------------------ About */
 export function About() {
   return (
-    <>
-      <PageHead
-        group="Get started"
-        title="About Pixxels"
-        desc="What the system is, who makes it, and how it is licensed."
-      />
+    <PageFrame
+      group="Get started"
+      title="About Pixxels"
+      desc="What the system is, who makes it, and how it is licensed."
+      scene="about"
+    >
       <p>
         Pixxels is a design system made of three packages: design tokens, an icon set and React
         components. The same values drive the Figma library and the code, so a screen looks the same
@@ -67,19 +68,19 @@ export function About() {
         The source is on <a href={GITHUB}>GitHub</a>. The packages are on npm under the{' '}
         <code>@pixxels</code> name.
       </p>
-    </>
+    </PageFrame>
   );
 }
 
 /* ------------------------------------------------------------ Release phases */
 export function ReleasePhases() {
   return (
-    <>
-      <PageHead
-        group="Resources"
-        title="Release phases"
-        desc="What the status labels on each page mean, and what to expect from each."
-      />
+    <PageFrame
+      group="Resources"
+      title="Release phases"
+      desc="What the status labels on each page mean, and what to expect from each."
+      scene="release-phases"
+    >
       <p>
         Every component page shows a status. It tells you how much the component can change, so you
         can decide whether it is ready for your project.
@@ -128,19 +129,19 @@ export function ReleasePhases() {
         We aim to mark a component Caution, and keep it working, for at least one release before
         removing it. Right now every component is Stable, and none is deprecated.
       </p>
-    </>
+    </PageFrame>
   );
 }
 
 /* ------------------------------------------------------------ What's new */
 export function WhatsNew() {
   return (
-    <>
-      <PageHead
-        group="Resources"
-        title="What’s new"
-        desc="Releases and documentation updates, newest first."
-      />
+    <PageFrame
+      group="Resources"
+      title="What’s new"
+      desc="Releases and documentation updates, newest first."
+      scene="whats-new"
+    >
       <H2>Releases</H2>
       <Changelog
         entries={[
@@ -170,19 +171,19 @@ export function WhatsNew() {
           },
         ]}
       />
-    </>
+    </PageFrame>
   );
 }
 
 /* ------------------------------------------------------------ Contributing */
 export function Contributing() {
   return (
-    <>
-      <PageHead
-        group="Resources"
-        title="Contributing"
-        desc="How to report a problem, suggest a change, or run the project on your own computer."
-      />
+    <PageFrame
+      group="Resources"
+      title="Contributing"
+      desc="How to report a problem, suggest a change, or run the project on your own computer."
+      scene="contributing"
+    >
       <H2>Report a problem or suggest something</H2>
       <p>
         The best way is a GitHub issue. Say what you expected, what happened, and which component
@@ -217,19 +218,19 @@ pnpm test`}
         Colours, type, spacing and radius must come from the Pixxels tokens, never fixed values.
         Describe the change so it can be listed in What’s new.
       </p>
-    </>
+    </PageFrame>
   );
 }
 
 /* ------------------------------------------------------------ Contact */
 export function Contact() {
   return (
-    <>
-      <PageHead
-        group="Resources"
-        title="Contact"
-        desc="How to reach the person who maintains Pixxels."
-      />
+    <PageFrame
+      group="Resources"
+      title="Contact"
+      desc="How to reach the person who maintains Pixxels."
+      scene="contact"
+    >
       <p>
         Pixxels is maintained by one person, so replies can take a few days. GitHub is the best
         place to ask, because other people can see the answer too.
@@ -252,6 +253,6 @@ export function Contact() {
           Open an issue on GitHub
         </a>
       </p>
-    </>
+    </PageFrame>
   );
 }

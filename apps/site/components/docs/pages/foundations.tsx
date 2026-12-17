@@ -3,6 +3,7 @@ import CodeBlock from '../CodeBlock';
 import IconGrid from '../IconGrid';
 import ThemeDemo from '../ThemeDemo';
 import { H2, H3, Note, PageHead } from '../parts';
+import PageFrame from '../PageFrame';
 import { Tile } from './home';
 import { byPrefix, colourRamps, colourRoles } from '@/lib/tokens';
 
@@ -102,12 +103,17 @@ export function Colour() {
       roles.some((x) => x.name === r.name.replace('--px-color-', '--px-color-on-')),
   );
   return (
-    <>
-      <PageHead
-        group="Foundations"
-        title="Colour"
-        desc="Colour ramps, and the roles that components use."
-      />
+    <PageFrame
+      group="Foundations"
+      title="Colour"
+      desc="Colour ramps, and the roles that components use."
+      scene="colour"
+      tabs={[
+        { id: 'overview', label: 'Overview', h2: ['Palette', 'Roles'] },
+        { id: 'ramps', label: 'Ramps and roles', h2: ['Ramps', 'All roles'] },
+        { id: 'code', label: 'Code', h2: ['Use colour in code'] },
+      ]}
+    >
       <p>
         Colour has two layers. <b>Ramps</b> are the raw shades, such as <code>primary-50</code> to{' '}
         <code>primary-900</code>. <b>Roles</b> give a shade a job, such as <code>primary</code> or{' '}
@@ -210,7 +216,7 @@ export function Colour() {
   color: var(--px-color-on-primary-container);
 }`}
       />
-    </>
+    </PageFrame>
   );
 }
 
@@ -230,8 +236,12 @@ export function Typography() {
   const get = (n: string, k: string) =>
     t.find((x) => x.name === `--px-text-${n}-${k}`)?.resolved ?? '';
   return (
-    <>
-      <PageHead group="Foundations" title="Typography" desc="Type styles, sizes and weights." />
+    <PageFrame
+      group="Foundations"
+      title="Typography"
+      desc="Type styles, sizes and weights."
+      scene="typography"
+    >
       <p>
         Pixxels uses <b>Nunito Sans</b> for everything, with Roboto Mono for code. There are five
         groups of styles (display, heading, title, body and label), each in large, medium and small.
@@ -294,19 +304,19 @@ export function Typography() {
   font-weight: var(--px-text-title-md-weight);
 }`}
       />
-    </>
+    </PageFrame>
   );
 }
 
 export function Spacing() {
   const s = byPrefix('--px-space-');
   return (
-    <>
-      <PageHead
-        group="Foundations"
-        title="Spacing"
-        desc="The spacing scale, used for padding, gaps and margins."
-      />
+    <PageFrame
+      group="Foundations"
+      title="Spacing"
+      desc="The spacing scale, used for padding, gaps and margins."
+      scene="spacing"
+    >
       <p>
         Use these values for padding, gaps and margins instead of typing pixel numbers. A fixed
         scale keeps layouts on the same rhythm.
@@ -330,19 +340,19 @@ export function Spacing() {
   padding: var(--px-space-24);
 }`}
       />
-    </>
+    </PageFrame>
   );
 }
 
 export function Radius() {
   const r = byPrefix('--px-radius-');
   return (
-    <>
-      <PageHead
-        group="Foundations"
-        title="Radius"
-        desc="Corner radius values, from sharp to fully round."
-      />
+    <PageFrame
+      group="Foundations"
+      title="Radius"
+      desc="Corner radius values, from sharp to fully round."
+      scene="radius"
+    >
       <p>
         Small radii suit compact controls such as fields and chips. Larger radii suit cards and
         sheets. <code>full</code> makes a pill or a circle.
@@ -359,19 +369,19 @@ export function Radius() {
       </ul>
       <H2>Use radius in code</H2>
       <CodeBlock lang="css" code={`.card { border-radius: var(--px-radius-md); }`} />
-    </>
+    </PageFrame>
   );
 }
 
 export function Elevation() {
   const sh = byPrefix('--px-shadow-');
   return (
-    <>
-      <PageHead
-        group="Foundations"
-        title="Elevation"
-        desc="Shadows that show which layer sits above another."
-      />
+    <PageFrame
+      group="Foundations"
+      title="Elevation"
+      desc="Shadows that show which layer sits above another."
+      scene="elevation"
+    >
       <p>
         The higher something sits, the stronger its shadow. Use <b>down</b> shadows for things that
         rise from the page, such as cards and menus, and <b>up</b> shadows for things attached to
@@ -388,18 +398,18 @@ export function Elevation() {
       </ul>
       <H2>Use elevation in code</H2>
       <CodeBlock lang="css" code={`.menu { box-shadow: var(--px-shadow-down-md); }`} />
-    </>
+    </PageFrame>
   );
 }
 
 export function Icons() {
   return (
-    <>
-      <PageHead
-        group="Foundations"
-        title="Icons"
-        desc="Phosphor icons in Pixxels sizes and two weights."
-      />
+    <PageFrame
+      group="Foundations"
+      title="Icons"
+      desc="Phosphor icons in Pixxels sizes and two weights."
+      scene="icons"
+    >
       <p>
         Pixxels icons are{' '}
         <a href="https://phosphoricons.com" target="_blank" rel="noreferrer">
@@ -422,18 +432,27 @@ import { MagnifyingGlass } from '@phosphor-icons/react';
         Leave <code>label</code> empty for decorative icons, so screen readers skip them. Give it a
         label when the icon stands alone.
       </Note>
-    </>
+    </PageFrame>
   );
 }
 
 export function Theming() {
   return (
-    <>
-      <PageHead
-        group="Foundations"
-        title="Add your own colours"
-        desc="Re-colour the system with your brand, or add extra colours, with a few CSS variables."
-      />
+    <PageFrame
+      group="Foundations"
+      title="Add your own colours"
+      desc="Re-colour the system with your brand, or add extra colours, with a few CSS variables."
+      scene="theming"
+      tabs={[
+        { id: 'try', label: 'Try it', h2: ['Try it'] },
+        {
+          id: 'customise',
+          label: 'Customise',
+          h2: ['Re-colour with your brand', 'Add a second or third colour', 'Status colours'],
+        },
+        { id: 'figma', label: 'In Figma', h2: ['In Figma'] },
+      ]}
+    >
       <p>
         Components read colour <b>roles</b> such as <code>primary</code>, not fixed shades. To
         change how a component looks, change what the role points at. You do not edit any component.
@@ -494,6 +513,6 @@ export function Theming() {
         A theme builder, where you pick one seed colour and the whole palette is generated and
         previewed live, is planned for these docs.
       </Note>
-    </>
+    </PageFrame>
   );
 }

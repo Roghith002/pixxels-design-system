@@ -2,7 +2,20 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Tab, TabList, TabPanel, Tabs as PxTabs } from '../ui';
 import { usePathname } from 'next/navigation';
-import { ArrowsClockwise, BookOpen, Code, Cube, Info, Ruler, ShieldCheck } from '../icons';
+import {
+  ArrowsClockwise,
+  BookOpen,
+  CheckCircle,
+  Code,
+  Cube,
+  Faders,
+  FigmaLogo,
+  Info,
+  Lightning,
+  Ruler,
+  ShieldCheck,
+  Stack,
+} from '../icons';
 
 const TAB_ICONS: Record<string, typeof Info> = {
   overview: Info,
@@ -13,6 +26,13 @@ const TAB_ICONS: Record<string, typeof Info> = {
   accessibility: ShieldCheck,
   code: Code,
   changelog: ArrowsClockwise,
+  ramps: Stack,
+  contrast: ShieldCheck,
+  interaction: Lightning,
+  checklist: CheckCircle,
+  try: Lightning,
+  customise: Faders,
+  figma: FigmaLogo,
 };
 
 /** Examples / Usage / Code tabs. All three panels are in the page; the others are hidden until chosen. */
@@ -42,6 +62,16 @@ export default function Tabs({
   useEffect(() => {
     window.dispatchEvent(new Event('dx-tab'));
   }, [active]);
+  if (toc && tabs.length === 1) {
+    return (
+      <div className="dx-tabs dx-tabs--toc dx-tabs--bare">
+        <div className="dx-tabs__body">
+          <div className="dx-tabs__main dx-tabs__panel">{tabs[0].panel}</div>
+          <InPageToc active={active} />
+        </div>
+      </div>
+    );
+  }
   if (toc) {
     return (
       <PxTabs value={active} onValueChange={pick} expand className="dx-tabs dx-tabs--toc">

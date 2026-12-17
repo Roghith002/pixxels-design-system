@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { DoDont, H2, Note, PageHead } from '../parts';
+import { DoDont, H2, Note } from '../parts';
+import PageFrame from '../PageFrame';
 import { allTokens } from '@/lib/tokens';
 
 const val = (name: string) => allTokens().find((t) => t.name === name)?.resolved ?? '#000000';
@@ -63,12 +64,12 @@ export function Principles() {
     ],
   ];
   return (
-    <>
-      <PageHead
-        group="Guidelines"
-        title="Design principles"
-        desc="Six ideas that guide every choice in Pixxels."
-      />
+    <PageFrame
+      group="Guidelines"
+      title="Design principles"
+      desc="Six ideas that guide every choice in Pixxels."
+      scene="principles"
+    >
       <p>
         When two options both look fine, these principles help pick one. They are short on purpose,
         so they are easy to remember while designing.
@@ -83,19 +84,24 @@ export function Principles() {
           </div>
         ))}
       </div>
-    </>
+    </PageFrame>
   );
 }
 
 /* ------------------------------------------------------------ Accessibility */
 export function AccessibilityGuide() {
   return (
-    <>
-      <PageHead
-        group="Guidelines"
-        title="Accessibility"
-        desc="How Pixxels helps you build screens that more people can use."
-      />
+    <PageFrame
+      group="Guidelines"
+      title="Accessibility"
+      desc="How Pixxels helps you build screens that more people can use."
+      scene="accessibility"
+      tabs={[
+        { id: 'contrast', label: 'Contrast', h2: ['Colour contrast'] },
+        { id: 'interaction', label: 'Interaction', h2: ['Focus', 'Target size', 'Motion'] },
+        { id: 'checklist', label: 'Checklist', h2: ['Team checklist'] },
+      ]}
+    >
       <p>
         Pixxels aims to meet WCAG 2.2 level AA. That is a goal we design and test towards, not a
         certificate: the system has not had an outside audit yet. Components still need to be
@@ -196,19 +202,19 @@ export function AccessibilityGuide() {
         <li>Does the page still work when text is zoomed to 200 percent?</li>
         <li>Did you try it with a screen reader at least once?</li>
       </ul>
-    </>
+    </PageFrame>
   );
 }
 
 /* ------------------------------------------------------------ Content */
 export function Content() {
   return (
-    <>
-      <PageHead
-        group="Guidelines"
-        title="Content and writing"
-        desc="Short, clear words that help people finish what they came to do."
-      />
+    <PageFrame
+      group="Guidelines"
+      title="Content and writing"
+      desc="Short, clear words that help people finish what they came to do."
+      scene="content"
+    >
       <H2>Voice</H2>
       <p>
         Write the way a helpful colleague would talk: plain, friendly and direct. Use short
@@ -238,7 +244,7 @@ export function Content() {
         An empty screen should explain why it is empty and offer one next step. After an action
         finishes, confirm it briefly, for example in a toast: “Project deleted”.
       </p>
-    </>
+    </PageFrame>
   );
 }
 
@@ -251,12 +257,12 @@ export function LayoutGrid() {
     { n: 'Mobile', key: 'mobile', extra: `Margin ${g('mobile', 'margin')}` },
   ].map((r) => ({ ...r, cols: Number(g(r.key, 'columns')), gutter: g(r.key, 'gutter') }));
   return (
-    <>
-      <PageHead
-        group="Guidelines"
-        title="Layout and grid"
-        desc="A column grid that adapts from phones to wide screens."
-      />
+    <PageFrame
+      group="Guidelines"
+      title="Layout and grid"
+      desc="A column grid that adapts from phones to wide screens."
+      scene="layout"
+    >
       <p>
         Content sits on a grid of columns with a gap between them (the gutter) and an outer margin.
         The number of columns changes with screen size.
@@ -311,19 +317,19 @@ export function LayoutGrid() {
         Use the <Link href="/docs/foundations/spacing/">spacing scale</Link> for everything between
         elements. Keep related things close, and unrelated groups further apart.
       </p>
-    </>
+    </PageFrame>
   );
 }
 
 /* ------------------------------------------------------------ States */
 export function States() {
   return (
-    <>
-      <PageHead
-        group="Guidelines"
-        title="States and interaction"
-        desc="How components respond when people point, press, tab and make mistakes."
-      />
+    <PageFrame
+      group="Guidelines"
+      title="States and interaction"
+      desc="How components respond when people point, press, tab and make mistakes."
+      scene="states"
+    >
       <div className="dx-table" role="region" aria-label="States" tabIndex={0}>
         <table>
           <thead>
@@ -367,6 +373,6 @@ export function States() {
         <li>Prefer explaining why something is disabled over hiding it.</li>
         <li>Keep motion small and short, and use only movement and fade.</li>
       </ul>
-    </>
+    </PageFrame>
   );
 }

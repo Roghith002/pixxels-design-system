@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import CodeBlock from '../CodeBlock';
 import { H2, Note, PageHead } from '../parts';
+import PageFrame from '../PageFrame';
 import { GITHUB } from '@/lib/base';
 
 const Card = ({ href, t, d }: { href: string; t: string; d: string }) => (
@@ -74,12 +75,12 @@ export function Overview() {
 
 export function Design() {
   return (
-    <>
-      <PageHead
-        group="Get started"
-        title="Design"
-        desc="Use the Pixxels Figma library to design with the same components and tokens the code uses."
-      />
+    <PageFrame
+      group="Get started"
+      title="Design"
+      desc="Use the Pixxels Figma library to design with the same components and tokens the code uses."
+      scene="design"
+    >
       <H2>The Figma library</H2>
       <p>
         The Figma file holds the colours, type styles, spacing, radius and elevation as variables
@@ -110,18 +111,18 @@ export function Design() {
         <Link href="/docs/foundations/theming/">Add your own colours</Link>. In Figma, duplicate the
         colour variable collection and change the values.
       </p>
-    </>
+    </PageFrame>
   );
 }
 
 export function Develop() {
   return (
-    <>
-      <PageHead
-        group="Get started"
-        title="Develop"
-        desc="Set up the Pixxels tokens and components in a React project."
-      />
+    <PageFrame
+      group="Get started"
+      title="Develop"
+      desc="Set up the Pixxels tokens and components in a React project."
+      scene="develop"
+    >
       <H2>Install</H2>
       <CodeBlock lang="bash" code={`npm install @pixxels/react @pixxels/tokens react react-dom`} />
       <p>
@@ -170,6 +171,6 @@ export * from '@pixxels/react';`}
       <p>
         See every token on the <Link href="/docs/tokens/">Tokens</Link> page.
       </p>
-    </>
+    </PageFrame>
   );
 }

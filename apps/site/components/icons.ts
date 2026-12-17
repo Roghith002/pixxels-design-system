@@ -38,6 +38,7 @@ export {
   Code,
   GithubLogo,
   FigmaLogo,
+  PhosphorLogo,
   Package,
   Stack,
 } from '@pixxels/icons';
