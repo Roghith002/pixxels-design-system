@@ -4970,3 +4970,200 @@
 .hx-pop {
   top: 120px;
 }
+
+/* ===== Hero v3: people table like the landing page, hover actions, open menus ===== */
+.hw {
+  height: 940px;
+}
+.hw.hw--short {
+  height: 560px;
+}
+.hw--menu .hw-table > section {
+  overflow: visible;
+}
+.hw-act {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--px-space-16);
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+.hw tbody tr:hover .hw-act,
+.hw--hover tbody tr:first-child .hw-act {
+  opacity: 1;
+}
+.hw--hover tbody tr:first-child {
+  background: var(--px-color-primary-a10);
+}
+.hw-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--px-space-12);
+}
+.hw-ph {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--px-space-24);
+}
+.hw-ph h1 {
+  margin: 0;
+  font-size: var(--px-text-heading-lg-size);
+  line-height: var(--px-text-heading-lg-line-height, 1.2);
+  font-weight: 500;
+}
+.hw-ph p {
+  margin: var(--px-space-4) 0 0;
+  color: var(--px-color-neutral-700);
+  font-size: var(--px-text-body-lg-size);
+}
+.hw-ph__a {
+  display: flex;
+  gap: var(--px-space-12);
+}
+.hw-crumbs {
+  width: max-content;
+}
+.hw-tabs {
+  border-bottom: 1px solid var(--px-color-outline-2);
+}
+.hw-chiprow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--px-space-12);
+  padding: var(--px-space-12) var(--px-space-16);
+  border: 1px solid var(--px-color-outline-2);
+  border-radius: var(--px-radius-lg);
+  background: var(--px-color-surface-container-lowest);
+}
+.hw-chiprow__l {
+  margin-right: var(--px-space-4);
+  font-weight: 600;
+  font-size: var(--px-text-body-lg-size);
+}
+.hw-alerts {
+  display: grid;
+  gap: var(--px-space-12);
+}
+.hw-sug {
+  position: relative;
+  display: inline-flex;
+}
+.hw-sug__list {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + var(--px-space-4));
+  left: 0;
+  width: 360px;
+  padding: var(--px-space-8) 0;
+  background: var(--px-color-surface-container-lowest);
+  border: 1px solid var(--px-color-outline-2);
+  border-radius: var(--px-radius-xs);
+  box-shadow: var(--px-shadow-down-md);
+  font-size: var(--px-text-body-lg-size);
+}
+.hw-sug__h {
+  margin: 0;
+  padding: var(--px-space-8) var(--px-space-14);
+  color: var(--px-color-neutral-700);
+  font-size: var(--px-text-label-md-size, 14px);
+  font-weight: 600;
+}
+.hw-sug__i {
+  display: flex;
+  align-items: center;
+  gap: var(--px-space-12);
+  height: 48px;
+  padding: 0 var(--px-space-14);
+}
+.hw-sug__i.is-on {
+  background: var(--px-color-primary-a10);
+}
+.hw-sug__i small {
+  margin-left: auto;
+  color: var(--px-color-neutral-700);
+}
+.hw-sug__i b {
+  font-weight: 700;
+}
+.hx-toast {
+  left: 50%;
+  right: auto;
+  top: 24px;
+  width: 640px;
+  transform: translateX(-50%);
+  display: grid;
+  gap: var(--px-space-12);
+}
+.hx-drawer {
+  overflow: visible;
+}
+.hw-login {
+  height: 940px;
+}
+.hw-login__visual {
+  position: relative;
+  margin: var(--px-space-8);
+  border-radius: var(--px-radius-lg);
+  overflow: hidden;
+}
+.hw-car,
+.hw-car [class*='CarouselBanner-module__viewport'],
+.hw-car [class*='CarouselBanner-module__track'],
+.hw-car [class*='CarouselBanner-module__slide'] {
+  height: 100%;
+}
+.hw-car [class*='CarouselBanner-module__viewport'] {
+  border-radius: 0;
+}
+.hw-slide {
+  position: relative;
+  height: 100%;
+}
+.hw-slide img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+.hw-slide__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--px-color-primary-900), rgba(51, 26, 100, 0) 65%);
+}
+.hw-slide__copy {
+  position: absolute;
+  left: var(--px-space-48);
+  right: var(--px-space-48);
+  bottom: 88px;
+  display: grid;
+  gap: var(--px-space-12);
+  color: #fff;
+}
+.hw-slide__copy h3 {
+  margin: 0;
+  font-size: var(--px-text-display-md-size);
+  line-height: 1.1;
+  font-weight: 500;
+}
+.hw-slide__copy p {
+  margin: 0;
+  font-size: var(--px-text-body-lg-size);
+  opacity: 0.9;
+}
+
+.hw label,
+.hw [role='toolbar'] span {
+  white-space: nowrap;
+}
+.hw.hw--short {
+  height: 640px;
+}
+
+.hw-tsearch {
+  width: 240px;
+}
