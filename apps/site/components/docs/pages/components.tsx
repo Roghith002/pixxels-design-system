@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Tabs from '../Tabs';
 import CodeBlock from '../CodeBlock';
 import Playground from '../PlaygroundMore';
-import { AnatomySpec, ExampleCard, Hero, Properties } from '../ButtonKit';
+import { AnatomySpec, ExampleCard, Properties } from '../ButtonKit';
 import Specs from '../Specs';
 import Redline from '../Redline';
 import Blueprint from '../Blueprint';
@@ -231,19 +231,19 @@ export function ComponentPage({
     ? (anatomy.props as { children?: ReactNode }).children
     : null;
   const buttonTabs = [
+    { id: 'examples', label: 'Examples', panel: overview },
     {
-      id: 'overview',
-      label: 'Overview',
+      id: 'usage',
+      label: 'Usage',
       panel: (
         <>
-          {lead}
           {anatomy && (
             <>
               <H2>Anatomy</H2>
               {anatomy}
             </>
           )}
-          {overview}
+          {guidelines}
         </>
       ),
     },
@@ -261,7 +261,7 @@ export function ComponentPage({
         </>
       ),
     },
-    { id: 'guidelines', label: 'Guidelines', panel: guidelines },
+    { id: 'accessibility', label: 'Accessibility', panel: <A11yTab slug={slug} /> },
     {
       id: 'code',
       label: 'Code',
@@ -271,17 +271,22 @@ export function ComponentPage({
           <CodeBlock code={`import { Button, IconButton } from '@pixxels/react';`} />
           {properties}
           {api}
-          <H2>Changelog</H2>
-          <Changelog
-            entries={[
-              {
-                version: '0.1.0',
-                date: 'December 2026',
-                notes: [m.added, 'First public release.'],
-              },
-            ]}
-          />
         </>
+      ),
+    },
+    {
+      id: 'changelog',
+      label: 'Changelog',
+      panel: (
+        <Changelog
+          entries={[
+            {
+              version: '0.1.0',
+              date: 'December 2026',
+              notes: [m.added, 'First public release.'],
+            },
+          ]}
+        />
       ),
     },
   ];
@@ -494,7 +499,6 @@ export function ButtonPage() {
           <Button leftIcon={Plus}>Create</Button>
         </Anatomy>
       }
-      hero={<Hero />}
       lead={
         <>
           <H2>Usage</H2>
@@ -763,9 +767,6 @@ export function ButtonPage() {
               ),
             }}
           />
-
-          <H2>Accessibility</H2>
-          <A11yTab slug="components/button" />
         </>
       }
       properties={<Properties />}

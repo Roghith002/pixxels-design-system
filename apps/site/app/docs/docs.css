@@ -4413,3 +4413,112 @@
 .dx-bhero__bare--side {
   overflow: visible;
 }
+
+/* ===== The dialog in the hero, built from the same values as the Drawer ===== */
+.dx-md {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  border-radius: var(--px-radius-xl, 16px);
+  background: var(--px-color-surface-container-lowest);
+  border: 1px solid var(--px-color-outline-3);
+  box-shadow: var(--px-shadow-down-3xl);
+  font-family: var(--px-font-family);
+  overflow: hidden;
+}
+.dx-md__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--px-space-10);
+  padding: var(--px-space-16);
+  border-bottom: 1px solid var(--px-color-outline-3);
+}
+.dx-md__title {
+  margin: 0;
+  font-size: var(--px-text-heading-sm-size, 20px);
+  line-height: var(--px-text-heading-sm-line-height, 26px);
+  font-weight: var(--px-font-weight-semibold);
+  color: var(--px-color-on-surface);
+}
+.dx-md__close {
+  display: inline-flex;
+  color: var(--px-color-on-surface);
+}
+.dx-md__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--px-space-16);
+  padding: var(--px-space-16);
+}
+.dx-md__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--px-space-16);
+  padding: var(--px-space-12) var(--px-space-16);
+  border-top: 1px solid var(--px-color-outline-3);
+}
+.dx-md__text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--px-color-neutral-700);
+}
+.dx-md__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--px-space-16);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--px-color-on-surface);
+}
+.dx-md__person {
+  display: flex;
+  align-items: center;
+  gap: var(--px-space-12);
+}
+.dx-md__person span {
+  display: grid;
+}
+.dx-md__person b {
+  font-weight: var(--px-font-weight-medium, 500);
+  font-size: 16px;
+  line-height: 22px;
+}
+.dx-md__person small {
+  font-size: 14px;
+  color: var(--px-color-neutral-600);
+}
+.dx-md .dx-bhero__bare--side {
+  width: 240px;
+  height: 220px;
+}
+.dx-md .dx-bhero__tip {
+  padding: 56px 0 8px;
+}
+
+.dx-md--drawer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(100%, 380px);
+  border-radius: 0;
+  border-width: 0 0 0 1px;
+}
+.dx-md--drawer .dx-md__body {
+  flex: 1;
+}
+.dx-md .dx-bhero__bare--side {
+  height: 260px;
+}
+.dx-bhero__scene:has(.dx-md--drawer) {
+  position: static;
+}
+.dx-md__title {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+}

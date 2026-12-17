@@ -36,8 +36,7 @@ import {
   Toggle,
   Tooltip,
 } from '../ui';
-import { Cube, Dashboard, GearSix, House, Plus, UsersThree } from '../icons';
-import { DrawerFigure } from './Figures';
+import { Cube, Dashboard, GearSix, House, Plus, PxIcon, UsersThree, X } from '../icons';
 
 const noop = () => {};
 const OPTS = [
@@ -88,81 +87,141 @@ const slide = (n: number, c: string) => (
   </div>
 );
 
-/** A white card with a short title, for components that sit inside a form or dialog. */
-function Card({ title, sub, children }: { title: string; sub?: string; children: ReactNode }) {
+/** A dialog built the way the design system builds its panels: header, body, footer, same tokens. */
+function Modal({
+  title,
+  children,
+  primary = 'Save',
+  secondary = 'Cancel',
+  width = 440,
+  footer,
+}: {
+  title: string;
+  children: ReactNode;
+  primary?: string;
+  secondary?: string | null;
+  width?: number;
+  footer?: ReactNode;
+}) {
   return (
-    <div className="dx-bhero__card dx-bhero__card--form">
-      <b>{title}</b>
-      {sub && <p>{sub}</p>}
-      <div className="dx-bhero__stack">{children}</div>
+    <div className="dx-md" style={{ width: `min(100%, ${width}px)` }}>
+      <div className="dx-md__header">
+        <p className="dx-md__title">{title}</p>
+        <span className="dx-md__close">
+          <PxIcon icon={X} size={24} />
+        </span>
+      </div>
+      <div className="dx-md__body">{children}</div>
+      <div className="dx-md__footer">
+        {footer ?? (
+          <>
+            {secondary && <Button variant="outline">{secondary}</Button>}
+            <Button>{primary}</Button>
+          </>
+        )}
+      </div>
     </div>
   );
 }
+const P = ({ children }: { children: ReactNode }) => <p className="dx-md__text">{children}</p>;
 
-/** The scene for each component page. Each shows the real component, as it would appear in an app. */
+const PEOPLE = ['Ada Lovelace', 'Grace Hopper', 'Alan Turing'];
+
+/** The scene for each component page: the component, inside a dialog, as it would appear in an app. */
 const SCENES: Record<string, ReactNode> = {
+  button: (
+    <Modal
+      title="Invite a teammate"
+      footer={
+        <>
+          <Button variant="text">Learn more</Button>
+          <Button variant="outline">Cancel</Button>
+          <Button leftIcon={Plus}>Send invite</Button>
+        </>
+      }
+    >
+      <P>They will get an email with a link to join your project.</P>
+    </Modal>
+  ),
   alert: (
-    <div className="dx-bhero__bare">
-      <Alert status="info" heading="Your trial ends in 3 days">
-        Add a payment method to keep your projects.
+    <Modal title="Delete project" primary="Delete">
+      <Alert status="warning" heading="This can't be undone">
+        All files and comments in this project will be removed.
       </Alert>
-    </div>
+      <P>Type the project name to confirm that you want to delete it.</P>
+    </Modal>
   ),
   avatar: (
-    <Card title="Project members" sub="People who can edit this project.">
-      <div className="dx-bhero__line">
-        <AvatarGroup>
-          <Avatar name="Ada Lovelace" />
-          <Avatar name="Grace Hopper" />
-          <Avatar name="Alan Turing" />
-        </AvatarGroup>
-        <Avatar name="Katherine Johnson" size="lg" />
-      </div>
-    </Card>
+    <Modal title="Share project" primary="Done" secondary={null}>
+      <P>People with access to this project.</P>
+      {PEOPLE.map((n, i) => (
+        <div className="dx-md__person" key={n}>
+          <Avatar name={n} />
+          <span>
+            <b>{n}</b>
+            <small>{i === 0 ? 'Owner' : 'Can edit'}</small>
+          </span>
+        </div>
+      ))}
+    </Modal>
   ),
   badge: (
-    <Card title="Order #1042" sub="Placed on 14 March.">
-      <div className="dx-bhero__line">
+    <Modal title="Order #1042" primary="Close" secondary={null}>
+      <div className="dx-md__row">
+        <span>Payment</span>
         <Badge type="success" icon={Plus}>
-          Active
+          Paid
         </Badge>
+      </div>
+      <div className="dx-md__row">
+        <span>Shipping</span>
         <Badge type="warning">Pending</Badge>
+      </div>
+      <div className="dx-md__row">
+        <span>Unread messages</span>
         <IndicatorBadge size="lg" count={12} />
       </div>
-    </Card>
+    </Modal>
   ),
   breadcrumbs: (
-    <Card title="Where you are" sub="Jump back to any earlier page.">
+    <Modal title="Move to folder" primary="Move here">
+      <P>Choose where to put this file.</P>
       <Breadcrumbs items={TRAIL} />
-    </Card>
+    </Modal>
   ),
   'button-dropdown': (
-    <Card title="Weekly report" sub="Last edited yesterday.">
-      <div className="dx-bhero__line">
-        <ButtonDropdown variant="outline" items={ITEMS} onSelect={noop}>
-          Actions
-        </ButtonDropdown>
-        <Button>Share</Button>
-      </div>
-    </Card>
+    <Modal
+      title="Export report"
+      footer={
+        <>
+          <Button variant="outline">Cancel</Button>
+          <ButtonDropdown items={ITEMS} onSelect={noop}>
+            Export as
+          </ButtonDropdown>
+        </>
+      }
+    >
+      <P>Your weekly report will include all charts and tables.</P>
+    </Modal>
   ),
   'carousel-banner': (
-    <div className="dx-bhero__bare dx-bhero__bare--wide">
+    <Modal title="What's new" primary="Got it" secondary={null} width={480}>
       <CarouselBanner
         slides={[slide(1, 'primary-500'), slide(2, 'info-500'), slide(3, 'success-500')]}
         autoPlay={false}
-        label="Promotions"
+        label="Announcements"
       />
-    </div>
+    </Modal>
   ),
   checkbox: (
-    <Card title="Almost there" sub="Review and confirm to continue.">
-      <Checkbox label="I agree to the terms" defaultChecked />
+    <Modal title="Before you continue" primary="Continue">
+      <Checkbox label="I agree to the terms of service" defaultChecked />
       <Checkbox label="Send me product updates" />
-    </Card>
+    </Modal>
   ),
   chip: (
-    <Card title="Filter by topic" sub="Pick one or more.">
+    <Modal title="Filter results" primary="Apply">
+      <P>Show projects tagged with:</P>
       <div className="dx-bhero__line">
         <Chip leadingIcon={Plus} onRemove={noop}>
           Design
@@ -170,108 +229,131 @@ const SCENES: Record<string, ReactNode> = {
         <Chip onRemove={noop}>Code</Chip>
         <Chip>Research</Chip>
       </div>
-    </Card>
+    </Modal>
   ),
   'chip-input': (
-    <Card title="Tag your post" sub="Press enter after each tag.">
+    <Modal title="Add tags" primary="Save">
       <ChipInput label="Tags" value={['Design', 'Code']} onChange={noop} />
-    </Card>
+    </Modal>
   ),
   'date-picker': (
-    <div className="dx-bhero__bare dx-bhero__bare--fit">
+    <Modal title="Schedule post" primary="Schedule" width={400}>
       <DatePicker value={null} onChange={noop} />
-    </div>
+    </Modal>
   ),
   drawer: (
-    <div className="dx-bhero__bare dx-bhero__bare--fit">
-      <DrawerFigure />
+    <div className="dx-md dx-md--drawer">
+      <div className="dx-md__header">
+        <p className="dx-md__title">Edit profile</p>
+        <span className="dx-md__close">
+          <PxIcon icon={X} size={24} />
+        </span>
+      </div>
+      <div className="dx-md__body">
+        <TextField label="Full name" placeholder="Ada Lovelace" />
+        <P>Your changes are saved when you press Save.</P>
+      </div>
+      <div className="dx-md__footer dx-md__footer--end">
+        <Button variant="outline">Cancel</Button>
+        <Button>Save</Button>
+      </div>
     </div>
   ),
   'file-upload': (
-    <Card title="Add your files" sub="Drop them here or browse.">
+    <Modal title="Upload files" primary="Upload">
       <FileUpload onFilesSelected={noop} helpText="PNG or PDF, up to 5 MB" />
-    </Card>
+    </Modal>
   ),
   'multi-select': (
-    <Card title="Invite your teams" sub="They will get access to this project.">
+    <Modal title="Invite teams" primary="Send invites">
       <MultiSelect label="Teams" options={OPTS} value={['design', 'ship']} onChange={noop} />
-    </Card>
+    </Modal>
   ),
   'number-stepper': (
-    <Card title="Your plan" sub="Seats are billed monthly.">
+    <Modal title="Add seats" primary="Update plan">
       <NumberStepper label="Seats" value={3} onChange={noop} />
-    </Card>
+      <P>Each seat is billed monthly.</P>
+    </Modal>
   ),
   pagination: (
-    <Card title="Search results" sub="Showing 11 to 20 of 58.">
+    <Modal title="Activity log" primary="Close" secondary={null} width={480}>
+      {['Ada edited Home', 'Grace added a comment', 'Alan renamed a file'].map((t) => (
+        <div className="dx-md__row" key={t}>
+          <span>{t}</span>
+        </div>
+      ))}
       <Pagination page={2} pageCount={4} onPageChange={noop} />
-    </Card>
+    </Modal>
   ),
   radio: (
-    <Card title="Choose a plan" sub="You can change it later.">
+    <Modal title="Choose a plan" primary="Continue">
       <RadioGroup label="Plan" value="b" onChange={noop}>
         <Radio value="a" label="Free" />
         <Radio value="b" label="Team" />
         <Radio value="c" label="Business" />
       </RadioGroup>
-    </Card>
+    </Modal>
   ),
   'search-field': (
-    <Card title="Find anything" sub="Search across all your projects.">
+    <Modal title="Search projects" primary="Open" secondary="Close">
       <SearchField value="" onChange={noop} withButton placeholder="Search" />
-    </Card>
+    </Modal>
   ),
   select: (
-    <Card title="Move to a team" sub="Pick where this project lives.">
+    <Modal title="Move project" primary="Move">
       <Select label="Team" options={OPTS} value="build" onChange={noop} />
-    </Card>
+    </Modal>
   ),
   sidebar: (
-    <div className="dx-bhero__bare dx-bhero__bare--side">
-      <Sidebar
-        header={<SidebarToggle logo={<Cube size={20} weight="fill" />} title="Pixxels" />}
-        footer={<SidebarItem icon={GearSix} label="Settings" />}
-      >
-        <SidebarItem icon={House} label="Home" selected />
-        <SidebarItem icon={Dashboard} label="Dashboard" />
-        <SidebarItem icon={UsersThree} label="Team" />
-      </Sidebar>
-    </div>
+    <Modal title="Navigation" primary="Done" secondary={null} width={360}>
+      <div className="dx-bhero__bare--side">
+        <Sidebar
+          header={<SidebarToggle logo={<Cube size={20} weight="fill" />} title="Pixxels" />}
+          footer={<SidebarItem icon={GearSix} label="Settings" />}
+        >
+          <SidebarItem icon={House} label="Home" selected />
+          <SidebarItem icon={Dashboard} label="Dashboard" />
+          <SidebarItem icon={UsersThree} label="Team" />
+        </Sidebar>
+      </div>
+    </Modal>
   ),
   table: (
-    <div className="dx-bhero__bare dx-bhero__bare--wide">
-      <Table<Row> heading="People" columns={COLS} rows={ROWS} getRowId={(r) => r.id} selectable />
-    </div>
+    <Modal title="Team members" primary="Invite" secondary="Close" width={520}>
+      <Table<Row> columns={COLS} rows={ROWS} getRowId={(r) => r.id} selectable />
+    </Modal>
   ),
   tabs: (
-    <Card title="Project" sub="Everything about this project in one place.">
+    <Modal title="Project settings" primary="Save">
       <Tabs defaultValue="a">
-        <TabList aria-label="Project">
-          <Tab value="a">Overview</Tab>
+        <TabList aria-label="Settings">
+          <Tab value="a">General</Tab>
           <Tab value="b" badge={3}>
-            Activity
+            Members
           </Tab>
-          <Tab value="c">Files</Tab>
+          <Tab value="c">Billing</Tab>
         </TabList>
       </Tabs>
-    </Card>
+      <P>Change the name and description of this project.</P>
+    </Modal>
   ),
   'text-area': (
-    <Card title="Leave a note" sub="Your team will see it.">
-      <TextArea label="Notes" supportingText="Visible to your team." rows={3} />
-    </Card>
+    <Modal title="Send feedback" primary="Send">
+      <TextArea label="Your feedback" supportingText="We read every message." rows={3} />
+    </Modal>
   ),
   'text-field': (
-    <Card title="Create a project" sub="You can rename it later.">
+    <Modal title="Create project" primary="Create">
       <TextField
         label="Project name"
         placeholder="Enter a name"
-        supportingText="Shown on your dashboard."
+        supportingText="You can rename it later."
       />
-    </Card>
+    </Modal>
   ),
   toast: (
-    <div className="dx-bhero__bare">
+    <Modal title="After you save" primary="Got it" secondary={null}>
+      <P>A short message confirms the action and offers an undo.</P>
       <Toast
         status="success"
         action={
@@ -283,25 +365,26 @@ const SCENES: Record<string, ReactNode> = {
       >
         Changes saved
       </Toast>
-    </div>
+    </Modal>
   ),
   toggle: (
-    <Card title="Notifications" sub="Choose how we reach you.">
+    <Modal title="Notifications" primary="Save">
       <Toggle label="Email alerts" defaultChecked />
       <Toggle label="Push notifications" />
-    </Card>
+    </Modal>
   ),
   tooltip: (
-    <Card title="Share this page" sub="Give someone view access.">
+    <Modal title="Share page" primary="Copy link">
+      <P>Give someone view access to this page.</P>
       <div className="dx-bhero__tip">
         <Tooltip content="Copy the link" description="Anyone with the link can view." open>
           <Button variant="outline">Share</Button>
         </Tooltip>
       </div>
-    </Card>
+    </Modal>
   ),
   'advanced-search': (
-    <Card title="People" sub="Search by name, email or team.">
+    <Modal title="Find people" primary="Search" secondary="Clear">
       <AdvancedSearch
         categories={CATS}
         category="name"
@@ -309,7 +392,7 @@ const SCENES: Record<string, ReactNode> = {
         value=""
         onChange={noop}
       />
-    </Card>
+    </Modal>
   ),
 };
 
