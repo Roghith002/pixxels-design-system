@@ -4537,13 +4537,14 @@
 }
 .dx-bhero--mesh .dx-bhero__scene {
   position: absolute;
-  inset: 40px 24px 0;
+  inset: 40px 0 0 40px;
   width: auto;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
+  display: block;
   overflow: hidden;
   grid-template-columns: none;
+  border-radius: 24px 0 0 0;
+  background: var(--px-color-neutral-50);
+  box-shadow: var(--px-shadow-down-3xl);
 }
 .hx {
   background: var(--px-color-neutral-50);
@@ -4735,4 +4736,30 @@
   gap: var(--px-space-12);
   border-top: 1px solid var(--px-color-neutral-200);
   border-bottom: 0;
+}
+
+.hx {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.hx-grp {
+  display: grid;
+  gap: var(--px-space-24);
+}
+.hx-wrap {
+  min-width: 0;
+}
+.hx-sbwrap {
+  display: flex;
+  flex: none;
+}
+.hx-sbwrap > aside {
+  height: 100%;
+}
+.hx-card {
+  max-width: 820px;
 }

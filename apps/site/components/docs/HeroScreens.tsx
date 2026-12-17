@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { asset } from '@/lib/base';
 import {
   AdvancedSearch,
@@ -57,27 +57,79 @@ import {
   XCircle,
 } from '../icons';
 
-/* Each screen is laid out at a real desktop size, then scaled to fit the hero and cropped at the bottom. */
+/* Each screen is laid out at a real desktop size (1440px wide), then zoomed in on the component it shows. */
 const W = 1440;
 const H = 1040;
 
-function Fit({ children }: { children: ReactNode }) {
-  const box = useRef<HTMLDivElement>(null);
-  const [s, setS] = useState(0.38);
-  useEffect(() => {
-    const host = box.current?.closest('.dx-bhero__scene') as HTMLElement | null;
-    if (!host) return;
-    const calc = () => setS(Math.max(0.1, host.clientWidth / W));
+/** How much of the screen to show around the component: [sideways, up and down]. */
+const PAD: Record<string, [number, number]> = {
+  'button-dropdown': [300, 160],
+  'advanced-search': [300, 160],
+  tooltip: [300, 200],
+  pagination: [300, 220],
+  chip: [220, 160],
+  tabs: [120, 160],
+  breadcrumbs: [240, 160],
+  avatar: [240, 140],
+  'search-field': [120, 170],
+  badge: [64, 64],
+};
+
+function Fit({ slug, children }: { slug: string; children: ReactNode }) {
+  const stage = useRef<HTMLDivElement>(null);
+  const [t, setT] = useState<{ s: number; x: number; y: number } | null>(null);
+  useLayoutEffect(() => {
+    const st = stage.current;
+    const host = st?.closest('.dx-bhero__scene') as HTMLElement | null;
+    if (!st || !host) return;
+    const calc = () => {
+      const target = st.querySelector('[data-focus]') as HTMLElement | null;
+      const hw = host.clientWidth;
+      const hh = host.clientHeight;
+      if (!target || !hw || !hh) return;
+      const prev = st.style.transform;
+      st.style.transform = 'none';
+      const a = st.getBoundingClientRect();
+      const r = target.getBoundingClientRect();
+      st.style.transform = prev;
+      const [px, py] = PAD[slug] ?? [56, 56];
+      const bx = r.left - a.left;
+      const by = r.top - a.top;
+      const fitW = hw / (r.width + px * 2);
+      const fitH = hh / (r.height + py * 2);
+      const s = Math.min(1.05, Math.max(0.45, Math.min(fitW, fitH)));
+      const viewW = hw / s;
+      const viewH = hh / s;
+      const cx = bx + r.width / 2;
+      const cy = by + r.height / 2;
+      const wantL = r.width + px * 2 > viewW ? bx - px : cx - viewW / 2;
+      const wantT = r.height + py * 2 > viewH ? by - py : cy - viewH / 2;
+      const left = Math.min(Math.max(wantL, 0), Math.max(0, W - viewW));
+      const top = Math.min(Math.max(wantT, 0), Math.max(0, H - viewH));
+      setT({ s, x: -left * s, y: -top * s });
+    };
     calc();
     const ro = new ResizeObserver(calc);
     ro.observe(host);
-    return () => ro.disconnect();
-  }, []);
+    window.addEventListener('load', calc);
+    document.fonts?.ready.then(calc);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('load', calc);
+    };
+  }, [slug]);
   return (
-    <div ref={box} className="sx__fit" style={{ width: W * s, height: H * s }}>
-      <div className="sx__stage hx" style={{ width: W, height: H, transform: `scale(${s})` }}>
-        {children}
-      </div>
+    <div
+      ref={stage}
+      className="hx"
+      style={{
+        width: W,
+        height: H,
+        transform: t ? `translate(${t.x}px, ${t.y}px) scale(${t.s})` : undefined,
+        visibility: t ? 'visible' : 'hidden',
+      }}
+    >
+      {children}
     </div>
   );
 }
@@ -153,14 +205,16 @@ function Shell({
 }) {
   return (
     <div className="sx sx-settings hx-shell">
-      <Sidebar open={open} footer={<SidebarItem icon={GearSix} label="Settings" />}>
-        <SidebarToggle logo={logo} title="Pixxels" />
-        <SidebarItem icon={House} label="Home" />
-        <SidebarItem icon={Dashboard} label="Dashboard" selected={open} />
-        <SidebarItem icon={UsersThree} label="Team" selected={!open} />
-        <SidebarItem icon={Link} label="Links" />
-        <SidebarItem icon={Faders} label="Preferences" />
-      </Sidebar>
+      <div className="hx-sbwrap" data-focus={open ? 'true' : undefined}>
+        <Sidebar open={open} footer={<SidebarItem icon={GearSix} label="Settings" />}>
+          <SidebarToggle logo={logo} title="Pixxels" />
+          <SidebarItem icon={House} label="Home" />
+          <SidebarItem icon={Dashboard} label="Dashboard" selected={open} />
+          <SidebarItem icon={UsersThree} label="Team" selected={!open} />
+          <SidebarItem icon={Link} label="Links" />
+          <SidebarItem icon={Faders} label="Preferences" />
+        </Sidebar>
+      </div>
       <div className="sx-settings__main">
         {crumbs}
         <div className="sx-settings__top">
@@ -210,7 +264,9 @@ function FormCard({
         </div>
       </div>
       <div className="sx-form__body">
-        {children}
+        <div className="hx-grp" data-focus>
+          {children}
+        </div>
         {foot ?? (
           <div className="sx-form__actions">
             <Button variant="outline" size="lg">
@@ -243,6 +299,8 @@ function PeopleTable({
   pagination = true,
   over,
   rows = PEOPLE,
+  focus = true,
+  pagFocus,
 }: {
   title?: string;
   sub?: string;
@@ -256,72 +314,78 @@ function PeopleTable({
   pagination?: boolean;
   over?: ReactNode;
   rows?: Person[];
+  focus?: boolean;
+  pagFocus?: boolean;
 }) {
   return (
     <Shell title={title} sub={sub} crumbs={crumbs} actions={actions} over={over}>
       {banner}
       {chips}
-      <Table
-        rows={rows}
-        getRowId={(r: Person) => r.id}
-        selectable
-        selectedIds={[]}
-        onSelectedChange={noop}
-        toolbar={
-          <TableToolbar resultsText="24 results available">
-            <Toggle label="Show hidden" />
-            {search ?? <SearchField value="" onChange={noop} placeholder="Search" />}
-            {tip ?? <IconButton variant="tonal" size="md" icon={Columns} label="Columns" />}
-            <Button variant="tonal" size="md" rightIcon={FunnelSimple}>
-              Filter
-            </Button>
-            {create ?? (
-              <Button variant="filled" size="md" leftIcon={Plus} rightIcon={CaretDown}>
-                Create
+      <div data-focus={focus ? 'true' : undefined} className="hx-wrap">
+        <Table
+          rows={rows}
+          getRowId={(r: Person) => r.id}
+          selectable
+          selectedIds={[]}
+          onSelectedChange={noop}
+          toolbar={
+            <TableToolbar resultsText="24 results available">
+              <Toggle label="Show hidden" />
+              {search ?? <SearchField value="" onChange={noop} placeholder="Search" />}
+              {tip ?? <IconButton variant="tonal" size="md" icon={Columns} label="Columns" />}
+              <Button variant="tonal" size="md" rightIcon={FunnelSimple}>
+                Filter
               </Button>
-            )}
-          </TableToolbar>
-        }
-        columns={[
-          {
-            key: 'user',
-            header: 'User',
-            cell: (r: Person) => (
-              <LabelledAvatar name={r.name} secondary={r.email} size="sm" src={r.photo} />
-            ),
-          },
-          { key: 'role', header: 'Role', cell: (r: Person) => r.role },
-          { key: 'dept', header: 'Department', cell: () => 'Marketing' },
-          { key: 'loc', header: 'Location', cell: () => 'Bengaluru' },
-          {
-            key: 'status',
-            header: 'Status',
-            cell: (r: Person) =>
-              r.status === 'Active' ? (
-                <Badge type="success" icon={CheckCircle}>
-                  Active
-                </Badge>
-              ) : (
-                <Badge type="error" icon={XCircle}>
-                  Inactive
-                </Badge>
+              {create ?? (
+                <Button variant="filled" size="md" leftIcon={Plus} rightIcon={CaretDown}>
+                  Create
+                </Button>
+              )}
+            </TableToolbar>
+          }
+          columns={[
+            {
+              key: 'user',
+              header: 'User',
+              cell: (r: Person) => (
+                <LabelledAvatar name={r.name} secondary={r.email} size="sm" src={r.photo} />
               ),
-          },
-          { key: 'date', header: 'Date', cell: () => '12/03/2025' },
-        ]}
-        pagination={
-          pagination ? (
-            <Pagination
-              page={1}
-              pageCount={10}
-              onPageChange={noop}
-              pageSize={10}
-              pageSizeOptions={[10, 20, 50]}
-              onPageSizeChange={noop}
-            />
-          ) : undefined
-        }
-      />
+            },
+            { key: 'role', header: 'Role', cell: (r: Person) => r.role },
+            { key: 'dept', header: 'Department', cell: () => 'Marketing' },
+            { key: 'loc', header: 'Location', cell: () => 'Bengaluru' },
+            {
+              key: 'status',
+              header: 'Status',
+              cell: (r: Person) =>
+                r.status === 'Active' ? (
+                  <Badge type="success" icon={CheckCircle}>
+                    Active
+                  </Badge>
+                ) : (
+                  <Badge type="error" icon={XCircle}>
+                    Inactive
+                  </Badge>
+                ),
+            },
+            { key: 'date', header: 'Date', cell: () => '12/03/2025' },
+          ]}
+          pagination={
+            pagination ? (
+              <div data-focus={pagFocus ? 'true' : undefined} className="hx-wrap">
+                <Pagination
+                  page={1}
+                  pageCount={10}
+                  onPageChange={noop}
+                  pageSize={10}
+                  pageSizeOptions={[10, 20, 50]}
+                  onPageSizeChange={noop}
+                />
+              </div>
+            ) : undefined
+          }
+        />
+      </div>
     </Shell>
   );
 }
@@ -334,7 +398,7 @@ function Login() {
           <img src={asset('/brand/logomark.png')} alt="" width={40} height={40} />
           <img src={asset('/brand/wordmark-dark.png')} alt="Pixxels" height={21} />
         </div>
-        <div className="sx-login__center">
+        <div className="sx-login__center" data-focus>
           <div className="sx-login__head">
             <h3>Sign up</h3>
             <p>Create an account to get started.</p>
@@ -417,7 +481,7 @@ function Integrations({ tabs }: { tabs?: boolean }) {
           </Button>
         </span>
       </div>
-      <div className="sx-settings__grid">
+      <div className="sx-settings__grid" data-focus>
         {APPS.map(([n, d, on]) => (
           <div className="sx-app" key={n}>
             <div className="sx-app__top">
@@ -632,16 +696,18 @@ const SCREENS: Record<string, ReactNode> = {
         </>
       }
     >
-      <Tabs value="overview" onValueChange={noop}>
-        <TabList aria-label="Project">
-          <Tab value="overview">Overview</Tab>
-          <Tab value="activity" badge={3}>
-            Activity
-          </Tab>
-          <Tab value="files">Files</Tab>
-          <Tab value="members">Members</Tab>
-        </TabList>
-      </Tabs>
+      <div data-focus className="hx-wrap">
+        <Tabs value="overview" onValueChange={noop}>
+          <TabList aria-label="Project">
+            <Tab value="overview">Overview</Tab>
+            <Tab value="activity" badge={3}>
+              Activity
+            </Tab>
+            <Tab value="files">Files</Tab>
+            <Tab value="members">Members</Tab>
+          </TabList>
+        </Tabs>
+      </div>
       <StatCards />
       <div className="hx-list">
         {PEOPLE.slice(0, 4).map((p, i) => (
@@ -680,30 +746,32 @@ const SCREENS: Record<string, ReactNode> = {
   ),
   'carousel-banner': (
     <Shell title="Home" sub="Welcome back, Daniel.">
-      <CarouselBanner
-        slides={[
-          slide(
-            1,
-            'primary-500',
-            'Ship faster with shared components',
-            'Everything your team needs, in one system.',
-          ),
-          slide(
-            2,
-            'info-500',
-            'Tokens that follow your brand',
-            'Change a colour once and see it everywhere.',
-          ),
-          slide(
-            3,
-            'success-500',
-            'Accessible by default',
-            'Tested with keyboards and screen readers.',
-          ),
-        ]}
-        autoPlay={false}
-        label="Announcements"
-      />
+      <div data-focus className="hx-wrap">
+        <CarouselBanner
+          slides={[
+            slide(
+              1,
+              'primary-500',
+              'Ship faster with shared components',
+              'Everything your team needs, in one system.',
+            ),
+            slide(
+              2,
+              'info-500',
+              'Tokens that follow your brand',
+              'Change a colour once and see it everywhere.',
+            ),
+            slide(
+              3,
+              'success-500',
+              'Accessible by default',
+              'Tested with keyboards and screen readers.',
+            ),
+          ]}
+          autoPlay={false}
+          label="Announcements"
+        />
+      </div>
       <StatCards />
     </Shell>
   ),
@@ -712,12 +780,14 @@ const SCREENS: Record<string, ReactNode> = {
       title="Search"
       sub="24 results for design system"
       actions={
-        <SearchField
-          value="design system"
-          onChange={noop}
-          placeholder="Search"
-          className="hx-bigsearch"
-        />
+        <span data-focus>
+          <SearchField
+            value="design system"
+            onChange={noop}
+            placeholder="Search"
+            className="hx-bigsearch"
+          />
+        </span>
       }
     >
       <div className="hx-list">
@@ -746,18 +816,23 @@ const SCREENS: Record<string, ReactNode> = {
     </Shell>
   ),
   table: <PeopleTable />,
-  pagination: <PeopleTable title="Customers" sub="Everyone who bought this year." />,
+  pagination: (
+    <PeopleTable title="Customers" sub="Everyone who bought this year." focus={false} pagFocus />
+  ),
   avatar: (
     <PeopleTable
+      focus={false}
       title="Team"
       sub="Members of the design team."
       actions={
         <>
-          <AvatarGroup>
-            {GROUP.map((g) => (
-              <Avatar key={g} src={face(g)} name={g.replace('-', ' ')} size="md" />
-            ))}
-          </AvatarGroup>
+          <span data-focus>
+            <AvatarGroup>
+              {GROUP.map((g) => (
+                <Avatar key={g} src={face(g)} name={g.replace('-', ' ')} size="md" />
+              ))}
+            </AvatarGroup>
+          </span>
           <Button variant="filled" size="md" leftIcon={Plus}>
             Invite
           </Button>
@@ -767,55 +842,58 @@ const SCREENS: Record<string, ReactNode> = {
   ),
   badge: (
     <Shell title="Orders" sub="Payments from the last 30 days.">
-      <Table
-        rows={ORDERS}
-        getRowId={(r: Order) => r.id}
-        selectable
-        selectedIds={[]}
-        onSelectedChange={noop}
-        toolbar={
-          <TableToolbar resultsText="62 orders">
-            <SearchField value="" onChange={noop} placeholder="Search" />
-            <Button variant="tonal" size="md" rightIcon={FunnelSimple}>
-              Filter
-            </Button>
-            <Button variant="outline" size="md">
-              Export
-            </Button>
-          </TableToolbar>
-        }
-        columns={[
-          { key: 'id', header: 'Order', cell: (r: Order) => r.id },
-          {
-            key: 'who',
-            header: 'Customer',
-            cell: (r: Order) => <LabelledAvatar name={r.who} size="sm" src={r.photo} />,
-          },
-          { key: 'amount', header: 'Amount', cell: (r: Order) => r.amount },
-          {
-            key: 'status',
-            header: 'Status',
-            cell: (r: Order) => (
-              <Badge
-                type={
-                  r.status === 'Paid' ? 'success' : r.status === 'Pending' ? 'warning' : 'error'
-                }
-              >
-                {r.status}
-              </Badge>
-            ),
-          },
-          { key: 'date', header: 'Date', cell: () => '14 March 2025' },
-        ]}
-      />
+      <div data-focus className="hx-wrap">
+        <Table
+          rows={ORDERS}
+          getRowId={(r: Order) => r.id}
+          selectable
+          selectedIds={[]}
+          onSelectedChange={noop}
+          toolbar={
+            <TableToolbar resultsText="62 orders">
+              <SearchField value="" onChange={noop} placeholder="Search" />
+              <Button variant="tonal" size="md" rightIcon={FunnelSimple}>
+                Filter
+              </Button>
+              <Button variant="outline" size="md">
+                Export
+              </Button>
+            </TableToolbar>
+          }
+          columns={[
+            { key: 'id', header: 'Order', cell: (r: Order) => r.id },
+            {
+              key: 'who',
+              header: 'Customer',
+              cell: (r: Order) => <LabelledAvatar name={r.who} size="sm" src={r.photo} />,
+            },
+            { key: 'amount', header: 'Amount', cell: (r: Order) => r.amount },
+            {
+              key: 'status',
+              header: 'Status',
+              cell: (r: Order) => (
+                <Badge
+                  type={
+                    r.status === 'Paid' ? 'success' : r.status === 'Pending' ? 'warning' : 'error'
+                  }
+                >
+                  {r.status}
+                </Badge>
+              ),
+            },
+            { key: 'date', header: 'Date', cell: () => '14 March 2025' },
+          ]}
+        />
+      </div>
     </Shell>
   ),
   chip: (
     <PeopleTable
+      focus={false}
       title="Projects"
       sub="Filter by topic or status."
       chips={
-        <div className="hx-chips">
+        <div className="hx-chips" data-focus>
           <Chip leadingIcon={Plus} onRemove={noop}>
             Web design
           </Chip>
@@ -829,28 +907,32 @@ const SCREENS: Record<string, ReactNode> = {
   ),
   alert: (
     <PeopleTable
+      focus={false}
       banner={
-        <Alert
-          status="warning"
-          heading="Two people have not accepted their invite"
-          actions={
-            <>
-              <Button size="sm">Send reminder</Button>
-              <Button size="sm" variant="outline">
-                Dismiss
-              </Button>
-            </>
-          }
-        >
-          They will not be able to see this workspace until they join.
-        </Alert>
+        <div data-focus>
+          <Alert
+            status="warning"
+            heading="Two people have not accepted their invite"
+            actions={
+              <>
+                <Button size="sm">Send reminder</Button>
+                <Button size="sm" variant="outline">
+                  Dismiss
+                </Button>
+              </>
+            }
+          >
+            They will not be able to see this workspace until they join.
+          </Alert>
+        </div>
       }
     />
   ),
   toast: (
     <PeopleTable
+      focus={false}
       over={
-        <div className="hx-toast">
+        <div className="hx-toast" data-focus>
           <Toast
             status="success"
             action={
@@ -868,42 +950,52 @@ const SCREENS: Record<string, ReactNode> = {
   ),
   breadcrumbs: (
     <PeopleTable
+      focus={false}
       crumbs={
-        <Breadcrumbs
-          items={[
-            { label: 'Home', href: '#' },
-            { label: 'Team', href: '#' },
-            { label: 'Design', href: '#' },
-            { label: 'People' },
-          ]}
-        />
+        <div data-focus>
+          <Breadcrumbs
+            items={[
+              { label: 'Home', href: '#' },
+              { label: 'Team', href: '#' },
+              { label: 'Design', href: '#' },
+              { label: 'People' },
+            ]}
+          />
+        </div>
       }
     />
   ),
   'button-dropdown': (
     <PeopleTable
+      focus={false}
       create={
-        <ButtonDropdown variant="filled" items={MENU} onSelect={noop}>
-          Export
-        </ButtonDropdown>
+        <span data-focus>
+          <ButtonDropdown variant="filled" items={MENU} onSelect={noop}>
+            Export
+          </ButtonDropdown>
+        </span>
       }
     />
   ),
   'advanced-search': (
     <PeopleTable
+      focus={false}
       search={
-        <AdvancedSearch
-          categories={CATS}
-          category="name"
-          onCategoryChange={noop}
-          value="Ethan"
-          onChange={noop}
-        />
+        <span data-focus>
+          <AdvancedSearch
+            categories={CATS}
+            category="name"
+            onCategoryChange={noop}
+            value="Ethan"
+            onChange={noop}
+          />
+        </span>
       }
     />
   ),
   tooltip: (
     <PeopleTable
+      focus={false}
       tip={
         <Tooltip
           content="Show or hide columns"
@@ -911,17 +1003,20 @@ const SCREENS: Record<string, ReactNode> = {
           open
           side="bottom"
         >
-          <IconButton variant="tonal" size="md" icon={Columns} label="Columns" />
+          <span data-focus>
+            <IconButton variant="tonal" size="md" icon={Columns} label="Columns" />
+          </span>
         </Tooltip>
       }
     />
   ),
   drawer: (
     <PeopleTable
+      focus={false}
       over={
         <>
           <div className="hx-dim" />
-          <div className="hx-drawer">
+          <div className="hx-drawer" data-focus>
             <div className="hx-drawer__head">
               <h4>Edit profile</h4>
               <X size={28} />
@@ -957,5 +1052,5 @@ export function hasScreen(slug: string) {
 }
 
 export default function HeroScreen({ slug }: { slug: string }) {
-  return <Fit>{SCREENS[slug]}</Fit>;
+  return <Fit slug={slug}>{SCREENS[slug]}</Fit>;
 }
