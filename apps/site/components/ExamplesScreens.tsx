@@ -69,7 +69,7 @@ function Fit({ w, h, children }: { w: number; h: number; children: ReactNode }) 
   const box = useRef<HTMLDivElement>(null);
   const [s, setS] = useState(0.3);
   useEffect(() => {
-    const host = box.current?.closest('.st__fig') as HTMLElement | null;
+    const host = box.current?.closest('.st__fig, [data-fit-host]') as HTMLElement | null;
     if (!host) return;
     const calc = () => {
       const cs = getComputedStyle(host);

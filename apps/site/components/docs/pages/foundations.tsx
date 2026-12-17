@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import CodeBlock from '../CodeBlock';
 import IconGrid from '../IconGrid';
-import ThemeDemo from '../ThemeDemo';
+import ColourPlayground from '../ColourPlayground';
 import { H2, H3, Note, PageHead } from '../parts';
 import PageFrame from '../PageFrame';
 import { Tile } from './home';
@@ -444,7 +444,7 @@ export function Theming() {
       desc="Re-colour the system with your brand, or add extra colours, with a few CSS variables."
       scene="theming"
       tabs={[
-        { id: 'try', label: 'Try it', h2: ['Try it'] },
+        { id: 'try', label: 'Playground', h2: ['Playground'] },
         {
           id: 'customise',
           label: 'Customise',
@@ -457,12 +457,12 @@ export function Theming() {
         Components read colour <b>roles</b> such as <code>primary</code>, not fixed shades. To
         change how a component looks, change what the role points at. You do not edit any component.
       </p>
-      <H2>Try it</H2>
+      <H2>Playground</H2>
       <p>
-        Pick a theme. Only the area below changes. Nothing is saved, and reloading returns to the
-        Pixxels default.
+        Change the seed colours and watch the example screens update. Only the preview changes, and
+        nothing is saved. When you like the result, copy the CSS at the bottom.
       </p>
-      <ThemeDemo />
+      <ColourPlayground />
       <H2>Re-colour with your brand</H2>
       <p>
         Set the four primary roles once, at the top of your app. Pick a text colour for{' '}
