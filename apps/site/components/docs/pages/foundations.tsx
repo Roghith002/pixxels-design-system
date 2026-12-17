@@ -2,7 +2,7 @@ import Link from 'next/link';
 import CodeBlock from '../CodeBlock';
 import IconGrid from '../IconGrid';
 import ColourPlayground from '../ColourPlayground';
-import { H2, H3, Note, PageHead } from '../parts';
+import { H2, H3, Note, PageHead, Why } from '../parts';
 import PageFrame from '../PageFrame';
 import { Tile } from './home';
 import { byPrefix, colourRamps, colourRoles } from '@/lib/tokens';
@@ -121,6 +121,11 @@ export function Colour() {
         system by changing roles. See{' '}
         <Link href="/docs/foundations/theming/">Add your own colours</Link>.
       </p>
+      <Why>
+        Components ask for a job, such as <code>primary</code>, and never for a shade. A brand
+        change is then a handful of lines, not a search through every component. Each family runs
+        from 50 to 900 in the same order, so a lighter or darker shade is always one step away.
+      </Why>
       <H2>Palette</H2>
       <p>Each column is one ramp, light at the top and dark at the bottom.</p>
       <div className="dx-pal" role="img" aria-label="All colour ramps, from light to dark">
@@ -247,6 +252,11 @@ export function Typography() {
         groups of styles (display, heading, title, body and label), each in large, medium and small.
         Every style has a regular and an emphasised weight.
       </p>
+      <Why>
+        One typeface keeps every screen in the same voice, and it only has to load once. Nunito Sans
+        has open, rounded letters that stay clear at small sizes, which matters in dense tables and
+        forms. Five groups in three sizes cover every screen, so nobody has to invent a new size.
+      </Why>
       <H2>Typeface</H2>
       <div className="dx-spec">
         <div className="dx-spec__aa" aria-hidden="true">
@@ -321,6 +331,11 @@ export function Spacing() {
         Use these values for padding, gaps and margins instead of typing pixel numbers. A fixed
         scale keeps layouts on the same rhythm.
       </p>
+      <Why>
+        Most values are multiples of 4, which keeps edges lining up. The in-between steps (6, 10, 14
+        and 18) are for the inside of compact controls, where 4 is too coarse. Above 24 the steps
+        grow faster, so a bigger gap always looks clearly bigger.
+      </Why>
       <H2>Scale</H2>
       <ul className="dx-space">
         {s.map((t) => (
@@ -357,6 +372,11 @@ export function Radius() {
         Small radii suit compact controls such as fields and chips. Larger radii suit cards and
         sheets. <code>full</code> makes a pill or a circle.
       </p>
+      <Why>
+        A corner should look in proportion to the thing it rounds, so small controls get small radii
+        and cards get larger ones. When one rounded shape sits inside another, give the inner one a
+        smaller radius. The gap between the two curves then looks even.
+      </Why>
       <H2>Scale</H2>
       <ul className="dx-rad">
         {r.map((t) => (
@@ -387,6 +407,12 @@ export function Elevation() {
         rise from the page, such as cards and menus, and <b>up</b> shadows for things attached to
         the bottom edge, such as a bottom bar.
       </p>
+      <Why>
+        Shadows tell people which layer sits on which, so each step is stronger than the one before.
+        Most steps use two layers, a tight one for the edge and a soft one for the glow, which looks
+        more natural than a single blur. They are black at low opacity, so they work on any surface
+        colour.
+      </Why>
       <H2>Shadows</H2>
       <ul className="dx-sh">
         {sh.map((t) => (
@@ -419,6 +445,11 @@ export function Icons() {
         <b>fill</b>. Icons take the colour of the text around them. The set below shows the icons
         used on this site. The full Phosphor library is also available.
       </p>
+      <Why>
+        One family drawn in one style keeps icons from looking like they came from different places.
+        The three sizes sit comfortably beside the common text sizes, and icons take the colour of
+        the text next to them, so they follow your colour changes without extra work.
+      </Why>
       <H2>Icons used here</H2>
       <IconGrid />
       <H2>Use an icon</H2>
@@ -457,6 +488,12 @@ export function Theming() {
         Components read colour <b>roles</b> such as <code>primary</code>, not fixed shades. To
         change how a component looks, change what the role points at. You do not edit any component.
       </p>
+      <Why>
+        Plain CSS variables work in any framework, can be limited to one part of a page, and change
+        while the page is open, with no rebuild. That is what the playground below uses, and it is
+        why two colours can live side by side, such as an admin area and a customer area, without a
+        second stylesheet.
+      </Why>
       <H2>Playground</H2>
       <p>
         Change the seed colours and watch the example screens update. Only the preview changes, and

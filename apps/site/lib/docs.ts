@@ -193,6 +193,11 @@ export const DOC_GROUPS: DocGroup[] = [
     title: 'Resources',
     pages: [
       {
+        slug: 'resources/why-pixxels',
+        title: 'Why Pixxels',
+        desc: 'The problem, the decisions behind the system, and what it holds today.',
+      },
+      {
         slug: 'resources/release-phases',
         title: 'Release phases',
         desc: 'What Beta, Stable, Caution and Deprecated mean.',

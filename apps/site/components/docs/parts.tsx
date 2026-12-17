@@ -121,6 +121,14 @@ export const Note = ({ children }: { children: ReactNode }) => (
   <div className="dx-note">{children}</div>
 );
 
+/** A short "why we chose this" note, shown under the intro of a foundation page. */
+export const Why = ({ children }: { children: ReactNode }) => (
+  <aside className="dx-why" aria-label="Why we chose this">
+    <b>Why we chose this</b>
+    <p>{children}</p>
+  </aside>
+);
+
 /** Page title block. */
 export function PageHead({
   group,

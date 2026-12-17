@@ -456,10 +456,10 @@ function About() {
 
 function ReleasePhases() {
   const ph: [string, 'warning' | 'info' | 'success' | 'error', string][] = [
-    ['Alpha', 'warning', 'Early. Can change.'],
-    ['Beta', 'info', 'Mostly settled.'],
-    ['Stable', 'success', 'Safe to rely on.'],
-    ['Deprecated', 'error', 'Replace soon.'],
+    ['Beta', 'info', 'Works. Can still change.'],
+    ['Stable', 'success', 'Ready for products.'],
+    ['Caution', 'warning', 'Will be removed.'],
+    ['Deprecated', 'error', 'Move away now.'],
   ];
   return (
     <div className="ps-phase">
@@ -468,6 +468,28 @@ function ReleasePhases() {
           <span className="ps-phase__dot" />
           {i < ph.length - 1 && <span className="ps-phase__line" />}
           <Badge type={t}>{n}</Badge>
+          <small>{d}</small>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Why() {
+  const steps: [typeof Warning, string, string][] = [
+    [Warning, 'Problem', 'Screens drift apart'],
+    [Lightning, 'Decision', 'Build in layers'],
+    [Stack, 'Build', 'Tokens, then components'],
+    [CheckCircle, 'Result', 'One source of truth'],
+  ];
+  return (
+    <div className="ps-why">
+      {steps.map(([I, t, d], i) => (
+        <div key={t} className={i === steps.length - 1 ? 'is-last' : ''}>
+          <i>
+            <I size={22} />
+          </i>
+          <b>{t}</b>
           <small>{d}</small>
         </div>
       ))}
@@ -555,6 +577,7 @@ const SCENES: Record<string, () => ReactNode> = {
   about: About,
   'release-phases': ReleasePhases,
   'whats-new': WhatsNew,
+  why: Why,
   contributing: Contributing,
   contact: Contact,
 };

@@ -1,8 +1,10 @@
 import Link from 'next/link';
 import CodeBlock from '../CodeBlock';
-import { Changelog, H2, Note } from '../parts';
+import { Changelog, H2, H3, Note } from '../parts';
 import PageFrame from '../PageFrame';
 import { GITHUB } from '@/lib/base';
+import { DOC_GROUPS } from '@/lib/docs';
+import { allTokens } from '@/lib/tokens';
 
 const Table = ({ label, head, rows }: { label: string; head: string[]; rows: string[][] }) => (
   <div className="dx-table" role="region" aria-label={label} tabIndex={0}>
@@ -68,6 +70,154 @@ export function About() {
         The source is on <a href={GITHUB}>GitHub</a>. The packages are on npm under the{' '}
         <code>@pixxels</code> name.
       </p>
+    </PageFrame>
+  );
+}
+
+/* ------------------------------------------------------------ Why Pixxels */
+export function WhyPixxels() {
+  const tokenCount = allTokens().length;
+  const components = (DOC_GROUPS.find((g) => g.title === 'Components')?.pages.length ?? 1) - 1;
+  const foundations: [string, string, string][] = [
+    ['Colour', 'Ramps, and the roles components use.', '/docs/foundations/colour/'],
+    ['Typography', 'One typeface, five groups of styles.', '/docs/foundations/typography/'],
+    ['Spacing', 'A fixed scale for padding, gaps and margins.', '/docs/foundations/spacing/'],
+    ['Radius', 'Corners in proportion to the control.', '/docs/foundations/radius/'],
+    ['Elevation', 'Shadows that show which layer sits on top.', '/docs/foundations/elevation/'],
+    ['Icons', 'Phosphor icons in three sizes and two weights.', '/docs/foundations/icons/'],
+  ];
+  return (
+    <PageFrame
+      group="Resources"
+      title="Why Pixxels"
+      desc="The problem behind the system, the choices we made, and what it holds today."
+      scene="why"
+    >
+      <p>
+        Pixxels is a small design system with one aim: a screen should look and behave the same in
+        Figma and in code. This page explains the problem behind it, the choices we made, and what
+        it holds today.
+      </p>
+      <H2>The problem</H2>
+      <p>
+        Most products begin with a few screens and no shared rules. Months later there are five
+        sizes of the same button, three greys that are almost the same, and spacing that depends on
+        who built the page.
+      </p>
+      <p>
+        Designers redraw what developers already built. Developers rebuild what designers already
+        drew. Each fix is small, but together they make a product feel unfinished and every new
+        screen slower to ship.
+      </p>
+      <p>
+        Pixxels exists to stop that drift at the source, instead of patching it screen by screen.
+      </p>
+      <H2>The decision</H2>
+      <p>
+        We built from the bottom up. Foundations come first, then tokens, then components that use
+        only tokens. It is a slower start. In return, each layer limits the next: a component cannot
+        use a colour that is not a token, so it cannot drift.
+      </p>
+      <Table
+        label="Decisions behind Pixxels"
+        head={['Decision', 'Why']}
+        rows={[
+          [
+            'Tokens before components',
+            'A component made from tokens can be re-coloured or restyled in one place.',
+          ],
+          [
+            'Roles, not shades',
+            'Components ask for “primary”, not a fixed purple, so a rebrand changes a few lines.',
+          ],
+          [
+            'Few options per component',
+            'Each component does one job. Fewer options mean fewer ways to build an inconsistent screen.',
+          ],
+          [
+            'Accessibility inside each component',
+            'Keyboard use, focus and contrast are documented on every component page, not left for later.',
+          ],
+          [
+            'One source for Figma and code',
+            'The token file mirrors the Figma variables one for one, so design and code read the same values.',
+          ],
+          [
+            'Documentation is part of the product',
+            'Every component has examples, measurements and accessibility notes beside the code.',
+          ],
+        ]}
+      />
+      <H2>What is in it</H2>
+      <p>Six foundations sit under everything else.</p>
+      <div className="dx-cards">
+        {foundations.map(([t, d, href]) => (
+          <Link key={t} href={href} className="dx-card">
+            <b>{t}</b>
+            <span>{d}</span>
+          </Link>
+        ))}
+      </div>
+      <H2>Tokens</H2>
+      <p>
+        All of those values live in one token file. A build step turns it into CSS variables, JSON
+        and TypeScript, so design and code read the same numbers. How that works is explained on the{' '}
+        <Link href="/docs/tokens/">All tokens</Link> page.
+      </p>
+      <H2>Components</H2>
+      <p>
+        {components} components cover the common parts of a product interface: actions, inputs,
+        navigation, display and feedback. Every component page has six tabs: Examples, Usage, Specs,
+        Accessibility, Code and Changelog. The Accessibility tab lists the keyboard keys and the
+        screen reader behaviour. Browse them on the{' '}
+        <Link href="/docs/components/">All components</Link> page.
+      </p>
+      <H2>Where it stands today</H2>
+      <ul className="dx-stats" aria-label="Pixxels in numbers">
+        <li>
+          <b>{tokenCount}</b>
+          <span>design tokens</span>
+        </li>
+        <li>
+          <b>{components}</b>
+          <span>documented components</span>
+        </li>
+        <li>
+          <b>3</b>
+          <span>packages on npm</span>
+        </li>
+        <li>
+          <b>0.1.0</b>
+          <span>current version</span>
+        </li>
+      </ul>
+      <p>
+        These numbers count what exists today. They do not measure time saved or how many teams use
+        Pixxels, because we have no data on either yet.
+      </p>
+      <p>
+        Pixxels is new. It is on version 0.x and maintained by one person, so things can still
+        change between releases, and every change is written up in{' '}
+        <Link href="/docs/resources/whats-new/">What’s new</Link>. We aim for WCAG 2.2 level AA and
+        test towards it, but the system has not had an independent accessibility audit. Read more on
+        the <Link href="/docs/guidelines/accessibility/">Accessibility</Link> page and in{' '}
+        <Link href="/docs/resources/release-phases/">Release phases</Link>.
+      </p>
+      <H2>Where to go next</H2>
+      <div className="dx-cards">
+        <Link href="/docs/get-started/design/" className="dx-card">
+          <b>Design</b>
+          <span>Use the Figma library.</span>
+        </Link>
+        <Link href="/docs/get-started/develop/" className="dx-card">
+          <b>Develop</b>
+          <span>Set up the tokens and components in a React project.</span>
+        </Link>
+        <Link href="/docs/guidelines/principles/" className="dx-card">
+          <b>Design principles</b>
+          <span>The six ideas that guide every choice.</span>
+        </Link>
+      </div>
     </PageFrame>
   );
 }
@@ -198,6 +348,49 @@ export function Contributing() {
       <p>
         Please open an issue first and describe the change, so we can agree on it before you spend
         time on code.
+      </p>
+      <H2>How decisions are made</H2>
+      <p>
+        Pixxels has one maintainer, so decisions are simple. They are written down here so they are
+        easy to predict.
+      </p>
+      <H3>How a change is decided</H3>
+      <p>
+        A request is easier to accept when it fits the{' '}
+        <Link href="/docs/guidelines/principles/">design principles</Link>: it solves a problem more
+        than one product has, it does one job, and it can be built from existing tokens. We lean
+        towards leaving out an option that few people need.
+      </p>
+      <p>
+        To suggest a change, open an issue and start the title with “Proposal”. Expect a first reply
+        within a few days. Not every proposal will be accepted, and the reply will say why.
+      </p>
+      <H3>How versions work</H3>
+      <Table
+        label="Versions"
+        head={['Change', 'Version', 'What to expect']}
+        rows={[
+          ['A fix', 'Patch, such as 0.1.1', 'Nothing to change in your code.'],
+          [
+            'A new component or option',
+            'Minor, such as 0.2.0',
+            'Existing code keeps working, unless What’s new says otherwise.',
+          ],
+          [
+            'A breaking change',
+            'Minor, while on 0.x',
+            'Written up in What’s new before you upgrade.',
+          ],
+        ]}
+      />
+      <p>
+        A 1.0 release has no date yet. When it does, the rules for it will be written here first.
+      </p>
+      <H3>How things are retired</H3>
+      <p>
+        We aim to mark a component Caution first, and to keep it working for at least one release
+        before removing it. The page names the replacement. The phases are explained in{' '}
+        <Link href="/docs/resources/release-phases/">Release phases</Link>.
       </p>
       <H2>Run it locally</H2>
       <p>You need Node 20 or newer and pnpm. From the project folder:</p>

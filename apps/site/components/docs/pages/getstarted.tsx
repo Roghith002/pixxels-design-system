@@ -171,6 +171,61 @@ export * from '@pixxels/react';`}
       <p>
         See every token on the <Link href="/docs/tokens/">Tokens</Link> page.
       </p>
+      <H2>Use with Tailwind</H2>
+      <p>
+        Pixxels does not need Tailwind, but the two work together. Load the Pixxels tokens, then
+        point Tailwind’s theme at the role variables. Classes such as <code>bg-primary</code> and{' '}
+        <code>rounded-md</code> then use Pixxels values, and they follow any colour change you make.
+      </p>
+      <p>
+        <b>Tailwind 4.</b> Add this to your main stylesheet:
+      </p>
+      <CodeBlock
+        lang="css"
+        code={`@import 'tailwindcss';
+@import '@pixxels/tokens/tokens.css';
+
+@theme inline {
+  --color-primary: var(--px-color-primary);
+  --color-on-primary: var(--px-color-on-primary);
+  --color-primary-container: var(--px-color-primary-container);
+  --color-surface: var(--px-color-surface);
+  --color-on-surface: var(--px-color-on-surface);
+  --color-error: var(--px-color-error);
+  --radius-sm: var(--px-radius-sm);
+  --radius-md: var(--px-radius-md);
+  --shadow-md: var(--px-shadow-down-md);
+  --font-sans: var(--px-font-family);
+}`}
+      />
+      <p>
+        <b>Tailwind 3.</b> Import the tokens in your stylesheet, then extend the theme in{' '}
+        <code>tailwind.config.js</code>:
+      </p>
+      <CodeBlock
+        lang="tsx"
+        code={`module.exports = {
+  theme: {
+    extend: {
+      colors: {
+        primary: 'var(--px-color-primary)',
+        'on-primary': 'var(--px-color-on-primary)',
+        surface: 'var(--px-color-surface)',
+        'on-surface': 'var(--px-color-on-surface)',
+        error: 'var(--px-color-error)',
+      },
+      borderRadius: { sm: 'var(--px-radius-sm)', md: 'var(--px-radius-md)' },
+      boxShadow: { md: 'var(--px-shadow-down-md)' },
+      fontFamily: { sans: 'var(--px-font-family)' },
+    },
+  },
+};`}
+      />
+      <Note>
+        The lines above map a few roles as a starting point. Add the others you need in the same
+        way. In Tailwind 3, colour opacity such as <code>bg-primary/50</code> does not work with CSS
+        variables. Tailwind 4 supports it.
+      </Note>
     </PageFrame>
   );
 }

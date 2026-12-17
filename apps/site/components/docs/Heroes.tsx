@@ -1,5 +1,6 @@
 'use client';
 import HeroScreen, { hasScreen } from './HeroScreens';
+import StateStrip from './StateStrip';
 
 export function hasHero(slug: string) {
   return hasScreen(slug.replace('components/', ''));
@@ -14,6 +15,7 @@ export default function ComponentHero({ slug, title }: { slug: string; title: st
       <div className="dx-bhero__scene" inert>
         <HeroScreen slug={key} />
       </div>
+      <StateStrip slug={key} />
     </div>
   );
 }

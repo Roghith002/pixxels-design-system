@@ -13,7 +13,7 @@ import {
   Typography,
 } from './foundations';
 import { Tokens } from './tokens';
-import { About, Contact, Contributing, ReleasePhases, WhatsNew } from './resources';
+import { About, Contact, Contributing, ReleasePhases, WhatsNew, WhyPixxels } from './resources';
 import { AccessibilityGuide, Content, LayoutGrid, Principles, States } from './guidelines';
 import * as CI from './cm-inputs';
 import * as CN from './cm-nav';
@@ -26,6 +26,7 @@ export const PAGES: Record<string, ComponentType> = {
   'get-started/design': Design,
   'get-started/develop': Develop,
   'get-started/about': About,
+  'resources/why-pixxels': WhyPixxels,
   'resources/release-phases': ReleasePhases,
   'resources/whats-new': WhatsNew,
   'resources/contributing': Contributing,
