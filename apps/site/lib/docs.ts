@@ -14,6 +14,12 @@ export const DOC_GROUPS: DocGroup[] = [
         desc: 'Set up the tokens and components in React, Vue, Angular or plain HTML.',
       },
       {
+        slug: 'get-started/ai-ready',
+        title: 'AI-ready',
+        desc: 'Plain-text docs and data that AI coding tools can read.',
+        status: 'New',
+      },
+      {
         slug: 'get-started/about',
         title: 'About',
         desc: 'What Pixxels is, who makes it, and how it is licensed.',

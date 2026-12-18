@@ -18,7 +18,7 @@ export default function A11yTab({ slug }: { slug: string }) {
       {d.keys.length > 0 && (
         <>
           <H2>Keyboard</H2>
-          <div className="dx-table" role="region" aria-label="Keyboard" tabIndex={0}>
+          <div className="dx-table" role="group" aria-label="Keyboard" tabIndex={0}>
             <table>
               <thead>
                 <tr>

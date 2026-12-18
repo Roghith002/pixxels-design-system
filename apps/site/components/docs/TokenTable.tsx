@@ -66,7 +66,7 @@ export default function TokenTable({ tokens }: { tokens: Token[] }) {
       <p className="dx-tok__count" role="status">
         {rows.length} of {tokens.length} tokens
       </p>
-      <div className="dx-table" role="region" aria-label="Tokens" tabIndex={0}>
+      <div className="dx-table" role="group" aria-label="Tokens" tabIndex={0}>
         <table>
           <thead>
             <tr>

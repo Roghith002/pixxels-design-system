@@ -12,6 +12,19 @@ const stepOf = (n: string) => Number(n.match(/(\d+)$/)![1]);
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 
 /* ------------------------------------------------------------ Overview */
+/** True when white text is easier to read than black on this colour (so the label picks the better one). */
+function whiteReads(hex: string): boolean {
+  const m = /^#?([0-9a-f]{6})/i.exec(hex);
+  if (!m) return false;
+  const n = parseInt(m[1], 16);
+  const lin = (c: number) => {
+    const v = c / 255;
+    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  };
+  const L = 0.2126 * lin((n >> 16) & 255) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
+  return 1.05 / (L + 0.05) > (L + 0.05) / 0.05;
+}
+
 export function FoundationsHome() {
   return (
     <>
@@ -136,7 +149,7 @@ export function Colour() {
               <i
                 key={s.name}
                 title={`${short(s.name)} ${s.resolved}`}
-                className={stepOf(s.name) >= 500 ? 'is-dark' : ''}
+                className={whiteReads(s.resolved) ? 'is-dark' : ''}
                 style={{ background: s.resolved }}
               >
                 {stepOf(s.name)}
@@ -179,7 +192,7 @@ export function Colour() {
       ))}
       <H2>All roles</H2>
       <p>These are the roles components read. Each one points at a shade from a ramp.</p>
-      <div className="dx-table" role="region" aria-label="Colour roles" tabIndex={0}>
+      <div className="dx-table" role="group" aria-label="Colour roles" tabIndex={0}>
         <table>
           <thead>
             <tr>

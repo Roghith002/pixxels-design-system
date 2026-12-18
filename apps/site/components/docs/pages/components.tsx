@@ -700,7 +700,7 @@ export function ButtonPage() {
             takes someone to another page, use a link instead.
           </p>
           <H2>Which variant</H2>
-          <div className="dx-table" role="region" aria-label="Which variant to use" tabIndex={0}>
+          <div className="dx-table" role="group" aria-label="Which variant to use" tabIndex={0}>
             <table>
               <thead>
                 <tr>

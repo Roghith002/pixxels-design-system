@@ -426,6 +426,34 @@ function Develop() {
   );
 }
 
+function AiScene() {
+  return (
+    <div className="ps-code">
+      <div className="ps-code__bar">
+        <i />
+        <i />
+        <i />
+      </div>
+      <pre>
+        <span className="c"># llms.txt</span>
+        {'\n\n'}
+        <span className="k">Pixxels Design System</span>
+        {'\n'}
+        {'> Components, tokens and icons.'}
+        {'\n\n'}
+        {'- '}
+        <span className="s">components.json</span>
+        {'\n'}
+        {'- '}
+        <span className="s">llms-full.txt</span>
+        {'\n'}
+        {'- '}
+        <span className="s">docs/components/button/index.md</span>
+      </pre>
+    </div>
+  );
+}
+
 function About() {
   return (
     <div className="ps-about">
@@ -574,6 +602,7 @@ const SCENES: Record<string, () => ReactNode> = {
   tokens: Tokens,
   design: Design,
   develop: Develop,
+  ai: AiScene,
   about: About,
   'release-phases': ReleasePhases,
   'whats-new': WhatsNew,

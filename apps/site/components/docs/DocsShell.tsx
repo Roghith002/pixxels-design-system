@@ -206,19 +206,27 @@ export default function DocsShell({ children }: { children: React.ReactNode }) {
           >
             <GithubMark size={18} />
           </a>
-          <a
-            className="dx-top__icon"
-            href={FIGMA_COMMUNITY_URL || undefined}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={
-              FIGMA_COMMUNITY_URL ? 'Figma file (opens in a new tab)' : 'Figma file, coming soon'
-            }
-            aria-disabled={FIGMA_COMMUNITY_URL ? undefined : true}
-            title={FIGMA_COMMUNITY_URL ? 'Open in Figma' : 'Figma file coming soon'}
-          >
-            <FigmaMark size={18} />
-          </a>
+          {FIGMA_COMMUNITY_URL ? (
+            <a
+              className="dx-top__icon"
+              href={FIGMA_COMMUNITY_URL}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Figma file (opens in a new tab)"
+              title="Open in Figma"
+            >
+              <FigmaMark size={18} />
+            </a>
+          ) : (
+            <span
+              className="dx-top__icon"
+              role="img"
+              aria-label="Figma file, coming soon"
+              title="Figma file coming soon"
+            >
+              <FigmaMark size={18} />
+            </span>
+          )}
         </div>
       </header>
       <div className={`dx-body${wide ? ' dx-body--wide' : ''}`}>

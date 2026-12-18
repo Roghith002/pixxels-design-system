@@ -3,11 +3,11 @@ import CodeBlock from '../CodeBlock';
 import { Changelog, H2, H3, Note } from '../parts';
 import PageFrame from '../PageFrame';
 import { GITHUB } from '@/lib/base';
-import { DOC_GROUPS } from '@/lib/docs';
+import { COMPONENT_LIST } from '@/lib/docs';
 import { allTokens } from '@/lib/tokens';
 
 const Table = ({ label, head, rows }: { label: string; head: string[]; rows: string[][] }) => (
-  <div className="dx-table" role="region" aria-label={label} tabIndex={0}>
+  <div className="dx-table" role="group" aria-label={label} tabIndex={0}>
     <table>
       <thead>
         <tr>
@@ -77,7 +77,7 @@ export function About() {
 /* ------------------------------------------------------------ Why Pixxels */
 export function WhyPixxels() {
   const tokenCount = allTokens().length;
-  const components = (DOC_GROUPS.find((g) => g.title === 'Components')?.pages.length ?? 1) - 1;
+  const components = COMPONENT_LIST.length;
   const foundations: [string, string, string][] = [
     ['Colour', 'Ramps, and the roles components use.', '/docs/foundations/colour/'],
     ['Typography', 'One typeface, five groups of styles.', '/docs/foundations/typography/'],
@@ -317,6 +317,11 @@ export function WhatsNew() {
               'New Guidelines section: principles, accessibility, content, layout and states.',
               'A playground with live controls on every component page.',
               'Availability strip, Caution cards and a feedback box on component pages.',
+              'Add your own colours is now a playground: try your brand colours on real screens.',
+              'New pages: Why Pixxels, a Tailwind guide, and a diagram of how tokens are layered.',
+              'Develop now covers React, Vue, Angular and plain HTML.',
+              'AI-ready: llms.txt, components.json and a plain-text copy of every docs page.',
+              'Accessibility fixes: caption contrast, screen reader labels and table headers.',
             ],
           },
         ]}

@@ -9,7 +9,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string[] }> }) {
   const { slug } = await params;
   const p = pageFor(slug.join('/'));
-  return p ? { title: p.title, description: p.desc } : {};
+  // Several groups have a page called Overview, so the group name makes the tab title clear.
+  const title = p?.title === 'Overview' ? `${slug[0].replace(/-/g, ' ')} overview` : p?.title;
+  return p ? { title: title!.charAt(0).toUpperCase() + title!.slice(1), description: p.desc } : {};
 }
 export default async function DocPage({ params }: { params: Promise<{ slug: string[] }> }) {
   const { slug } = await params;

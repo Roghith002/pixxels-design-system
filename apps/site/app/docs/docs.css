@@ -2370,7 +2370,7 @@
 }
 .dx-spec__txt small {
   margin-left: var(--px-space-6);
-  color: var(--px-color-neutral-600);
+  color: var(--px-color-neutral-700);
   font-weight: 400;
 }
 .dx-type h3 {
@@ -3291,11 +3291,11 @@
   line-height: 1.4;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--px-color-neutral-600);
+  color: var(--px-color-neutral-700);
 }
 .dx-vg__note {
   margin: var(--px-space-24) 0 0;
-  color: var(--px-color-neutral-600);
+  color: var(--px-color-neutral-700);
   font-size: 14px;
 }
 
@@ -3339,7 +3339,7 @@
 }
 .dx-tokchip__hint {
   font-size: 11px;
-  color: var(--px-color-neutral-600);
+  color: var(--px-color-neutral-700);
   opacity: 0;
   transition: opacity 120ms ease;
 }
@@ -3378,7 +3378,7 @@
   font-size: 13px;
   letter-spacing: 0;
   text-transform: none;
-  color: var(--px-color-neutral-600);
+  color: var(--px-color-neutral-700);
 }
 .dx-article .dx-head .dx-status a,
 .dx-article .dx-head .dx-status em {
@@ -3429,7 +3429,7 @@
   margin-top: 2px;
   font-weight: 400;
   font-size: 12px;
-  color: var(--px-color-neutral-600);
+  color: var(--px-color-neutral-700);
 }
 .dx-bs__matrix td {
   padding-top: var(--px-space-16);
@@ -3451,7 +3451,7 @@
   font-size: 12px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--px-color-neutral-600);
+  color: var(--px-color-neutral-700);
 }
 .dx-bs__fig .dx-bp {
   margin: 0;
@@ -3533,6 +3533,9 @@
 .dx-ex__preview .dx-row {
   margin: 0;
 }
+.dx-ex__tabs {
+  display: contents;
+}
 .dx-ex__bar {
   display: flex;
   gap: var(--px-space-4);
@@ -3583,7 +3586,7 @@
   font-size: 13px;
 }
 .dx-ex__styles dt {
-  color: var(--px-color-neutral-600);
+  color: var(--px-color-neutral-700);
 }
 .dx-ex__styles dd {
   margin: 0;
@@ -3720,7 +3723,7 @@
   display: block;
   margin-top: 2px;
   font-size: 12px;
-  color: var(--px-color-neutral-600);
+  color: var(--px-color-neutral-700);
 }
 .dx-pp__info p {
   margin: var(--px-space-8) 0 0;
@@ -4007,10 +4010,44 @@
   color: var(--px-color-warning-800);
 }
 .dx-article .tk-c {
-  color: var(--px-color-neutral-600);
+  color: var(--px-color-neutral-700);
 }
 .dx-article .tk-v {
   color: var(--px-color-primary-700);
+}
+
+/* dark code windows keep the light syntax colours so they stay readable */
+.dx-article .dx-feat__art--code .tk-k,
+.dx-article .dx-install .tk-k {
+  color: var(--px-color-primary-300);
+}
+.dx-article .dx-feat__art--code .tk-s,
+.dx-article .dx-install .tk-s {
+  color: var(--px-color-success-300);
+}
+.dx-article .dx-feat__art--code .tk-f,
+.dx-article .dx-install .tk-f {
+  color: var(--px-color-info-300);
+}
+.dx-article .dx-feat__art--code .tk-a,
+.dx-article .dx-install .tk-a {
+  color: var(--px-color-warning-300);
+}
+.dx-article .dx-feat__art--code .tk-c,
+.dx-article .dx-install .tk-c {
+  color: var(--px-color-neutral-500);
+}
+.dx-article .dx-feat__art--code .tk-v,
+.dx-article .dx-install .tk-v {
+  color: var(--px-color-primary-100);
+}
+.dx-article .dx-install .dx-code__copy {
+  color: var(--px-color-neutral-100);
+  border-color: var(--px-color-neutral-700);
+}
+.dx-article .dx-install .dx-code__copy:hover {
+  color: var(--px-color-primary-300);
+  border-color: var(--px-color-primary-300);
 }
 
 /* ===== Material-style header: title card, Resources chip, hero, pill tabs ===== */
@@ -4093,13 +4130,13 @@
 }
 .dx-res__menu em {
   font-style: normal;
-  color: var(--px-color-neutral-600);
+  color: var(--px-color-neutral-700);
 }
 .dx-res__menu em.is-ok {
   color: var(--px-color-neutral-800);
 }
 .dx-res__menu li > span:first-child {
-  color: var(--px-color-neutral-600);
+  color: var(--px-color-neutral-700);
   flex: 1;
 }
 
@@ -4489,7 +4526,7 @@
 }
 .dx-md__person small {
   font-size: 14px;
-  color: var(--px-color-neutral-600);
+  color: var(--px-color-neutral-700);
 }
 .dx-md .dx-bhero__bare--side {
   width: 240px;
@@ -5224,12 +5261,12 @@
 /* typography */
 .ps-type {
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: var(--px-space-32);
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(12px, 2vw, var(--px-space-32));
   align-items: center;
 }
 .ps-type > b {
-  font-size: 150px;
+  font-size: clamp(84px, 8vw, 150px);
   line-height: 1;
   font-weight: 500;
   color: var(--px-color-primary-500);
@@ -5245,6 +5282,8 @@
   border-bottom: 1px solid var(--px-color-outline-2);
 }
 .ps-type p small {
+  flex: none;
+  white-space: nowrap;
   font-size: 12px;
   font-family: var(--px-font-family-mono, ui-monospace, monospace);
 }
@@ -5274,7 +5313,7 @@
 /* radius */
 .ps-rad {
   display: flex;
-  gap: 18px;
+  gap: clamp(10px, 1.4vw, 18px);
   align-items: flex-end;
   padding-top: 24px;
 }
@@ -5284,8 +5323,8 @@
   justify-items: center;
 }
 .ps-rad i {
-  width: 84px;
-  height: 84px;
+  width: clamp(52px, 5.4vw, 84px);
+  height: clamp(52px, 5.4vw, 84px);
   border: 3px solid var(--px-color-primary-500);
   background: var(--px-color-primary-50);
 }
@@ -6340,4 +6379,17 @@ ol.dx-flow {
   min-width: 0;
   width: 100%;
   font-size: 13px;
+}
+
+/* text that only screen readers need, for example a repeated row name in a table */
+.dx-sronly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }

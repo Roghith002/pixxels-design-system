@@ -377,7 +377,7 @@ export default function Redline({ children, target }: { children: ReactNode; tar
         )}
       </div>
       {rows.length > 0 && (
-        <div className="dx-table" role="region" aria-label="Measurements" tabIndex={0}>
+        <div className="dx-table" role="group" aria-label="Measurements" tabIndex={0}>
           <table>
             <thead>
               <tr>

@@ -13,13 +13,23 @@ import PixelCursor from '@/components/PixelCursor';
 import Footer from '@/components/Footer';
 import MotionRoot from '@/components/MotionRoot';
 import SiteOnly from '@/components/SiteOnly';
+import { SITE_URL } from '@/lib/base';
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: 'Pixxels Design System',
   authors: [{ name: 'Roghith JM' }],
   creator: 'Roghith JM',
   description:
     'A design system that is the same in Figma and in code. Tokens, icons and React components, free to use and modify.',
+  openGraph: {
+    type: 'website',
+    siteName: 'Pixxels Design System',
+    title: 'Pixxels Design System',
+    description:
+      'A design system that is the same in Figma and in code. Tokens, icons and React components, free to use and modify.',
+  },
+  twitter: { card: 'summary', title: 'Pixxels Design System' },
 };
 export const viewport: Viewport = { themeColor: '#432282' };
 

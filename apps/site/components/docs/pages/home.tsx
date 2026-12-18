@@ -4,6 +4,7 @@ import CopyButton from '../CopyButton';
 import { H2 } from '../parts';
 import { Alert, Avatar, Badge, Button, Checkbox, Chip, TextField, Toggle } from '../../ui';
 import { GITHUB } from '@/lib/base';
+import { COMPONENT_LIST } from '@/lib/docs';
 
 const INSTALL = 'npm install @pixxels/react @pixxels/tokens';
 
@@ -105,7 +106,7 @@ export function DocsHome() {
           <span>design tokens</span>
         </li>
         <li>
-          <b>30+</b>
+          <b>{COMPONENT_LIST.length}</b>
           <span>React components</span>
         </li>
         <li>

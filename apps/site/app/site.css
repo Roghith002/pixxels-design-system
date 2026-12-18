@@ -530,7 +530,7 @@ html.ld-measure .hero2__table tbody tr {
   color: var(--px-color-primary-700);
 }
 .palette__list small {
-  color: var(--px-color-neutral-600);
+  color: var(--px-color-neutral-700);
   font-weight: 400;
 }
 .mobile-menu {
@@ -1012,7 +1012,7 @@ html.ld-measure .hero2__table tbody tr {
   font-size: 13px;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--px-color-neutral-600);
+  color: var(--px-color-neutral-700);
   font-weight: 500;
   margin-bottom: 6px;
 }
@@ -1447,7 +1447,7 @@ html.ld-measure .hero2__table tbody tr {
 .matrix__note {
   padding: 14px 28px;
   font-size: 13px;
-  color: var(--px-color-neutral-600);
+  color: var(--px-color-neutral-700);
   border-top: 1px solid var(--px-color-neutral-200);
 }
 @media (max-width: 1100px) {

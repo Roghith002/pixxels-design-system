@@ -12,6 +12,7 @@ export default function MotionRoot() {
     if (reduce) {
       root.classList.add('reduce-motion');
     }
+    const has = (sel: string) => !!document.querySelector(sel);
     const q = <T extends Element = HTMLElement>(s: string) =>
       Array.from(document.querySelectorAll<T>(s));
 
@@ -93,12 +94,13 @@ export default function MotionRoot() {
         }),
       );
       // dot field follows the pointer area lightly
-      gsap.from('[data-dot]', {
-        opacity: 0,
-        duration: 0.6,
-        stagger: { each: 0.004, from: 'random' },
-        scrollTrigger: { trigger: '#paths', start: 'top 80%', once: true },
-      });
+      if (has('[data-dot]') && has('#paths'))
+        gsap.from('[data-dot]', {
+          opacity: 0,
+          duration: 0.6,
+          stagger: { each: 0.004, from: 'random' },
+          scrollTrigger: { trigger: '#paths', start: 'top 80%', once: true },
+        });
       // wave ribbon words drift
       q('[data-word]').forEach((w, i) =>
         gsap.to(w, {
@@ -126,13 +128,14 @@ export default function MotionRoot() {
           scrollTrigger: { trigger: h, start: 'top 80%', once: true },
         });
       }
-      gsap.from('[data-pop]', {
-        scale: 0.9,
-        opacity: 0,
-        duration: 0.5,
-        ease: 'back.out(1.7)',
-        scrollTrigger: { trigger: '[data-pop]', start: 'top 90%', once: true },
-      });
+      if (has('[data-pop]'))
+        gsap.from('[data-pop]', {
+          scale: 0.9,
+          opacity: 0,
+          duration: 0.5,
+          ease: 'back.out(1.7)',
+          scrollTrigger: { trigger: '[data-pop]', start: 'top 90%', once: true },
+        });
       // route line
       const r = document.querySelector<SVGPathElement>('[data-route]');
       if (r) {
@@ -164,22 +167,24 @@ export default function MotionRoot() {
       common();
       // pinned token section, 300vh
       const steps = q('[data-tstep]');
-      gsap.set(steps, { opacity: 0.35, y: 24 });
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: '[data-pin-tokens]',
-          start: 'top top',
-          end: '+=300%',
-          pin: true,
-          scrub: 0.6,
-        },
-      });
-      tl.to(steps[0], { opacity: 1, y: 0, duration: 1 })
-        .to(steps[1], { opacity: 1, y: 0, duration: 1 })
-        .to(steps[2], { opacity: 1, y: 0, duration: 1 })
-        .fromTo('[data-tprog]', { scaleX: 0 }, { scaleX: 1, duration: 3, ease: 'none' }, 0)
-        .to('.token-strip span', { y: -6, opacity: 1, stagger: 0.1, duration: 0.5 }, 1.2)
-        .to({}, { duration: 0.6 });
+      if (has('[data-pin-tokens]') && steps.length >= 3) {
+        gsap.set(steps, { opacity: 0.35, y: 24 });
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: '[data-pin-tokens]',
+            start: 'top top',
+            end: '+=300%',
+            pin: true,
+            scrub: 0.6,
+          },
+        });
+        tl.to(steps[0], { opacity: 1, y: 0, duration: 1 })
+          .to(steps[1], { opacity: 1, y: 0, duration: 1 })
+          .to(steps[2], { opacity: 1, y: 0, duration: 1 })
+          .fromTo('[data-tprog]', { scaleX: 0 }, { scaleX: 1, duration: 3, ease: 'none' }, 0)
+          .to('.token-strip span', { y: -6, opacity: 1, stagger: 0.1, duration: 0.5 }, 1.2)
+          .to({}, { duration: 0.6 });
+      }
       // crosshair, desktop pointers only
       const area = document.querySelector<HTMLElement>('[data-measure]');
       const ch = document.querySelector<HTMLElement>('.crosshair');
@@ -204,7 +209,7 @@ export default function MotionRoot() {
     });
     mm.add('(max-width: 1100px), (max-height: 799px)', () => {
       common();
-      gsap.set('.token-strip span', { opacity: 1 });
+      if (has('.token-strip span')) gsap.set('.token-strip span', { opacity: 1 });
     });
     const refresh = () => ScrollTrigger.refresh();
     window.addEventListener('px-loader-done', refresh);

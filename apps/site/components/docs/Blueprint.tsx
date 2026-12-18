@@ -650,7 +650,7 @@ export default function Blueprint({
             </ul>
           )}
           {table && (
-            <div className="dx-table" role="region" aria-label="Measurements" tabIndex={0}>
+            <div className="dx-table" role="group" aria-label="Measurements" tabIndex={0}>
               <table>
                 <thead>
                   <tr>

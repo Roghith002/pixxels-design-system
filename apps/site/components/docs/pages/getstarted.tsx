@@ -2,7 +2,7 @@ import Link from 'next/link';
 import CodeBlock from '../CodeBlock';
 import { H2, Note, PageHead } from '../parts';
 import PageFrame from '../PageFrame';
-import { GITHUB } from '@/lib/base';
+import { GITHUB, SITE_URL } from '@/lib/base';
 
 const Card = ({ href, t, d }: { href: string; t: string; d: string }) => (
   <Link className="dx-card" href={href}>
@@ -34,7 +34,7 @@ export function Overview() {
         <Card
           href="/docs/get-started/develop/"
           t="Develop"
-          d="Set up the tokens and components in a React project."
+          d="Set up Pixxels in React, Vue, Angular or plain HTML."
         />
         <Card
           href="/docs/foundations/colour/"
@@ -399,6 +399,133 @@ export class PxSwitchAccessor implements ControlValueAccessor {
         way. In Tailwind 3, colour opacity such as <code>bg-primary/50</code> does not work with CSS
         variables. Tailwind 4 supports it.
       </Note>
+    </PageFrame>
+  );
+}
+
+export function AiReady() {
+  return (
+    <PageFrame
+      group="Get started"
+      title="AI-ready"
+      desc="Plain-text docs and data that AI coding tools can read."
+      status="New"
+      scene="ai"
+      tabs={[
+        { id: 'overview', label: 'Overview', h2: ['Why this exists', 'The files'] },
+        {
+          id: 'setup',
+          label: 'Set up your project',
+          h2: ['Add rules to your project', 'Ask for what you need'],
+        },
+        { id: 'limits', label: 'Good to know', h2: ['What this does not do'] },
+      ]}
+    >
+      <p>
+        More and more screens are built with the help of AI coding tools. These tools do not know
+        Pixxels unless someone tells them, so they guess: they invent component names, hard-code
+        colours and skip the tokens. Pixxels publishes a few plain files so that a tool can read the
+        real components and rules instead.
+      </p>
+      <H2>Why this exists</H2>
+      <p>
+        A person can browse the docs. An AI tool does better with plain text and structured data. So
+        the docs are also published in forms made for tools. They are generated from the real code
+        and docs each time the site is built, so they stay in step with the system.
+      </p>
+      <H2>The files</H2>
+      <div className="dx-table" role="group" aria-label="AI files" tabIndex={0}>
+        <table>
+          <thead>
+            <tr>
+              <th>File</th>
+              <th>What it holds</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">
+                <a href={`${SITE_URL}/llms.txt`}>llms.txt</a>
+              </th>
+              <td>A short index: the rules, and a link to every docs page.</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <a href={`${SITE_URL}/components.json`}>components.json</a>
+              </th>
+              <td>
+                Every component with its import, props, allowed values, defaults and the tokens it
+                uses.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <a href={`${SITE_URL}/llms-full.txt`}>llms-full.txt</a>
+              </th>
+              <td>All the documentation in one plain-text file.</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <code>…/index.md</code>
+              </th>
+              <td>
+                A plain-text copy of each docs page. Add <code>index.md</code> to the end of any
+                docs address, for example <code>/docs/components/button/index.md</code>.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        The tokens are also available as JSON, in <code>@pixxels/tokens/tokens.json</code>.
+      </p>
+      <H2>Add rules to your project</H2>
+      <p>
+        Most AI coding tools read a rules file in your project. It is called <code>CLAUDE.md</code>{' '}
+        for Claude Code, <code>AGENTS.md</code> for several other tools, and a rules file for
+        Cursor. Paste this into the one your tool uses.
+      </p>
+      <CodeBlock
+        lang="bash"
+        file="CLAUDE.md"
+        code={`# Pixxels Design System
+
+This project uses the Pixxels design system.
+
+- Import components from \`@pixxels/react\`. Do not rebuild one that exists.
+- Load \`@pixxels/react/styles.css\` once, at the root of the app.
+- Use the \`--px-*\` CSS variables for colour, spacing, radius, type and shadow.
+  Never hard-code hex values or pixel sizes.
+- Use colour roles such as \`--px-color-primary\` and \`--px-color-on-surface\`,
+  not ramp shades such as \`--px-color-primary-500\`.
+- Icons come from \`@pixxels/icons\`.
+- Before using a component, read its props in ${SITE_URL}/components.json
+- Full docs for AI tools: ${SITE_URL}/llms.txt`}
+      />
+      <H2>Ask for what you need</H2>
+      <p>If your tool can open web addresses, point it at the index when you start. For example:</p>
+      <CodeBlock
+        lang="bash"
+        file="Prompt"
+        code={`Read ${SITE_URL}/llms.txt, then build a settings page
+using Pixxels components and tokens only.`}
+      />
+      <p>
+        If it cannot open web addresses, download <code>components.json</code> and{' '}
+        <code>llms-full.txt</code> into your project and ask it to read them.
+      </p>
+      <H2>What this does not do</H2>
+      <p>
+        These files make mistakes less likely. They do not remove them. An AI tool can still choose
+        the wrong component or ignore a rule, so check what it produces, in the same way you would
+        review a teammate&rsquo;s work.
+      </p>
+      <p>
+        Pixxels does not have a live connection for AI tools yet, such as an MCP server. The files
+        above are what is available today. The <code>@pixxels/web</code> components for Vue and
+        Angular are not in <code>components.json</code> yet; they are described on the{' '}
+        <Link href="/docs/get-started/develop/">Develop</Link> page.
+      </p>
     </PageFrame>
   );
 }

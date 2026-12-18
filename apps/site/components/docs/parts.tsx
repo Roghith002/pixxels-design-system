@@ -53,7 +53,7 @@ export function Example({
 export type Prop = { name: string; type: string; def?: string; desc: string };
 export function PropsTable({ props }: { props: Prop[] }) {
   return (
-    <div className="dx-table" role="region" aria-label="Props" tabIndex={0}>
+    <div className="dx-table" role="group" aria-label="Props" tabIndex={0}>
       <table>
         <thead>
           <tr>

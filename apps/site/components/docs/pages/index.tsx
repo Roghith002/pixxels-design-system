@@ -1,5 +1,5 @@
 import type { ComponentType } from 'react';
-import { Design, Develop } from './getstarted';
+import { Design, Develop, AiReady } from './getstarted';
 import { ComponentsIndex, DocsHome } from './home';
 import Gallery from '../Gallery';
 import {
@@ -25,6 +25,7 @@ export const PAGES: Record<string, ComponentType> = {
   'get-started': DocsHome,
   'get-started/design': Design,
   'get-started/develop': Develop,
+  'get-started/ai-ready': AiReady,
   'get-started/about': About,
   'resources/why-pixxels': WhyPixxels,
   'resources/release-phases': ReleasePhases,

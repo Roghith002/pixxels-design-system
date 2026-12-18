@@ -156,7 +156,7 @@ export default function ButtonSpecs() {
           </figure>
         ))}
       </div>
-      <div className="dx-table" role="region" aria-label="Layout measurements" tabIndex={0}>
+      <div className="dx-table" role="group" aria-label="Layout measurements" tabIndex={0}>
         <table>
           <caption className="dx-sr">Measurements for each layout</caption>
           <thead>
@@ -238,7 +238,7 @@ export default function ButtonSpecs() {
           </tbody>
         </table>
       </div>
-      <div className="dx-table" role="region" aria-label="What changes in each state" tabIndex={0}>
+      <div className="dx-table" role="group" aria-label="What changes in each state" tabIndex={0}>
         <table>
           <caption className="dx-sr">What changes in each state</caption>
           <thead>
@@ -289,7 +289,7 @@ export default function ButtonSpecs() {
       </div>
 
       <h2 id="sizes">Measurements by size</h2>
-      <div className="dx-table" role="region" aria-label="Measurements by size" tabIndex={0}>
+      <div className="dx-table" role="group" aria-label="Measurements by size" tabIndex={0}>
         <table>
           <caption className="dx-sr">Measurements by size</caption>
           <thead>
@@ -369,7 +369,7 @@ export default function ButtonSpecs() {
       </p>
 
       <h2 id="colour">Colour by variant</h2>
-      <div className="dx-table" role="region" aria-label="Colour by variant" tabIndex={0}>
+      <div className="dx-table" role="group" aria-label="Colour by variant" tabIndex={0}>
         <table>
           <caption className="dx-sr">Colour by variant</caption>
           <thead>

@@ -98,7 +98,7 @@ function Table({ rules, caption, mod }: { rules: Rule[]; caption: string; mod: s
   );
   if (!rows.length) return null;
   return (
-    <div className="dx-table" role="region" aria-label={caption} tabIndex={0}>
+    <div className="dx-table" role="group" aria-label={caption} tabIndex={0}>
       <table>
         <thead>
           <tr>
@@ -111,7 +111,13 @@ function Table({ rules, caption, mod }: { rules: Rule[]; caption: string; mod: s
         <tbody>
           {rows.map((x, i) => (
             <tr key={i}>
-              <th scope="row">{x.first ? <code>{label(x.r.selector, mod)}</code> : null}</th>
+              <th scope="row">
+                {x.first ? (
+                  <code>{label(x.r.selector, mod)}</code>
+                ) : (
+                  <span className="dx-sronly">{label(x.r.selector, mod)}</span>
+                )}
+              </th>
               <td>{pretty(x.p)}</td>
               <td>
                 <code>{x.raw}</code>

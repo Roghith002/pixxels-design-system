@@ -1,6 +1,7 @@
 'use client';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useContext, useEffect, useState, type ReactNode } from 'react';
 import { Tab, TabList, TabPanel, Tabs as PxTabs } from '../ui';
+import { FlatTabsContext } from './FlatTabs';
 import { usePathname } from 'next/navigation';
 import {
   ArrowsClockwise,
@@ -43,6 +44,7 @@ export default function Tabs({
   tabs: { id: string; label: string; panel: ReactNode }[];
   toc?: boolean;
 }) {
+  const flat = useContext(FlatTabsContext);
   const [active, setActive] = useState(tabs[0].id);
   useEffect(() => {
     const h = location.hash.slice(1);
@@ -62,6 +64,20 @@ export default function Tabs({
   useEffect(() => {
     window.dispatchEvent(new Event('dx-tab'));
   }, [active]);
+  if (flat) {
+    return (
+      <>
+        {tabs
+          .filter((t) => t.id !== 'specs')
+          .map((t) => (
+            <section key={t.id}>
+              {tabs.length > 1 && <h2 data-ai-tab="">{t.label}</h2>}
+              {t.panel}
+            </section>
+          ))}
+      </>
+    );
+  }
   if (toc && tabs.length === 1) {
     return (
       <div className="dx-tabs dx-tabs--toc dx-tabs--bare">

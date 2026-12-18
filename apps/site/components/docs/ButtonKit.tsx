@@ -411,19 +411,21 @@ export function ExampleCard({
       <Head id={id}>{title}</Head>
       <p>{guidance}</p>
       <div className="dx-ex__card">
-        <div className="dx-ex__bar" role="tablist" aria-label={`${title} views`}>
-          {tabs.map(([k, l]) => (
-            <button
-              key={k}
-              type="button"
-              role="tab"
-              aria-selected={view === k}
-              className={`dx-ex__btn${view === k ? ' is-on' : ''}`}
-              onClick={() => setView(k)}
-            >
-              {l}
-            </button>
-          ))}
+        <div className="dx-ex__bar">
+          <div className="dx-ex__tabs" role="tablist" aria-label={`${title} views`}>
+            {tabs.map(([k, l]) => (
+              <button
+                key={k}
+                type="button"
+                role="tab"
+                aria-selected={view === k}
+                className={`dx-ex__btn${view === k ? ' is-on' : ''}`}
+                onClick={() => setView(k)}
+              >
+                {l}
+              </button>
+            ))}
+          </div>
           <CopyText text={code}>Copy code</CopyText>
         </div>
         <div
@@ -442,7 +444,7 @@ export function ExampleCard({
 /** The hero under the header: buttons in a small real screen. */
 export function Hero() {
   return (
-    <div className="dx-bhero" aria-label="Buttons in a dialog, for illustration">
+    <div className="dx-bhero" role="img" aria-label="Buttons in a dialog, for illustration">
       <i className="dx-bhero__a" aria-hidden="true" />
       <i className="dx-bhero__b" aria-hidden="true" />
       <div className="dx-bhero__card" inert>

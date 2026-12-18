@@ -117,7 +117,7 @@ export function AccessibilityGuide() {
         Text needs a contrast ratio of at least 4.5 to 1 (3 to 1 for large text). These ratios are
         calculated from the real token values when the docs are built.
       </p>
-      <div className="dx-table" role="region" aria-label="Contrast ratios" tabIndex={0}>
+      <div className="dx-table" role="group" aria-label="Contrast ratios" tabIndex={0}>
         <table>
           <thead>
             <tr>
@@ -266,7 +266,7 @@ export function LayoutGrid() {
         Content sits on a grid of columns with a gap between them (the gutter) and an outer margin.
         The number of columns changes with screen size.
       </p>
-      <div className="dx-table" role="region" aria-label="Grid values" tabIndex={0}>
+      <div className="dx-table" role="group" aria-label="Grid values" tabIndex={0}>
         <table>
           <thead>
             <tr>
@@ -329,7 +329,7 @@ export function States() {
       desc="How components respond when people point, press, tab and make mistakes."
       scene="states"
     >
-      <div className="dx-table" role="region" aria-label="States" tabIndex={0}>
+      <div className="dx-table" role="group" aria-label="States" tabIndex={0}>
         <table>
           <thead>
             <tr>
