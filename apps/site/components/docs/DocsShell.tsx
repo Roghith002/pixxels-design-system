@@ -305,6 +305,7 @@ export default function DocsShell({ children }: { children: React.ReactNode }) {
             <span className="dx-foot__r">
               <a href={asset('/licence/')}>Licence</a>
               <a href={asset('/terms/')}>Terms and conditions</a>
+              <a href={asset('/privacy/')}>Privacy</a>
             </span>
           </footer>
         </div>

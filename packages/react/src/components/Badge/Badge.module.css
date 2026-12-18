@@ -19,22 +19,22 @@
 .info {
   background: var(--px-color-info-container);
   border-color: var(--px-color-info-a30);
-  color: var(--px-color-info);
+  color: var(--px-color-on-info-container);
 }
 .warning {
   background: var(--px-color-warning-container);
   border-color: var(--px-color-warning-a30);
-  color: var(--px-color-warning);
+  color: var(--px-color-on-warning-container);
 }
 .success {
   background: var(--px-color-success-container);
   border-color: var(--px-color-success-a30);
-  color: var(--px-color-success);
+  color: var(--px-color-on-success-container);
 }
 .error {
   background: var(--px-color-error-container);
   border-color: var(--px-color-error-a30);
-  color: var(--px-color-error);
+  color: var(--px-color-on-error-container);
 }
 .icon {
   display: inline-flex;

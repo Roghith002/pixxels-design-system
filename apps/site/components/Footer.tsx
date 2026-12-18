@@ -159,6 +159,9 @@ export default function Footer() {
             <a className="ft__btn" href={asset('/terms/')}>
               Terms and conditions
             </a>
+            <a className="ft__btn" href={asset('/privacy/')}>
+              Privacy
+            </a>
           </div>
         </div>
       </div>

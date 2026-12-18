@@ -7514,3 +7514,103 @@ html.has-pixel-cursor .hero2__stage input {
 .st__ide .f {
   color: var(--px-color-primary-100);
 }
+
+/* legal documents */
+.doc h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--px-color-primary-900);
+  margin: 24px 0 8px;
+}
+.doc a {
+  color: var(--px-color-primary-700);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.legal-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px 24px;
+  margin: 0 0 8px;
+  padding: 20px 24px;
+  border: 1px solid var(--px-color-outline-2);
+  border-radius: var(--px-radius-xl);
+  background: var(--px-color-surface-container-lowest);
+}
+.legal-meta dt {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--px-color-neutral-700);
+}
+.legal-meta dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+  color: var(--px-color-neutral-900);
+  overflow-wrap: anywhere;
+}
+.legal-summary {
+  margin: 0 0 24px;
+  padding: 4px 24px 20px;
+  border-radius: var(--px-radius-xl);
+  background: var(--px-color-primary-50);
+}
+.legal-summary h2 {
+  margin-top: 20px;
+}
+.legal-closing {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--px-color-outline-2);
+  font-size: 14px;
+}
+.legal-table {
+  overflow-x: auto;
+  margin: 16px 0;
+  border: 1px solid var(--px-color-outline-2);
+  border-radius: var(--px-radius-lg);
+}
+.legal-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.legal-table th,
+.legal-table td {
+  padding: 10px 14px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--px-color-outline-2);
+  color: var(--px-color-neutral-800);
+}
+.legal-table thead th {
+  background: var(--px-color-surface-container-lowest);
+  font-weight: 700;
+}
+.legal-table tbody th {
+  font-weight: 600;
+}
+.legal-table tr:last-child > * {
+  border-bottom: 0;
+}
+.legal-related {
+  margin-top: 56px;
+  padding-top: 8px;
+  border-top: 1px solid var(--px-color-outline-2);
+}
+.legal-related h2 {
+  font-size: 18px;
+}
+.legal-related ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+.legal-related [aria-current] {
+  font-weight: 700;
+  color: var(--px-color-neutral-900);
+}
+.doc p {
+  margin: 0 0 12px;
+}

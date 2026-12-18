@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Alert } from '@/components/ui';
+import { LegalDoc, RelatedLegal } from '@/components/LegalDoc';
 import { GITHUB } from '@/lib/base';
 export const metadata: Metadata = { title: 'Licence · Pixxels Design System' };
 
@@ -12,41 +12,42 @@ export default function Licence() {
             Licence
           </span>
           <h1>Free to use and modify</h1>
-          <p>Use Pixxels in your own work. Please do not resell it or claim it as your own.</p>
+          <p>
+            Use Pixxels in your own work, personal or commercial. Please do not resell it or claim
+            it as your own.
+          </p>
         </div>
       </div>
       <article className="doc">
-        <div className="notice">
-          <Alert status="warning" heading="Draft, not legal advice">
-            This is a plain-language summary of a draft licence (v0.1). It has not been reviewed by
-            a lawyer. Check the full text before relying on it. The full text is in the LICENSE file
-            in the repository.
-          </Alert>
-        </div>
-        <h2>You may</h2>
-        <ul>
-          <li>Use Pixxels in your own products and projects.</li>
-          <li>Modify it to fit your needs.</li>
-          <li>Keep a personal fork so you can contribute changes back.</li>
-        </ul>
-        <h2>You may not</h2>
-        <ul>
-          <li>Sell, resell or sublicense Pixxels.</li>
-          <li>Redistribute it on its own as a download.</li>
-          <li>Use it to make another design system.</li>
-          <li>Rebrand it or claim you made it.</li>
-          <li>Remove the copyright and licence notices.</li>
-        </ul>
-        <h2>Third-party parts</h2>
-        <p>
-          Phosphor Icons and Nunito Sans keep their own licences. See THIRD-PARTY-NOTICES in the
-          repository.
-        </p>
-        <h2>Ownership</h2>
-        <p>
-          Pixxels is copyright Roghith JM, who keeps all rights not listed above. For questions or
-          permission requests, open an issue on GitHub.
-        </p>
+        <section className="legal-summary" aria-labelledby="in-short">
+          <h2 id="in-short">In short</h2>
+          <p>This summary is for convenience. The full agreement below is the part that counts.</p>
+          <h3>You may</h3>
+          <ul>
+            <li>
+              Use Pixxels in personal, educational, freelance, agency and commercial projects,
+              including client work.
+            </li>
+            <li>Modify it to fit your product.</li>
+            <li>Duplicate the Figma library into your own workspace and build on it.</li>
+            <li>Use it without credit. Credit is appreciated.</li>
+          </ul>
+          <h3>You may not, without written permission</h3>
+          <ul>
+            <li>
+              Sell, sublicense or redistribute the original Pixxels resources as a standalone
+              product.
+            </li>
+            <li>Offer Pixxels as your own template, UI kit, design system or component library.</li>
+            <li>Remove copyright or licence notices, or claim you made it.</li>
+            <li>Suggest that Pixxels endorses or is affiliated with your product.</li>
+          </ul>
+          <p>
+            Pixxels is source-available. It is not open source as defined by the Open Source
+            Initiative.
+          </p>
+        </section>
+        <LegalDoc id="licence" />
         <p style={{ marginTop: 24 }}>
           <a
             href={`${GITHUB}/blob/main/LICENSE`}
@@ -54,9 +55,10 @@ export default function Licence() {
             rel="noreferrer"
             style={{ fontWeight: 700, color: 'var(--px-color-primary-700)' }}
           >
-            Read the full LICENSE on GitHub →
+            Read the LICENSE file on GitHub →
           </a>
         </p>
+        <RelatedLegal current="/licence/" />
       </article>
     </>
   );

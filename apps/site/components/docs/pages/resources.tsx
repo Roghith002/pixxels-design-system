@@ -64,6 +64,9 @@ export function About() {
         You are free to use and modify Pixxels. Read the full terms on the{' '}
         <Link href="/licence/">licence page</Link>, and the{' '}
         <Link href="/terms/">terms and conditions</Link> for how the site and packages are provided.
+        The <Link href="/privacy/">privacy policy</Link>,{' '}
+        <Link href="/contributing/">contributor agreement</Link> and{' '}
+        <Link href="/third-party-notices/">third-party notices</Link> are there too.
       </p>
       <H2>Where it lives</H2>
       <p>
