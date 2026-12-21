@@ -1,6 +1,7 @@
 import { Fragment, type ReactNode } from 'react';
 import { LEGAL, type LegalBlock } from '@/lib/legal.generated';
 import { asset } from '@/lib/base';
+import { LegalRail } from './LegalRail';
 
 /** Turns **bold**, web addresses and email addresses in a line of text into elements. */
 function inline(text: string): ReactNode[] {
@@ -29,10 +30,24 @@ function inline(text: string): ReactNode[] {
   });
 }
 
+export function sectionId(t: string) {
+  return t
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
 function Block({ b }: { b: LegalBlock }) {
   switch (b.t) {
-    case 'h2':
-      return <h2>{b.text}</h2>;
+    case 'h2': {
+      const m = b.text.match(/^(\d+)\.\s*(.*)$/);
+      return (
+        <h2 id={sectionId(b.text)}>
+          {m && <span className="lg__n">{m[1].padStart(2, '0')}</span>}
+          {m ? m[2] : b.text}
+        </h2>
+      );
+    }
     case 'p':
       return <p>{inline(b.text)}</p>;
     case 'lines':
@@ -92,14 +107,6 @@ export function LegalDoc({ id }: { id: string }) {
   const d = LEGAL[id];
   return (
     <>
-      <dl className="legal-meta">
-        {d.meta.map(([k, v]) => (
-          <div key={k}>
-            <dt>{k}</dt>
-            <dd>{inline(v)}</dd>
-          </div>
-        ))}
-      </dl>
       {d.blocks.map((b, i) => (
         <Block key={i} b={b} />
       ))}
@@ -113,28 +120,87 @@ export function LegalDoc({ id }: { id: string }) {
 }
 
 export const LEGAL_LINKS = [
-  { href: '/licence/', label: 'Licence' },
-  { href: '/terms/', label: 'Terms and conditions' },
-  { href: '/privacy/', label: 'Privacy policy' },
-  { href: '/contributing/', label: 'Contributor agreement' },
-  { href: '/third-party-notices/', label: 'Third-party notices' },
+  { id: 'licence', href: '/licence/', label: 'Licence' },
+  { id: 'terms', href: '/terms/', label: 'Terms and conditions' },
+  { id: 'privacy', href: '/privacy/', label: 'Privacy policy' },
+  { id: 'contributing', href: '/contributing/', label: 'Contributor agreement' },
+  { id: 'third-party-notices', href: '/third-party-notices/', label: 'Third-party notices' },
 ];
 
-export function RelatedLegal({ current }: { current: string }) {
+const FACTS: [string, string[]][] = [
+  ['Version', ['Version']],
+  ['Effective', ['Effective Date']],
+  ['Owner', ['Owner', 'Copyright Owner']],
+  ['Contact', ['Contact']],
+];
+
+/** The shared frame for every legal page: framed header, section list, document, previous and next. */
+export function LegalPage({
+  id,
+  title,
+  accent,
+  lede,
+  summary,
+}: {
+  id: string;
+  title: string;
+  accent: string;
+  lede: string;
+  summary?: ReactNode;
+}) {
+  const d = LEGAL[id];
+  const i = LEGAL_LINKS.findIndex((l) => l.id === id);
+  const prev = LEGAL_LINKS[(i + LEGAL_LINKS.length - 1) % LEGAL_LINKS.length];
+  const next = LEGAL_LINKS[(i + 1) % LEGAL_LINKS.length];
+  const meta = Object.fromEntries(d.meta);
+  const sections = d.blocks
+    .filter((b): b is Extract<LegalBlock, { t: 'h2' }> => b.t === 'h2')
+    .map((b) => ({ id: sectionId(b.text), label: b.text }));
   return (
-    <nav className="legal-related" aria-label="Legal documents">
-      <h2>Legal documents</h2>
-      <ul>
-        {LEGAL_LINKS.map((l) => (
-          <li key={l.href}>
-            {l.href === current ? (
-              <span aria-current="page">{l.label}</span>
-            ) : (
-              <a href={asset(l.href)}>{l.label}</a>
-            )}
-          </li>
-        ))}
-      </ul>
-    </nav>
+    <main className="lg" id="main">
+      <header className="lg__head">
+        <i className="ft__x ft__x--tl" />
+        <i className="ft__x ft__x--tr" />
+        <div className="lg__top">
+          <span className="lg__label">Legal · Version {meta['Version']}</span>
+          <h1 className="lg__h">
+            {title} <em>{accent}</em>
+          </h1>
+          <p className="lg__lede">{lede}</p>
+        </div>
+        <dl className="lg__facts">
+          {FACTS.map(([label, keys]) => {
+            const v = keys.map((k) => meta[k]).find(Boolean);
+            return v ? (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{inline(v)}</dd>
+              </div>
+            ) : null;
+          })}
+        </dl>
+      </header>
+      <div className="lg__body">
+        <LegalRail
+          sections={sections}
+          docs={LEGAL_LINKS.map((l) => ({ ...l, href: asset(l.href) }))}
+          current={id}
+        />
+        <article className="lg__doc">
+          {summary}
+          <LegalDoc id={id} />
+          <nav className="lg__pager" aria-label="Other legal documents">
+            <a href={asset(prev.href)} rel="prev">
+              <span>Previous</span>
+              {prev.label}
+            </a>
+            <a href={asset(next.href)} rel="next">
+              <span>Next</span>
+              {next.label}
+            </a>
+          </nav>
+        </article>
+      </div>
+    </main>
   );
 }
