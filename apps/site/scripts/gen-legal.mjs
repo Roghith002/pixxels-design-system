@@ -98,6 +98,6 @@ try {
   execFileSync(
     'npx',
     ['--no-install', 'prettier', '--write', join(here, '..', 'lib', 'legal.generated.ts')],
-    { stdio: 'ignore' },
+    { stdio: 'ignore', shell: process.platform === 'win32' },
   );
 } catch {}

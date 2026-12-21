@@ -8,3 +8,6 @@ LICENSE
 packages/tokens/preview
 
 apps/docs
+
+# generated from /legal by apps/site/scripts/gen-legal.mjs
+apps/site/lib/legal.generated.ts
