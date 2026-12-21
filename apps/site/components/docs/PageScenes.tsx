@@ -527,7 +527,11 @@ function Why() {
 
 function WhatsNew() {
   const rel: [string, string, string[]][] = [
-    ['0.1.1', 'Next', ['Figma-matched icons', 'Docs: six tabs on every component']],
+    [
+      '0.1.1',
+      'Next',
+      ['Figma-matched icons', 'Docs: six tabs on every component', 'Web components'],
+    ],
     ['0.1.0', 'First release', ['28 components', 'Tokens and icons packages']],
   ];
   return (

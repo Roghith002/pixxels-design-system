@@ -118,7 +118,13 @@ export default function MotionRoot() {
       const h = document.querySelector<HTMLElement>('[data-words]');
       if (h) {
         const words = h.textContent!.split(' ');
-        h.innerHTML = words.map((w) => `<span>${w}</span>`).join(' ');
+        h.replaceChildren();
+        words.forEach((w, i) => {
+          if (i) h.append(' ');
+          const span = document.createElement('span');
+          span.textContent = w;
+          h.append(span);
+        });
         gsap.from(h.querySelectorAll('span'), {
           opacity: 0,
           y: 24,

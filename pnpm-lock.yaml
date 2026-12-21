@@ -21,40 +21,6 @@ importers:
         specifier: ^5.7.2
         version: 5.9.3
 
-  apps/docs:
-    dependencies:
-      '@fontsource-variable/nunito-sans':
-        specifier: ^5.0.0
-        version: 5.3.0
-      '@fontsource/roboto-mono':
-        specifier: ^5.0.0
-        version: 5.3.1
-      gsap:
-        specifier: ^3.15.1
-        version: 3.15.1
-      next:
-        specifier: ^15.0.0
-        version: 15.5.29(@types/node@22.20.7)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      react:
-        specifier: ^19.0.0
-        version: 19.3.1
-      react-dom:
-        specifier: ^19.0.0
-        version: 19.3.1(react@19.3.1)
-    devDependencies:
-      '@types/node':
-        specifier: ^22.0.0
-        version: 22.20.7
-      '@types/react':
-        specifier: ^19.0.0
-        version: 19.3.0
-      '@types/react-dom':
-        specifier: ^19.0.0
-        version: 19.3.0(@types/react@19.3.0)
-      typescript:
-        specifier: ^5.6.0
-        version: 5.9.3
-
   apps/site:
     dependencies:
       '@fontsource-variable/nunito-sans':

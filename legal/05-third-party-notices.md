@@ -34,6 +34,10 @@ Licence texts: Phosphor Icons at https://github.com/phosphor-icons/homepage, Nun
 
 This list is based on the direct dependencies of Pixxels. Those packages have dependencies of their own, which are governed by their own licences and are listed in their own packages.
 
+### Images on the website
+
+The website also uses a few images that are not part of any Pixxels package: example portrait photographs shown in the demo screens, and the Figma logo that links to the Pixxels Figma file. The portraits are example images supplied by the project owner and are not licensed for reuse. The Figma logo is a trademark of Figma, Inc., and is used only to point to the Pixxels Figma file.
+
 ## 3. Third-Party Licence Terms
 
 Third-party software, fonts, icons, and other materials are subject to their respective licence terms.

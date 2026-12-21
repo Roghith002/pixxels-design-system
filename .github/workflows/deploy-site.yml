@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-      - run: pnpm install --no-frozen-lockfile
+      - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @pixxels/icons build
       - run: pnpm --filter @pixxels/tokens build
       - run: pnpm --filter @pixxels/react build

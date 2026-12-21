@@ -40,9 +40,9 @@ export function About() {
       scene="about"
     >
       <p>
-        Pixxels is a design system made of three packages: design tokens, an icon set and React
-        components. The same values drive the Figma library and the code, so a screen looks the same
-        in both.
+        Pixxels is a design system made of four packages: design tokens, an icon set, React
+        components and web components. The same values drive the Figma library and the code, so a
+        screen looks the same in both.
       </p>
       <H2>What is inside</H2>
       <Table
@@ -52,6 +52,10 @@ export function About() {
           ['@pixxels/tokens', 'Colour, type, spacing, radius and shadow tokens as CSS variables.'],
           ['@pixxels/icons', 'The icon set, as React components.'],
           ['@pixxels/react', 'The components, built on the tokens and icons.'],
+          [
+            '@pixxels/web',
+            'The same components as web components, for plain HTML, Vue or Angular.',
+          ],
         ]}
       />
       <H2>Who makes it</H2>

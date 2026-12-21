@@ -17,7 +17,7 @@ export function Overview() {
       <PageHead
         group="Get started"
         title="Pixxels Design System"
-        desc="One system for the way your team designs, builds and ships. Tokens, icons and React components, the same in Figma and in code."
+        desc="One system for the way your team designs, builds and ships. Tokens, icons, React components and web components, the same in Figma and in code."
       />
       <p>
         Pixxels gives you ready-made components and the design tokens behind them. Every screen

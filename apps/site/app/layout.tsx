@@ -15,26 +15,34 @@ import MotionRoot from '@/components/MotionRoot';
 import SiteOnly from '@/components/SiteOnly';
 import { SITE_URL } from '@/lib/base';
 
+const OG_IMAGE = `${SITE_URL}/og-image.png`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: 'Pixxels Design System',
   authors: [{ name: 'Roghith JM' }],
   creator: 'Roghith JM',
   description:
-    'A design system that is the same in Figma and in code. Tokens, icons and React components, free to use and modify.',
+    'A design system that is the same in Figma and in code. Tokens, icons, React components and web components, free to use and modify.',
   openGraph: {
     type: 'website',
     siteName: 'Pixxels Design System',
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: 'Pixxels Design System' }],
     title: 'Pixxels Design System',
     description:
-      'A design system that is the same in Figma and in code. Tokens, icons and React components, free to use and modify.',
+      'A design system that is the same in Figma and in code. Tokens, icons, React components and web components, free to use and modify.',
   },
-  twitter: { card: 'summary', title: 'Pixxels Design System' },
+  alternates: { canonical: './' },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Pixxels Design System',
+    images: [OG_IMAGE],
+  },
 };
 export const viewport: Viewport = { themeColor: '#432282' };
 
 // Runs before the page paints, so the loader never flashes on repeat visits.
-const bootScript = `try{var d=document.documentElement;var r=/(^|\\/)docs(\\/|$)/.test(location.pathname)||matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r){d.classList.add('has-loader');history.scrollRestoration='manual';scrollTo(0,0)}if(r){d.classList.add('reduce-motion')}}catch(e){}`;
+const bootScript = `try{var d=document.documentElement;var r=/(^|\\/)docs(\\/|$)/.test(location.pathname)||matchMedia('(prefers-reduced-motion: reduce)').matches;var l=/(^|\\/)(licence|terms|privacy|contributing|third-party-notices)(\\/|$)/.test(location.pathname);if(!r&&!l){d.classList.add('has-loader');history.scrollRestoration='manual';scrollTo(0,0)}if(r){d.classList.add('reduce-motion')}}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

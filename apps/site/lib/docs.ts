@@ -110,7 +110,11 @@ export const DOC_GROUPS: DocGroup[] = [
         title: 'Breadcrumbs',
         desc: 'Shows where a page sits in the site.',
       },
-      { slug: 'components/button', title: 'Button', desc: 'Starts an action.' },
+      {
+        slug: 'components/button',
+        title: 'Button',
+        desc: 'Starts an action. Four variants, three sizes, icons before or after the label, and an optional count.',
+      },
       {
         slug: 'components/button-dropdown',
         title: 'Button dropdown',
