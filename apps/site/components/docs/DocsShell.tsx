@@ -265,48 +265,44 @@ export default function DocsShell({ children }: { children: React.ReactNode }) {
         </aside>
         <div className="dx-main">
           <article className="dx-article">{children}</article>
-          {!wide && (
-            <Helpful key={slug} title={ALL_PAGES.find((p) => p.slug === slug)?.title ?? slug} />
-          )}
-          {!wide && (
-            <nav className="dx-pn" aria-label="Previous and next page">
-              {prev ? (
-                <Link href={`/docs/${prev.slug}/`} rel="prev">
-                  <small>← Previous</small>
-                  <strong>{prev.title}</strong>
-                  <span>{prev.desc}</span>
-                </Link>
-              ) : (
-                <span />
+          <footer className="dx-end">
+            <div className="dx-end__in">
+              {!wide && (
+                <nav className="dx-end__pn" aria-label="Previous and next page">
+                  {prev ? (
+                    <Link href={`/docs/${prev.slug}/`} rel="prev">
+                      <small>← Previous</small>
+                      <strong>{prev.title}</strong>
+                      <span>{prev.desc}</span>
+                    </Link>
+                  ) : (
+                    <span aria-hidden="true" />
+                  )}
+                  {next ? (
+                    <Link href={`/docs/${next.slug}/`} rel="next" className="is-next">
+                      <small>Next →</small>
+                      <strong>{next.title}</strong>
+                      <span>{next.desc}</span>
+                    </Link>
+                  ) : (
+                    <span aria-hidden="true" />
+                  )}
+                </nav>
               )}
-              {next ? (
-                <Link href={`/docs/${next.slug}/`} rel="next" className="is-next">
-                  <small>Next →</small>
-                  <strong>{next.title}</strong>
-                  <span>{next.desc}</span>
-                </Link>
-              ) : (
-                <span />
-              )}
-            </nav>
-          )}
-          <footer className="dx-foot">
-            <span>Found a mistake or something missing?</span>
-            <a href={`${GITHUB}/issues`} target="_blank" rel="noreferrer">
-              Report an issue
-            </a>
-            <a
-              href={`${GITHUB}/edit/main/apps/site/components/docs/pages`}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Edit on GitHub
-            </a>
-            <span className="dx-foot__r">
-              <a href={asset('/licence/')}>Licence</a>
-              <a href={asset('/terms/')}>Terms and conditions</a>
-              <a href={asset('/privacy/')}>Privacy</a>
-            </span>
+              <Helpful
+                key={slug}
+                vote={!wide}
+                title={ALL_PAGES.find((p) => p.slug === slug)?.title ?? slug}
+              />
+              <div className="dx-end__legal">
+                <span>© 2026 Roghith JM</span>
+                <nav aria-label="Legal">
+                  <a href={asset('/licence/')}>Licence</a>
+                  <a href={asset('/terms/')}>Terms and conditions</a>
+                  <a href={asset('/privacy/')}>Privacy</a>
+                </nav>
+              </div>
+            </div>
           </footer>
         </div>
         {!wide && <Toc />}
