@@ -1,13 +1,16 @@
 import Link from 'next/link';
+import type { CSSProperties } from 'react';
 import CodeBlock from '../CodeBlock';
 import IconGrid from '../IconGrid';
 import ColourPlayground from '../ColourPlayground';
-import { H2, H3, Note, PageHead, Why } from '../parts';
+import { DoDont, H2, H3, Note, PageHead, Why } from '../parts';
 import PageFrame from '../PageFrame';
 import { Tile } from './home';
-import { byPrefix } from '@/lib/tokens';
+import { byPrefix, colourRoles } from '@/lib/tokens';
+import { contrast } from '@/lib/palette';
 
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+const v = (name: string) => `var(--px-color-${name})`;
 
 export function FoundationsHome() {
   return (
@@ -93,25 +96,105 @@ export function FoundationsHome() {
 /* -------------------------------------------------------------- Colour */
 /* ---------------------------------------------------------- Typography */
 const STYLE_ORDER = ['display', 'heading', 'title', 'body', 'label'];
-export function Typography() {
+const SIZES = ['lg', 'md', 'sm'] as const;
+const SIZE_NAME = { lg: 'Large', md: 'Medium', sm: 'Small' } as const;
+const SAMPLES: Record<string, string> = {
+  display: 'Display',
+  heading: 'Heading',
+  title: 'Title',
+  body: 'Body',
+  label: 'Label',
+};
+const TDD = 'Do and don’t';
+
+const GROUP_USE: Record<string, { use: string; where: string }> = {
+  display: {
+    use: 'The biggest text on a screen. Use it once per screen, for a welcome, a hero line or a large number.',
+    where: 'Landing screens, empty states, big figures',
+  },
+  heading: {
+    use: 'Titles of pages and major sections. These set the outline of a screen and should follow heading order.',
+    where: 'Page titles, section titles',
+  },
+  title: {
+    use: 'Titles inside components, where a heading would be too large. They label a block of content.',
+    where: 'Card titles, dialog titles, list headers',
+  },
+  body: {
+    use: 'Everything that is read as sentences. Medium is the default for interface text.',
+    where: 'Paragraphs, descriptions, table cells, inputs',
+  },
+  label: {
+    use: 'Short text that names or tags something. Labels stay on one line.',
+    where: 'Buttons, field labels, tabs, badges',
+  },
+};
+
+type TStyle = { name: string; size: string; line: string; weight: string; strong: string };
+
+function typeStyles(): TStyle[] {
   const t = byPrefix('--px-text-');
-  const names = [
-    ...new Set(
-      t.map((x) => x.name.match(/^--px-text-([a-z]+-[a-z]+)-/)?.[1]).filter(Boolean) as string[],
-    ),
-  ].sort(
-    (a, b) =>
-      STYLE_ORDER.indexOf(a.split('-')[0]) - STYLE_ORDER.indexOf(b.split('-')[0]) ||
-      ['lg', 'md', 'sm'].indexOf(a.split('-')[1]) - ['lg', 'md', 'sm'].indexOf(b.split('-')[1]),
-  );
   const get = (n: string, k: string) =>
     t.find((x) => x.name === `--px-text-${n}-${k}`)?.resolved ?? '';
+  return STYLE_ORDER.flatMap((g) =>
+    SIZES.map((s) => ({
+      name: `${g}-${s}`,
+      size: get(`${g}-${s}`, 'size'),
+      line: get(`${g}-${s}`, 'line-height'),
+      weight: get(`${g}-${s}`, 'weight'),
+      strong: get(`${g}-${s}`, 'weight-emphasized'),
+    })),
+  );
+}
+
+const WEIGHT_NAME: Record<string, string> = {
+  '400': 'Regular',
+  '500': 'Medium',
+  '600': 'Semibold',
+  '700': 'Bold',
+};
+const tx = (n: string, strong = false): CSSProperties => ({
+  fontSize: `var(--px-text-${n}-size)`,
+  lineHeight: `var(--px-text-${n}-line-height)`,
+  fontWeight: `var(--px-text-${n}-${strong ? 'weight-emphasized' : 'weight'})` as unknown as number,
+});
+
+/** One line of a scene, with the style it uses named beside it. */
+function Line({ n, strong, children }: { n: string; strong?: boolean; children: React.ReactNode }) {
+  return (
+    <div className="dx-tg__line">
+      <div style={tx(n, strong)}>{children}</div>
+      <code>
+        {n}
+        {strong ? ' · emphasised' : ''}
+      </code>
+    </div>
+  );
+}
+
+export function Typography() {
+  const styles = typeStyles();
+  const hex = (n: string) =>
+    colourRoles().find((x) => x.name === `--px-color-${n}`)?.resolved ?? '#000000';
+  const pairs: [string, string, string][] = [
+    ['surface-container-lowest', 'on-surface', 'Primary text'],
+    ['surface-container-lowest', 'on-surface-variant', 'Secondary text'],
+    ['surface-container-lowest', 'primary', 'Links'],
+    ['background', 'on-surface-variant', 'Secondary text on the page'],
+  ];
   return (
     <PageFrame
       group="Foundations"
       title="Typography"
-      desc="Type styles, sizes and weights."
+      desc="The typeface, the type styles and how to use them."
       scene="typography"
+      tabs={[
+        { id: 'overview', label: 'Overview', h2: ['Typeface', 'How the scale works'] },
+        { id: 'styles', label: 'Styles', h2: ['Display', 'Heading', 'Title', 'Body', 'Label'] },
+        { id: 'usage', label: 'Usage', h2: ['Choosing a style', 'Emphasis', TDD] },
+        { id: 'accessibility', label: 'Accessibility', h2: ['Reading rules', 'Text contrast'] },
+        { id: 'code', label: 'Code', h2: ['Use type in code'] },
+      ]}
     >
       <p>
         Pixxels uses Nunito Sans for everything, with Roboto Mono for code. There are five groups of
@@ -123,6 +206,7 @@ export function Typography() {
         has open, rounded letters that stay clear at small sizes, which matters in dense tables and
         forms. Five groups in three sizes cover every screen, so nobody has to invent a new size.
       </Why>
+
       <H2>Typeface</H2>
       <div className="dx-spec">
         <div className="dx-spec__aa" aria-hidden="true">
@@ -135,49 +219,283 @@ export function Typography() {
           <ul>
             {[400, 500, 600, 700].map((w) => (
               <li key={w} style={{ fontWeight: w }}>
-                {['Regular', 'Medium', 'Semibold', 'Bold'][[400, 500, 600, 700].indexOf(w)]}
+                {WEIGHT_NAME[w]}
                 <small>{w}</small>
               </li>
             ))}
           </ul>
         </div>
       </div>
-      <H2>Type styles</H2>
-      {STYLE_ORDER.map((fam) => (
-        <div key={fam} className="dx-type">
-          <H3>{cap(fam)}</H3>
-          {names
-            .filter((n) => n.startsWith(`${fam}-`))
-            .map((n) => (
-              <div key={n} className="dx-type__row">
-                <div className="dx-type__meta">
-                  <code>{n}</code>
+      <p>
+        Code, tokens and keyboard keys use Roboto Mono. Nothing else is mixed in. If Nunito Sans
+        can’t load, the system font takes over so text stays readable.
+      </p>
+
+      <H2>How the scale works</H2>
+      <p>
+        Each group has a job. Inside a group, large, medium and small change the size and nothing
+        else. The sizes are a fixed set chosen by hand, so there is no formula to apply.
+      </p>
+      <div className="dx-tg__groups">
+        {STYLE_ORDER.map((g) => {
+          const row = styles.filter((s) => s.name.startsWith(`${g}-`));
+          return (
+            <div key={g} className="dx-tg__group">
+              <div className="dx-tg__aa" aria-hidden="true" style={tx(`${g}-md`)}>
+                Aa
+              </div>
+              <div>
+                <b>{cap(g)}</b>
+                <span>{GROUP_USE[g].where}</span>
+              </div>
+              <em>{row.map((r) => r.size.replace('px', '')).join(' · ')}</em>
+            </div>
+          );
+        })}
+      </div>
+
+      {STYLE_ORDER.flatMap((g) => [
+        <H2 key={`${g}-h`}>{cap(g)}</H2>,
+        <p key={`${g}-p`}>{GROUP_USE[g].use}</p>,
+        <div key={`${g}-r`} className="dx-tg__rows">
+          {styles
+            .filter((s) => s.name.startsWith(`${g}-`))
+            .map((s) => (
+              <div key={s.name} className="dx-tg__row">
+                <div className="dx-tg__meta">
+                  <code>{s.name}</code>
                   <span>
-                    {get(n, 'size')} / {get(n, 'line-height')}
+                    {s.size} / {s.line}
                   </span>
-                  <span>Weight {get(n, 'weight')}</span>
                 </div>
-                <p
-                  style={{
-                    fontSize: `var(--px-text-${n}-size)`,
-                    lineHeight: `var(--px-text-${n}-line-height)`,
-                    fontWeight: `var(--px-text-${n}-weight)` as unknown as number,
-                  }}
-                >
-                  A shared language for design
-                </p>
+                <div className="dx-tg__pair">
+                  <p style={tx(s.name)}>{SAMPLES[g]}</p>
+                  <p style={tx(s.name, true)}>{SAMPLES[g]}</p>
+                </div>
+                <div className="dx-tg__w">
+                  <span>{WEIGHT_NAME[s.weight]}</span>
+                  <span>{WEIGHT_NAME[s.strong]}</span>
+                </div>
               </div>
             ))}
+        </div>,
+      ])}
+
+      <H2>Choosing a style</H2>
+      <p>
+        Pick the style by the job the text does, not by how big you want it. If a style looks too
+        big or too small, the fix is a different style, never a custom size.
+      </p>
+      <div className="dx-tg__scenes">
+        <div className="dx-tg__scene">
+          <div
+            className="dx-tg__card"
+            role="img"
+            aria-label="A card using title, body and label styles"
+          >
+            <Line n="label-sm">NEW</Line>
+            <Line n="title-md" strong>
+              Team workspace
+            </Line>
+            <Line n="body-md">Share files and plans with everyone on your team.</Line>
+            <Line n="label-md" strong>
+              Open workspace
+            </Line>
+          </div>
+          <b>Card</b>
+          <span>A title for the block, body text to explain it, a label for the action.</span>
         </div>
-      ))}
+        <div className="dx-tg__scene">
+          <div
+            className="dx-tg__card"
+            role="img"
+            aria-label="A dialog using heading and body styles"
+          >
+            <Line n="heading-sm">Delete this file?</Line>
+            <Line n="body-md">You can’t get it back once it’s deleted.</Line>
+            <Line n="label-lg" strong>
+              Delete
+            </Line>
+          </div>
+          <b>Dialog</b>
+          <span>The question is a heading. The explanation is body text.</span>
+        </div>
+        <div className="dx-tg__scene">
+          <div
+            className="dx-tg__card"
+            role="img"
+            aria-label="A form field using label and body styles"
+          >
+            <Line n="label-md" strong>
+              Email
+            </Line>
+            <Line n="body-md">name@company.com</Line>
+            <Line n="body-sm">We’ll only use this to sign you in.</Line>
+          </div>
+          <b>Form field</b>
+          <span>A label above, the value in body medium, help text in body small.</span>
+        </div>
+      </div>
+
+      <H2>Emphasis</H2>
+      <p>
+        Emphasis is built into every style. Use the emphasised weight to pick out one thing in a
+        line, such as a selected item or a key value. Don’t switch to a bigger style for emphasis.
+      </p>
+      <div className="dx-tg__emph">
+        {[
+          ['body-md', 'Order total', '$128.40'],
+          ['title-md', 'Notifications', '3 new'],
+          ['label-md', 'Plan', 'Pro'],
+        ].map(([n, a, b]) => (
+          <div key={n} className="dx-tg__erow">
+            <code>{n}</code>
+            <p style={tx(n)}>
+              {a} <span style={tx(n, true)}>{b}</span>
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <H2>{TDD}</H2>
+      <DoDont
+        doIt={{
+          title: 'Use a heading style for a title. It keeps the outline of the page clear.',
+          children: (
+            <div className="dx-tg__dd">
+              <p style={tx('heading-sm')}>Billing</p>
+              <p style={tx('body-md')}>Manage your plan and invoices.</p>
+            </div>
+          ),
+        }}
+        dont={{
+          title: 'Make body text bold to fake a title.',
+          children: (
+            <div className="dx-tg__dd">
+              <p style={{ ...tx('body-md'), fontWeight: 700 }}>Billing</p>
+              <p style={tx('body-md')}>Manage your plan and invoices.</p>
+            </div>
+          ),
+        }}
+      />
+      <DoDont
+        doIt={{
+          title: 'Write in sentence case. It is easier to read.',
+          children: (
+            <div className="dx-tg__dd">
+              <p style={tx('label-lg', true)}>Save changes</p>
+            </div>
+          ),
+        }}
+        dont={{
+          title: 'Set labels in all capitals.',
+          children: (
+            <div className="dx-tg__dd">
+              <p style={{ ...tx('label-lg', true), textTransform: 'uppercase' }}>Save changes</p>
+            </div>
+          ),
+        }}
+      />
+
+      <H2>Reading rules</H2>
+      <ul className="dx-tg__rules">
+        <li>
+          <b>Sizes</b>
+          <span>
+            Use body medium (14px) or larger for anything people must read. The 10px label small is
+            only for short tags and counters, such as a badge.
+          </span>
+        </li>
+        <li>
+          <b>Heading order</b>
+          <span>
+            Use one h1 per page and go down one level at a time. Choose the style for how it looks
+            and the heading level for where it sits in the outline.
+          </span>
+        </li>
+        <li>
+          <b>Line length</b>
+          <span>
+            Keep paragraphs between 60 and 80 characters wide. Longer lines are tiring to follow.
+          </span>
+        </li>
+        <li>
+          <b>Capitals</b>
+          <span>Write in sentence case. Use capitals only for acronyms.</span>
+        </li>
+        <li>
+          <b>Truncation</b>
+          <span>
+            Let text wrap. If it must be cut, show the full text on hover or in a detail view.
+          </span>
+        </li>
+        <li>
+          <b>Zoom</b>
+          <span>
+            People change their browser text size, so size boxes with padding and gaps, not fixed
+            heights.
+          </span>
+        </li>
+      </ul>
+
+      <H2>Text contrast</H2>
+      <p>
+        Body text needs a contrast ratio of at least 4.5:1. These are the text colours Pixxels uses,
+        worked out from the real token values.
+      </p>
+      <div className="dx-tg__con">
+        {pairs.map(([bg, fg, label]) => {
+          const r = contrast(hex(bg), hex(fg));
+          return (
+            <div key={`${bg}-${fg}`} className="dx-tg__crow">
+              <div
+                className="dx-tg__csample"
+                style={{ background: v(bg), color: v(fg), ...tx('body-md', true) }}
+              >
+                {label}
+              </div>
+              <span>
+                <code>{fg}</code> on <code>{bg}</code>
+              </span>
+              <em>
+                {r.toFixed(1)}:1 · {r >= 4.5 ? 'Passes' : 'Large text only'}
+              </em>
+            </div>
+          );
+        })}
+      </div>
+
       <H2>Use type in code</H2>
+      <p>
+        Each style has four tokens: size, line height, weight and emphasised weight. The names
+        follow one pattern, <code>--px-text-[group]-[size]-[property]</code>.
+      </p>
       <CodeBlock
         lang="css"
-        code={`.title {
+        code={`.card-title {
   font-family: var(--px-font-family);
   font-size: var(--px-text-title-md-size);
   line-height: var(--px-text-title-md-line-height);
-  font-weight: var(--px-text-title-md-weight);
+  font-weight: var(--px-text-title-md-weight-emphasized);
+}`}
+      />
+      <p>Components from the React package already use these tokens, so they need no setup.</p>
+      <CodeBlock
+        lang="tsx"
+        code={`import '@pixxels/tokens/tokens.css';
+
+export function Welcome() {
+  return (
+    <h1
+      style={{
+        fontSize: 'var(--px-text-heading-lg-size)',
+        lineHeight: 'var(--px-text-heading-lg-line-height)',
+        fontWeight: 'var(--px-text-heading-lg-weight)',
+      }}
+    >
+      Welcome back
+    </h1>
+  );
 }`}
       />
     </PageFrame>

@@ -7591,3 +7591,189 @@ nav.dx-toc .dx-toc__top:focus-visible {
 .dx-body:has(> .dx-toc-none) {
   grid-template-columns: var(--dx-side) minmax(0, 1fr);
 }
+
+/* ---------------------------------------------------------- Typography page */
+.dx-tg__groups {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--px-space-16);
+  margin: var(--px-space-16) 0 var(--px-space-24);
+}
+.dx-tg__group {
+  display: grid;
+  gap: var(--px-space-8);
+  align-content: start;
+  padding-top: var(--px-space-16);
+  border-top: 2px solid var(--dx-line);
+}
+.dx-tg__aa {
+  display: flex;
+  align-items: flex-end;
+  height: 64px;
+  color: var(--px-color-primary-700);
+  font-weight: 600;
+  line-height: 1.1;
+}
+.dx-tg__group b {
+  display: block;
+  font-weight: 600;
+}
+.dx-tg__group span {
+  display: block;
+  color: var(--px-color-neutral-700);
+  font-size: var(--px-text-body-sm-size);
+  line-height: var(--px-text-body-sm-line-height);
+}
+.dx-tg__group em {
+  font-style: normal;
+  color: var(--px-color-neutral-700);
+  font-size: var(--px-text-label-md-size);
+  font-variant-numeric: tabular-nums;
+}
+.dx-tg__rows {
+  margin: var(--px-space-8) 0 var(--px-space-24);
+}
+.dx-tg__row {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) 90px;
+  gap: var(--px-space-24);
+  align-items: center;
+  padding: var(--px-space-16) 0;
+  border-bottom: 1px solid var(--dx-line);
+}
+.dx-tg__meta,
+.dx-tg__w {
+  display: grid;
+  gap: 2px;
+  color: var(--px-color-neutral-700);
+  font-size: var(--px-text-label-md-size);
+}
+.dx-tg__meta code {
+  background: transparent;
+  padding: 0;
+  color: var(--px-color-neutral-900);
+  font-weight: 500;
+}
+.dx-tg__pair {
+  display: grid;
+  gap: var(--px-space-4);
+}
+.dx-article .dx-tg__pair p,
+.dx-article .dx-tg__dd p {
+  margin: 0;
+  max-width: none;
+}
+.dx-tg__scenes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--px-space-24);
+  margin: var(--px-space-16) 0 var(--px-space-24);
+}
+.dx-tg__scene {
+  display: grid;
+  gap: var(--px-space-4);
+  align-content: start;
+}
+.dx-tg__scene b {
+  margin-top: var(--px-space-8);
+  font-weight: 600;
+}
+.dx-tg__scene > span {
+  color: var(--px-color-neutral-700);
+  font-size: var(--px-text-body-sm-size);
+  line-height: var(--px-text-body-sm-line-height);
+}
+.dx-tg__card {
+  display: grid;
+  gap: var(--px-space-12);
+  padding: var(--px-space-20);
+  border: 1px solid var(--dx-line);
+  border-radius: var(--px-radius-md);
+  background: var(--px-color-surface-container-lowest);
+}
+.dx-tg__line {
+  display: grid;
+  gap: 2px;
+}
+.dx-tg__line code {
+  justify-self: start;
+  background: transparent;
+  padding: 0;
+  color: var(--px-color-neutral-700);
+  font-size: 11px;
+  line-height: 14px;
+}
+.dx-tg__emph {
+  margin: var(--px-space-8) 0 var(--px-space-24);
+}
+.dx-tg__erow {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: var(--px-space-24);
+  align-items: center;
+  padding: var(--px-space-12) 0;
+  border-bottom: 1px solid var(--dx-line);
+}
+.dx-article .dx-tg__erow p {
+  margin: 0;
+}
+.dx-tg__erow code {
+  justify-self: start;
+  background: transparent;
+  padding: 0;
+  color: var(--px-color-neutral-700);
+}
+.dx-tg__rules {
+  margin: var(--px-space-8) 0 var(--px-space-24);
+  padding: 0;
+  list-style: none;
+}
+.dx-article .dx-tg__rules li {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: var(--px-space-24);
+  margin: 0;
+  padding: var(--px-space-12) 0;
+  border-bottom: 1px solid var(--dx-line);
+}
+.dx-tg__rules b {
+  font-weight: 600;
+}
+.dx-tg__con {
+  margin: var(--px-space-8) 0 var(--px-space-24);
+}
+.dx-tg__crow {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) 140px;
+  gap: var(--px-space-24);
+  align-items: center;
+  padding: var(--px-space-12) 0;
+  border-bottom: 1px solid var(--dx-line);
+}
+.dx-tg__csample {
+  padding: var(--px-space-12) var(--px-space-16);
+  border: 1px solid var(--dx-line);
+  border-radius: var(--px-radius-sm);
+}
+.dx-tg__crow code {
+  white-space: nowrap;
+}
+.dx-tg__crow em {
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  color: var(--px-color-neutral-800);
+  font-size: var(--px-text-label-lg-size);
+}
+@media (max-width: 900px) {
+  .dx-tg__groups,
+  .dx-tg__scenes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dx-tg__row,
+  .dx-tg__erow,
+  .dx-tg__crow,
+  .dx-article .dx-tg__rules li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--px-space-8);
+  }
+}
