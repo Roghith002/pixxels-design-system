@@ -2,8 +2,8 @@ import type { ComponentType } from 'react';
 import { Design, Develop, AiReady } from './getstarted';
 import { ComponentsIndex, DocsHome } from './home';
 import Gallery from '../Gallery';
+import { Colour } from './colour';
 import {
-  Colour,
   FoundationsHome,
   Elevation,
   Icons,

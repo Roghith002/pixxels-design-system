@@ -5,25 +5,9 @@ import ColourPlayground from '../ColourPlayground';
 import { H2, H3, Note, PageHead, Why } from '../parts';
 import PageFrame from '../PageFrame';
 import { Tile } from './home';
-import { byPrefix, colourRamps, colourRoles } from '@/lib/tokens';
+import { byPrefix } from '@/lib/tokens';
 
-const short = (n: string) => n.replace('--px-', '');
-const stepOf = (n: string) => Number(n.match(/(\d+)$/)![1]);
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
-
-/* ------------------------------------------------------------ Overview */
-/** True when white text is easier to read than black on this colour (so the label picks the better one). */
-function whiteReads(hex: string): boolean {
-  const m = /^#?([0-9a-f]{6})/i.exec(hex);
-  if (!m) return false;
-  const n = parseInt(m[1], 16);
-  const lin = (c: number) => {
-    const v = c / 255;
-    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
-  };
-  const L = 0.2126 * lin((n >> 16) & 255) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
-  return 1.05 / (L + 0.05) > (L + 0.05) / 0.05;
-}
 
 export function FoundationsHome() {
   return (
@@ -107,137 +91,6 @@ export function FoundationsHome() {
 }
 
 /* -------------------------------------------------------------- Colour */
-export function Colour() {
-  const ramps = colourRamps();
-  const roles = colourRoles();
-  const pairs = roles.filter(
-    (r) =>
-      !r.name.includes('-on-') &&
-      roles.some((x) => x.name === r.name.replace('--px-color-', '--px-color-on-')),
-  );
-  return (
-    <PageFrame
-      group="Foundations"
-      title="Colour"
-      desc="Colour ramps, and the roles that components use."
-      scene="colour"
-      tabs={[
-        { id: 'overview', label: 'Overview', h2: ['Palette', 'Roles'] },
-        { id: 'ramps', label: 'Ramps and roles', h2: ['Ramps', 'All roles'] },
-        { id: 'code', label: 'Code', h2: ['Use colour in code'] },
-      ]}
-    >
-      <p>
-        Colour has two layers. <b>Ramps</b> are the raw shades, such as <code>primary-50</code> to{' '}
-        <code>primary-900</code>. <b>Roles</b> give a shade a job, such as <code>primary</code> or{' '}
-        <code>on-surface</code>. Components use roles, never raw shades, so you can re-colour the
-        system by changing roles. See{' '}
-        <Link href="/docs/foundations/theming/">Colour playground</Link>.
-      </p>
-      <Why>
-        Components ask for a job, such as <code>primary</code>, and never for a shade. A brand
-        change is then a handful of lines, not a search through every component. Each family runs
-        from 50 to 900 in the same order, so a lighter or darker shade is always one step away.
-      </Why>
-      <H2>Palette</H2>
-      <p>Each column is one ramp, light at the top and dark at the bottom.</p>
-      <div className="dx-pal" role="img" aria-label="All colour ramps, from light to dark">
-        {ramps.map((r) => (
-          <div key={r.family} className="dx-pal__col">
-            <b>{cap(r.family)}</b>
-            {r.steps.map((s) => (
-              <i
-                key={s.name}
-                title={`${short(s.name)} ${s.resolved}`}
-                className={whiteReads(s.resolved) ? 'is-dark' : ''}
-                style={{ background: s.resolved }}
-              >
-                {stepOf(s.name)}
-              </i>
-            ))}
-          </div>
-        ))}
-      </div>
-      <H2>Roles</H2>
-      <p>
-        A role is a pair: a colour and the text or icon colour that stays readable on it. Always use
-        the two together.
-      </p>
-      <ul className="dx-roles">
-        {pairs.map((r) => {
-          const on = r.name.replace('--px-color-', '--px-color-on-');
-          return (
-            <li key={r.name} style={{ background: `var(${r.name})`, color: `var(${on})` }}>
-              <b>Aa</b>
-              <code>{short(r.name).replace('color-', '')}</code>
-              <span>on-{short(r.name).replace('color-', '')}</span>
-            </li>
-          );
-        })}
-      </ul>
-      <H2>Ramps</H2>
-      {ramps.map((r) => (
-        <div key={r.family} className="dx-ramp">
-          <H3>{cap(r.family)}</H3>
-          <ul style={{ ['--n' as string]: r.steps.length } as React.CSSProperties}>
-            {r.steps.map((s) => (
-              <li key={s.name}>
-                <i style={{ background: s.resolved }} />
-                <b>{stepOf(s.name)}</b>
-                <span>{s.resolved}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-      <H2>All roles</H2>
-      <p>These are the roles components read. Each one points at a shade from a ramp.</p>
-      <div className="dx-table" role="group" aria-label="Colour roles" tabIndex={0}>
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Role</th>
-              <th scope="col">Points at</th>
-              <th scope="col">Value</th>
-            </tr>
-          </thead>
-          <tbody>
-            {roles.map((t) => {
-              const v = t.resolved;
-              return (
-                <tr key={t.name}>
-                  <th scope="row">
-                    <code>{short(t.name)}</code>
-                  </th>
-                  <td>
-                    <code>
-                      {t.value.replace(/^var\(--px-color-|\)$/g, '').replace(/^var\(--px-/, '')}
-                    </code>
-                  </td>
-                  <td>
-                    {/^(#|rgb)/.test(v) && (
-                      <i className="dx-tok__sw" style={{ background: v }} aria-hidden="true" />
-                    )}
-                    <code>{v}</code>
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
-      <H2>Use colour in code</H2>
-      <CodeBlock
-        lang="css"
-        code={`.badge {
-  background: var(--px-color-primary-container);
-  color: var(--px-color-on-primary-container);
-}`}
-      />
-    </PageFrame>
-  );
-}
-
 /* ---------------------------------------------------------- Typography */
 const STYLE_ORDER = ['display', 'heading', 'title', 'body', 'label'];
 export function Typography() {

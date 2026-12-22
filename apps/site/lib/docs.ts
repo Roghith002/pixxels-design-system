@@ -37,7 +37,7 @@ export const DOC_GROUPS: DocGroup[] = [
       {
         slug: 'foundations/colour',
         title: 'Colour',
-        desc: 'Colour ramps and the roles components use.',
+        desc: 'How colour works: roles, pairs, states and the full palette.',
       },
       {
         slug: 'foundations/typography',
