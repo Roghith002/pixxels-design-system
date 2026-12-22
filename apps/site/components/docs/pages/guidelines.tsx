@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { DoDont, H2, Note } from '../parts';
+import { DoDont, H2, H3, Note } from '../parts';
 import PageFrame from '../PageFrame';
 import { allTokens } from '@/lib/tokens';
 
@@ -77,9 +77,7 @@ export function Principles() {
       <div className="dx-tiles">
         {items.map(([t, d], i) => (
           <div key={t} className="dx-note" style={{ display: 'block' }}>
-            <b>
-              {i + 1}. {t}
-            </b>
+            <H3>{`${i + 1}. ${t}`}</H3>
             <p style={{ margin: '8px 0 0' }}>{d}</p>
           </div>
         ))}

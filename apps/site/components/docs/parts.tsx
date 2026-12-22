@@ -276,7 +276,7 @@ export function Changelog({
       {entries.map((e) => (
         <li key={e.version}>
           <div className="dx-log__h">
-            <b>{e.version}</b>
+            <H3>{e.version}</H3>
             <span>{e.date}</span>
           </div>
           <ul>

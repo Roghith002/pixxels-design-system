@@ -5,7 +5,7 @@ type Item = { id: string; text: string; lvl: 2 | 3; parent: string };
 
 /**
  * The "On this page" list: one quiet rail, the main sections, and the sub-items of the section you
- * are reading. Shows nothing when a page has fewer than three headings.
+ * are reading. Shows nothing only when a page has no headings at all.
  */
 export default function OnThisPage({
   selector,
@@ -74,7 +74,7 @@ export default function OnThisPage({
   }, [selector, rescan]);
 
   if (!scanned) return <div />;
-  if (items.length < 3) return <>{empty}</>;
+  if (items.length < 1) return <>{empty}</>;
   const hasMain = items.some((i) => i.lvl === 2);
   const here = items.find((i) => i.id === cur);
   const openMain = here ? (here.lvl === 2 ? here.id : here.parent) : '';

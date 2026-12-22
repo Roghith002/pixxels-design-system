@@ -255,7 +255,7 @@ export default function DocsShell({ children }: { children: React.ReactNode }) {
             </div>
           </footer>
         </div>
-        {!wide && <Toc />}
+        <Toc />
       </div>
       <Search dlg={dlg} />
     </div>
