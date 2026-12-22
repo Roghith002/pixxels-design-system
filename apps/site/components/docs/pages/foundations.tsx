@@ -114,9 +114,9 @@ export function Typography() {
       scene="typography"
     >
       <p>
-        Pixxels uses <b>Nunito Sans</b> for everything, with Roboto Mono for code. There are five
-        groups of styles (display, heading, title, body and label), each in large, medium and small.
-        Every style has a regular and an emphasised weight.
+        Pixxels uses Nunito Sans for everything, with Roboto Mono for code. There are five groups of
+        styles (display, heading, title, body and label), each in large, medium and small. Every
+        style has a regular and an emphasised weight.
       </p>
       <Why>
         One typeface keeps every screen in the same voice, and it only has to load once. Nunito Sans
@@ -269,9 +269,9 @@ export function Elevation() {
       scene="elevation"
     >
       <p>
-        The higher something sits, the stronger its shadow. Use <b>down</b> shadows for things that
-        rise from the page, such as cards and menus, and <b>up</b> shadows for things attached to
-        the bottom edge, such as a bottom bar.
+        The higher something sits, the stronger its shadow. Use down shadows for things that rise
+        from the page, such as cards and menus, and up shadows for things attached to the bottom
+        edge, such as a bottom bar.
       </p>
       <Why>
         Shadows tell people which layer sits on which, so each step is stronger than the one before.
@@ -307,9 +307,9 @@ export function Icons() {
         <a href="https://phosphoricons.com" target="_blank" rel="noreferrer">
           Phosphor Icons
         </a>{' '}
-        with Pixxels sizes: 16, 20 and 24px. There are two weights, <b>regular</b> (outline) and{' '}
-        <b>fill</b>. Icons take the colour of the text around them. The set below shows the icons
-        used on this site. The full Phosphor library is also available.
+        with Pixxels sizes: 16, 20 and 24px. There are two weights, regular (outline) and fill.
+        Icons take the colour of the text around them. The set below shows the icons used on this
+        site. The full Phosphor library is also available.
       </p>
       <Why>
         One family drawn in one style keeps icons from looking like they came from different places.
@@ -351,8 +351,8 @@ export function Theming() {
       ]}
     >
       <p>
-        Components read colour <b>roles</b> such as <code>primary</code>, not fixed shades. To
-        change how a component looks, change what the role points at. You do not edit any component.
+        Components read colour roles such as <code>primary</code>, not fixed shades. To change how a
+        component looks, change what the role points at. You do not edit any component.
       </p>
       <Why>
         Plain CSS variables work in any framework, can be limited to one part of a page, and change

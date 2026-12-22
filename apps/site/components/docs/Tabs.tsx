@@ -3,39 +3,6 @@ import { useContext, useEffect, useState, type ReactNode } from 'react';
 import { Tab, TabList, TabPanel, Tabs as PxTabs } from '../ui';
 import { FlatTabsContext } from './FlatTabs';
 import { usePathname } from 'next/navigation';
-import {
-  ArrowsClockwise,
-  BookOpen,
-  CheckCircle,
-  Code,
-  Cube,
-  Faders,
-  FigmaLogo,
-  Info,
-  Lightning,
-  Ruler,
-  ShieldCheck,
-  Stack,
-} from '../icons';
-
-const TAB_ICONS: Record<string, typeof Info> = {
-  overview: Info,
-  examples: Cube,
-  usage: BookOpen,
-  guidelines: BookOpen,
-  specs: Ruler,
-  accessibility: ShieldCheck,
-  code: Code,
-  changelog: ArrowsClockwise,
-  ramps: Stack,
-  contrast: ShieldCheck,
-  interaction: Lightning,
-  checklist: CheckCircle,
-  try: Lightning,
-  customise: Faders,
-  figma: FigmaLogo,
-};
-
 /** Examples / Usage / Code tabs. All three panels are in the page; the others are hidden until chosen. */
 export default function Tabs({
   tabs,
@@ -93,15 +60,11 @@ export default function Tabs({
       <PxTabs value={active} onValueChange={pick} expand className="dx-tabs dx-tabs--toc">
         <div className="dx-tabs__bar">
           <TabList aria-label="Page sections">
-            {tabs.map((t) => {
-              const I = TAB_ICONS[t.id];
-              return (
-                <Tab key={t.id} value={t.id}>
-                  {I && <I size={20} aria-hidden="true" />}
-                  {t.label}
-                </Tab>
-              );
-            })}
+            {tabs.map((t) => (
+              <Tab key={t.id} value={t.id}>
+                {t.label}
+              </Tab>
+            ))}
           </TabList>
         </div>
         {tabs.map((t) => (
@@ -131,14 +94,6 @@ export default function Tabs({
             onClick={() => pick(t.id)}
             onKeyDown={(e) => onKey(e, i)}
           >
-            {toc && TAB_ICONS[t.id] && (
-              <span className="dx-tabs__ic" aria-hidden="true">
-                {(() => {
-                  const I = TAB_ICONS[t.id];
-                  return <I size={20} />;
-                })()}
-              </span>
-            )}
             {t.label}
           </button>
         ))}

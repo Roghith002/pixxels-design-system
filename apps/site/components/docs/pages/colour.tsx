@@ -12,19 +12,6 @@ const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 const v = (name: string) => `var(--px-color-${name})`;
 const DD = 'Do and don’t';
 
-/** True when white text is easier to read than black on this colour (so the label picks the better one). */
-function whiteReads(hex: string): boolean {
-  const m = /^#?([0-9a-f]{6})/i.exec(hex);
-  if (!m) return false;
-  const n = parseInt(m[1], 16);
-  const lin = (c: number) => {
-    const x = c / 255;
-    return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
-  };
-  const L = 0.2126 * lin((n >> 16) & 255) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
-  return 1.05 / (L + 0.05) > (L + 0.05) / 0.05;
-}
-
 const FAMILIES = ['primary', 'success', 'warning', 'error', 'info'] as const;
 const FAMILY_USE: Record<(typeof FAMILIES)[number], string> = {
   primary: 'Main actions, links, selected items and focus',
@@ -34,30 +21,34 @@ const FAMILY_USE: Record<(typeof FAMILIES)[number], string> = {
   info: 'Helpful notes, tips and neutral information',
 };
 
-type RoleRow = { name: string; use: string };
+type RoleNote = { name: string; use: string };
 
-function RoleTable({ rows, label }: { rows: RoleRow[]; label: string }) {
+/** A small real scene on the left, the roles it uses as plain text on the right. */
+function RoleScene({
+  label,
+  scene,
+  notes,
+}: {
+  label: string;
+  scene: React.ReactNode;
+  notes: RoleNote[];
+}) {
   return (
-    <div className="dx-table" role="group" aria-label={label} tabIndex={0}>
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">Role</th>
-            <th scope="col">Where it is used</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={r.name}>
-              <th scope="row">
-                <i className="dx-tok__sw" style={{ background: v(r.name) }} aria-hidden="true" />
-                <code>{r.name}</code>
-              </th>
-              <td>{r.use}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+    <div className="dx-rs">
+      <div className="dx-rs__scene" role="img" aria-label={label}>
+        {scene}
+      </div>
+      <ul className="dx-rs__list">
+        {notes.map((n) => (
+          <li key={n.name}>
+            <i style={{ background: v(n.name) }} aria-hidden="true" />
+            <span>
+              <code>{n.name}</code>
+              <small>{n.use}</small>
+            </span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -130,12 +121,14 @@ function Strengths() {
       role="group"
       aria-label="Solid, soft and text-only versions of each colour"
     >
-      <span />
-      <b>Solid</b>
-      <b>Soft</b>
-      <b>Text only</b>
+      <div className="dx-cstr__row dx-cstr__row--head" aria-hidden="true">
+        <span />
+        <b>Solid</b>
+        <b>Soft</b>
+        <b>Text only</b>
+      </div>
       {rows.map((r) => (
-        <div key={r.id} style={{ display: 'contents' }}>
+        <div key={r.id} className="dx-cstr__row">
           <span className="dx-cstr__n">{cap(r.id)}</span>
           <span>
             <i style={{ background: v(r.id), color: v(`on-${r.id}`) }}>{r.label}</i>
@@ -221,6 +214,7 @@ export function Colour() {
   const ramps = colourRamps();
   const roles = colourRoles();
   const rows = pairRows();
+  const hexOf = (n: string) => roles.find((t) => t.name === `--px-color-${n}`)?.resolved ?? '';
   return (
     <PageFrame
       group="Foundations"
@@ -236,14 +230,14 @@ export function Colour() {
           label: 'Accessibility',
           h2: ['Contrast targets', 'Role pairs', 'Beyond colour'],
         },
-        { id: 'palette', label: 'Palette', h2: ['Palette', 'Ramps', 'All roles'] },
+        { id: 'palette', label: 'Palette', h2: ['Palette', 'All roles'] },
         { id: 'code', label: 'Code', h2: ['Use colour in code'] },
       ]}
     >
       <p>
-        Pixxels colour has two layers. <b>Ramps</b> are the raw shades. <b>Roles</b> give a shade a
-        job. Components use roles, never raw shades, so changing a role re-colours everything that
-        uses it. To try your own brand colours, open the{' '}
+        Pixxels colour has two layers. Ramps are the raw shades. Roles give a shade a job.
+        Components use roles, never raw shades, so changing a role re-colours everything that uses
+        it. To try your own brand colours, open the{' '}
         <Link href="/docs/foundations/theming/">Colour playground</Link>.
       </p>
       <Why>
@@ -332,9 +326,28 @@ export function Colour() {
         Primary is the brand colour. Each role comes with the text colour that stays readable on it.
         Always use the two together.
       </p>
-      <RoleTable
-        label="Brand roles"
-        rows={[
+      <RoleScene
+        label="A button, a chip and a link in the brand colour"
+        scene={
+          <div className="dx-rs__brand">
+            <span
+              className="dx-rs__btn"
+              style={{ background: v('primary'), color: v('on-primary') }}
+            >
+              Create
+            </span>
+            <span
+              className="dx-rs__chip"
+              style={{ background: v('primary-container'), color: v('on-primary-container') }}
+            >
+              Draft
+            </span>
+            <span className="dx-rs__link" style={{ color: v('primary') }}>
+              Learn more
+            </span>
+          </div>
+        }
+        notes={[
           { name: 'primary', use: 'Main buttons, links, selected items and focus rings' },
           { name: 'on-primary', use: 'Text and icons on a primary fill' },
           {
@@ -350,51 +363,64 @@ export function Colour() {
         Four colours carry meaning: success, warning, error and info. Each has a solid role, a soft
         container, and a text colour for each.
       </p>
-      <div className="dx-table" role="group" aria-label="Status roles" tabIndex={0}>
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Colour</th>
-              <th scope="col">Solid</th>
-              <th scope="col">Soft container</th>
-              <th scope="col">Use for</th>
-            </tr>
-          </thead>
-          <tbody>
-            {FAMILIES.filter((f) => f !== 'primary').map((f) => (
-              <tr key={f}>
-                <th scope="row">{cap(f)}</th>
-                <td>
-                  <i className="dx-tok__sw" style={{ background: v(f) }} aria-hidden="true" />
-                  <code>{f}</code>
-                  <br />
-                  <code>on-{f}</code>
-                </td>
-                <td>
-                  <i
-                    className="dx-tok__sw"
-                    style={{ background: v(`${f}-container`) }}
-                    aria-hidden="true"
-                  />
-                  <code>{f}-container</code>
-                  <br />
-                  <code>on-{f}-container</code>
-                </td>
-                <td>{FAMILY_USE[f]}</td>
-              </tr>
+      <RoleScene
+        label="Four messages, one for each status colour"
+        scene={
+          <div className="dx-rs__alerts">
+            {(
+              [
+                ['success', 'Changes saved'],
+                ['warning', 'Storage is almost full'],
+                ['error', 'Payment failed'],
+                ['info', 'A new version is available'],
+              ] as const
+            ).map(([f, text]) => (
+              <div
+                key={f}
+                style={{ background: v(`${f}-container`), color: v(`on-${f}-container`) }}
+              >
+                <i style={{ background: v(f) }} />
+                {text}
+              </div>
             ))}
-          </tbody>
-        </table>
-      </div>
+          </div>
+        }
+        notes={FAMILIES.filter((f) => f !== 'primary').map((f) => ({
+          name: f,
+          use: `${FAMILY_USE[f]}. Comes with ${f}-container and the on-colours for both.`,
+        }))}
+      />
 
       <H2>Surfaces</H2>
       <p>
-        Surfaces step up from the page background to the highest card. Text on them is always
-        on-surface.
+        Surfaces step up from the page background to the highest card. Text on them is always the
+        on-surface colour.
       </p>
-      <RoleTable
-        label="Surface roles"
-        rows={[
+      <RoleScene
+        label="Surface layers, from the page background to the highest container"
+        scene={
+          <div className="dx-rs__layers">
+            {(
+              [
+                'background',
+                'surface',
+                'surface-container-low',
+                'surface-container',
+                'surface-container-high',
+                'surface-container-highest',
+              ] as const
+            ).reduceRight<React.ReactNode>(
+              (inner, name) => (
+                <div style={{ background: v(name) }}>
+                  <small>{name}</small>
+                  {inner}
+                </div>
+              ),
+              null,
+            )}
+          </div>
+        }
+        notes={[
           { name: 'background', use: 'The page behind everything' },
           { name: 'surface', use: 'Large, quiet areas such as sidebars' },
           { name: 'surface-bright', use: 'Areas that should feel slightly lifted' },
@@ -407,9 +433,29 @@ export function Colour() {
       />
 
       <H2>Text and lines</H2>
-      <RoleTable
-        label="Text and line roles"
-        rows={[
+      <RoleScene
+        label="A card with a heading, helper text, a divider, a field and a checkbox"
+        scene={
+          <div className="dx-rs__card">
+            <h4 style={{ color: v('on-surface') }}>Account details</h4>
+            <p style={{ color: v('on-surface-variant') }}>We use this to send receipts.</p>
+            <hr style={{ borderColor: v('outline-1') }} />
+            <span className="dx-rs__field" style={{ borderColor: v('outline-3') }}>
+              name@company.com
+            </span>
+            <span
+              className="dx-rs__field is-focus"
+              style={{ borderColor: v('primary'), boxShadow: `0 0 0 4px ${v('focus-ring')}` }}
+            >
+              Focused field
+            </span>
+            <span className="dx-rs__check" style={{ color: v('on-surface') }}>
+              <i style={{ borderColor: v('control-border') }} />
+              Send me updates
+            </span>
+          </div>
+        }
+        notes={[
           { name: 'on-surface', use: 'Headings and body text' },
           { name: 'on-surface-variant', use: 'Helper text, captions and icons' },
           { name: 'outline-1', use: 'The softest divider' },
@@ -436,16 +482,14 @@ export function Colour() {
       <StateRow />
       <ul className="dx-cnotes">
         <li>
-          <b>Selected is not focused.</b> Selected is a choice that stays. Focused is where the
-          keyboard is. They must look different.
+          Selected is not focused. Selected is a choice that stays. Focused is where the keyboard
+          is. They must look different.
         </li>
         <li>
-          <b>Hover sits on top.</b> Hover and pressed add to the current state, so a selected item
-          keeps its look.
+          Hover sits on top. Hover and pressed add to the current state, so a selected item keeps
+          its look.
         </li>
-        <li>
-          <b>Never colour alone.</b> Selected also uses a tick, an underline or a border.
-        </li>
+        <li>Never colour alone. Selected also uses a tick, an underline or a border.</li>
       </ul>
 
       <H2>{DD}</H2>
@@ -539,38 +583,20 @@ export function Colour() {
       <H2>Beyond colour</H2>
       <ul className="dx-cnotes">
         <li>
-          <b>Do not use colour alone.</b> An error needs a message and an icon as well as red, and a
+          Do not use colour alone. An error needs a message and an icon as well as red, and a
           selected item needs a tick, underline or border.
         </li>
         <li>
-          <b>Keep focus visible.</b> The focus ring is a 4px halo from <code>focus-ring</code>.
+          Keep focus visible. The focus ring is a 4px halo from <code>focus-ring</code>.
         </li>
         <li>
-          <b>Read more.</b> See the{' '}
-          <Link href="/docs/guidelines/accessibility/">Accessibility</Link> guidelines.
+          Read more. See the <Link href="/docs/guidelines/accessibility/">Accessibility</Link>{' '}
+          guidelines.
         </li>
       </ul>
 
       <H2>Palette</H2>
-      <p>Each column is one ramp, light at the top and dark at the bottom.</p>
-      <div className="dx-pal" role="img" aria-label="All colour ramps, from light to dark">
-        {ramps.map((r) => (
-          <div key={r.family} className="dx-pal__col">
-            <b>{cap(r.family)}</b>
-            {r.steps.map((s) => (
-              <i
-                key={s.name}
-                title={`${short(s.name)} ${s.resolved}`}
-                className={whiteReads(s.resolved) ? 'is-dark' : ''}
-                style={{ background: s.resolved }}
-              >
-                {stepOf(s.name)}
-              </i>
-            ))}
-          </div>
-        ))}
-      </div>
-      <H2>Ramps</H2>
+      <p>Each ramp runs from light (50) to dark (900). Roles point at these shades.</p>
       {ramps.map((r) => (
         <div key={r.family} className="dx-ramp">
           <H3>{cap(r.family)}</H3>
@@ -586,41 +612,54 @@ export function Colour() {
         </div>
       ))}
       <H2>All roles</H2>
-      <p>These are the roles components read. Each one points at a shade from a ramp.</p>
-      <div className="dx-table" role="group" aria-label="Colour roles" tabIndex={0}>
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Role</th>
-              <th scope="col">Points at</th>
-              <th scope="col">Value</th>
-            </tr>
-          </thead>
-          <tbody>
-            {roles.map((t) => {
-              const val = t.resolved;
+      <p>
+        These are the roles components read. A fill and its text colour are shown together, because
+        they are always used as a pair.
+      </p>
+      <div className="dx-rp">
+        {FAMILIES.map((f) => (
+          <div key={f} className="dx-rp__fam">
+            <b>{cap(f)}</b>
+            {[f, `${f}-container`].map((fill) => {
+              const on = `on-${fill}`;
               return (
-                <tr key={t.name}>
-                  <th scope="row">
-                    <code>{short(t.name)}</code>
-                  </th>
-                  <td>
-                    <code>
-                      {t.value.replace(/^var\(--px-color-|\)$/g, '').replace(/^var\(--px-/, '')}
-                    </code>
-                  </td>
-                  <td>
-                    {/^(#|rgb)/.test(val) && (
-                      <i className="dx-tok__sw" style={{ background: val }} aria-hidden="true" />
-                    )}
-                    <code>{val}</code>
-                  </td>
-                </tr>
+                <div
+                  key={fill}
+                  className="dx-rp__pair"
+                  style={{ background: v(fill), color: v(on) }}
+                >
+                  <code>{fill}</code>
+                  <code>{on}</code>
+                  <small>{hexOf(fill)}</small>
+                </div>
               );
             })}
-          </tbody>
-        </table>
+          </div>
+        ))}
       </div>
+      {[
+        ['Surfaces', (n: string) => n === 'background' || n.startsWith('surface')],
+        ['Text and lines', (n: string) => n.startsWith('on-surface') || n.startsWith('outline')],
+        [
+          'Controls and other',
+          (n: string) => n.startsWith('control') || ['focus-ring', 'scrim', 'white'].includes(n),
+        ],
+      ].map(([title, test]) => (
+        <div key={title as string} className="dx-rc">
+          <H3>{title as string}</H3>
+          <ul>
+            {roles
+              .filter((t) => (test as (n: string) => boolean)(t.name.replace('--px-color-', '')))
+              .map((t) => (
+                <li key={t.name}>
+                  <i style={{ background: t.resolved }} aria-hidden="true" />
+                  <code>{t.name.replace('--px-color-', '')}</code>
+                  <span>{t.resolved}</span>
+                </li>
+              ))}
+          </ul>
+        </div>
+      ))}
 
       <H2>Use colour in code</H2>
       <CodeBlock

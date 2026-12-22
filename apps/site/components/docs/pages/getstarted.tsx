@@ -60,9 +60,9 @@ export function Overview() {
         and a developer can talk about “primary” or “space-16” and mean the same thing.
       </p>
       <Note>
-        <b>Status.</b> Pixxels 0.1.0 is the first release and is on npm as{' '}
-        <code>@pixxels/react</code>, <code>@pixxels/tokens</code> and <code>@pixxels/icons</code>.
-        It is early, so expect changes. Docs for more components are on the way.
+        Status. Pixxels 0.1.0 is the first release and is on npm as <code>@pixxels/react</code>,{' '}
+        <code>@pixxels/tokens</code> and <code>@pixxels/icons</code>. It is early, so expect
+        changes. Docs for more components are on the way.
       </Note>
       <p>
         <a href={GITHUB} target="_blank" rel="noreferrer">
@@ -350,9 +350,7 @@ export class PxSwitchAccessor implements ControlValueAccessor {
         point Tailwind’s theme at the role variables. Classes such as <code>bg-primary</code> and{' '}
         <code>rounded-md</code> then use Pixxels values, and they follow any colour change you make.
       </p>
-      <p>
-        <b>Tailwind 4.</b> Add this to your main stylesheet:
-      </p>
+      <p>Tailwind 4. Add this to your main stylesheet:</p>
       <CodeBlock
         lang="css"
         code={`@import 'tailwindcss';
@@ -372,7 +370,7 @@ export class PxSwitchAccessor implements ControlValueAccessor {
 }`}
       />
       <p>
-        <b>Tailwind 3.</b> Import the tokens in your stylesheet, then extend the theme in{' '}
+        Tailwind 3. Import the tokens in your stylesheet, then extend the theme in{' '}
         <code>tailwind.config.js</code>:
       </p>
       <CodeBlock

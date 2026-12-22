@@ -108,8 +108,8 @@ export function AccessibilityGuide() {
         checked in your own product, because content and layout change the result.
       </p>
       <Note>
-        Every component page has an <b>Accessibility</b> tab with its keyboard keys and screen
-        reader notes.
+        Every component page has an Accessibility tab with its keyboard keys and screen reader
+        notes.
       </Note>
 
       <H2>Colour contrast</H2>
