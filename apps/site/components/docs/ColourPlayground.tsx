@@ -142,83 +142,118 @@ function Row({
   );
 }
 
-type Tile = { token: string; fg: string; name: string };
-const GROUPS: { title: string; tiles: Tile[] }[] = [
-  {
-    title: 'Brand',
-    tiles: [
-      { token: 'primary', fg: 'on-primary', name: 'primary' },
-      { token: 'primary-container', fg: 'on-primary-container', name: 'primary-container' },
-    ],
-  },
-  {
-    title: 'Status',
-    tiles: ['success', 'warning', 'error', 'info'].flatMap((n) => [
-      { token: n, fg: `on-${n}`, name: n },
-      { token: `${n}-container`, fg: `on-${n}-container`, name: `${n}-container` },
-    ]),
-  },
-  {
-    title: 'Surfaces',
-    tiles: [
-      { token: 'background', fg: 'on-surface', name: 'background' },
-      { token: 'surface-container-lowest', fg: 'on-surface', name: 'surface-lowest' },
-      { token: 'surface-container-low', fg: 'on-surface', name: 'surface-low' },
-      { token: 'surface-container', fg: 'on-surface', name: 'surface' },
-      { token: 'surface-container-high', fg: 'on-surface', name: 'surface-high' },
-      { token: 'surface-container-highest', fg: 'on-surface', name: 'surface-highest' },
-    ],
-  },
+const FAMILIES = [
+  { id: 'primary', label: 'Primary' },
+  { id: 'success', label: 'Success' },
+  { id: 'warning', label: 'Warning' },
+  { id: 'error', label: 'Error' },
+  { id: 'info', label: 'Info' },
 ];
+const SURFACES = [
+  { token: 'background', name: 'background' },
+  { token: 'surface-container-lowest', name: 'lowest' },
+  { token: 'surface-container-low', name: 'low' },
+  { token: 'surface-container', name: 'container' },
+  { token: 'surface-container-high', name: 'high' },
+  { token: 'surface-container-highest', name: 'highest' },
+];
+
+function Chip({
+  token,
+  fg,
+  short,
+  shortOn,
+}: {
+  token: string;
+  fg: string;
+  short: string;
+  shortOn: string;
+}) {
+  return (
+    <div
+      className="cpl__chip"
+      title={`${token} with ${fg}`}
+      style={{ background: `var(--px-color-${token})`, color: `var(--px-color-${fg})` }}
+    >
+      <code>{short}</code>
+      <b>{shortOn}</b>
+    </div>
+  );
+}
 
 function Roles({ style }: { style: CSSProperties }) {
   return (
     <div className="cpl__board" style={style}>
-      {GROUPS.map((g) => (
-        <section key={g.title} className="cpl__grp">
-          <h4>{g.title}</h4>
-          <div className="cpl__tiles">
-            {g.tiles.map((t) => (
-              <div key={t.token} className="cpl__tile">
-                <span
-                  style={{
-                    background: `var(--px-color-${t.token})`,
-                    color: `var(--px-color-${t.fg})`,
-                  }}
-                >
-                  Aa
-                </span>
-                <code>{t.name}</code>
-              </div>
-            ))}
-          </div>
-        </section>
-      ))}
       <section className="cpl__grp">
-        <h4>Text and lines</h4>
-        <div className="cpl__tiles">
-          {['on-surface', 'on-surface-variant'].map((n) => (
-            <div key={n} className="cpl__tile">
-              <span
-                style={{
-                  background: 'var(--px-color-surface-container-lowest)',
-                  color: `var(--px-color-${n})`,
-                }}
-              >
-                Aa
-              </span>
-              <code>{n}</code>
+        <h4>Brand and status</h4>
+        <div className="cpl__fams">
+          {FAMILIES.map((f) => (
+            <div key={f.id} className="cpl__fam">
+              <p>{f.label}</p>
+              <Chip token={f.id} fg={`on-${f.id}`} short={f.id} shortOn={`on-${f.id}`} />
+              <Chip
+                token={`${f.id}-container`}
+                fg={`on-${f.id}-container`}
+                short="container"
+                shortOn="on-container"
+              />
             </div>
           ))}
-          {['outline-2', 'outline-4'].map((n) => (
-            <div key={n} className="cpl__tile">
-              <span
-                style={{
-                  background: 'var(--px-color-surface-container-lowest)',
-                  boxShadow: `inset 0 0 0 2px var(--px-color-${n})`,
-                }}
-              />
-              <code>{n}</code>
+        </div>
+        <p className="cpl__note">
+          Containers are the soft version of each colour. Their full names are{' '}
+          <code>primary-container</code> and <code>on-primary-container</code>, and so on.
+        </p>
+      </section>
+
+      <section className="cpl__grp">
+        <h4>Surfaces</h4>
+        <div className="cpl__surfs">
+          {SURFACES.map((x) => (
+            <div
+              key={x.token}
+              className="cpl__chip cpl__chip--surf"
+              style={{
+                background: `var(--px-color-${x.token})`,
+                color: 'var(--px-color-on-surface)',
+              }}
+            >
+              <code>{x.name}</code>
+              <b>Aa</b>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="cpl__grp">
+        <h4>Text and lines</h4>
+        <div className="cpl__textrow">
+          <div
+            className="cpl__chip cpl__chip--surf"
+            style={{
+              background: 'var(--px-color-surface-container-lowest)',
+              color: 'var(--px-color-on-surface)',
+            }}
+          >
+            <code>on-surface</code>
+            <b>Headings and body</b>
+          </div>
+          <div
+            className="cpl__chip cpl__chip--surf"
+            style={{
+              background: 'var(--px-color-surface-container-lowest)',
+              color: 'var(--px-color-on-surface-variant)',
+            }}
+          >
+            <code>on-surface-variant</code>
+            <b>Helpers and captions</b>
+          </div>
+        </div>
+        <div className="cpl__lines">
+          {[1, 2, 3, 4, 5].map((n) => (
+            <div key={n}>
+              <i style={{ background: `var(--px-color-outline-${n})` }} />
+              <small>outline-{n}</small>
             </div>
           ))}
         </div>
