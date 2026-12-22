@@ -89,7 +89,7 @@ export function FoundationsHome() {
       <div className="dx-tiles">
         <Tile
           href="/docs/foundations/theming/"
-          title="Add your own colours"
+          title="Colour playground"
           desc="Re-colour the system with your brand."
           art={['#0f766e', '#be123c', 'var(--px-color-primary-500)'].map((c) => (
             <i key={c} className="dx-sq" style={{ background: c, borderRadius: '50%' }} />
@@ -132,7 +132,7 @@ export function Colour() {
         <code>primary-900</code>. <b>Roles</b> give a shade a job, such as <code>primary</code> or{' '}
         <code>on-surface</code>. Components use roles, never raw shades, so you can re-colour the
         system by changing roles. See{' '}
-        <Link href="/docs/foundations/theming/">Add your own colours</Link>.
+        <Link href="/docs/foundations/theming/">Colour playground</Link>.
       </p>
       <Why>
         Components ask for a job, such as <code>primary</code>, and never for a shade. A brand
@@ -484,7 +484,7 @@ export function Theming() {
   return (
     <PageFrame
       group="Foundations"
-      title="Add your own colours"
+      title="Colour playground"
       desc="Re-colour the system with your brand, or add extra colours, with a few CSS variables."
       scene="theming"
       tabs={[

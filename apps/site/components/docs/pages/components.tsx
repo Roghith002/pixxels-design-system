@@ -437,7 +437,7 @@ export const TokensNote = () => (
     <H2>Tokens</H2>
     <p>
       This component uses only Pixxels tokens for colour, type, spacing and radius, so it follows
-      your theme. See <Link href="/docs/foundations/theming/">Add your own colours</Link>.
+      your theme. See <Link href="/docs/foundations/theming/">Colour playground</Link>.
     </p>
   </>
 );

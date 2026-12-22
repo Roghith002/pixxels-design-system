@@ -324,7 +324,7 @@ export function WhatsNew() {
               'New Guidelines section: principles, accessibility, content, layout and states.',
               'A playground with live controls on every component page.',
               'Availability strip, Caution cards and a feedback box on component pages.',
-              'Add your own colours is now a playground: try your brand colours on real screens.',
+              'The colour page is now a playground: try your brand colours on real screens.',
               'New pages: Why Pixxels, a Tailwind guide, and a diagram of how tokens are layered.',
               'Develop now covers React, Vue, Angular and plain HTML.',
               'AI-ready: llms.txt, components.json and a plain-text copy of every docs page.',

@@ -83,8 +83,8 @@ export function Tokens() {
       </div>
       <p>
         Because components only read roles, changing what a role points at re-colours everything
-        that uses it. That is how{' '}
-        <Link href="/docs/foundations/theming/">Add your own colours</Link> works.
+        that uses it. That is how the{' '}
+        <Link href="/docs/foundations/theming/">Colour playground</Link> works.
       </p>
       <H2>How tokens reach your code</H2>
       <p>

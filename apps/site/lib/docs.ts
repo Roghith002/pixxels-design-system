@@ -50,7 +50,7 @@ export const DOC_GROUPS: DocGroup[] = [
       { slug: 'foundations/icons', title: 'Icons', desc: 'The icon set.' },
       {
         slug: 'foundations/theming',
-        title: 'Add your own colours',
+        title: 'Colour playground',
         desc: 'Re-colour the system with your brand, or add extra colours.',
       },
     ],

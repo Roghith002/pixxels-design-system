@@ -49,7 +49,7 @@ export function Overview() {
         />
         <Card
           href="/docs/foundations/theming/"
-          t="Add your own colours"
+          t="Colour playground"
           d="Re-colour the system with your brand."
         />
       </div>
@@ -108,7 +108,7 @@ export function Design() {
       <H2>Use your own colours</H2>
       <p>
         If your brand is not purple, you can re-colour the whole system. See{' '}
-        <Link href="/docs/foundations/theming/">Add your own colours</Link>. In Figma, duplicate the
+        <Link href="/docs/foundations/theming/">Colour playground</Link>. In Figma, duplicate the
         colour variable collection and change the values.
       </p>
     </PageFrame>
