@@ -5,6 +5,7 @@ import IconGrid from '../IconGrid';
 import ColourPlayground from '../ColourPlayground';
 import { DoDont, H2, H3, Note, PageHead, Why } from '../parts';
 import PageFrame from '../PageFrame';
+import TypeScenes from '../TypeScenes';
 import { Tile } from './home';
 import { byPrefix, colourRoles } from '@/lib/tokens';
 import { contrast } from '@/lib/palette';
@@ -189,7 +190,11 @@ export function Typography() {
       desc="The typeface, the type styles and how to use them."
       scene="typography"
       tabs={[
-        { id: 'overview', label: 'Overview', h2: ['Typeface', 'How the scale works'] },
+        {
+          id: 'overview',
+          label: 'Overview',
+          h2: ['Typeface', 'How the scale works', 'Principles'],
+        },
         { id: 'styles', label: 'Styles', h2: ['Display', 'Heading', 'Title', 'Body', 'Label'] },
         { id: 'usage', label: 'Usage', h2: ['Choosing a style', 'Emphasis', TDD] },
         { id: 'accessibility', label: 'Accessibility', h2: ['Reading rules', 'Text contrast'] },
@@ -254,6 +259,30 @@ export function Typography() {
         })}
       </div>
 
+      <H2>Principles</H2>
+      <ul className="dx-tg__rules">
+        <li>
+          <b>Read first</b>
+          <span>
+            Type is there to be read. Sizes, weights and spacing are chosen so that text is easy to
+            scan before it is pretty.
+          </span>
+        </li>
+        <li>
+          <b>One voice</b>
+          <span>
+            One typeface and a small set of styles keep every screen sounding like the same product.
+          </span>
+        </li>
+        <li>
+          <b>Style by job</b>
+          <span>
+            Pick a style for what the text does, not for how big you want it. The style carries the
+            size, line height and weight together.
+          </span>
+        </li>
+      </ul>
+
       {STYLE_ORDER.flatMap((g) => [
         <H2 key={`${g}-h`}>{cap(g)}</H2>,
         <p key={`${g}-p`}>{GROUP_USE[g].use}</p>,
@@ -286,56 +315,7 @@ export function Typography() {
         Pick the style by the job the text does, not by how big you want it. If a style looks too
         big or too small, the fix is a different style, never a custom size.
       </p>
-      <div className="dx-tg__scenes">
-        <div className="dx-tg__scene">
-          <div
-            className="dx-tg__card"
-            role="img"
-            aria-label="A card using title, body and label styles"
-          >
-            <Line n="label-sm">NEW</Line>
-            <Line n="title-md" strong>
-              Team workspace
-            </Line>
-            <Line n="body-md">Share files and plans with everyone on your team.</Line>
-            <Line n="label-md" strong>
-              Open workspace
-            </Line>
-          </div>
-          <b>Card</b>
-          <span>A title for the block, body text to explain it, a label for the action.</span>
-        </div>
-        <div className="dx-tg__scene">
-          <div
-            className="dx-tg__card"
-            role="img"
-            aria-label="A dialog using heading and body styles"
-          >
-            <Line n="heading-sm">Delete this file?</Line>
-            <Line n="body-md">You can’t get it back once it’s deleted.</Line>
-            <Line n="label-lg" strong>
-              Delete
-            </Line>
-          </div>
-          <b>Dialog</b>
-          <span>The question is a heading. The explanation is body text.</span>
-        </div>
-        <div className="dx-tg__scene">
-          <div
-            className="dx-tg__card"
-            role="img"
-            aria-label="A form field using label and body styles"
-          >
-            <Line n="label-md" strong>
-              Email
-            </Line>
-            <Line n="body-md">name@company.com</Line>
-            <Line n="body-sm">We’ll only use this to sign you in.</Line>
-          </div>
-          <b>Form field</b>
-          <span>A label above, the value in body medium, help text in body small.</span>
-        </div>
-      </div>
+      <TypeScenes />
 
       <H2>Emphasis</H2>
       <p>

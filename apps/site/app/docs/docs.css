@@ -7777,3 +7777,101 @@ nav.dx-toc .dx-toc__top:focus-visible {
     gap: var(--px-space-8);
   }
 }
+
+/* Typography usage scenes */
+.dx-tscenes {
+  display: grid;
+  gap: var(--px-space-24);
+  margin: var(--px-space-16) 0 var(--px-space-24);
+}
+.dx-ts {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: var(--px-space-32);
+  align-items: start;
+}
+.dx-ts__notes {
+  padding-top: var(--px-space-24);
+}
+.dx-ts__stage {
+  display: grid;
+  place-items: center;
+  padding: var(--px-space-32);
+  border-radius: var(--px-radius-md);
+  background: var(--px-color-neutral-100);
+}
+.dx-ts__stage > div {
+  width: 100%;
+  max-width: 380px;
+}
+.dx-ts__card,
+.dx-ts__dialog,
+.dx-ts__form {
+  display: grid;
+  gap: var(--px-space-12);
+  padding: var(--px-space-24);
+  border-radius: var(--px-radius-md);
+  background: var(--px-color-surface-container-lowest);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 8%);
+}
+.dx-ts__dialog {
+  gap: var(--px-space-16);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 16%);
+}
+.dx-ts__card > span:first-child {
+  justify-self: start;
+}
+.dx-ts__card > button {
+  justify-self: start;
+  margin-top: var(--px-space-4);
+}
+.dx-ts__form {
+  gap: var(--px-space-16);
+}
+.dx-ts__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--px-space-8);
+}
+.dx-ts__t {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--px-space-8);
+}
+.dx-ts__t p {
+  flex: 1;
+  min-width: 0;
+}
+.dx-ts__t .dx-cpin {
+  margin-top: 2px;
+}
+.dx-ts__notes b {
+  display: block;
+  margin-bottom: var(--px-space-8);
+  font-weight: 600;
+}
+.dx-article .dx-ts__notes ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dx-article .dx-ts__notes li {
+  display: grid;
+  grid-template-columns: 20px auto minmax(0, 1fr);
+  gap: var(--px-space-12);
+  align-items: baseline;
+  margin: 0;
+  padding: var(--px-space-8) 0;
+  border-top: 1px solid var(--dx-line);
+}
+.dx-ts__notes code {
+  white-space: nowrap;
+}
+.dx-ts__notes li span {
+  color: var(--px-color-neutral-700);
+}
+@media (max-width: 900px) {
+  .dx-ts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
