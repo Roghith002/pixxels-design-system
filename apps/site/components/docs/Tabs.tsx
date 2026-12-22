@@ -3,6 +3,7 @@ import { useContext, useEffect, useState, type ReactNode } from 'react';
 import { Tab, TabList, TabPanel, Tabs as PxTabs } from '../ui';
 import { FlatTabsContext } from './FlatTabs';
 import { usePathname } from 'next/navigation';
+import OnThisPage from './OnThisPage';
 /** Examples / Usage / Code tabs. All three panels are in the page; the others are hidden until chosen. */
 export default function Tabs({
   tabs,
@@ -114,53 +115,15 @@ export default function Tabs({
   );
 }
 
-/** The "On this page" list for a tab: small label, the page title, then the section links. */
+/** The "On this page" list for a tab. */
 function InPageToc({ active }: { active: string }) {
   const path = usePathname();
-  const [items, setItems] = useState<{ id: string; text: string; lvl: number }[]>([]);
-  const [title, setTitle] = useState('');
-  const [cur, setCur] = useState('');
-  useEffect(() => {
-    let io: IntersectionObserver | undefined;
-    const id = requestAnimationFrame(() => {
-      const hs = [
-        ...document.querySelectorAll<HTMLElement>('.dx-tabs__main h2[id], .dx-tabs__main h3[id]'),
-      ];
-      setItems(
-        hs.map((h) => ({ id: h.id, text: h.textContent ?? '', lvl: h.tagName === 'H2' ? 2 : 3 })),
-      );
-      setTitle(document.querySelector('.dx-head h1')?.firstChild?.textContent ?? '');
-      io = new IntersectionObserver(
-        (es) => {
-          const vis = es
-            .filter((e) => e.isIntersecting)
-            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-          if (vis) setCur(vis.target.id);
-        },
-        { rootMargin: '-120px 0px -70% 0px' },
-      );
-      hs.forEach((h) => io?.observe(h));
-      setCur('');
-    });
-    return () => {
-      cancelAnimationFrame(id);
-      io?.disconnect();
-    };
-  }, [active, path]);
-  if (items.length < 2) return <div />;
   return (
-    <nav className="dx-toc dx-toc--in" aria-label="On this page">
-      <b>On this page</b>
-      {title && <strong className="dx-toc__title">{title}</strong>}
-      <ul>
-        {items.map((i) => (
-          <li key={i.id} className={i.lvl === 3 ? 'is-sub' : ''}>
-            <a href={`#${i.id}`} aria-current={cur === i.id ? 'true' : undefined}>
-              {i.text}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
+    <OnThisPage
+      selector=".dx-tabs__main h2[id], .dx-tabs__main h3[id]"
+      rescan={`${path}:${active}`}
+      className="dx-toc--in"
+      empty={<div className="dx-toc-none" />}
+    />
   );
 }

@@ -1,4 +1,5 @@
 'use client';
+import OnThisPage from './OnThisPage';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -13,63 +14,12 @@ const norm = (p: string) => p.replace(/^\/|\/$/g, '').replace(/^docs\/?/, '');
 
 function Toc() {
   const path = usePathname();
-  const [items, setItems] = useState<{ id: string; text: string; lvl: number }[]>([]);
-  const [active, setActive] = useState('');
-  const [title, setTitle] = useState('');
-  useEffect(() => {
-    const scan = () => {
-      setTitle(
-        document.querySelector('.dx-article:has(.dx-tabs--toc) h1')?.firstChild?.textContent ?? '',
-      );
-      const hs = [
-        ...document.querySelectorAll<HTMLElement>('.dx-article h2[id], .dx-article h3[id]'),
-      ].filter((h) => !h.closest('[hidden]'));
-      setItems(
-        hs.map((h) => ({ id: h.id, text: h.textContent || '', lvl: h.tagName === 'H2' ? 2 : 3 })),
-      );
-      return hs;
-    };
-    let hs = scan();
-    const onTab = () => {
-      hs = scan();
-    };
-    window.addEventListener('dx-tab', onTab);
-    const io = new IntersectionObserver(
-      (es) => {
-        const vis = es
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-        if (vis) setActive(vis.target.id);
-      },
-      { rootMargin: '-80px 0px -70% 0px' },
-    );
-    hs.forEach((h) => io.observe(h));
-    const re = () => {
-      io.disconnect();
-      hs.forEach((h) => io.observe(h));
-    };
-    window.addEventListener('dx-tab', re);
-    return () => {
-      window.removeEventListener('dx-tab', onTab);
-      window.removeEventListener('dx-tab', re);
-      io.disconnect();
-    };
-  }, [path]);
-  if (items.length < 2) return null;
   return (
-    <nav className="dx-toc" aria-label="On this page">
-      <b>On this page</b>
-      {title && <strong className="dx-toc__title">{title}</strong>}
-      <ul>
-        {items.map((i) => (
-          <li key={i.id} className={i.lvl === 3 ? 'is-sub' : ''}>
-            <a href={`#${i.id}`} aria-current={active === i.id ? 'true' : undefined}>
-              {i.text}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
+    <OnThisPage
+      selector=".dx-article h2[id], .dx-article h3[id]"
+      rescan={path}
+      empty={<div className="dx-toc-none" />}
+    />
   );
 }
 
