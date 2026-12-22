@@ -3,6 +3,7 @@ import type { CSSProperties } from 'react';
 import CodeBlock from '../CodeBlock';
 import { DoDont, H2, H3, Why } from '../parts';
 import PageFrame from '../PageFrame';
+import { Button, Tab, TabList, Tabs, TextField } from '../../ui';
 import { byPrefix, colourRamps, colourRoles } from '@/lib/tokens';
 import { contrast } from '@/lib/palette';
 
@@ -65,7 +66,7 @@ const USE_GROUPS: { title: string; items: { n: number; role: string; use: string
   {
     title: 'Text and lines',
     items: [
-      { n: 3, role: 'on-surface', use: 'Headings and body text' },
+      { n: 3, role: 'on-surface', use: 'Headings, body text and labels' },
       { n: 4, role: 'on-surface-variant', use: 'Helper text and captions' },
       { n: 5, role: 'outline-3', use: 'Field borders and dividers' },
     ],
@@ -73,9 +74,10 @@ const USE_GROUPS: { title: string; items: { n: number; role: string; use: string
   {
     title: 'Brand and status',
     items: [
-      { n: 6, role: 'primary + on-primary', use: 'The main button' },
-      { n: 7, role: 'primary-container', use: 'Chips and soft highlights' },
-      { n: 8, role: 'error', use: 'Failed fields and error messages' },
+      { n: 6, role: 'primary', use: 'The selected tab, links and focus' },
+      { n: 7, role: 'primary + on-primary', use: 'The main button and its text' },
+      { n: 8, role: 'primary-container', use: 'Soft buttons and chips, with on-primary-container' },
+      { n: 9, role: 'error', use: 'Failed fields and error messages' },
     ],
   },
 ];
@@ -88,42 +90,46 @@ function Pin({ n }: { n: number }) {
   );
 }
 
+/** Real Pixxels components, switched off for tabbing and clicking, with a numbered pin beside each part. */
 function RolesScreen() {
+  const row = (n: number, node: React.ReactNode) => (
+    <div className="dx-cscreen__r" data-n={n}>
+      <Pin n={n} />
+      {node}
+    </div>
+  );
   return (
-    <div
-      className="dx-cscreen"
-      data-n="1"
-      role="img"
-      aria-label="A sign-in screen with each colour role marked"
-    >
+    <div className="dx-cscreen" data-n="1">
       <Pin n={1} />
-      <div className="dx-cscreen__card" data-n="2">
+      <div className="dx-cscreen__card" data-n="2" inert>
         <Pin n={2} />
-        <h4 data-n="3">
-          Welcome back
-          <Pin n={3} />
-        </h4>
-        <p data-n="4">
-          Sign in to continue to your workspace.
-          <Pin n={4} />
-        </p>
-        <span className="dx-cscreen__field" data-n="5">
-          name@company.com
-          <Pin n={5} />
-        </span>
-        <span className="dx-cscreen__btn" data-n="6">
-          Sign in
-          <Pin n={6} />
-        </span>
-        <span className="dx-cscreen__chip" data-n="7">
-          Remember me
-          <Pin n={7} />
-        </span>
-        <span className="dx-cscreen__err" data-n="8">
-          <i />
-          Password is incorrect
-          <Pin n={8} />
-        </span>
+        {row(
+          6,
+          <Tabs defaultValue="in" size="sm">
+            <TabList aria-label="Account">
+              <Tab value="in">Sign in</Tab>
+              <Tab value="up">Create account</Tab>
+            </TabList>
+          </Tabs>,
+        )}
+        {row(3, <h4>Welcome back</h4>)}
+        {row(4, <p>Sign in to continue to your workspace.</p>)}
+        {row(
+          5,
+          <TextField label="Email" placeholder="name@company.com" aria-label="Email example" />,
+        )}
+        {row(
+          9,
+          <TextField
+            label="Password"
+            type="password"
+            defaultValue="secret"
+            error
+            supportingText="Password is incorrect"
+          />,
+        )}
+        {row(7, <Button>Sign in</Button>)}
+        {row(8, <Button variant="tonal">Create account</Button>)}
       </div>
     </div>
   );

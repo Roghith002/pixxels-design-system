@@ -7189,71 +7189,42 @@ ol.dx-flow {
 .dx-cscreen__card {
   position: relative;
   display: grid;
-  gap: var(--px-space-12);
-  justify-items: start;
-  padding: var(--px-space-24);
+  gap: var(--px-space-16);
+  padding: var(--px-space-24) var(--px-space-24) var(--px-space-24) var(--px-space-48);
   border-radius: var(--px-radius-xl);
   background: var(--px-color-surface-container-lowest);
   box-shadow: var(--px-shadow-down-sm);
 }
-.dx-cscreen__card h4,
-.dx-cscreen__card p {
+.dx-cscreen__r {
   position: relative;
+  border-radius: var(--px-radius-md);
+}
+.dx-cscreen__r > .dx-cpin {
+  position: absolute;
+  top: 50%;
+  left: calc(-1 * var(--px-space-32));
+  transform: translateY(-50%);
+}
+.dx-cscreen__r:has(label) > .dx-cpin {
+  top: 46px;
+}
+.dx-cscreen__r h4,
+.dx-cscreen__r p {
   margin: 0;
 }
-.dx-cscreen__card h4 {
-  font-size: 20px;
+.dx-cscreen__r h4 {
+  font-size: 22px;
   font-weight: 600;
   color: var(--px-color-on-surface);
 }
-.dx-cscreen__card p {
+.dx-cscreen__r p {
   font-size: 14px;
   color: var(--px-color-on-surface-variant);
 }
-.dx-cscreen__field,
-.dx-cscreen__btn,
-.dx-cscreen__chip,
-.dx-cscreen__err {
-  position: relative;
+.dx-cscreen__btns {
   display: flex;
-  align-items: center;
-}
-.dx-cscreen__field {
-  justify-self: stretch;
-  padding: 11px 14px;
-  border: 1px solid var(--px-color-outline-3);
-  border-radius: var(--px-radius-md);
-  font-size: 14px;
-  color: var(--px-color-on-surface-variant);
-}
-.dx-cscreen__btn {
-  justify-self: stretch;
-  justify-content: center;
-  padding: 11px 16px;
-  border-radius: var(--px-radius-md);
-  background: var(--px-color-primary);
-  color: var(--px-color-on-primary);
-  font-size: 14px;
-  font-weight: 500;
-}
-.dx-cscreen__chip {
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: var(--px-color-primary-container);
-  color: var(--px-color-on-primary-container);
-  font-size: 13px;
-  font-weight: 500;
-}
-.dx-cscreen__err {
-  gap: 8px;
-  font-size: 13px;
-  color: var(--px-color-error);
-}
-.dx-cscreen__err > i:first-child {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--px-color-error);
+  flex-wrap: wrap;
+  gap: var(--px-space-8);
 }
 .dx-cpin {
   display: inline-grid;
@@ -7269,30 +7240,16 @@ ol.dx-flow {
   font-weight: 500;
   line-height: 1;
 }
-.dx-cscreen .dx-cpin {
-  position: absolute;
-  top: -10px;
-  right: -10px;
-  box-shadow: 0 0 0 2px var(--px-color-surface-container-lowest);
-}
 .dx-cscreen > .dx-cpin {
+  position: absolute;
   top: 8px;
-  left: 8px;
-  right: auto;
+  right: 8px;
 }
 .dx-cscreen__card > .dx-cpin {
+  position: absolute;
   top: -10px;
-  right: -10px;
-}
-.dx-cscreen h4,
-.dx-cscreen p {
-  display: inline-block;
-}
-.dx-cscreen h4 .dx-cpin,
-.dx-cscreen p .dx-cpin {
-  top: 0;
-  right: -28px;
-  box-shadow: none;
+  left: -10px;
+  box-shadow: 0 0 0 2px var(--px-color-background);
 }
 .dx-ciu__list {
   display: grid;
@@ -7488,4 +7445,7 @@ ol.dx-flow {
   top: -2px;
   right: -30px;
   box-shadow: none;
+}
+.dx-ciu:has(li[data-n='9']:hover) .dx-cscreen [data-n='9'] {
+  outline-color: var(--px-color-primary);
 }
