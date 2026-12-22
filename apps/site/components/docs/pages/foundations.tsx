@@ -509,8 +509,9 @@ export function Theming() {
       </Why>
       <H2>Playground</H2>
       <p>
-        Change the seed colours and watch the example screens update. Only the preview changes, and
-        nothing is saved. When you like the result, copy the CSS at the bottom.
+        Set your colours and watch the preview update. Look at the example screens, every colour
+        role, or the full scales. Only the preview changes, and nothing is saved. The CSS for your
+        colours appears below the preview.
       </p>
       <ColourPlayground />
       <H2>Re-colour with your brand</H2>
@@ -559,10 +560,6 @@ export function Theming() {
         Duplicate the colour variable collection and change the values. Components that use the
         variables will follow.
       </p>
-      <Note>
-        A theme builder, where you pick one seed colour and the whole palette is generated and
-        previewed live, is planned for these docs.
-      </Note>
     </PageFrame>
   );
 }
