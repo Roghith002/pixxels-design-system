@@ -3,7 +3,7 @@ import type { CSSProperties } from 'react';
 import CodeBlock from '../CodeBlock';
 import { DoDont, H2, H3, Why } from '../parts';
 import PageFrame from '../PageFrame';
-import { colourRamps, colourRoles } from '@/lib/tokens';
+import { byPrefix, colourRamps, colourRoles } from '@/lib/tokens';
 import { contrast } from '@/lib/palette';
 
 const short = (n: string) => n.replace('--px-', '');
@@ -53,55 +53,77 @@ function RoleScene({
   );
 }
 
-const PINS: { n: number; role: string; use: string; sw: string }[] = [
-  { n: 1, role: 'primary', use: 'Selected tab, links and focus', sw: 'primary' },
-  { n: 2, role: 'on-surface', use: 'Headings and body text', sw: 'on-surface' },
-  { n: 3, role: 'on-surface-variant', use: 'Helper text and captions', sw: 'on-surface-variant' },
-  { n: 4, role: 'outline-3', use: 'Field borders and dividers', sw: 'outline-3' },
-  { n: 5, role: 'primary + on-primary', use: 'Main buttons', sw: 'primary' },
-  { n: 6, role: 'primary-container', use: 'Chips and soft highlights', sw: 'primary-container' },
-  { n: 7, role: 'error', use: 'Failed fields and error messages', sw: 'error' },
+/** Roles in use: one screen, grouped by job. Hover a line to light up its element, and the other way round. */
+const USE_GROUPS: { title: string; items: { n: number; role: string; use: string }[] }[] = [
+  {
+    title: 'Surfaces',
+    items: [
+      { n: 1, role: 'background', use: 'The page behind everything' },
+      { n: 2, role: 'surface-container-lowest', use: 'Cards and fields that sit on the page' },
+    ],
+  },
+  {
+    title: 'Text and lines',
+    items: [
+      { n: 3, role: 'on-surface', use: 'Headings and body text' },
+      { n: 4, role: 'on-surface-variant', use: 'Helper text and captions' },
+      { n: 5, role: 'outline-3', use: 'Field borders and dividers' },
+    ],
+  },
+  {
+    title: 'Brand and status',
+    items: [
+      { n: 6, role: 'primary + on-primary', use: 'The main button' },
+      { n: 7, role: 'primary-container', use: 'Chips and soft highlights' },
+      { n: 8, role: 'error', use: 'Failed fields and error messages' },
+    ],
+  },
 ];
 
-function RolesScreen() {
-  const pin = (n: number) => (
+function Pin({ n }: { n: number }) {
+  return (
     <i className="dx-cpin" aria-hidden="true">
       {n}
     </i>
   );
+}
+
+function RolesScreen() {
   return (
-    <div className="dx-cscreen">
-      <div className="dx-cscreen__tabs">
-        <span className="is-on">Sign in</span>
-        <span>Create account</span>
-        {pin(1)}
-      </div>
-      <div className="dx-cscreen__row">
-        <h4>Welcome back</h4>
-        {pin(2)}
-      </div>
-      <div className="dx-cscreen__row">
-        <p>Sign in to continue to your workspace.</p>
-        {pin(3)}
-      </div>
-      <div className="dx-cscreen__row">
-        <span className="dx-cscreen__field">name@company.com</span>
-        {pin(4)}
-      </div>
-      <div className="dx-cscreen__row">
-        <span className="dx-cscreen__btn">Sign in</span>
-        {pin(5)}
-      </div>
-      <div className="dx-cscreen__row">
-        <span className="dx-cscreen__chip">Remember me</span>
-        {pin(6)}
-      </div>
-      <div className="dx-cscreen__row dx-cscreen__err">
-        <span>
+    <div
+      className="dx-cscreen"
+      data-n="1"
+      role="img"
+      aria-label="A sign-in screen with each colour role marked"
+    >
+      <Pin n={1} />
+      <div className="dx-cscreen__card" data-n="2">
+        <Pin n={2} />
+        <h4 data-n="3">
+          Welcome back
+          <Pin n={3} />
+        </h4>
+        <p data-n="4">
+          Sign in to continue to your workspace.
+          <Pin n={4} />
+        </p>
+        <span className="dx-cscreen__field" data-n="5">
+          name@company.com
+          <Pin n={5} />
+        </span>
+        <span className="dx-cscreen__btn" data-n="6">
+          Sign in
+          <Pin n={6} />
+        </span>
+        <span className="dx-cscreen__chip" data-n="7">
+          Remember me
+          <Pin n={7} />
+        </span>
+        <span className="dx-cscreen__err" data-n="8">
           <i />
           Password is incorrect
+          <Pin n={8} />
         </span>
-        {pin(7)}
       </div>
     </div>
   );
@@ -209,6 +231,63 @@ function pairRows() {
   return pairs.map(([bg, fg]) => ({ bg, fg, ratio: contrast(hex(bg), hex(fg)) }));
 }
 
+const SURFACE_ROLES = [
+  'background',
+  'surface',
+  'surface-bright',
+  'surface-container-lowest',
+  'surface-container-low',
+  'surface-container',
+  'surface-container-high',
+  'surface-container-highest',
+];
+const LINE_ROLES = ['outline-1', 'outline-2', 'outline-3', 'outline-4', 'outline-5'];
+
+/** One value format for every role: a hex, or "black 12%" for see-through colours. */
+function valueOf(name: string): string {
+  const t = byPrefix('--px-color-').find((x) => x.name === `--px-color-${name}`);
+  if (!t) return '';
+  if (t.resolved.startsWith('#')) return t.resolved;
+  const m = /var\(--px-color-([a-z]+)-a(\d+)\)/.exec(t.value);
+  return m ? `${m[1]} ${m[2]}%` : t.resolved;
+}
+
+type TileProps = { fill?: string; on?: string; text?: string; line?: string; plain?: string };
+
+/** The same tile for every role: a swatch on top, the role name and its value underneath. */
+function Tile({ fill, on, text, line, plain }: TileProps) {
+  const lowest = v('surface-container-lowest');
+  const names = [fill ?? text ?? line ?? plain, on].filter(Boolean) as string[];
+  let sw: React.ReactNode;
+  let style: CSSProperties = { background: lowest };
+  if (fill && on) {
+    style = { background: v(fill), color: v(on) };
+    sw = <span>Aa</span>;
+  } else if (text) {
+    style = { background: lowest, color: v(text) };
+    sw = <span>Aa</span>;
+  } else if (line) {
+    sw = <hr style={{ borderColor: v(line) }} />;
+  } else if (plain) {
+    sw = <i style={{ background: v(plain) }} />;
+  }
+  return (
+    <div className="dx-rt">
+      <div className="dx-rt__sw" style={style} aria-hidden="true">
+        {sw}
+      </div>
+      <dl className="dx-rt__cap">
+        {names.map((n) => (
+          <div key={n}>
+            <dt>{n}</dt>
+            <dd>{valueOf(n)}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
 /* ------------------------------------------------------------ Colour */
 export function Colour() {
   const ramps = colourRamps();
@@ -303,22 +382,30 @@ export function Colour() {
       </dl>
 
       <H2>Roles in use</H2>
-      <p>One screen, with each role marked. The numbers match the list beside it.</p>
-      <div className="dx-cuse">
+      <p>
+        One screen, with each role marked. Point at a line to find its element, or at an element to
+        find its line.
+      </p>
+      <div className="dx-ciu">
         <RolesScreen />
-        <ol className="dx-cuse__list">
-          {PINS.map((p) => (
-            <li key={p.n}>
-              <i className="dx-cpin" aria-hidden="true">
-                {p.n}
-              </i>
-              <i className="dx-tok__sw" style={{ background: v(p.sw) }} aria-hidden="true" />
-              <span>
-                <code>{p.role}</code> · {p.use}
-              </span>
-            </li>
+        <div className="dx-ciu__list">
+          {USE_GROUPS.map((g) => (
+            <section key={g.title}>
+              <h4>{g.title}</h4>
+              <ul>
+                {g.items.map((i) => (
+                  <li key={i.n} data-n={i.n}>
+                    <Pin n={i.n} />
+                    <span>
+                      <code>{i.role}</code>
+                      <small>{i.use}</small>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
           ))}
-        </ol>
+        </div>
       </div>
 
       <H2>Brand</H2>
@@ -361,7 +448,9 @@ export function Colour() {
       <H2>Status</H2>
       <p>
         Four colours carry meaning: success, warning, error and info. Each has a solid role, a soft
-        container, and a text colour for each.
+        container, and a text colour for each, for example <code>success</code>,{' '}
+        <code>success-container</code>, <code>on-success</code> and{' '}
+        <code>on-success-container</code>.
       </p>
       <RoleScene
         label="Four messages, one for each status colour"
@@ -387,7 +476,7 @@ export function Colour() {
         }
         notes={FAMILIES.filter((f) => f !== 'primary').map((f) => ({
           name: f,
-          use: `${FAMILY_USE[f]}. Comes with ${f}-container and the on-colours for both.`,
+          use: FAMILY_USE[f],
         }))}
       />
 
@@ -616,50 +705,44 @@ export function Colour() {
         These are the roles components read. A fill and its text colour are shown together, because
         they are always used as a pair.
       </p>
-      <div className="dx-rp">
-        {FAMILIES.map((f) => (
-          <div key={f} className="dx-rp__fam">
-            <b>{cap(f)}</b>
-            {[f, `${f}-container`].map((fill) => {
-              const on = `on-${fill}`;
-              return (
-                <div
-                  key={fill}
-                  className="dx-rp__pair"
-                  style={{ background: v(fill), color: v(on) }}
-                >
-                  <code>{fill}</code>
-                  <code>{on}</code>
-                  <small>{hexOf(fill)}</small>
-                </div>
-              );
-            })}
-          </div>
-        ))}
-      </div>
-      {[
-        ['Surfaces', (n: string) => n === 'background' || n.startsWith('surface')],
-        ['Text and lines', (n: string) => n.startsWith('on-surface') || n.startsWith('outline')],
-        [
-          'Controls and other',
-          (n: string) => n.startsWith('control') || ['focus-ring', 'scrim', 'white'].includes(n),
-        ],
-      ].map(([title, test]) => (
-        <div key={title as string} className="dx-rc">
-          <H3>{title as string}</H3>
-          <ul>
-            {roles
-              .filter((t) => (test as (n: string) => boolean)(t.name.replace('--px-color-', '')))
-              .map((t) => (
-                <li key={t.name}>
-                  <i style={{ background: t.resolved }} aria-hidden="true" />
-                  <code>{t.name.replace('--px-color-', '')}</code>
-                  <span>{t.resolved}</span>
-                </li>
-              ))}
-          </ul>
+      <div className="dx-rg">
+        <H3>Brand and status</H3>
+        <div className="dx-rg__tiles dx-rg__tiles--2">
+          {FAMILIES.flatMap((f) => [f, `${f}-container`]).map((fill) => (
+            <Tile key={fill} fill={fill} on={`on-${fill}`} />
+          ))}
         </div>
-      ))}
+        <H3>Surfaces</H3>
+        <div className="dx-rg__tiles">
+          {SURFACE_ROLES.map((n) => (
+            <Tile key={n} fill={n} on="on-surface" />
+          ))}
+        </div>
+        <H3>Text</H3>
+        <div className="dx-rg__tiles">
+          {['on-surface', 'on-surface-variant'].map((n) => (
+            <Tile key={n} text={n} />
+          ))}
+        </div>
+        <H3>Lines</H3>
+        <div className="dx-rg__tiles">
+          {LINE_ROLES.map((n) => (
+            <Tile key={n} line={n} />
+          ))}
+        </div>
+        <H3>Controls</H3>
+        <div className="dx-rg__tiles">
+          {['control-track', 'control-border', 'control-border-strong', 'focus-ring'].map((n) => (
+            <Tile key={n} plain={n} />
+          ))}
+        </div>
+        <H3>Fixed</H3>
+        <div className="dx-rg__tiles">
+          {['white', 'scrim'].map((n) => (
+            <Tile key={n} plain={n} />
+          ))}
+        </div>
+      </div>
 
       <H2>Use colour in code</H2>
       <CodeBlock
