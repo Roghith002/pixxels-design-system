@@ -5,6 +5,14 @@ import IconGrid from '../IconGrid';
 import ColourPlayground from '../ColourPlayground';
 import { DoDont, H2, H3, Note, PageHead, Why } from '../parts';
 import PageFrame from '../PageFrame';
+import {
+  GroupScene,
+  InsideScene,
+  LargeScene,
+  MediumScene,
+  RhythmScene,
+  SmallScene,
+} from '../SpaceScenes';
 import TypeScenes from '../TypeScenes';
 import { Tile } from './home';
 import { byPrefix, colourRoles } from '@/lib/tokens';
@@ -482,41 +490,283 @@ export function Welcome() {
   );
 }
 
+const SPACE_BANDS = [
+  {
+    id: 'Small',
+    range: '0 to 8px',
+    test: (n: number) => n <= 8,
+    use: 'The inside of compact things: the gap between an icon and its label, padding in a badge, the space between buttons in a group.',
+  },
+  {
+    id: 'Medium',
+    range: '10 to 24px',
+    test: (n: number) => n > 8 && n <= 24,
+    use: 'Padding in cards and fields, and the space between a block of text and the action under it.',
+  },
+  {
+    id: 'Large',
+    range: '32px and up',
+    test: (n: number) => n > 24,
+    use: 'The space between sections, page margins and the room around hero content.',
+  },
+] as const;
+
 export function Spacing() {
   const s = byPrefix('--px-space-');
+  const px = (t: { resolved: string }) => parseInt(t.resolved, 10);
+  const STRIP = [4, 8, 12, 16, 24, 32, 48, 64];
+  const sceneFor: Record<string, React.ReactNode> = {
+    Small: <SmallScene />,
+    Medium: <MediumScene />,
+    Large: <LargeScene />,
+  };
   return (
     <PageFrame
       group="Foundations"
       title="Spacing"
-      desc="The spacing scale, used for padding, gaps and margins."
+      desc="The spacing scale, and how to choose a space."
       scene="spacing"
+      tabs={[
+        {
+          id: 'overview',
+          label: 'Overview',
+          h2: ['How the scale works', 'Naming and units', 'Principles'],
+        },
+        { id: 'scale', label: 'Scale', h2: SPACE_BANDS.map((b) => b.id) },
+        {
+          id: 'usage',
+          label: 'Usage',
+          h2: ['Group by closeness', 'Inside and between', 'Keep a rhythm', TDD],
+        },
+        {
+          id: 'accessibility',
+          label: 'Accessibility',
+          h2: ['Target size', 'Space between targets', 'Zoom and text spacing'],
+        },
+        { id: 'code', label: 'Code', h2: ['Use spacing in code'] },
+      ]}
     >
       <p>
         Use these values for padding, gaps and margins instead of typing pixel numbers. A fixed
-        scale keeps layouts on the same rhythm.
+        scale keeps layouts on the same rhythm, and spacing is how you show which things belong
+        together.
       </p>
       <Why>
         Most values are multiples of 4, which keeps edges lining up. The in-between steps (6, 10, 14
         and 18) are for the inside of compact controls, where 4 is too coarse. Above 24 the steps
         grow faster, so a bigger gap always looks clearly bigger.
       </Why>
-      <H2>Scale</H2>
-      <ul className="dx-space">
-        {s.map((t) => (
-          <li key={t.name}>
-            <code>{t.name.replace('--px-', '')}</code>
-            <span>{t.resolved}</span>
-            <i style={{ width: `min(${t.resolved}, 100%)` }} />
-          </li>
+
+      <H2>How the scale works</H2>
+      <p>
+        There are 22 tokens, named for their size in pixels, so <code>space-16</code> is 16px. Small
+        steps are close together, because compact controls need fine control. Large steps spread
+        out, because a bigger gap needs to look clearly bigger.
+      </p>
+      <div className="dx-sp__strip" aria-hidden="true">
+        {STRIP.map((n) => (
+          <div key={n}>
+            <i style={{ width: n, height: n }} />
+            <span>{n}</span>
+          </div>
         ))}
+      </div>
+      <H2>Naming and units</H2>
+      <p>
+        Tokens are named <code>space-[pixels]</code>, so the name tells you the value. They are
+        written in pixels and never change with the size of the screen. Zero has a token too,{' '}
+        <code>space-0</code>, for resetting a gap.
+      </p>
+      <H2>Principles</H2>
+      <ul className="dx-tg__rules">
+        <li>
+          <b>Closer means related</b>
+          <span>
+            Things that belong together sit close. Things that don’t sit further apart. Space does
+            this job before any line or box is needed.
+          </span>
+        </li>
+        <li>
+          <b>One rhythm</b>
+          <span>
+            Use the same space between things of the same kind. A steady rhythm lets the eye move
+            down a page without stopping.
+          </span>
+        </li>
+        <li>
+          <b>The scale, nothing else</b>
+          <span>
+            Pick a token, never a number. If no token looks right, the layout needs a different
+            token, not a new value.
+          </span>
+        </li>
       </ul>
+
+      {SPACE_BANDS.flatMap((b) => [
+        <H2 key={`${b.id}-h`}>{b.id}</H2>,
+        <p key={`${b.id}-p`}>
+          <span className="dx-sp__range">{b.range}</span> {b.use}
+        </p>,
+        <ul key={`${b.id}-l`} className="dx-space">
+          {s
+            .filter((t) => b.test(px(t)))
+            .map((t) => (
+              <li key={t.name}>
+                <code>{t.name.replace('--px-', '')}</code>
+                <span>{t.resolved}</span>
+                <i style={{ width: `min(${t.resolved}, 100%)` }} />
+              </li>
+            ))}
+        </ul>,
+        <div key={`${b.id}-s`}>{sceneFor[b.id]}</div>,
+      ])}
+
+      <H2>Group by closeness</H2>
+      <p>
+        Put the smallest space inside a group and a larger space between groups. Anyone looking at
+        the form below can tell where one group ends without a single line.
+      </p>
+      <GroupScene />
+
+      <H2>Inside and between</H2>
+      <p>
+        The space between two blocks should be larger than the padding inside them. If it is
+        smaller, the blocks run together and look like one.
+      </p>
+      <InsideScene />
+
+      <H2>Keep a rhythm</H2>
+      <p>
+        Use one space between items of the same kind. A repeating gap makes a list easy to scan, and
+        changes in the gap show that something different is starting.
+      </p>
+      <RhythmScene />
+
+      <H2>{TDD}</H2>
+      <DoDont
+        doIt={{
+          title: 'Keep a field’s label close to its field and further from the one above.',
+          children: (
+            <div className="dx-sp__mini">
+              <i className="dx-sp__lab" />
+              <i className="dx-sp__inp" />
+              <i className="dx-sp__sp" style={{ height: 24 }} />
+              <i className="dx-sp__lab" />
+              <i className="dx-sp__inp" />
+            </div>
+          ),
+        }}
+        dont={{
+          title: 'Leave the label floating halfway between two fields.',
+          children: (
+            <div className="dx-sp__mini">
+              <i className="dx-sp__lab" />
+              <i className="dx-sp__inp" />
+              <i className="dx-sp__sp" style={{ height: 12 }} />
+              <i className="dx-sp__lab" />
+              <i className="dx-sp__sp" style={{ height: 12 }} />
+              <i className="dx-sp__inp" />
+            </div>
+          ),
+        }}
+      />
+      <DoDont
+        doIt={{
+          title: 'Use the same space between items of the same kind.',
+          children: (
+            <div className="dx-sp__mini">
+              {[0, 1, 2].map((i) => (
+                <span key={i}>
+                  <i className="dx-sp__inp" />
+                  {i < 2 && <i className="dx-sp__sp" style={{ height: 16 }} />}
+                </span>
+              ))}
+            </div>
+          ),
+        }}
+        dont={{
+          title: 'Mix gaps of 10, 16 and 22 pixels in one list.',
+          children: (
+            <div className="dx-sp__mini">
+              <i className="dx-sp__inp" />
+              <i className="dx-sp__sp" style={{ height: 10 }} />
+              <i className="dx-sp__inp" />
+              <i className="dx-sp__sp" style={{ height: 22 }} />
+              <i className="dx-sp__inp" />
+            </div>
+          ),
+        }}
+      />
+
+      <H2>Target size</H2>
+      <ul className="dx-tg__rules">
+        <li>
+          <b>Size</b>
+          <span>
+            Buttons and other things people click or tap should be at least 24 by 24 pixels. The
+            Pixxels buttons are 32, 40 and 48px high, so they all pass.
+          </span>
+        </li>
+        <li>
+          <b>Small icons</b>
+          <span>
+            A 20px icon can sit inside a larger click area. Add padding so the area reaches 24px or
+            more.
+          </span>
+        </li>
+      </ul>
+      <H2>Space between targets</H2>
+      <ul className="dx-tg__rules">
+        <li>
+          <b>Neighbours</b>
+          <span>
+            Leave at least 8px between controls that sit side by side, so the wrong one is hard to
+            hit.
+          </span>
+        </li>
+      </ul>
+      <H2>Zoom and text spacing</H2>
+      <ul className="dx-tg__rules">
+        <li>
+          <b>Let boxes grow</b>
+          <span>
+            Use a minimum height, not a fixed one, so text that wraps or grows doesn’t get cut off.
+          </span>
+        </li>
+        <li>
+          <b>Stay inside the scale</b>
+          <span>
+            People can zoom the page or widen the space between letters and lines. Padding from the
+            scale gives text room when this happens.
+          </span>
+        </li>
+      </ul>
+
       <H2>Use spacing in code</H2>
+      <p>
+        Each token is a CSS variable. Use them for padding, gap and margin, and avoid typing a pixel
+        value.
+      </p>
       <CodeBlock
         lang="css"
         code={`.stack {
   display: grid;
   gap: var(--px-space-16);
   padding: var(--px-space-24);
+}`}
+      />
+      <p>The same variables work in React, with the tokens file loaded once for the whole app.</p>
+      <CodeBlock
+        lang="tsx"
+        code={`import '@pixxels/tokens/tokens.css';
+
+export function Card() {
+  return (
+    <section style={{ padding: 'var(--px-space-16)', display: 'grid', gap: 'var(--px-space-8)' }}>
+      <h3>Team workspace</h3>
+      <p>Share files and plans with everyone on your team.</p>
+    </section>
+  );
 }`}
       />
     </PageFrame>
