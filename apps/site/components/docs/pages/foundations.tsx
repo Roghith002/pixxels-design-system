@@ -13,6 +13,18 @@ import {
   RhythmScene,
   SmallScene,
 } from '../SpaceScenes';
+import {
+  ButtonPair,
+  CornerPair,
+  FocusScene as RadiusFocus,
+  FullScene as RadiusFull,
+  LargeScene as RadiusLarge,
+  MatchScene as RadiusMatch,
+  MediumScene as RadiusMedium,
+  NestedPair,
+  NestedScene as RadiusNested,
+  SmallScene as RadiusSmall,
+} from '../RadiusScenes';
 import TypeScenes from '../TypeScenes';
 import { Tile } from './home';
 import { byPrefix, colourRoles } from '@/lib/tokens';
@@ -773,36 +785,263 @@ export function Card() {
   );
 }
 
+const RADIUS_BANDS = [
+  {
+    id: 'Small',
+    names: ['none', '2xs', 'xs'],
+    text: (
+      <>
+        Controls and small parts. <code>xs</code> (4px) is the default corner for buttons, fields,
+        alerts and toasts, so reach for it first. <code>2xs</code> is for very small parts, such as
+        the box of a checkbox. <code>none</code> is a square corner, for a shape that meets the edge
+        of its container.
+      </>
+    ),
+  },
+  {
+    id: 'Medium',
+    names: ['sm', 'md', 'lg'],
+    text: (
+      <>
+        Badges, tooltips and containers. <code>sm</code> (8px) suits small pieces that float or sit
+        in a line, such as a badge or a tooltip. <code>lg</code> (16px) suits a container that holds
+        other things, such as a card or a table. <code>md</code> sits between them and is used for
+        small counters.
+      </>
+    ),
+  },
+  {
+    id: 'Large',
+    names: ['xl', '2xl', '3xl', '4xl', '5xl'],
+    text: (
+      <>
+        Large surfaces. No published component uses 20px or more yet. These steps are for big shapes
+        of your own, such as a panel, a sheet or a banner, where a small corner would look too
+        tight. Keep them for big shapes, because on a small one they turn into a pill.
+      </>
+    ),
+  },
+  {
+    id: 'Full',
+    names: ['full'],
+    text: (
+      <>
+        A pill or a circle. <code>full</code> is 1000px, so the corners are always as round as the
+        shape allows. Avatars, radio buttons, toggles, chips and badges use it.
+      </>
+    ),
+  },
+];
+
 export function Radius() {
   const r = byPrefix('--px-radius-');
+  const STRIP = ['none', '2xs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', 'full'];
+  const sceneFor: Record<string, React.ReactNode> = {
+    Small: <RadiusSmall />,
+    Medium: <RadiusMedium />,
+    Large: <RadiusLarge />,
+    Full: <RadiusFull />,
+  };
   return (
     <PageFrame
       group="Foundations"
       title="Radius"
-      desc="Corner radius values, from sharp to fully round."
+      desc="Corner radius values, and how to choose one."
       scene="radius"
+      tabs={[
+        {
+          id: 'overview',
+          label: 'Overview',
+          h2: ['How the scale works', 'Naming and units', 'Principles'],
+        },
+        { id: 'scale', label: 'Scale', h2: RADIUS_BANDS.map((b) => b.id) },
+        {
+          id: 'usage',
+          label: 'Usage',
+          h2: ['Match the corner to the size', 'Nested corners', 'Keep corners consistent', TDD],
+        },
+        {
+          id: 'accessibility',
+          label: 'Accessibility',
+          h2: ['Focus ring and corners', 'Corners and content'],
+        },
+        { id: 'code', label: 'Code', h2: ['Use radius in code'] },
+      ]}
     >
       <p>
-        Small radii suit compact controls such as fields and chips. Larger radii suit cards and
-        sheets. <code>full</code> makes a pill or a circle.
+        Use these values for the corners of buttons, fields, cards and panels instead of typing
+        pixel numbers. Corners give a product its shape, so using the same few steps everywhere
+        keeps it looking like one product.
       </p>
       <Why>
         A corner should look in proportion to the thing it rounds, so small controls get small radii
         and cards get larger ones. When one rounded shape sits inside another, give the inner one a
         smaller radius. The gap between the two curves then looks even.
       </Why>
-      <H2>Scale</H2>
-      <ul className="dx-rad">
-        {r.map((t) => (
-          <li key={t.name}>
-            <i style={{ borderRadius: `var(${t.name})` }} />
-            <code>{t.name.replace('--px-radius-', '')}</code>
-            <span>{t.resolved === '1000px' ? '1000px' : t.resolved}</span>
-          </li>
+
+      <H2>How the scale works</H2>
+      <p>
+        There are 12 tokens, from <code>none</code> (a square corner) to <code>full</code> (a pill
+        or a circle). Most of the work is done by the first few. The steps start close together,
+        2px, 4px and 8px, because small controls need fine control. They spread out after that,
+        because a larger shape needs a clearly larger corner.
+      </p>
+      <div className="dx-rd__strip" aria-hidden="true">
+        {STRIP.map((n) => (
+          <div key={n}>
+            <i style={{ borderRadius: `var(--px-radius-${n})` }} />
+            <span>{n}</span>
+          </div>
         ))}
+      </div>
+      <H2>Naming and units</H2>
+      <p>
+        Tokens are named <code>radius-[size]</code>, from <code>2xs</code> up to <code>5xl</code>.
+        Values are in pixels and never change with the size of the screen. <code>full</code> is
+        1000px rather than 50%, so it stays round on a wide pill and on a small circle.
+      </p>
+      <H2>Principles</H2>
+      <ul className="dx-tg__rules">
+        <li>
+          <b>In proportion</b>
+          <span>
+            A corner should suit the size of the shape. A small corner on a large card looks hard,
+            and a large corner on a small button looks like a pill.
+          </span>
+        </li>
+        <li>
+          <b>One family of corners</b>
+          <span>
+            Use only a few steps across a product. Buttons, fields and alerts share one corner so
+            they look like they belong together.
+          </span>
+        </li>
+        <li>
+          <b>Inside is smaller</b>
+          <span>
+            A shape inside another shape takes a smaller corner than the one around it. The gap
+            between the curves then stays even.
+          </span>
+        </li>
       </ul>
+
+      {RADIUS_BANDS.flatMap((b) => [
+        <H2 key={b.id}>{b.id}</H2>,
+        <p key={b.id + 'p'}>{b.text}</p>,
+        <ul className="dx-rad" key={b.id + 'u'}>
+          {r
+            .filter((t) => b.names.includes(t.name.replace('--px-radius-', '')))
+            .map((t) => (
+              <li key={t.name}>
+                <i style={{ borderRadius: `var(${t.name})` }} />
+                <code>{t.name.replace('--px-radius-', '')}</code>
+                <span>{t.resolved}</span>
+              </li>
+            ))}
+        </ul>,
+        <div key={b.id + 's'}>{sceneFor[b.id]}</div>,
+      ])}
+
+      <H2>Match the corner to the size</H2>
+      <p>
+        Start from the size of the shape. A control about 40px tall takes <code>xs</code>. A card
+        takes <code>lg</code>. A large panel takes <code>2xl</code>. If a corner looks wrong, it is
+        usually one step too big or too small for the shape.
+      </p>
+      <RadiusMatch />
+      <H2>Nested corners</H2>
+      <p>
+        When a shape sits inside another with padding between them, take the padding away from the
+        outer radius to get the inner one: <code>outer radius − padding = inner radius</code>. A
+        16px card with 8px of padding holds an image with an 8px corner. The two curves then run
+        side by side with an even gap.
+      </p>
+      <RadiusNested />
+      <p>
+        If the sum gives a number that is not a token, use the nearest step. If the padding is as
+        large as the radius or larger, the inner shape can be square.
+      </p>
+      <H2>Keep corners consistent</H2>
+      <p>
+        Things that do the same job get the same corner. All buttons in a row share one, and so do
+        all fields in a form. Change the corner to mean something, such as a pill for a tag and a
+        small corner for a control, and never just for variety.
+      </p>
+      <H2>{TDD}</H2>
+      <DoDont
+        doIt={{
+          title: 'Give the inner shape a smaller corner than the shape around it.',
+          children: <NestedPair good />,
+        }}
+        dont={{
+          title: 'Use the same corner inside and outside. The gap looks pinched at the corners.',
+          children: <NestedPair good={false} />,
+        }}
+      />
+      <DoDont
+        doIt={{
+          title: 'Use one corner for the buttons in a group.',
+          children: <ButtonPair good />,
+        }}
+        dont={{
+          title: 'Mix square, rounded and pill corners in one row.',
+          children: <ButtonPair good={false} />,
+        }}
+      />
+      <DoDont
+        doIt={{
+          title: 'Use lg for a card that holds text.',
+          children: <CornerPair good />,
+        }}
+        dont={{
+          title: 'Use full on a card. The curve cuts into the text.',
+          children: <CornerPair good={false} />,
+        }}
+      />
+
+      <H2>Focus ring and corners</H2>
+      <p>
+        The focus ring is a 4px halo drawn around the edge of the element. It follows the corner of
+        the element it surrounds, so a 4px button gets a ring with an 8px outer corner and a pill
+        gets a ring that is also fully round. You don’t set a separate radius for the ring. Just set
+        the radius on the element.
+      </p>
+      <RadiusFocus />
+      <Note>
+        If you build a custom control, put the radius on the same element that receives focus. The
+        halo then matches the corner.
+      </Note>
+      <H2>Corners and content</H2>
+      <p>
+        A large corner takes space from the box. Text and icons near the edge can touch the curve or
+        look cut off. Add padding that grows with the radius, and keep text away from the corners.
+        As a rule of thumb, on a card with a 16px corner use at least 16px of padding.
+      </p>
+
       <H2>Use radius in code</H2>
-      <CodeBlock lang="css" code={`.card { border-radius: var(--px-radius-md); }`} />
+      <CodeBlock lang="css" code={`.card { border-radius: var(--px-radius-lg); }`} />
+      <p>Nested corners can be worked out in CSS, so the inner shape follows the outer one:</p>
+      <CodeBlock
+        lang="css"
+        code={`.card {
+  --pad: var(--px-space-8);
+  padding: var(--pad);
+  border-radius: var(--px-radius-lg);
+}
+
+.card img {
+  border-radius: calc(var(--px-radius-lg) - var(--pad));
+}`}
+      />
+      <p>In React, use the token in a style prop, or let the components set their own corners:</p>
+      <CodeBlock
+        lang="tsx"
+        code={`<div style={{ borderRadius: 'var(--px-radius-lg)' }}>
+  <Button>Save</Button>
+</div>`}
+      />
+      <p>All tokens:</p>
+      <CodeBlock lang="css" code={r.map((t) => `${t.name}: ${t.resolved};`).join('\n')} />
     </PageFrame>
   );
 }
