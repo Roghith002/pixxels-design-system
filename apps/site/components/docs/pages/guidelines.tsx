@@ -1,5 +1,8 @@
 import Link from 'next/link';
-import { DoDont, H2, H3, Note } from '../parts';
+import { DoDont, H2, Note, Why } from '../parts';
+import { CalmPair, Principle, StatePair } from '../PrincipleScenes';
+
+const TDD = 'Do and don’t';
 import PageFrame from '../PageFrame';
 import { allTokens } from '@/lib/tokens';
 
@@ -35,53 +38,177 @@ const PAIRS: [string, string, string][] = [
   ['Error text on tint', 'on-error-container', 'error-container'],
 ];
 
+const PRINCIPLES: {
+  title: string;
+  means: string;
+  why: string;
+  q: string;
+  href: string;
+  linkText: string;
+}[] = [
+  {
+    title: 'Calm first',
+    means:
+      'Screens should feel quiet. We use neutral surfaces, thin lines and one strong colour, so the content is what stands out.',
+    why: 'When everything is loud, nothing gets noticed. A quiet screen lets the one important thing be seen.',
+    q: 'Is there one thing on this screen that should stand out, and does it?',
+    href: '/docs/foundations/colour/',
+    linkText: 'See Colour',
+  },
+  {
+    title: 'One source of truth',
+    means:
+      'Every colour, size and space is a token. Figma and code read the same values, so they cannot drift apart.',
+    why: 'A number typed by hand will be different in the next file. A token changes in one place and everywhere follows.',
+    q: 'Is every colour, size and space a token, and not a number I typed?',
+    href: '/docs/tokens/',
+    linkText: 'See All tokens',
+  },
+  {
+    title: 'Simple before clever',
+    means:
+      'A component does one job with few options. If a setting is rarely needed, it is left out.',
+    why: 'Every option is one more thing to learn, test and keep working. Fewer options make a component easier to use correctly.',
+    q: 'Can I take an option away and still get the job done?',
+    href: '/docs/components/button/',
+    linkText: 'See Button',
+  },
+  {
+    title: 'Clear states',
+    means:
+      'Hover, focus, disabled and error always look different from the normal state, so people never wonder what is happening.',
+    why: 'People act on what they see. A control that looks the same in every state asks them to guess.',
+    q: 'Could someone tell the state without reading the label?',
+    href: '/docs/guidelines/states/',
+    linkText: 'See States',
+  },
+  {
+    title: 'Usable by everyone',
+    means:
+      'Keyboard, screen readers and low vision are part of the design from the start, not added later.',
+    why: 'Fixing access at the end costs more than building it in, and the same work helps everyone, such as clear focus and readable text.',
+    q: 'Can I do this with the keyboard alone, and does a screen reader say what it is?',
+    href: '/docs/guidelines/accessibility/',
+    linkText: 'See Accessibility',
+  },
+  {
+    title: 'Built to be changed',
+    means:
+      'Teams can add their own colours and still keep the same structure. The system bends without breaking.',
+    why: 'A system that cannot be adapted gets copied and broken. One that bends keeps teams on the same base.',
+    q: 'If a team changes the colours, does this still work?',
+    href: '/docs/foundations/theming/',
+    linkText: 'See Colour playground',
+  },
+];
+
 /* ------------------------------------------------------------ Design principles */
 export function Principles() {
-  const items = [
-    [
-      'Calm first',
-      'Screens should feel quiet. We use neutral surfaces, thin lines and one strong colour, so the content is what stands out.',
-    ],
-    [
-      'One source of truth',
-      'Every colour, size and space is a token. Figma and code read the same values, so they cannot drift apart.',
-    ],
-    [
-      'Simple before clever',
-      'A component does one job with few options. If a setting is rarely needed, it is left out.',
-    ],
-    [
-      'Clear states',
-      'Hover, focus, disabled and error always look different from the normal state, so people never wonder what is happening.',
-    ],
-    [
-      'Usable by everyone',
-      'Keyboard, screen readers and low vision are part of the design from the start, not added later.',
-    ],
-    [
-      'Built to be changed',
-      'Teams can add their own colours and still keep the same structure. The system bends without breaking.',
-    ],
-  ];
   return (
     <PageFrame
       group="Guidelines"
       title="Design principles"
       desc="Six ideas that guide every choice in Pixxels."
       scene="principles"
+      tabs={[
+        {
+          id: 'overview',
+          label: 'Overview',
+          h2: ['What principles are for', 'The six at a glance'],
+        },
+        { id: 'principles', label: 'Principles', h2: PRINCIPLES.map((p) => p.title) },
+        {
+          id: 'practice',
+          label: 'In practice',
+          h2: ['Use the questions in a review', 'When two principles disagree', TDD],
+        },
+      ]}
     >
       <p>
         When two options both look fine, these principles help pick one. They are short on purpose,
         so they are easy to remember while designing.
       </p>
-      <div className="dx-tiles">
-        {items.map(([t, d], i) => (
-          <div key={t} className="dx-note" style={{ display: 'block' }}>
-            <H3>{`${i + 1}. ${t}`}</H3>
-            <p style={{ margin: '8px 0 0' }}>{d}</p>
-          </div>
+      <Why>
+        A list of rules runs out the first time something new comes up. A few clear ideas, each with
+        a question to ask, still give an answer when no rule fits.
+      </Why>
+
+      <H2>What principles are for</H2>
+      <p>
+        The tokens and components say what Pixxels looks like. The principles say why. Use them when
+        a decision is not covered by a page: a new screen, a new state, or a choice between two
+        layouts that both work.
+      </p>
+      <p>
+        Each principle has a short reason, a question to ask yourself, and an example from the real
+        system.
+      </p>
+      <H2>The six at a glance</H2>
+      <ol className="dx-prn__list">
+        {PRINCIPLES.map((p) => (
+          <li key={p.title}>
+            <b>{p.title}</b>
+            <span>{p.q}</span>
+          </li>
         ))}
-      </div>
+      </ol>
+
+      {PRINCIPLES.flatMap((p, i) => [
+        <H2 key={p.title}>{p.title}</H2>,
+        <p key={p.title + 'm'}>{p.means}</p>,
+        <p key={p.title + 'w'} className="dx-prn__why">
+          <b>Why:</b> {p.why}
+        </p>,
+        <Principle key={p.title + 'e'} n={i + 1} question={p.q} />,
+        <p key={p.title + 'l'}>
+          <Link href={p.href}>{p.linkText}</Link>
+        </p>,
+      ])}
+
+      <H2>Use the questions in a review</H2>
+      <p>
+        Before you share a design, ask the six questions in order. You do not need a perfect yes to
+        each. You need to know which ones are a no, and to decide that on purpose.
+      </p>
+      <ol className="dx-prn__list">
+        {PRINCIPLES.map((p) => (
+          <li key={p.title}>
+            <b>{p.title}</b>
+            <span>{p.q}</span>
+          </li>
+        ))}
+      </ol>
+      <H2>When two principles disagree</H2>
+      <p>
+        Sometimes two ideas pull in different directions. Calm first wants fewer things on screen,
+        and Clear states wants an error to be seen. When that happens, keep what people need to act
+        on, and quiet everything else. An error stays visible and the rest of the screen stays calm.
+      </p>
+      <p>
+        Usable by everyone is never traded away. If a calm look makes text hard to read, make the
+        text readable.
+      </p>
+      <H2>{TDD}</H2>
+      <DoDont
+        doIt={{
+          title: 'Give one action the strong colour and keep the others quiet.',
+          children: <CalmPair good />,
+        }}
+        dont={{
+          title: 'Give every action its own style. Nothing stands out.',
+          children: <CalmPair good={false} />,
+        }}
+      />
+      <DoDont
+        doIt={{
+          title: 'Make a disabled control look different from an active one.',
+          children: <StatePair good />,
+        }}
+        dont={{
+          title: 'Leave a disabled control looking active. People press it and nothing happens.',
+          children: <StatePair good={false} />,
+        }}
+      />
     </PageFrame>
   );
 }
