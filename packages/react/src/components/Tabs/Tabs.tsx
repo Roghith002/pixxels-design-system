@@ -81,6 +81,17 @@ export function Tab({ value, disabled, badge, className, children }: TabProps) {
       value={value}
       disabled={disabled}
       className={cx(styles.tab, styles[size], className)}
+      // Radix focuses the tab with a script when it is clicked, and browsers then treat that as
+      // keyboard focus. Mark pointer use so the focus ring is only drawn for the keyboard.
+      onPointerDown={(e) => {
+        e.currentTarget.dataset.pointer = 'true';
+      }}
+      onKeyDown={(e) => {
+        delete e.currentTarget.dataset.pointer;
+      }}
+      onBlur={(e) => {
+        delete e.currentTarget.dataset.pointer;
+      }}
     >
       {children}
       {badge !== undefined && <span className={styles.badge}>{badge}</span>}

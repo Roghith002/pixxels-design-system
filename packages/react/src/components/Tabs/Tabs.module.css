@@ -52,6 +52,10 @@
   box-shadow: 0 0 0 2px var(--px-color-primary-a40);
   border-radius: var(--px-radius-xs);
 }
+/* A click is not keyboard use, so no ring after a pointer press. */
+.tab[data-pointer]:focus-visible {
+  box-shadow: none;
+}
 
 /* Underline */
 .underline .tab {

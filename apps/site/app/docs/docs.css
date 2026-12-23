@@ -8300,3 +8300,11 @@ nav.dx-toc .dx-toc__top:focus-visible {
 .dx-elv .dx-sp__notes code {
   overflow-wrap: anywhere;
 }
+
+/* The tab bar scrolls sideways, which clips an outer focus ring, so draw it inside the tab. */
+.dx-tabs__bar [role='tab']:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--px-color-primary-a40);
+}
+.dx-tabs__bar [role='tab'][data-pointer]:focus-visible {
+  box-shadow: none;
+}
