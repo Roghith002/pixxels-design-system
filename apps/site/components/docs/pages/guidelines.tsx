@@ -9,6 +9,10 @@ import {
   TargetDemo,
 } from '../AccessScenes';
 import { CalmPair, Principle, StatePair } from '../PrincipleScenes';
+import CodeBlock from '../CodeBlock';
+import { ButtonLabelPair, EmptyPair, ErrorTextPair } from '../ContentScenes';
+import { AlignsToGrid, FitPair, GridAnatomy, PageWidths } from '../LayoutScenes';
+import { Combined, DisabledPair, ErrorStrip, StateStrip } from '../StateScenes';
 
 const TDD = 'Do and don’t';
 import PageFrame from '../PageFrame';
@@ -562,6 +566,7 @@ export function AccessibilityGuide() {
   );
 }
 
+/* ------------------------------------------------------------ Content and writing */
 export function Content() {
   return (
     <PageFrame
@@ -569,36 +574,206 @@ export function Content() {
       title="Content and writing"
       desc="Short, clear words that help people finish what they came to do."
       scene="content"
+      tabs={[
+        { id: 'overview', label: 'Overview', h2: ['Voice', 'Principles'] },
+        {
+          id: 'patterns',
+          label: 'Patterns',
+          h2: [
+            'Buttons and labels',
+            'Error messages',
+            'Empty states',
+            'Confirmations and toasts',
+            TDD,
+          ],
+        },
+        {
+          id: 'style',
+          label: 'Style',
+          h2: ['Capitals and punctuation', 'Dates and numbers', 'Same word, same thing', 'Links'],
+        },
+        { id: 'check', label: 'Check', h2: ['Before you ship', 'Before and after'] },
+      ]}
     >
+      <p>
+        Words are part of the interface. A clear label or message saves a person a guess, a support
+        question or a mistake. These guidelines keep the words in a product consistent.
+      </p>
+      <Why>
+        People read interface text quickly and while thinking about something else. Short, plain
+        sentences in the same pattern every time are understood at a glance and need no learning.
+      </Why>
+
       <H2>Voice</H2>
       <p>
-        Write the way a helpful colleague would talk: plain, friendly and direct. Use short
-        sentences and everyday words.
+        Write the way a helpful colleague would talk: plain, calm and direct. Use short sentences
+        and everyday words. The tone shifts with the moment. Be brief and warm when something
+        worked, and be clear and steady when something went wrong.
       </p>
-      <H2>Rules of thumb</H2>
-      <ul>
+      <div className="dx-table" role="group" aria-label="Tone by moment" tabIndex={0}>
+        <table>
+          <thead>
+            <tr>
+              <th>Moment</th>
+              <th>Tone</th>
+              <th>Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Something worked</th>
+              <td>Short and pleased</td>
+              <td>Project saved</td>
+            </tr>
+            <tr>
+              <th scope="row">Something went wrong</th>
+              <td>Calm and helpful</td>
+              <td>Enter an email like name@example.com</td>
+            </tr>
+            <tr>
+              <th scope="row">Waiting</th>
+              <td>Plain and honest</td>
+              <td>Uploading 3 files</td>
+            </tr>
+            <tr>
+              <th scope="row">Risky action</th>
+              <td>Clear and serious</td>
+              <td>Delete project? This cannot be undone.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <H2>Principles</H2>
+      <ul className="dx-tg__rules">
         <li>
-          Use sentence case for titles, buttons and labels: “Save changes”, not “Save Changes”.
+          <b>Say what happens</b>
+          <span>A label that names the result, such as “Delete project”, beats “OK”.</span>
         </li>
-        <li>Start button labels with a verb: “Add member”, “Download report”.</li>
-        <li>Say what happens. “Delete project” is clearer than “OK”.</li>
-        <li>Use the same word for the same thing everywhere.</li>
-        <li>Write dates as DD/MM/YYYY, and spell out the month when space allows.</li>
+        <li>
+          <b>Use the person’s words</b>
+          <span>Write what people would say, not what the system calls things inside.</span>
+        </li>
+        <li>
+          <b>Be brief</b>
+          <span>Cut every word that does not help. One idea to a sentence.</span>
+        </li>
+        <li>
+          <b>Do not blame</b>
+          <span>Say what went wrong and how to fix it. Never say the person did it wrong.</span>
+        </li>
       </ul>
-      <DoDont
-        doIt={{ title: 'say what the button does.', children: <b>Save changes</b> }}
-        dont={{ title: 'use vague labels.', children: <b>Submit</b> }}
-      />
+
+      <H2>Buttons and labels</H2>
+      <p>
+        Start a button label with a verb and say what happens: “Add member”, “Download report”. When
+        a choice has a cost, name it on both buttons, so nobody has to read the question to know
+        which to press.
+      </p>
       <H2>Error messages</H2>
       <p>
-        Say what went wrong, then how to fix it. Do not blame the person. For example: “Enter an
-        email address like name@example.com”, rather than “Invalid input”.
+        Say what went wrong, then how to fix it, next to the field. “Enter an email address like
+        name@example.com” tells people what to do. “Invalid input” does not.
       </p>
-      <H2>Empty states and confirmations</H2>
+      <H2>Empty states</H2>
       <p>
-        An empty screen should explain why it is empty and offer one next step. After an action
-        finishes, confirm it briefly, for example in a toast: “Project deleted”.
+        An empty screen should explain why it is empty and offer one next step. Do not leave a blank
+        area, and do not offer three equal choices.
       </p>
+      <H2>Confirmations and toasts</H2>
+      <p>
+        After an action finishes, confirm it briefly: “Project deleted”. Say what happened, in the
+        past tense, in a few words. Do not ask people to do anything in a message that disappears.
+      </p>
+      <H2>{TDD}</H2>
+      <DoDont
+        doIt={{
+          title: 'Name the result on both buttons.',
+          children: <ButtonLabelPair good />,
+        }}
+        dont={{
+          title: 'Use vague labels. People must read the question to know what OK does.',
+          children: <ButtonLabelPair good={false} />,
+        }}
+      />
+      <DoDont
+        doIt={{
+          title: 'Tell people how to fix the problem.',
+          children: <ErrorTextPair good />,
+        }}
+        dont={{
+          title: 'Only say something is wrong.',
+          children: <ErrorTextPair good={false} />,
+        }}
+      />
+      <DoDont
+        doIt={{
+          title: 'Explain the empty screen and offer one next step.',
+          children: <EmptyPair good />,
+        }}
+        dont={{
+          title: 'Leave a blank screen with no help.',
+          children: <EmptyPair good={false} />,
+        }}
+      />
+
+      <H2>Capitals and punctuation</H2>
+      <p>
+        Use sentence case for titles, buttons and labels: “Save changes”, not “Save Changes”. Leave
+        off the full stop at the end of a single short line, and keep it on messages of more than
+        one sentence.
+      </p>
+      <H2>Dates and numbers</H2>
+      <p>
+        Write dates as DD/MM/YYYY, and spell out the month when space allows. Use numerals for
+        numbers in the interface, even for small ones: “3 files”, not “three files”.
+      </p>
+      <H2>Same word, same thing</H2>
+      <p>
+        Use the same word for the same thing everywhere. If a screen says “project”, do not call it
+        a “workspace” on the next one. Pick one word for each action too, such as “Delete” and not
+        “Remove” in one place and “Trash” in another.
+      </p>
+      <H2>Links</H2>
+      <p>
+        Link text should make sense on its own. Write “See the grid values”, not “Click here”,
+        because people who use a screen reader often move from link to link.
+      </p>
+
+      <H2>Before you ship</H2>
+      <ul>
+        <li>Does every button say what it does?</li>
+        <li>Does every error say how to fix the problem?</li>
+        <li>Does every empty screen offer one next step?</li>
+        <li>Is the same word used for the same thing?</li>
+        <li>Could you cut a word from each sentence?</li>
+      </ul>
+      <H2>Before and after</H2>
+      <div className="dx-table" role="group" aria-label="Rewrites" tabIndex={0}>
+        <table>
+          <thead>
+            <tr>
+              <th>Instead of</th>
+              <th>Write</th>
+            </tr>
+          </thead>
+          <tbody>
+            {[
+              ['Submit', 'Save changes'],
+              ['Invalid input', 'Enter an email like name@example.com'],
+              ['Are you sure?', 'Delete this project? This cannot be undone.'],
+              ['Nothing here', 'No projects yet. Create your first project.'],
+              ['Click here', 'See the grid values'],
+            ].map(([a, b]) => (
+              <tr key={a}>
+                <td>{a}</td>
+                <td>
+                  <b>{b}</b>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </PageFrame>
   );
 }
@@ -612,15 +787,46 @@ export function LayoutGrid() {
   ].map((r) => ({ ...r, cols: Number(g(r.key, 'columns')), gutter: g(r.key, 'gutter') }));
   return (
     <PageFrame
-      group="Guidelines"
+      group="Foundations"
       title="Layout and grid"
       desc="A column grid that adapts from tablets to wide screens."
       scene="layout"
+      tabs={[
+        {
+          id: 'overview',
+          label: 'Overview',
+          h2: ['Why a grid', 'Columns, gutters and margins'],
+        },
+        { id: 'grid', label: 'Grid', h2: ['Grid values', 'See the columns'] },
+        {
+          id: 'usage',
+          label: 'Usage',
+          h2: ['What aligns to the grid', 'Page width', 'Spacing inside the grid', TDD],
+        },
+        { id: 'code', label: 'Code', h2: ['Build a grid in CSS'] },
+      ]}
     >
       <p>
         Content sits on a grid of columns with a gap between them (the gutter) and an outer margin.
         The number of columns changes with screen size.
       </p>
+      <Why>
+        A grid gives every page the same underlying structure, so edges line up and people can find
+        things in the same place. It also saves decisions: you pick how many columns a block spans,
+        and the rest is set.
+      </Why>
+
+      <H2>Why a grid</H2>
+      <p>
+        When blocks line up, a page looks calm and ordered, and the eye moves down it easily. When
+        they do not, the page looks accidental, even if each block is well made. A grid is the
+        quickest way to make the first kind of page.
+      </p>
+      <H2>Columns, gutters and margins</H2>
+      <GridAnatomy />
+
+      <H2>Grid values</H2>
+      <p>These values come from the design tokens, so the table always matches the system.</p>
       <div className="dx-table" role="group" aria-label="Grid values" tabIndex={0}>
         <table>
           <thead>
@@ -666,11 +872,56 @@ export function LayoutGrid() {
           </div>
         </div>
       ))}
+
+      <H2>What aligns to the grid</H2>
+      <p>
+        Line up the big containers on the page with the columns. Do not try to line up everything.
+        Small elements take their spacing from the spacing scale instead.
+      </p>
+      <AlignsToGrid />
+      <H2>Page width</H2>
+      <p>
+        Pick the width that suits the job. Structured content such as dashboards, tables and lists
+        of cards works in a wide, centred area. Long reading, such as articles and documentation,
+        needs a narrow one so lines stay short and easy to follow. Boards and canvases that grow
+        sideways can use the full width.
+      </p>
+      <PageWidths />
       <H2>Spacing inside the grid</H2>
       <p>
         Use the <Link href="/docs/foundations/spacing/">spacing scale</Link> for everything between
         elements. Keep related things close, and unrelated groups further apart.
       </p>
+      <H2>{TDD}</H2>
+      <DoDont
+        doIt={{
+          title: 'Keep a block inside the columns, so its edges line up.',
+          children: <FitPair good />,
+        }}
+        dont={{
+          title: 'Let content run into the gutters and margins. Edges stop lining up.',
+          children: <FitPair good={false} />,
+        }}
+      />
+
+      <H2>Build a grid in CSS</H2>
+      <p>
+        The grid values are tokens, so a CSS grid can read them directly. Change the token and every
+        grid follows.
+      </p>
+      <CodeBlock
+        code={`.page {
+  display: grid;
+  grid-template-columns: repeat(var(--px-grid-desktop-columns), minmax(0, 1fr));
+  column-gap: var(--px-grid-desktop-gutter);
+  padding-inline: var(--px-grid-desktop-margin);
+}
+
+/* A block that spans 4 of the columns */
+.card {
+  grid-column: span 4;
+}`}
+      />
     </PageFrame>
   );
 }
@@ -683,50 +934,163 @@ export function States() {
       title="States and interaction"
       desc="How components respond when people point, press, tab and make mistakes."
       scene="states"
+      tabs={[
+        { id: 'overview', label: 'Overview', h2: ['What a state is', 'Principles'] },
+        {
+          id: 'states',
+          label: 'States',
+          h2: ['The states', 'Button', 'Chip', 'Field', 'Error', 'Combining states'],
+        },
+        {
+          id: 'usage',
+          label: 'Usage',
+          h2: ['Disabled controls', 'Feedback and motion', TDD],
+        },
+        { id: 'code', label: 'Code', h2: ['States in CSS'] },
+      ]}
     >
+      <p>
+        A state is how a component looks and behaves at one moment: waiting, pointed at, pressed,
+        unavailable or wrong. Consistent states tell people what they can do and what just happened.
+      </p>
+      <Why>
+        People cannot see what a screen is thinking. A control that changes when they reach it,
+        press it or get it wrong tells them the screen heard them.
+      </Why>
+
+      <H2>What a state is</H2>
+      <p>
+        Every interactive component has an enabled state, which is how it looks when nothing is
+        happening, and then a set of states for what people do to it. Some states are temporary,
+        such as hover and pressed. Others last, such as disabled and error.
+      </p>
+      <H2>Principles</H2>
+      <ul className="dx-tg__rules">
+        <li>
+          <b>Every state looks different</b>
+          <span>
+            Hover, focus, pressed, disabled and error should each be recognisable from the others
+            and from the enabled state.
+          </span>
+        </li>
+        <li>
+          <b>More than one cue</b>
+          <span>
+            Pair colour with a shape, a shadow or text, so the state is clear even when colour is
+            not.
+          </span>
+        </li>
+        <li>
+          <b>Same everywhere</b>
+          <span>Use the same states for the same kind of control across the whole product.</span>
+        </li>
+      </ul>
+
+      <H2>The states</H2>
       <div className="dx-table" role="group" aria-label="States" tabIndex={0}>
         <table>
           <thead>
             <tr>
               <th>State</th>
+              <th>What it tells people</th>
               <th>What changes</th>
             </tr>
           </thead>
           <tbody>
             <tr>
+              <th scope="row">Enabled</th>
+              <td>It can be used.</td>
+              <td>The resting look.</td>
+            </tr>
+            <tr>
               <th scope="row">Hover</th>
-              <td>A soft shadow lifts the control. It never changes size.</td>
+              <td>The pointer is over it.</td>
+              <td>
+                Buttons and chips get a soft shadow (<code>shadow-down-md</code>). It never changes
+                size.
+              </td>
             </tr>
             <tr>
               <th scope="row">Focus</th>
+              <td>The keyboard is on it.</td>
               <td>
                 A halo from <code>color-focus-ring</code> appears around the control.
               </td>
             </tr>
             <tr>
               <th scope="row">Pressed</th>
-              <td>The fill moves one step darker on the colour ramp.</td>
+              <td>It is being pressed.</td>
+              <td>The hover shadow goes, so the control looks pushed in.</td>
             </tr>
             <tr>
               <th scope="row">Disabled</th>
-              <td>The control fades to 60 percent opacity and ignores input.</td>
+              <td>It is not available.</td>
+              <td>
+                The control fades to 60 percent opacity and ignores input. Number steppers use 40
+                percent for their step buttons.
+              </td>
             </tr>
             <tr>
               <th scope="row">Error</th>
+              <td>Something needs fixing.</td>
               <td>
-                A red border and a message below. The message says how to fix the problem, in text,
-                not only colour.
+                A red border and tint, and a message below. The message says how to fix the problem,
+                in text, not only colour.
               </td>
             </tr>
           </tbody>
         </table>
       </div>
-      <H2>Guidance</H2>
-      <ul>
-        <li>Show feedback within a moment of an action, even if it is only a pressed look.</li>
-        <li>Prefer explaining why something is disabled over hiding it.</li>
-        <li>Keep motion small and short, and use only movement and fade.</li>
-      </ul>
+      <H2>Button</H2>
+      <p>A button has the full set of states.</p>
+      <StateStrip kind="button" />
+      <H2>Chip</H2>
+      <StateStrip kind="chip" />
+      <H2>Field</H2>
+      <StateStrip kind="field" />
+      <H2>Error</H2>
+      <p>An error changes the look and adds a message. The message does the real work.</p>
+      <ErrorStrip />
+      <H2>Combining states</H2>
+      <p>
+        States can sit on top of each other. A control can be hovered and focused at once. Keep both
+        cues, so the focus ring stays visible while the pointer is over the control.
+      </p>
+      <Combined />
+
+      <H2>Disabled controls</H2>
+      <p>
+        Prefer telling people why something is disabled over hiding it or leaving them to guess. A
+        short line of help beside the control is enough.
+      </p>
+      <H2>Feedback and motion</H2>
+      <p>
+        Show feedback within a moment of an action, even if it is only a pressed look. Keep motion
+        small and short, and use only movement and fade.
+      </p>
+      <H2>{TDD}</H2>
+      <DoDont
+        doIt={{
+          title: 'Say why a control is unavailable.',
+          children: <DisabledPair good />,
+        }}
+        dont={{
+          title: 'Leave a disabled control with no hint of how to enable it.',
+          children: <DisabledPair good={false} />,
+        }}
+      />
+
+      <H2>States in CSS</H2>
+      <p>
+        States follow the standard CSS selectors, so custom controls can match the system with the
+        same tokens.
+      </p>
+      <CodeBlock
+        code={`.control:hover:not(:disabled)  { box-shadow: var(--px-shadow-down-md); }
+.control:active:not(:disabled) { box-shadow: none; }
+.control:focus-visible         { box-shadow: 0 0 0 4px var(--px-color-focus-ring); }
+.control:disabled              { opacity: 0.6; cursor: not-allowed; }`}
+      />
     </PageFrame>
   );
 }

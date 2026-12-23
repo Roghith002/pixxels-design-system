@@ -43,7 +43,7 @@ export const PAGES: Record<string, ComponentType> = {
   'guidelines/principles': Principles,
   'guidelines/accessibility': AccessibilityGuide,
   'guidelines/content': Content,
-  'guidelines/layout': LayoutGrid,
+  'foundations/layout': LayoutGrid,
   'guidelines/states': States,
   tokens: Tokens,
   components: () => (

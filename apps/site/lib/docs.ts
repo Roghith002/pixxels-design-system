@@ -45,6 +45,11 @@ export const DOC_GROUPS: DocGroup[] = [
         desc: 'Type styles, sizes and weights.',
       },
       { slug: 'foundations/spacing', title: 'Spacing', desc: 'The spacing scale.' },
+      {
+        slug: 'foundations/layout',
+        title: 'Layout and grid',
+        desc: 'Columns, gutters and margins by screen size.',
+      },
       { slug: 'foundations/radius', title: 'Radius', desc: 'Corner radius values.' },
       { slug: 'foundations/elevation', title: 'Elevation', desc: 'Shadows that show layers.' },
       { slug: 'foundations/icons', title: 'Icons', desc: 'The icon set.' },
@@ -72,11 +77,6 @@ export const DOC_GROUPS: DocGroup[] = [
         slug: 'guidelines/content',
         title: 'Content and writing',
         desc: 'Voice, labels and error messages.',
-      },
-      {
-        slug: 'guidelines/layout',
-        title: 'Layout and grid',
-        desc: 'Columns, gutters and margins by screen size.',
       },
       {
         slug: 'guidelines/states',
