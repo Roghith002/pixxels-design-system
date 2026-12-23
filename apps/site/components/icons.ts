@@ -7,7 +7,6 @@ export {
   FunnelSimple,
   Columns,
   CaretDown,
-  CaretRight,
   CheckCircle,
   XCircle,
   Cube,

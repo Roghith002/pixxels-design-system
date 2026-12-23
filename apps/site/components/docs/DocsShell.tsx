@@ -6,7 +6,7 @@ import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { DOC_GROUPS, ALL_PAGES, neighbours } from '@/lib/docs';
 import { asset, FIGMA_COMMUNITY_URL, GITHUB } from '@/lib/base';
 import { GithubMark } from '../GithubMark';
-import { CaretDown, CaretRight, MagnifyingGlass } from '../icons';
+import { CaretDown, MagnifyingGlass } from '../icons';
 import { FigmaMark } from '../FigmaMark';
 import Helpful from './Helpful';
 
@@ -210,12 +210,8 @@ export default function DocsShell({ children }: { children: React.ReactNode }) {
                               aria-expanded={!!subOpen[p.sub]}
                               onClick={() => setSubOpen((o) => ({ ...o, [p.sub!]: !o[p.sub!] }))}
                             >
-                              {subOpen[p.sub] ? (
-                                <CaretDown size={14} aria-hidden="true" />
-                              ) : (
-                                <CaretRight size={14} aria-hidden="true" />
-                              )}
                               {p.sub}
+                              <CaretDown size={14} aria-hidden="true" />
                             </button>
                           </li>
                         )}

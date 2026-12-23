@@ -1211,6 +1211,7 @@
 .dx-side__sub button {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: var(--px-space-8);
   width: 100%;
   padding: var(--px-space-8) var(--px-space-12);
@@ -1223,6 +1224,13 @@
   line-height: var(--px-text-body-md-line-height);
   text-align: start;
   cursor: pointer;
+}
+.dx-side__sub button svg {
+  color: var(--px-color-neutral-700);
+  transition: transform 0.15s var(--ease-std, ease);
+}
+.dx-side__sub button[aria-expanded='false'] svg {
+  transform: rotate(-90deg);
 }
 .dx-side__sub button:hover {
   background: var(--px-color-neutral-200);

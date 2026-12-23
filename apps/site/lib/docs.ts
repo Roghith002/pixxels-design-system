@@ -347,6 +347,16 @@ export const DOC_GROUPS: DocGroup[] = [
   },
 ];
 
+// Components are listed A to Z. A group such as Dropdown sits at its own letter,
+// and the pages inside it are A to Z too.
+const componentsGroup = DOC_GROUPS.find((g) => g.title === 'Components');
+if (componentsGroup) {
+  const [all, ...rest] = componentsGroup.pages;
+  const byName = (a: string, b: string) => a.localeCompare(b, 'en', { sensitivity: 'base' });
+  rest.sort((a, b) => byName(a.sub ?? a.title, b.sub ?? b.title) || byName(a.title, b.title));
+  componentsGroup.pages = [all, ...rest];
+}
+
 export const ALL_PAGES: (DocPage & { group: string })[] = DOC_GROUPS.flatMap((g) =>
   g.pages.map((p) => ({ ...p, group: g.title })),
 );
