@@ -72,6 +72,10 @@ export {
   ButtonDropdown,
   ChipDropdown,
   CheckboxDropdown,
+  CountrySelect,
+  PhoneInput,
+  COUNTRIES,
+  Flag,
 } from './components/Dropdown';
 export type {
   SelectProps,
@@ -80,6 +84,9 @@ export type {
   ButtonDropdownProps,
   ChipDropdownProps,
   CheckboxDropdownProps,
+  CountrySelectProps,
+  PhoneInputProps,
+  Country,
   MenuItem,
 } from './components/Dropdown';
 export { AdvancedSearch } from './components/AdvancedSearch';
@@ -100,7 +107,14 @@ export type {
 } from './components/DatePicker';
 
 // Wave 4b
-export { Table, TableToolbar, Pagination } from './components/Table';
+export { Table, TableToolbar, Pagination, ColumnVisibility, TableImage } from './components/Table';
+export type {
+  ColumnVisibilityProps,
+  ColumnVisibilityItem,
+  TableImageProps,
+} from './components/Table';
+export { Slot } from './components/Slot';
+export type { SlotProps } from './components/Slot';
 export type {
   TableProps,
   TableColumn,

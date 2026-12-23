@@ -8,10 +8,17 @@ import {
   DatePicker,
   DatePickerField,
   DateRangePicker,
+  Badge,
   FileUpload,
+  LabelledAvatar,
   Pagination,
+  SearchField,
+  TableToolbar,
   Sidebar,
   SidebarItem,
+  SidebarMenuItem,
+  SidebarSubItem,
+  SidebarSubMenu,
   SidebarToggle,
   Tab,
   TabList,
@@ -20,7 +27,9 @@ import {
   Tabs,
   type DateRange,
 } from '../../ui';
-import { Cube, Dashboard, GearSix, House, UsersThree } from '../../icons';
+import { CheckCircle, Cube, Dashboard, GearSix, House, Plus, UsersThree } from '../../icons';
+import { face } from '../media';
+import { TableImageBlock } from './cm-more';
 import { ComponentPage } from './components';
 import { Api, DocUsage } from './cm-shared';
 
@@ -343,6 +352,7 @@ export function FileUploadPage() {
             title: 'wait until after upload to say a file is too large.',
             node: <p style={{ margin: 0 }}>File too large.</p>,
           }}
+          related="Alert for a message about a failed upload."
         />
       }
       api={
@@ -696,6 +706,18 @@ export function BreadcrumbsPage() {
           >
             <Breadcrumbs items={trail} maxItems={3} />
           </Example>
+          <Example
+            title="Sizes"
+            desc="Small for dense pages and large where the trail leads the page."
+            center={false}
+            code={`<Breadcrumbs items={items} size="sm" />
+<Breadcrumbs items={items} size="lg" />`}
+          >
+            <div className="dx-stack">
+              <Breadcrumbs items={trail} size="sm" />
+              <Breadcrumbs items={trail} size="lg" />
+            </div>
+          </Example>
         </>
       }
       usage={
@@ -874,6 +896,60 @@ export function SidebarPage() {
           >
             <div style={{ height: 320, width: open ? 260 : 72, maxWidth: '100%' }}>{mk()}</div>
           </Example>
+          <Example
+            title="Main navigation button"
+            desc="Three kinds of item: an icon with a label, the same with a menu, and an icon on its own in the narrow sidebar. A pointer over an item lightens it."
+            center={false}
+            code={`<SidebarItem icon={House} label="Label 1" selected />
+<SidebarMenuItem icon={House} label="Label 1" selected />`}
+          >
+            <div className="dx-sm" style={{ maxWidth: 680 }}>
+              {(
+                [
+                  ['Default', false],
+                  ['Selected', true],
+                ] as const
+              ).map(([name, on]) => (
+                <div
+                  key={name}
+                  className="dx-sm__row"
+                  style={{ gridTemplateColumns: '104px 240px 240px 80px' }}
+                >
+                  <div className="dx-sm__k">{name}</div>
+                  {[true, true, false].map((wide, i) => (
+                    <div key={i} className="dx-sm__v" style={{ padding: 0 }}>
+                      <Sidebar open={wide} label={`${name} ${i}`}>
+                        {i === 1 ? (
+                          <SidebarMenuItem icon={House} label="Label 1" selected={on} />
+                        ) : (
+                          <SidebarItem icon={House} label="Label 1" selected={on} />
+                        )}
+                      </Sidebar>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </Example>
+          <Example
+            title="Sub navigation"
+            desc="A floating panel for the sections inside one item. Open it from a menu item."
+            center={false}
+            code={`<SidebarSubMenu label="Team">
+  <SidebarSubItem label="Members" selected />
+  <SidebarSubItem label="Roles" />
+  <SidebarSubItem label="Billing" />
+</SidebarSubMenu>`}
+          >
+            <div style={{ width: 240 }}>
+              <SidebarSubMenu label="Team">
+                <SidebarSubItem label="Members" selected />
+                <SidebarSubItem label="Roles" />
+                <SidebarSubItem label="Invites" />
+                <SidebarSubItem label="Billing" />
+              </SidebarSubMenu>
+            </div>
+          </Example>
         </>
       }
       usage={
@@ -901,7 +977,7 @@ export function SidebarPage() {
       }
       api={
         <Api
-          names="Sidebar, SidebarToggle, SidebarItem"
+          names="Sidebar, SidebarToggle, SidebarItem, SidebarMenuItem, SidebarSubMenu, SidebarSubItem"
           tables={[
             {
               title: 'Sidebar props',
@@ -1030,6 +1106,16 @@ export function PaginationPage() {
           >
             <div className="dx-stack dx-scroll">
               <Pagination page={p} pageCount={12} onPageChange={setP} />
+            </div>
+          </Example>
+          <Example
+            title="Single page"
+            desc="With one page, the numbers stay and Previous and Next are off."
+            center={false}
+            code={`<Pagination page={1} pageCount={1} onPageChange={setPage} />`}
+          >
+            <div className="dx-stack dx-scroll">
+              <Pagination page={1} pageCount={1} onPageChange={noop} />
             </div>
           </Example>
           <Example
@@ -1274,6 +1360,31 @@ export function AdvancedSearchPage() {
 
 /* ------------------------------------------------------------------- Table */
 type Row = { id: string; name: string; role: string };
+type Person = {
+  id: string;
+  name: string;
+  email: string;
+  role: string;
+  phone: string;
+  team: string;
+  city: string;
+  joined: string;
+};
+const TEAM: Person[] = [
+  ['Daniel Hayes', 'Admin', 'Marketing'],
+  ['Emily Carter', 'Editor', 'Design'],
+  ['Ethan Park', 'Viewer', 'Sales'],
+  ['Hana Mori', 'Admin', 'Product'],
+].map(([name, role, team], i) => ({
+  id: String(i + 1),
+  name: name!,
+  email: `${name!.split(' ')[0]!.toLowerCase()}.${name!.split(' ')[1]!.toLowerCase()}@example.com`,
+  role: role!,
+  phone: '+91 9876543210',
+  team: team!,
+  city: 'Bengaluru',
+  joined: `1${i + 2}/03/2025`,
+}));
 const ROWS: Row[] = [
   { id: '1', name: 'Ada Lovelace', role: 'Engineer' },
   { id: '2', name: 'Grace Hopper', role: 'Designer' },
@@ -1281,6 +1392,9 @@ const ROWS: Row[] = [
 ];
 export function TablePage() {
   const [sel, setSel] = useState<string[]>([]);
+  const [selTeam, setSelTeam] = useState<string[]>(['1']);
+  const [pg, setPg] = useState(1);
+  const [q, setQ] = useState('');
   const [sort, setSort] = useState<{
     key: string;
     direction: 'asc' | 'desc';
@@ -1365,6 +1479,75 @@ export function TablePage() {
                 onSortChange={setSort}
               />
             </div>
+          </Example>
+          <Example
+            title="A full table"
+            desc="Toolbar on top, table in the middle, pagination underneath. Each row can hold a photo, text, a status and a date."
+            center={false}
+            code={`<Table
+  toolbar={<TableToolbar resultsText="24 results available">…</TableToolbar>}
+  pagination={<Pagination page={1} pageCount={6} onPageChange={setPage} />}
+  columns={columns}
+  rows={rows}
+  getRowId={(r) => r.id}
+  selectable
+/>`}
+          >
+            <div className="dx-stack">
+              <Table<Person>
+                toolbar={
+                  <TableToolbar resultsText="24 results available">
+                    <SearchField label="Search" size="sm" value={q} onChange={setQ} />
+                    <Button size="sm" leftIcon={Plus}>
+                      Create
+                    </Button>
+                  </TableToolbar>
+                }
+                columns={[
+                  {
+                    key: 'name',
+                    header: 'User',
+                    cell: (r) => (
+                      <LabelledAvatar
+                        src={face(r.name)}
+                        name={r.name}
+                        secondary={r.email}
+                        size="sm"
+                      />
+                    ),
+                  },
+                  { key: 'role', header: 'Role', cell: (r) => r.role },
+                  { key: 'team', header: 'Team', cell: (r) => r.team },
+                  {
+                    key: 'status',
+                    header: 'Status',
+                    cell: () => (
+                      <Badge type="success" icon={CheckCircle}>
+                        Active
+                      </Badge>
+                    ),
+                  },
+                  { key: 'joined', header: 'Joined', cell: (r) => r.joined },
+                ]}
+                rows={TEAM}
+                getRowId={(r) => r.id}
+                selectable
+                selectedIds={selTeam}
+                onSelectedChange={setSelTeam}
+                getRowLabel={(r) => `Select ${r.name}`}
+                pagination={<Pagination page={pg} pageCount={6} onPageChange={setPg} />}
+              />
+            </div>
+          </Example>
+          <Example
+            title="Pictures in a cell"
+            desc="A placeholder when there is no picture, one thumbnail, or a stack with a count."
+            center={false}
+            code={`<TableImage />
+<TableImage images={['/one.jpg']} alt="Daniel Hayes" />
+<TableImage images={['/one.jpg', '/two.jpg', '/three.jpg']} alt="Team" />`}
+          >
+            <TableImageBlock />
           </Example>
         </>
       }

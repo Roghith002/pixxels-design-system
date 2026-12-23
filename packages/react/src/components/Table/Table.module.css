@@ -28,6 +28,10 @@
   font-size: var(--px-text-body-lg-size);
   line-height: var(--px-text-body-lg-line-height);
 }
+.toolbarStart {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
 .toolbarStart,
 .toolbarEnd {
   display: flex;

@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { Anatomy, Example } from '../parts';
+import { PEOPLE, face, type Backdrop } from '../media';
 import {
   Avatar,
   AvatarGroup,
@@ -104,6 +105,35 @@ export function ChipPage() {
               <Chip onRemove={noop}>Design</Chip>
               <Chip onRemove={noop} size="sm">
                 Code
+              </Chip>
+            </div>
+          </Example>
+          <Example
+            title="Leading icon or picture"
+            desc="A chip can start with an icon or with a small photo."
+            code={`<Chip leadingIcon={Plus}>Design</Chip>
+<Chip leadingImage="/people/hana-mori.jpg">Hana Mori</Chip>`}
+          >
+            <div className="dx-row">
+              <Chip leadingIcon={Plus}>Design</Chip>
+              <Chip leadingImage={face('Hana Mori')}>Hana Mori</Chip>
+              <Chip leadingImage={face('Ryan Brooks')} onRemove={noop}>
+                Ryan Brooks
+              </Chip>
+            </div>
+          </Example>
+          <Example
+            title="Sizes and disabled"
+            code={`<Chip size="lg">Large</Chip>
+<Chip size="sm">Small</Chip>
+<Chip disabled>Disabled</Chip>`}
+          >
+            <div className="dx-row">
+              <Chip size="lg">Large</Chip>
+              <Chip size="sm">Small</Chip>
+              <Chip disabled>Disabled</Chip>
+              <Chip size="sm" disabled onRemove={noop}>
+                Disabled
               </Chip>
             </div>
           </Example>
@@ -365,8 +395,43 @@ export function AvatarPage() {
       examples={
         <>
           <Example
-            title="Initials"
-            desc="Without a photo, the initials are made from the name."
+            title="Photo"
+            desc="Pass src. The three sizes are 48, 40 and 32 pixels."
+            code={`<Avatar src="/people/aiko-tanaka.jpg" name="Aiko Tanaka" size="lg" />
+<Avatar src="/people/aiko-tanaka.jpg" name="Aiko Tanaka" />
+<Avatar src="/people/aiko-tanaka.jpg" name="Aiko Tanaka" size="sm" />`}
+          >
+            <div className="dx-row">
+              <Avatar src={face('Aiko Tanaka')} name="Aiko Tanaka" size="lg" />
+              <Avatar src={face('Aiko Tanaka')} name="Aiko Tanaka" />
+              <Avatar src={face('Aiko Tanaka')} name="Aiko Tanaka" size="sm" />
+            </div>
+          </Example>
+          <Example
+            title="Photo backgrounds"
+            desc="The Figma file has three kinds of photo: a background that fits the scene, a plain background, and no background. They are only image files, so pick one and use it for every person in a list."
+            code={`<Avatar src="/people/context/kevin-liu.jpg" name="Kevin Liu" />
+<Avatar src="/people/plain/kevin-liu.jpg" name="Kevin Liu" />
+<Avatar src="/people/none/kevin-liu.jpg" name="Kevin Liu" />`}
+          >
+            <div className="dx-row" style={{ gap: 32 }}>
+              {(
+                [
+                  ['context', 'Context'],
+                  ['plain', 'Plain'],
+                  ['none', 'No background'],
+                ] as [Backdrop, string][]
+              ).map(([k, t]) => (
+                <div key={k} style={{ display: 'grid', justifyItems: 'center', gap: 8 }}>
+                  <Avatar src={face('Kevin Liu', k)} name="Kevin Liu" size="lg" />
+                  <span style={{ fontSize: 12 }}>{t}</span>
+                </div>
+              ))}
+            </div>
+          </Example>
+          <Example
+            title="Initials and icon"
+            desc="Without a photo, the initials are made from the name. With no name, a person icon shows."
             code={`<Avatar name="Ada Lovelace" size="lg" />
 <Avatar name="Grace Hopper" />
 <Avatar initials="AT" size="sm" />
@@ -381,25 +446,29 @@ export function AvatarPage() {
           </Example>
           <Example
             title="With a name"
-            code={`<LabelledAvatar name="Ada Lovelace" secondary="ada@example.com" />`}
+            code={`<LabelledAvatar src="/people/aiko-tanaka.jpg" name="Aiko Tanaka" secondary="aiko@example.com" />`}
           >
             <div className="dx-row">
-              <LabelledAvatar name="Ada Lovelace" secondary="ada@example.com" />
+              <LabelledAvatar
+                src={face('Aiko Tanaka')}
+                name="Aiko Tanaka"
+                secondary="aiko.tanaka@example.com"
+              />
             </div>
           </Example>
           <Example
             title="Group"
             desc="Avatars that overlap, for a team or a list of viewers."
             code={`<AvatarGroup>
-  <Avatar name="Ada Lovelace" />
-  <Avatar name="Grace Hopper" />
-  <Avatar name="Alan Turing" />
+  <Avatar src="/people/daniel-hayes.jpg" name="Daniel Hayes" />
+  <Avatar src="/people/emily-carter.jpg" name="Emily Carter" />
+  <Avatar src="/people/ethan-park.jpg" name="Ethan Park" />
 </AvatarGroup>`}
           >
             <AvatarGroup>
-              <Avatar name="Ada Lovelace" />
-              <Avatar name="Grace Hopper" />
-              <Avatar name="Alan Turing" />
+              {PEOPLE.slice(1, 5).map((n) => (
+                <Avatar key={n} src={face(n)} name={n} />
+              ))}
             </AvatarGroup>
           </Example>
         </>
@@ -955,6 +1024,7 @@ export function StepperPage() {
             title: 'use it for large numbers.',
             node: <NumberStepper label="Salary" value={50000} onChange={noop} />,
           }}
+          related="Text field for typing any other value."
         />
       }
       api={

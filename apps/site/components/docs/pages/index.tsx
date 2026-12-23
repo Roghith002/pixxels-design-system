@@ -18,6 +18,7 @@ import { AccessibilityGuide, Content, LayoutGrid, Principles, States } from './g
 import * as CI from './cm-inputs';
 import * as CN from './cm-nav';
 import * as CO from './cm-overlay';
+import * as CX from './cm-more';
 import { AlertPage, ButtonPage, CheckboxPage, TextFieldPage, TogglePage } from './components';
 
 /** Maps each docs address to its page. The sidebar and search come from lib/docs.ts. */
@@ -64,6 +65,15 @@ export const PAGES: Record<string, ComponentType> = {
   'components/search-field': CI.SearchFieldPage,
   'components/number-stepper': CI.StepperPage,
   'components/select': CI.SelectPage,
+  'components/nested-select': CX.NestedSelectPage,
+  'components/country-select': CX.CountrySelectPage,
+  'components/phone-input': CX.PhoneInputPage,
+  'components/chip-dropdown': CX.ChipDropdownPage,
+  'components/checkbox-dropdown': CX.CheckboxDropdownPage,
+  'components/table-toolbar': CX.TableToolbarPage,
+  'components/column-visibility': CX.ColumnVisibilityPage,
+  'components/overlay': CX.OverlayPage,
+  'components/slot': CX.SlotPage,
   'components/multi-select': CI.MultiSelectPage,
   'components/radio': CI.RadioPage,
   'components/button-dropdown': CI.ButtonDropdownPage,

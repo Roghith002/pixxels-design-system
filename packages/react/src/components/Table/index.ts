@@ -4,3 +4,7 @@ export { TableToolbar } from './TableToolbar';
 export type { TableToolbarProps } from './TableToolbar';
 export { Pagination } from './Pagination';
 export type { PaginationProps } from './Pagination';
+export { ColumnVisibility } from './ColumnVisibility';
+export type { ColumnVisibilityProps, ColumnVisibilityItem } from './ColumnVisibility';
+export { TableImage } from './TableImage';
+export type { TableImageProps } from './TableImage';

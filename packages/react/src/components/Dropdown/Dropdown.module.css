@@ -23,6 +23,10 @@
   box-shadow: var(--px-shadow-down-md);
   overflow: hidden;
 }
+.popupUp {
+  top: auto;
+  bottom: calc(100% + var(--px-space-4));
+}
 .popupMin {
   min-width: 100%;
   width: max-content;

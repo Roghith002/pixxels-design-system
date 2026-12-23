@@ -300,6 +300,110 @@ export const A11Y: Record<string, A11y> = {
       'The slide is turned off when the person has asked for reduced motion.',
     ],
   },
+  'components/nested-select': {
+    keys: [
+      TAB,
+      ['ArrowDown or ArrowUp', 'Opens the list, then moves between options.'],
+      ['ArrowRight and ArrowLeft', 'Open or close the sub options of the highlighted option.'],
+      ['Type', 'Filters every level.'],
+      ['Enter', 'Chooses the highlighted option.'],
+      ['Escape', 'Closes the list.'],
+    ],
+    notes: [
+      'It is the same combobox and listbox as Select, so screen readers announce options and the chosen one.',
+      'The caret on a group has its own name, such as “Show Design options”.',
+      'Sub options are indented, but the indent is not the only cue. Each is announced as an option.',
+    ],
+  },
+  'components/country-select': {
+    keys: [
+      TAB,
+      ['ArrowDown or ArrowUp', 'Opens the list, then moves between countries.'],
+      ['Type', 'Filters the countries by name.'],
+      ['Enter', 'Chooses the highlighted country.'],
+      ['Escape', 'Closes the list.'],
+    ],
+    notes: [
+      'Flags are decorative and hidden from screen readers. The country name is always the accessible name.',
+      'The label and any error text are connected to the field.',
+      'Do not rely on the flag alone to tell countries apart.',
+    ],
+  },
+  'components/phone-input': {
+    keys: [
+      TAB,
+      ['Enter or Space', 'On the country code button, opens the list.'],
+      ['ArrowDown or ArrowUp', 'Moves between countries in the open list.'],
+      ['Enter', 'Chooses the highlighted country.'],
+      ['Escape', 'Closes the list.'],
+    ],
+    notes: [
+      'The country code button is named with the country and its code, such as “Country calling code, India +91”.',
+      'The number field is a `tel` input, so phones show a number keypad.',
+      'The label, supporting text and error are connected to the number field.',
+    ],
+  },
+  'components/chip-dropdown': {
+    keys: [
+      TAB,
+      ['Enter or Space', 'Opens the menu.'],
+      ['ArrowDown or ArrowUp', 'Moves between items.'],
+      ['Enter', 'Chooses the item.'],
+      ['Escape', 'Closes the menu and returns focus to the chip.'],
+    ],
+    notes: [
+      'The chip is a button that says it opens a menu and whether it is open.',
+      'After a choice the chip shows the chosen label, so the value is visible without opening.',
+    ],
+  },
+  'components/checkbox-dropdown': {
+    keys: [
+      TAB,
+      ['Space', 'On the checkbox, ticks or clears it.'],
+      ['Enter or Space', 'On the caret, opens the menu.'],
+      ['ArrowDown or ArrowUp', 'Moves between menu items.'],
+      ['Escape', 'Closes the menu.'],
+    ],
+    notes: [
+      'The checkbox and the caret are two controls with two names: “Select all rows” and “More selection options”.',
+      'The partial state is announced as mixed.',
+    ],
+  },
+  'components/table-toolbar': {
+    keys: [TAB],
+    notes: [
+      'The bar has the `toolbar` role and the name “Table tools”.',
+      'The count of selected rows is a live region, so a screen reader announces it when it changes.',
+      'Every tool inside is a normal control with its own name.',
+    ],
+  },
+  'components/column-visibility': {
+    keys: [
+      TAB,
+      ['Enter or Space', 'Opens the panel, or flips the focused switch.'],
+      ['Alt and ArrowUp or ArrowDown', 'On a drag handle, moves the column up or down.'],
+      ['Escape', 'Closes the panel.'],
+    ],
+    notes: [
+      'The button is named “Show or hide columns” and says whether the panel is open.',
+      'Each column is a switch with its label. Dragging is never the only way to reorder.',
+    ],
+  },
+  'components/overlay': {
+    keys: [],
+    notes: [
+      'The overlay is decorative and hidden from assistive technology.',
+      'It does not trap focus or close anything. Use Drawer, or build the focus handling and Escape key yourself.',
+      'The dim layer must give enough contrast for the content on top. Do not make it lighter.',
+    ],
+  },
+  'components/slot': {
+    keys: [],
+    notes: [
+      'The placeholder is plain text. Replace it before you ship.',
+      'Once a component is inside, the slot adds nothing for assistive technology.',
+    ],
+  },
   'components/alert': {
     keys: [TAB, ['Enter or Space', 'On the close button or an action, presses it.']],
     notes: [

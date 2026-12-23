@@ -3,6 +3,19 @@ import Link from 'next/link';
 import Tabs from '../Tabs';
 import CodeBlock from '../CodeBlock';
 import Playground from '../PlaygroundMore';
+
+const NO_PLAYGROUND = new Set([
+  'nested',
+  'country',
+  'phone',
+  'chipdropdown',
+  'checkboxdropdown',
+  'tabletoolbar',
+  'columnvisibility',
+  'overlay',
+  'slot',
+]);
+const hasPlayground = (kind: string) => !NO_PLAYGROUND.has(kind);
 import { AnatomySpec, ExampleCard, Properties } from '../ButtonKit';
 import Specs from '../Specs';
 import Redline from '../Redline';
@@ -338,9 +351,15 @@ export function ComponentPage({
                         label: 'Examples',
                         panel: (
                           <>
-                            <H2>Playground</H2>
-                            <p>Change the switches. The preview and the code update together.</p>
-                            <Playground kind={m.kind} />
+                            {hasPlayground(m.kind) && (
+                              <>
+                                <H2>Playground</H2>
+                                <p>
+                                  Change the switches. The preview and the code update together.
+                                </p>
+                                <Playground kind={m.kind} />
+                              </>
+                            )}
                             {examples}
                           </>
                         ),
@@ -767,6 +786,11 @@ export function ButtonPage() {
               ),
             }}
           />
+          <H2>Related</H2>
+          <p>
+            Button dropdown for a button that opens a menu, Chip for choosing a filter, Tabs for
+            switching views.
+          </p>
         </>
       }
       properties={<Properties />}
@@ -922,6 +946,28 @@ export function TextFieldPage() {
             </li>
             <li>Mark required fields, and keep optional ones to a minimum.</li>
           </ul>
+          <DoDont
+            doIt={{
+              title: 'keep a visible label above the field.',
+              children: (
+                <div style={{ width: 240 }}>
+                  <TextField label="Email" placeholder="name@example.com" />
+                </div>
+              ),
+            }}
+            dont={{
+              title: 'use only a placeholder as the label. It disappears as soon as people type.',
+              children: (
+                <div style={{ width: 240 }}>
+                  <TextField aria-label="Email" placeholder="Email" />
+                </div>
+              ),
+            }}
+          />
+          <H2>Related</H2>
+          <p>
+            Text area for longer text, Number stepper for numbers, Select for choosing from a list.
+          </p>
         </>
       }
       api={
@@ -1063,6 +1109,18 @@ export function CheckboxPage() {
             <li>Keep the group short. For long lists, add search or a different pattern.</li>
             <li>Use the “some selected” state only for a parent box that controls a list.</li>
           </ul>
+          <DoDont
+            doIt={{
+              title: 'write a label that says what is chosen.',
+              children: <Checkbox label="Email me a weekly summary" />,
+            }}
+            dont={{
+              title: 'use a vague label that needs the surrounding text to make sense.',
+              children: <Checkbox label="Option 1" />,
+            }}
+          />
+          <H2>Related</H2>
+          <p>Toggle for a setting that takes effect at once, Radio for one choice from a few.</p>
         </>
       }
       api={
@@ -1196,6 +1254,19 @@ export function TogglePage() {
               happening.
             </li>
           </ul>
+          <DoDont
+            doIt={{
+              title: 'name the setting, with a label that stays the same when it is on or off.',
+              children: <Toggle label="Notifications" defaultChecked />,
+            }}
+            dont={{
+              title:
+                'use a label that reads as an instruction. “Turn on” is unclear when it is already on.',
+              children: <Toggle label="Turn on notifications" defaultChecked />,
+            }}
+          />
+          <H2>Related</H2>
+          <p>Checkbox for choices that are saved with a form.</p>
         </>
       }
       api={
@@ -1366,6 +1437,28 @@ export function AlertPage() {
             </li>
             <li>Put actions inside the alert, close to the message.</li>
           </ul>
+          <DoDont
+            doIt={{
+              title: 'say what happened and what to do next.',
+              children: (
+                <div style={{ width: 300 }}>
+                  <Alert status="error" heading="Changes not saved">
+                    Check your connection and try again.
+                  </Alert>
+                </div>
+              ),
+            }}
+            dont={{
+              title: 'only say that something went wrong.',
+              children: (
+                <div style={{ width: 300 }}>
+                  <Alert status="error">Something went wrong.</Alert>
+                </div>
+              ),
+            }}
+          />
+          <H2>Related</H2>
+          <p>Toast for a short message that disappears by itself.</p>
 
           <Note>
             Check how your screen reader reads alerts that appear after the page loads, and add{' '}

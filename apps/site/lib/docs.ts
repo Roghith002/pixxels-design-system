@@ -1,5 +1,12 @@
 /** The docs map: what pages exist, how they are grouped in the sidebar, and what search can find. */
-export type DocPage = { slug: string; title: string; desc: string; status?: 'New' | 'Beta' };
+export type DocPage = {
+  slug: string;
+  title: string;
+  desc: string;
+  status?: 'New' | 'Beta';
+  /** A smaller heading in the sidebar that groups related components, such as "Dropdown". */
+  sub?: string;
+};
 export type DocGroup = { title: string; pages: DocPage[] };
 
 export const DOC_GROUPS: DocGroup[] = [
@@ -98,13 +105,20 @@ export const DOC_GROUPS: DocGroup[] = [
         desc: 'Every Pixxels component, with a live preview.',
       },
       {
-        slug: 'components/advanced-search',
-        title: 'Advanced search',
-        desc: 'A search bar with a category.',
+        slug: 'components/alert',
+        title: 'Alert',
+        desc: 'Shows a message that needs attention.',
       },
-      { slug: 'components/alert', title: 'Alert', desc: 'Shows a message that needs attention.' },
-      { slug: 'components/avatar', title: 'Avatar', desc: 'Shows a person by photo or initials.' },
-      { slug: 'components/badge', title: 'Badge', desc: 'Labels the status of something.' },
+      {
+        slug: 'components/avatar',
+        title: 'Avatar',
+        desc: 'Shows a person by photo or initials.',
+      },
+      {
+        slug: 'components/badge',
+        title: 'Badge',
+        desc: 'Labels the status of something.',
+      },
       {
         slug: 'components/breadcrumbs',
         title: 'Breadcrumbs',
@@ -114,11 +128,6 @@ export const DOC_GROUPS: DocGroup[] = [
         slug: 'components/button',
         title: 'Button',
         desc: 'Starts an action. Four variants, three sizes, icons before or after the label, and an optional count.',
-      },
-      {
-        slug: 'components/button-dropdown',
-        title: 'Button dropdown',
-        desc: 'A button that opens a menu of actions.',
       },
       {
         slug: 'components/carousel-banner',
@@ -156,29 +165,27 @@ export const DOC_GROUPS: DocGroup[] = [
         desc: 'Adds files by choosing or dropping them.',
       },
       {
-        slug: 'components/multi-select',
-        title: 'Multi select',
-        desc: 'Picks several options from a list.',
-      },
-      {
         slug: 'components/number-stepper',
         title: 'Number stepper',
         desc: 'Raises or lowers a number.',
       },
       {
-        slug: 'components/pagination',
-        title: 'Pagination',
-        desc: 'Moves between pages of results.',
+        slug: 'components/overlay',
+        title: 'Overlay',
+        desc: 'Dims the page behind a drawer or dialog.',
+        status: 'New',
       },
-      { slug: 'components/radio', title: 'Radio', desc: 'Lets people pick exactly one option.' },
       {
-        slug: 'components/search-field',
-        title: 'Search field',
-        desc: 'Searches a list or a page.',
+        slug: 'components/radio',
+        title: 'Radio',
+        desc: 'Lets people pick exactly one option.',
       },
-      { slug: 'components/select', title: 'Select', desc: 'Picks one option from a list.' },
-      { slug: 'components/sidebar', title: 'Sidebar', desc: 'The main navigation of an app.' },
-      { slug: 'components/table', title: 'Table', desc: 'Shows data in rows and columns.' },
+      {
+        slug: 'components/slot',
+        title: 'Slot',
+        desc: 'A placeholder that holds a place for another component.',
+        status: 'New',
+      },
       {
         slug: 'components/tabs',
         title: 'Tabs',
@@ -194,9 +201,118 @@ export const DOC_GROUPS: DocGroup[] = [
         title: 'Text field',
         desc: 'Lets people type a short answer.',
       },
-      { slug: 'components/toast', title: 'Toast', desc: 'A short message that hides by itself.' },
-      { slug: 'components/toggle', title: 'Toggle', desc: 'Switches one setting on or off.' },
-      { slug: 'components/tooltip', title: 'Tooltip', desc: 'A short hint on hover or focus.' },
+      {
+        slug: 'components/toast',
+        title: 'Toast',
+        desc: 'A short message that hides by itself.',
+      },
+      {
+        slug: 'components/toggle',
+        title: 'Toggle',
+        desc: 'Switches one setting on or off.',
+      },
+      {
+        slug: 'components/tooltip',
+        title: 'Tooltip',
+        desc: 'A short hint on hover or focus.',
+      },
+      {
+        slug: 'components/select',
+        title: 'Select',
+        desc: 'Picks one option from a list.',
+        sub: 'Dropdown',
+      },
+      {
+        slug: 'components/multi-select',
+        title: 'Multi select',
+        desc: 'Picks several options from a list.',
+        sub: 'Dropdown',
+      },
+      {
+        slug: 'components/nested-select',
+        title: 'Nested select',
+        desc: 'A select whose options open sub options.',
+        status: 'New',
+        sub: 'Dropdown',
+      },
+      {
+        slug: 'components/country-select',
+        title: 'Country select',
+        desc: 'Picks a country from a list with flags.',
+        status: 'New',
+        sub: 'Dropdown',
+      },
+      {
+        slug: 'components/phone-input',
+        title: 'Phone number',
+        desc: 'A phone field with a country calling code.',
+        status: 'New',
+        sub: 'Dropdown',
+      },
+      {
+        slug: 'components/button-dropdown',
+        title: 'Button dropdown',
+        desc: 'A button that opens a menu of actions.',
+        sub: 'Dropdown',
+      },
+      {
+        slug: 'components/chip-dropdown',
+        title: 'Chip dropdown',
+        desc: 'A chip that opens a small menu.',
+        status: 'New',
+        sub: 'Dropdown',
+      },
+      {
+        slug: 'components/checkbox-dropdown',
+        title: 'Checkbox dropdown',
+        desc: 'A compact menu where people tick several options.',
+        status: 'New',
+        sub: 'Dropdown',
+      },
+      {
+        slug: 'components/search-field',
+        title: 'Search field',
+        desc: 'Searches a list or a page.',
+        sub: 'Search',
+      },
+      {
+        slug: 'components/advanced-search',
+        title: 'Advanced search',
+        desc: 'A search bar with a category.',
+        sub: 'Search',
+      },
+      {
+        slug: 'components/table',
+        title: 'Table',
+        desc: 'Shows data in rows and columns.',
+        sub: 'Table',
+      },
+      {
+        slug: 'components/table-toolbar',
+        title: 'Table toolbar',
+        desc: 'The bar above a table, with results, search and actions.',
+        status: 'New',
+        sub: 'Table',
+      },
+      {
+        slug: 'components/column-visibility',
+        title: 'Column visibility',
+        desc: 'Lets people choose which table columns show.',
+        status: 'New',
+        sub: 'Table',
+      },
+      {
+        slug: 'components/pagination',
+        title: 'Pagination',
+        desc: 'Moves between pages of results.',
+        sub: 'Table',
+      },
+      {
+        slug: 'components/sidebar',
+        title: 'Sidebar',
+        desc: 'Main navigation and sub navigation for an app.',
+        sub: 'Navigation',
+      },
     ],
   },
   {
@@ -455,5 +571,68 @@ export const COMPONENT_LIST: ComponentCard[] = [
     pv: 'drawer',
     slug: 'components/drawer',
     desc: 'A panel that slides in from the side.',
+  },
+  {
+    cat: 'Inputs',
+    name: 'Nested select',
+    pv: 'select',
+    slug: 'components/nested-select',
+    desc: 'A select with sub options.',
+  },
+  {
+    cat: 'Inputs',
+    name: 'Country select',
+    pv: 'select',
+    slug: 'components/country-select',
+    desc: 'Picks a country, with flags.',
+  },
+  {
+    cat: 'Inputs',
+    name: 'Phone number',
+    pv: 'textfield',
+    slug: 'components/phone-input',
+    desc: 'A number field with a calling code.',
+  },
+  {
+    cat: 'Actions',
+    name: 'Chip dropdown',
+    pv: 'chip',
+    slug: 'components/chip-dropdown',
+    desc: 'A chip that opens a small menu.',
+  },
+  {
+    cat: 'Inputs',
+    name: 'Checkbox dropdown',
+    pv: 'checkbox',
+    slug: 'components/checkbox-dropdown',
+    desc: 'A checkbox with a menu, for table headers.',
+  },
+  {
+    cat: 'Display',
+    name: 'Table toolbar',
+    pv: 'table',
+    slug: 'components/table-toolbar',
+    desc: 'Results, tools and bulk actions above a table.',
+  },
+  {
+    cat: 'Display',
+    name: 'Column visibility',
+    pv: 'table',
+    slug: 'components/column-visibility',
+    desc: 'Chooses which table columns show.',
+  },
+  {
+    cat: 'Display',
+    name: 'Slot',
+    pv: 'slot',
+    slug: 'components/slot',
+    desc: 'A placeholder for another component.',
+  },
+  {
+    cat: 'Feedback and overlays',
+    name: 'Overlay',
+    pv: 'overlay',
+    slug: 'components/overlay',
+    desc: 'The dark layer behind drawers and dialogs.',
   },
 ];

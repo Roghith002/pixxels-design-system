@@ -397,14 +397,13 @@ export function ExampleCard({
   level?: 2 | 3;
   children: ReactNode;
 }) {
-  const [view, setView] = useState<'preview' | 'styles' | 'code'>('preview');
+  const [view, setView] = useState<'preview' | 'styles'>('preview');
   const preview = useRef<HTMLDivElement>(null);
   const read = useRead(preview, [view]);
   const Head = level === 2 ? 'h2' : 'h3';
-  const tabs: ['preview' | 'styles' | 'code', string][] = [
+  const tabs: ['preview' | 'styles', string][] = [
     ['preview', 'Preview'],
     ['styles', 'Styles'],
-    ['code', 'Code'],
   ];
   return (
     <section className="dx-ex">
@@ -426,7 +425,6 @@ export function ExampleCard({
               </button>
             ))}
           </div>
-          <CopyText text={code}>Copy code</CopyText>
         </div>
         <div
           className={`dx-ex__preview${view === 'preview' ? '' : ' dx-ex__preview--off'}`}
@@ -435,7 +433,7 @@ export function ExampleCard({
           {children}
         </div>
         {view === 'styles' && <StylesPanel read={read} sel={sel} />}
-        {view === 'code' && <CodeBlock code={code} lang="tsx" />}
+        <CodeBlock code={code} lang="tsx" />
       </div>
     </section>
   );

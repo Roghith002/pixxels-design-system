@@ -26,6 +26,7 @@ import {
   TextField,
   Toggle,
 } from '../ui';
+import { asset } from '@/lib/base';
 import { CaretDown, Plus, DotsThreeVertical, MagnifyingGlass } from '../icons';
 
 const noop = () => {};
@@ -178,10 +179,23 @@ function Preview({ pv }: { pv: string }) {
           ))}
         </div>
       );
+    case 'slot':
+      return (
+        <div className="wf wf-slot" aria-hidden="true">
+          <span>Swap with another component</span>
+        </div>
+      );
+    case 'overlay':
+      return (
+        <div className="wf wf-over" aria-hidden="true">
+          <i />
+          <b />
+        </div>
+      );
     case 'carousel':
       return (
         <div className="wf wf-car" aria-hidden="true">
-          <b />
+          <b style={{ backgroundImage: `url(${asset('/carousel/banner-2.jpg')})` }} />
           <span>
             <i className="is-on" />
             <i />

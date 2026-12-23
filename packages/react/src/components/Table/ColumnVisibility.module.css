@@ -1,0 +1,98 @@
+.root {
+  position: relative;
+  display: inline-flex;
+}
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--px-radius-xs);
+  background: transparent;
+  color: var(--px-color-primary);
+  cursor: pointer;
+}
+.trigger:hover,
+.triggerOpen {
+  background: var(--px-color-primary-a10);
+}
+.trigger:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--px-color-focus-ring);
+}
+.panel {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + var(--px-space-4));
+  inset-inline-end: 0;
+  box-sizing: border-box;
+  width: 224px;
+  background: var(--px-color-surface-container-lowest);
+  border: 1px solid var(--px-color-outline-2);
+  border-radius: var(--px-radius-xs);
+  box-shadow: var(--px-shadow-down-md);
+  font-size: var(--px-text-body-sm-size);
+  line-height: var(--px-text-body-sm-line-height);
+}
+.head {
+  margin: 0;
+  padding: var(--px-space-8) var(--px-space-12);
+  color: var(--px-color-on-surface-variant);
+}
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 264px;
+  overflow-y: auto;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--px-space-8);
+  min-height: 36px;
+  padding: 0 var(--px-space-12);
+}
+.row:hover {
+  background: var(--px-color-primary-a10);
+}
+.dragging {
+  opacity: 0.5;
+}
+.handle {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  border-radius: var(--px-radius-2xs);
+  background: transparent;
+  color: var(--px-color-on-surface-variant);
+  cursor: grab;
+}
+.handle:focus-visible {
+  outline: 2px solid var(--px-color-primary);
+}
+.foot {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--px-space-8) var(--px-space-12);
+  border-top: 1px solid var(--px-color-outline-2);
+}
+.foot button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--px-color-primary);
+  cursor: pointer;
+}
+.foot button:hover {
+  text-decoration: underline;
+}
+.foot button:focus-visible {
+  outline: 2px solid var(--px-color-primary);
+  outline-offset: 2px;
+}

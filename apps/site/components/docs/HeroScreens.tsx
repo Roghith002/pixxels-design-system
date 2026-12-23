@@ -27,6 +27,10 @@ import {
   RadioGroup,
   SearchField,
   Select,
+  CountrySelect,
+  PhoneInput,
+  Slot,
+  COUNTRIES,
   Sidebar,
   SidebarItem,
   SidebarToggle,
@@ -536,15 +540,7 @@ function Suggestions() {
   );
 }
 
-const SLIDES = [
-  [
-    'login-visual',
-    'Start with a system, not a blank page.',
-    'Tokens, components and docs in one place.',
-  ],
-  ['sofia-martinez', 'Built with your team.', 'Share one source of truth across design and code.'],
-  ['daniel-hayes', 'Accessible by default.', 'Tested with keyboards and screen readers.'],
-];
+const SLIDES = [1, 2, 3, 4, 5];
 
 function LoginCarousel() {
   return (
@@ -583,14 +579,9 @@ function LoginCarousel() {
           className="hw-car"
           autoPlay={false}
           label="Highlights"
-          slides={SLIDES.map(([img, h, p]) => (
-            <div key={img} className="hw-slide">
-              <img src={face(img!)} alt="" />
-              <div className="hw-slide__shade" />
-              <div className="hw-slide__copy">
-                <h3>{h}</h3>
-                <p>{p}</p>
-              </div>
+          slides={SLIDES.map((n) => (
+            <div key={n} className="hw-slide">
+              <img src={asset(`/carousel/banner-${n}.jpg`)} alt="" />
             </div>
           ))}
         />
@@ -919,7 +910,60 @@ const SCREENS: Record<string, ReactNode> = {
   ),
   checkbox: <Filters focus="checkbox" />,
   radio: <Filters focus="radio" />,
+  'nested-select': (
+    <Panel title="Assign to a team" open>
+      <Select
+        label="Area"
+        options={[
+          {
+            value: 'design',
+            label: 'Design',
+            options: [
+              { value: 'ux', label: 'UX' },
+              { value: 'brand', label: 'Brand' },
+            ],
+          },
+          { value: 'build', label: 'Build' },
+        ]}
+        value="ux"
+        onChange={noop}
+      />
+    </Panel>
+  ),
+  'country-select': (
+    <Panel title="Shipping address" open>
+      <CountrySelect
+        countries={COUNTRIES.filter((c) => ['IN', 'NZ', 'LK', 'SE', 'LR'].includes(c.code))}
+        value="IN"
+        onChange={noop}
+      />
+    </Panel>
+  ),
+  'phone-input': (
+    <Panel title="Contact details" foot={false}>
+      <TextField label="Full name" defaultValue="Priya Sharma" readOnly />
+      <PhoneInput
+        countries={COUNTRIES.filter((c) => ['IN', 'NZ', 'LK', 'SE', 'LR'].includes(c.code))}
+        value="9876543210"
+        onChange={noop}
+        country="IN"
+        onCountryChange={noop}
+        required
+      />
+    </Panel>
+  ),
+  slot: (
+    <Panel title="Dashboard layout" foot={false}>
+      <Slot label="Add a chart" />
+      <Slot label="Add a table" />
+    </Panel>
+  ),
 };
+SCREENS['chip-dropdown'] = SCREENS.chip!;
+SCREENS['checkbox-dropdown'] = SCREENS.table!;
+SCREENS['table-toolbar'] = SCREENS.table!;
+SCREENS['column-visibility'] = SCREENS.table!;
+SCREENS.overlay = SCREENS.drawer!;
 
 /** One filter drawer, used by the Checkbox and the Radio pages. */
 function Filters({ focus }: { focus: 'checkbox' | 'radio' }) {

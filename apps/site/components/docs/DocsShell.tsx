@@ -2,7 +2,7 @@
 import OnThisPage from './OnThisPage';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { DOC_GROUPS, ALL_PAGES, neighbours } from '@/lib/docs';
 import { asset, FIGMA_COMMUNITY_URL, GITHUB } from '@/lib/base';
 import { GithubMark } from '../GithubMark';
@@ -196,16 +196,23 @@ export default function DocsShell({ children }: { children: React.ReactNode }) {
                     <CaretDown size={14} aria-hidden="true" />
                   </button>
                   <ul hidden={!on}>
-                    {g.pages.map((p) => (
-                      <li key={p.slug}>
-                        <Link
-                          href={`/docs/${p.slug}/`}
-                          aria-current={slug === p.slug ? 'page' : undefined}
-                        >
-                          {p.title}
-                          {p.status && <em>{p.status}</em>}
-                        </Link>
-                      </li>
+                    {g.pages.map((p, i) => (
+                      <Fragment key={p.slug}>
+                        {p.sub && g.pages[i - 1]?.sub !== p.sub && (
+                          <li className="dx-side__sub" role="presentation">
+                            {p.sub}
+                          </li>
+                        )}
+                        <li className={p.sub ? 'dx-side__in' : undefined}>
+                          <Link
+                            href={`/docs/${p.slug}/`}
+                            aria-current={slug === p.slug ? 'page' : undefined}
+                          >
+                            {p.title}
+                            {p.status && <em>{p.status}</em>}
+                          </Link>
+                        </li>
+                      </Fragment>
                     ))}
                   </ul>
                 </div>

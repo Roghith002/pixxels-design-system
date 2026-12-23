@@ -1,28 +1,13 @@
 'use client';
 import { useState } from 'react';
 import { Anatomy, Example } from '../parts';
+import { BANNER_W, bannerSlides } from '../media';
 import { Button, CarouselBanner, Drawer, InfoTooltip, Toast, Tooltip } from '../../ui';
 import { ComponentPage } from './components';
 import { Api, DocUsage } from './cm-shared';
 
 const noop = () => {};
-const slide = (n: number, c: string) => (
-  <div
-    key={n}
-    style={{
-      display: 'grid',
-      placeItems: 'center',
-      height: 160,
-      background: `var(--px-color-${c})`,
-      color: 'var(--px-color-white)',
-      fontSize: 22,
-      fontWeight: 700,
-    }}
-  >
-    Banner {n}
-  </div>
-);
-const SLIDES = [slide(1, 'primary-500'), slide(2, 'info-500'), slide(3, 'success-500')];
+const SLIDES = bannerSlides();
 
 /* ---------------------------------------------------------- CarouselBanner */
 export function CarouselPage() {
@@ -61,25 +46,60 @@ export function CarouselPage() {
             },
           ]}
         >
-          <CarouselBanner slides={SLIDES} autoPlay={false} label="Anatomy" />
+          <div style={{ width: BANNER_W, margin: '0 auto' }}>
+            <CarouselBanner slides={SLIDES} autoPlay={false} label="Anatomy" />
+          </div>
         </Anatomy>
       }
       examples={
         <>
           <Example
             title="Default"
-            desc="Auto play is off here so the page stays still. Turn it on with autoPlay."
+            desc="Banners are 4:5 photos, 712 by 900 in the Figma file. Auto play is off here so the page stays still."
             center={false}
             code={`<CarouselBanner
   label="Product news"
+  autoPlay={false}
   slides={[
-    <img key="1" src="/one.png" alt="New dashboard" />,
-    <img key="2" src="/two.png" alt="Faster search" />,
+    <img key="1" src="/one.jpg" alt="A pond in a rainforest" />,
+    <img key="2" src="/two.jpg" alt="A granite cliff above a meadow" />,
   ]}
 />`}
           >
-            <div className="dx-stack">
+            <div style={{ width: BANNER_W }}>
               <CarouselBanner slides={SLIDES} autoPlay={false} label="Product news" />
+            </div>
+          </Example>
+          <Example
+            title="Banner 1 to 5"
+            desc="The bar under the banner shows where you are. The long bar is the banner on screen."
+            center={false}
+            code={`<CarouselBanner slides={slides} defaultIndex={0} autoPlay={false} />
+<CarouselBanner slides={slides} defaultIndex={1} autoPlay={false} />
+<CarouselBanner slides={slides} defaultIndex={2} autoPlay={false} />`}
+          >
+            <div
+              style={{ display: 'grid', gridTemplateColumns: 'repeat(5, minmax(0, 1fr))', gap: 12 }}
+            >
+              {[0, 1, 2, 3, 4].map((i) => (
+                <CarouselBanner
+                  key={i}
+                  slides={SLIDES}
+                  defaultIndex={i}
+                  autoPlay={false}
+                  label={`Banner ${i + 1}`}
+                />
+              ))}
+            </div>
+          </Example>
+          <Example
+            title="Auto play with a pause button"
+            desc="Banners change every five seconds. The button stops them. Auto play also stops while the pointer or focus is on the carousel."
+            center={false}
+            code={`<CarouselBanner label="Product news" slides={slides} interval={5000} />`}
+          >
+            <div style={{ width: BANNER_W }}>
+              <CarouselBanner slides={SLIDES} label="Product news, playing" />
             </div>
           </Example>
         </>
@@ -104,6 +124,7 @@ export function CarouselPage() {
             title: 'check that banners still read well on narrow screens.',
             node: <p style={{ margin: 0 }}>Long headline that wraps over three lines</p>,
           }}
+          related="Alert for a single message that needs attention."
         />
       }
       api={
@@ -430,6 +451,7 @@ export function TooltipPage() {
             title: 'make sure the same help is reachable by keyboard.',
             node: <p style={{ margin: 0 }}>Focus the control to see the tip</p>,
           }}
+          related="Toast for a message that disappears by itself, Alert for one that stays on the page."
         />
       }
       api={
@@ -501,6 +523,7 @@ export function TooltipPage() {
 /* ------------------------------------------------------------------ Drawer */
 export function DrawerPage() {
   const [open, setOpen] = useState(false);
+  const [wide, setWide] = useState(false);
   return (
     <ComponentPage
       slug="components/drawer"
@@ -604,6 +627,23 @@ export function DrawerPage() {
               <p>Drawer content goes here.</p>
             </Drawer>
           </Example>
+          <Example
+            title="Small and large"
+            desc="Small is for short forms. Large is for tables, long forms and detail views."
+            code={`<Drawer open={open} onOpenChange={setOpen} title="Order details" size="lg">…</Drawer>`}
+          >
+            <div className="dx-row">
+              <Button variant="outline" onClick={() => setOpen(true)}>
+                Small
+              </Button>
+              <Button variant="outline" onClick={() => setWide(true)}>
+                Large
+              </Button>
+            </div>
+            <Drawer open={wide} onOpenChange={setWide} title="Order details" size="lg">
+              <p>A large drawer gives wide content more room.</p>
+            </Drawer>
+          </Example>
         </>
       }
       usage={
@@ -626,6 +666,7 @@ export function DrawerPage() {
             title: 'on small screens a drawer covers the whole page.',
             node: <p style={{ margin: 0 }}>Full-width on mobile</p>,
           }}
+          related="Alert for a message that needs attention, Tabs for views of one page."
         />
       }
       api={

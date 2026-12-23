@@ -40,6 +40,15 @@ export default function A11yTab({ slug }: { slug: string }) {
           </div>
         </>
       )}
+      {d.keys.length === 0 && (
+        <>
+          <H2>Keyboard</H2>
+          <p>
+            This component is not interactive, so it has no keyboard behaviour and is skipped when
+            people tab through the page.
+          </p>
+        </>
+      )}
       <H2>Screen readers and good practice</H2>
       <ul>
         {d.notes.map((n) => (

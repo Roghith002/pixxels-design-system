@@ -1,0 +1,15 @@
+.slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: var(--px-space-8) var(--px-space-14);
+  border: 1px dashed var(--px-color-outline-2);
+  border-radius: var(--px-radius-xs);
+  background: var(--px-color-surface-container);
+  color: var(--px-color-on-surface-variant);
+  font-size: var(--px-text-body-sm-size);
+  line-height: var(--px-text-body-sm-line-height);
+  text-align: center;
+}

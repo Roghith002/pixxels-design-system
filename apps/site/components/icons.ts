@@ -18,6 +18,7 @@ export {
   ArrowDown,
   PencilSimple,
   Trash,
+  Export,
   MagnifyingGlass,
   House,
   Warning,

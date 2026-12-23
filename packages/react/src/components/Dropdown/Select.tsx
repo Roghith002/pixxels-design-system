@@ -12,6 +12,7 @@ import { FieldShell, fieldStyles } from '../Field/Field';
 import { Chip } from '../Chip';
 import { cx } from '../../utils/cx';
 import { useDismiss } from './useDismiss';
+import { useUpOffset } from './useUpOffset';
 import styles from './Dropdown.module.css';
 
 export interface SelectOption {
@@ -34,6 +35,10 @@ interface BaseProps {
   supportingText?: ReactNode;
   error?: boolean;
   disabled?: boolean;
+  /** Which way the list opens. Default "down". Use "up" near the bottom of the screen. */
+  placement?: 'down' | 'up';
+  /** Opens the list on first render. For docs and screenshots. */
+  defaultOpen?: boolean;
   id?: string;
   className?: string;
 }
@@ -62,6 +67,16 @@ function findOption(list: SelectOption[], value: string): SelectOption | undefin
     if (inner) return inner;
   }
   return undefined;
+}
+
+/** The values of every group that holds `value`, so the list opens with the chosen option in view. */
+function ancestorsOf(list: SelectOption[], value: string, trail: string[] = []): string[] | null {
+  for (const o of list) {
+    if (o.value === value) return trail;
+    const inner = o.options && ancestorsOf(o.options, value, [...trail, o.value]);
+    if (inner) return inner;
+  }
+  return null;
 }
 
 /** Keeps options whose label contains `query`, or that have a sub option that does. */
@@ -94,16 +109,21 @@ function SelectBase(
     supportingText,
     error,
     disabled,
+    placement = 'down',
+    defaultOpen = false,
     className,
   } = props;
   const auto = useId();
   const id = props.id ?? auto;
   const listId = `${id}-list`;
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(defaultOpen);
   const [active, setActive] = useState(0);
   const [query, setQuery] = useState('');
   const input = useRef<HTMLInputElement>(null);
-  const [expandedSet, setExpandedSet] = useState<Set<string>>(new Set());
+  const [expandedSet, setExpandedSet] = useState<Set<string>>(() => {
+    const first = props.multiple ? props.value[0] : props.value;
+    return new Set((first && ancestorsOf(options, first)) || []);
+  });
   const root = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const close = useCallback(() => {
@@ -111,6 +131,7 @@ function SelectBase(
     setQuery('');
   }, []);
   useDismiss(open, root, close);
+  const upStyle = useUpOffset(open && placement === 'up', root);
 
   const selected: string[] = props.multiple ? props.value : props.value ? [props.value] : [];
 
@@ -303,7 +324,8 @@ function SelectBase(
             role="listbox"
             aria-multiselectable={props.multiple || undefined}
             aria-labelledby={labelId}
-            className={cx(styles.popup, styles.listbox)}
+            className={cx(styles.popup, styles.listbox, placement === 'up' && styles.popupUp)}
+            style={upStyle}
           >
             {rows.length === 0 && (
               <li role="presentation" className={styles.empty}>

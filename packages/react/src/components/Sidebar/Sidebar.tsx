@@ -125,6 +125,7 @@ export function SidebarMenuItem({
     <button
       type="button"
       aria-haspopup="menu"
+      aria-current={rest.selected ? 'page' : undefined}
       aria-label={open ? undefined : rest.label}
       title={open ? undefined : rest.label}
       className={cx(styles.item, rest.className)}
@@ -132,7 +133,7 @@ export function SidebarMenuItem({
     >
       {rest.icon && (
         <span className={styles.icon}>
-          <PxIcon icon={rest.icon} size={24} />
+          <PxIcon icon={rest.icon} size={24} weight={rest.selected ? 'fill' : 'regular'} />
         </span>
       )}
       {open && <span className={styles.label}>{rest.label}</span>}

@@ -37,6 +37,7 @@ import {
   type DateRange,
   type UploadFile,
 } from '../ui';
+import { BANNER_W, bannerSlides, face } from './media';
 import { Cube, Dashboard, GearSix, House, Plus, UsersThree } from '../icons';
 
 const ids = (a: string[]) => a.map((id) => ({ id }));
@@ -116,8 +117,9 @@ function BadgePg() {
 
 function AvatarPg() {
   const [size, setSize] = useState('md');
-  const [kind, setKind] = useState('name');
+  const [kind, setKind] = useState('photo');
   const a: string[] = [];
+  if (kind === 'photo') a.push('src="/people/hana-mori.jpg"', 'name="Hana Mori"');
   if (kind === 'name') a.push('name="Ada Lovelace"');
   if (kind === 'initials') a.push('initials="AL"');
   if (size !== 'md') a.push(`size="${size}"`);
@@ -129,7 +131,12 @@ function AvatarPg() {
           <Seg label="Size" opts={ids(['lg', 'md', 'sm'])} value={size} onChange={setSize} />
           <Seg
             label="Shows"
-            opts={[{ id: 'name', label: 'name' }, { id: 'initials' }, { id: 'icon' }]}
+            opts={[
+              { id: 'photo' },
+              { id: 'name', label: 'name' },
+              { id: 'initials' },
+              { id: 'icon' },
+            ]}
             value={kind}
             onChange={setKind}
           />
@@ -138,7 +145,8 @@ function AvatarPg() {
     >
       <Avatar
         size={size as 'md'}
-        name={kind === 'name' ? 'Ada Lovelace' : undefined}
+        src={kind === 'photo' ? face('Hana Mori') : undefined}
+        name={kind === 'photo' ? 'Hana Mori' : kind === 'name' ? 'Ada Lovelace' : undefined}
         initials={kind === 'initials' ? 'AL' : undefined}
       />
     </Shell>
@@ -790,23 +798,7 @@ function TablePg() {
   );
 }
 
-const SLIDES = ['primary-500', 'info-500', 'success-500'].map((c, i) => (
-  <div
-    key={c}
-    style={{
-      display: 'grid',
-      placeItems: 'center',
-      height: 180,
-      background: `var(--px-color-${c})`,
-      color: 'var(--px-color-white)',
-      font: 'inherit',
-      fontSize: 24,
-      fontWeight: 700,
-    }}
-  >
-    Banner {i + 1}
-  </div>
-));
+const SLIDES = bannerSlides();
 function CarouselPg() {
   const [auto, setAuto] = useState(false);
   const [hide, setHide] = useState(false);
@@ -825,7 +817,7 @@ function CarouselPg() {
         </>
       }
     >
-      <div style={{ width: '100%', maxWidth: 560 }}>
+      <div style={{ width: BANNER_W }}>
         <CarouselBanner
           key={`${auto}`}
           slides={SLIDES}
