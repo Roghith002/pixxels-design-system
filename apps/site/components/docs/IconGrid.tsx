@@ -5,6 +5,7 @@ import * as Icons from '../icons';
 export default function IconGrid() {
   const [q, setQ] = useState('');
   const [fill, setFill] = useState(false);
+  const [size, setSize] = useState(24);
   const list = useMemo(
     () =>
       Object.entries(Icons as Record<string, unknown>)
@@ -44,11 +45,24 @@ export default function IconGrid() {
             Fill
           </button>
         </div>
+        <div role="group" aria-label="Size">
+          {[16, 20, 24].map((n) => (
+            <button
+              key={n}
+              type="button"
+              aria-pressed={size === n}
+              className={size === n ? 'is-on' : ''}
+              onClick={() => setSize(n)}
+            >
+              {n}px
+            </button>
+          ))}
+        </div>
       </div>
       <ul>
         {list.map(([n, I]) => (
           <li key={n}>
-            <I size={24} weight={fill ? 'fill' : 'regular'} />
+            <I size={size} weight={fill ? 'fill' : 'regular'} />
             <span>{n}</span>
           </li>
         ))}

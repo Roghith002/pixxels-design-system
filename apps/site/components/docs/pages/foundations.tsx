@@ -2,6 +2,18 @@ import Link from 'next/link';
 import type { CSSProperties } from 'react';
 import CodeBlock from '../CodeBlock';
 import IconGrid from '../IconGrid';
+import {
+  FigmaMap,
+  FigmaOnly,
+  IconColour,
+  IconSizes,
+  IconWeights,
+  IconWithText,
+  LabelPair,
+  MeaningPair,
+  SizePair,
+  WeightPair,
+} from '../IconScenes';
 import ColourPlayground from '../ColourPlayground';
 import { DoDont, H2, H3, Note, PageHead, Why } from '../parts';
 import PageFrame from '../PageFrame';
@@ -1351,33 +1363,250 @@ export function Icons() {
       title="Icons"
       desc="Phosphor icons in Pixxels sizes and two weights."
       scene="icons"
+      tabs={[
+        {
+          id: 'overview',
+          label: 'Overview',
+          h2: ['How icons work', 'Source and naming', 'Principles'],
+        },
+        {
+          id: 'library',
+          label: 'Library',
+          h2: ['Icons used here', 'Icons made in Figma', 'Figma names and code names'],
+        },
+        {
+          id: 'usage',
+          label: 'Usage',
+          h2: ['Sizes', 'Weights', 'Colour', 'Icon and text', TDD],
+        },
+        {
+          id: 'accessibility',
+          label: 'Accessibility',
+          h2: ['Name the icons that stand alone', 'Size of the target', 'Do not rely on the icon'],
+        },
+        { id: 'code', label: 'Code', h2: ['Use an icon in code', 'Other ways to import'] },
+      ]}
     >
       <p>
-        Pixxels icons are{' '}
+        Icons give a short word a picture: save, search, delete. Pixxels uses{' '}
         <a href="https://phosphoricons.com" target="_blank" rel="noreferrer">
           Phosphor Icons
         </a>{' '}
-        with Pixxels sizes: 16, 20 and 24px. There are two weights, regular (outline) and fill.
-        Icons take the colour of the text around them. The set below shows the icons used on this
-        site. The full Phosphor library is also available.
+        in three sizes and two weights, so every icon in a product looks like it was drawn by one
+        hand.
       </p>
       <Why>
         One family drawn in one style keeps icons from looking like they came from different places.
         The three sizes sit comfortably beside the common text sizes, and icons take the colour of
         the text next to them, so they follow your colour changes without extra work.
       </Why>
-      <H2>Icons used here</H2>
-      <IconGrid />
-      <H2>Use an icon</H2>
-      <CodeBlock
-        code={`import { PxIcon } from '@pixxels/icons';
-import { MagnifyingGlass } from '@phosphor-icons/react';
 
-<PxIcon icon={MagnifyingGlass} size={20} label="Search" />`}
+      <H2>How icons work</H2>
+      <p>
+        An icon is a vector shape, so it stays sharp at any size. It sits in a square box, 16, 20 or
+        24px wide, and takes the colour of the text around it. There are two weights.{' '}
+        <em>Regular</em> is an outline and is the default. <em>Fill</em> is solid and shows that
+        something is active.
+      </p>
+      <p>
+        Components already use icons in the right size, so most of the time you pick the icon and
+        leave the rest to the component.
+      </p>
+      <H2>Source and naming</H2>
+      <p>
+        The full Phosphor library of more than 9,000 icons is available through{' '}
+        <code>@pixxels/icons</code>. In code, icons are named in PascalCase, such as{' '}
+        <code>MagnifyingGlass</code>. Phosphor writes the same names in lower case with dashes on
+        its own site, such as <code>magnifying-glass</code>.
+      </p>
+      <p>
+        A few icons exist only in the Pixxels Figma file, and a few Figma names differ from the code
+        names. Both are listed in the Library tab.
+      </p>
+      <H2>Principles</H2>
+      <ul className="dx-tg__rules">
+        <li>
+          <b>Use an icon for a reason</b>
+          <span>
+            An icon should make something quicker to find or understand. If it only decorates, leave
+            it out.
+          </span>
+        </li>
+        <li>
+          <b>Pair it with a word</b>
+          <span>
+            Only a few icons are understood by everyone. Put a label next to the rest, and give an
+            icon on its own a name for screen readers.
+          </span>
+        </li>
+        <li>
+          <b>Reuse the same icon</b>
+          <span>
+            Use one icon for one meaning across the whole product. If delete is a bin on one page,
+            it is a bin everywhere.
+          </span>
+        </li>
+        <li>
+          <b>One weight at a time</b>
+          <span>
+            Keep icons in a group in the same weight. Use fill only to mark the one that is active.
+          </span>
+        </li>
+      </ul>
+
+      <H2>Icons used here</H2>
+      <p>
+        These are the icons used on this site. Search them, switch the weight and the size, and copy
+        the name into your code. For any other icon, search the full set on the{' '}
+        <a href="https://phosphoricons.com" target="_blank" rel="noreferrer">
+          Phosphor website
+        </a>
+        .
+      </p>
+      <IconGrid />
+      <H2>Icons made in Figma</H2>
+      <p>
+        These five icons are drawn in the Pixxels Figma file and are not in Phosphor. They come with{' '}
+        <code>@pixxels/icons</code> and work in the same way as any other icon, in the same sizes.
+        Figma draws them in one weight, so fill looks the same as regular.
+      </p>
+      <FigmaOnly />
+      <H2>Figma names and code names</H2>
+      <p>
+        Some icons have a different name in Figma than in Phosphor. This table shows the icon the
+        code uses for each Figma name. Names that match, such as <code>Calendar</code>, are not
+        listed. The same map is exported as <code>figmaIconNames</code>.
+      </p>
+      <FigmaMap />
+
+      <H2>Sizes</H2>
+      <p>
+        There are three sizes. Use 20px unless a component or a layout asks for something else. Go
+        down to 16px only inside a small control, and up to 24px for larger buttons and for icons
+        that stand alone. A size outside these three is for a one-off case, such as an empty state.
+      </p>
+      <IconSizes />
+      <H2>Weights</H2>
+      <p>
+        Use regular everywhere by default. Switch to fill for the item that is on, selected or
+        current, so the change in weight tells the user where they are. When the state ends, go back
+        to regular.
+      </p>
+      <IconWeights />
+      <H2>Colour</H2>
+      <p>
+        Do not set a colour on an icon. It takes the colour of the text next to it, so it changes
+        with a state, a disabled button or a colour change. Use the status colours only when the
+        words nearby say the same thing, such as a red icon beside an error message.
+      </p>
+      <IconColour />
+      <H2>Icon and text</H2>
+      <p>
+        In a button, put the icon before the label for an action and after it for a direction or a
+        menu. When there is no room for a label, use an icon button and give it a name.
+      </p>
+      <IconWithText />
+      <H2>{TDD}</H2>
+      <DoDont
+        doIt={{
+          title: 'Put a label beside the icon so the meaning is clear.',
+          children: <LabelPair good />,
+        }}
+        dont={{
+          title: 'Leave icons alone and expect people to guess what they do.',
+          children: <LabelPair good={false} />,
+        }}
+      />
+      <DoDont
+        doIt={{
+          title: 'Use fill only for the one item that is active.',
+          children: <WeightPair good />,
+        }}
+        dont={{
+          title: 'Mix fill and regular with no reason. It looks like several are selected.',
+          children: <WeightPair good={false} />,
+        }}
+      />
+      <DoDont
+        doIt={{
+          title: 'Choose an icon that matches the action.',
+          children: <MeaningPair good />,
+        }}
+        dont={{
+          title: 'Use an icon with another meaning, even if it looks nice.',
+          children: <MeaningPair good={false} />,
+        }}
+      />
+      <DoDont
+        doIt={{
+          title: 'Keep icons in the size the component sets.',
+          children: <SizePair good />,
+        }}
+        dont={{
+          title: 'Scale an icon up so it overpowers its label.',
+          children: <SizePair good={false} />,
+        }}
+      />
+
+      <H2>Name the icons that stand alone</H2>
+      <p>
+        A screen reader can only say what an icon is if you give it a name. An icon button needs
+        one, so <code>IconButton</code> asks for a <code>label</code>. An icon that only repeats a
+        word beside it should stay silent, which is the default.
+      </p>
+      <Note>
+        Use <code>label</code> on <code>PxIcon</code> for a meaningful icon, such as a status. Leave
+        it out for a decorative one, and the icon is hidden from screen readers.
+      </Note>
+      <H2>Size of the target</H2>
+      <p>
+        An icon is small, but the thing a person taps or clicks should not be. Put every icon that
+        can be pressed inside a button of at least 32px, and make it 40px or more where you can. The
+        icon buttons in Pixxels are 32, 40 and 48px for this reason. Leave space between
+        neighbouring icon buttons so a finger can pick one.
+      </p>
+      <H2>Do not rely on the icon</H2>
+      <p>
+        Not everyone reads an icon the same way, and a meaning that is clear in one country can be
+        unclear in another. Keep a visible label for anything important, and do not use colour as
+        the only difference between two icons. Icons that point left or right, such as arrows and
+        back, should flip in right-to-left languages.
+      </p>
+
+      <H2>Use an icon in code</H2>
+      <p>
+        Install <code>@pixxels/icons</code>, then wrap any icon in <code>PxIcon</code> to get the
+        Pixxels sizes and weights. Components take the icon itself, so you pass the icon and not an
+        element.
+      </p>
+      <CodeBlock
+        code={`import { PxIcon, MagnifyingGlass, Plus } from '@pixxels/icons';
+import { Button } from '@pixxels/react';
+
+<PxIcon icon={MagnifyingGlass} size={20} label="Search" />
+
+// Components take the icon and set the size for you
+<Button leftIcon={Plus}>Add</Button>`}
+      />
+      <p>
+        <code>PxIcon</code> takes <code>size</code> (16, 20 or 24, default 20), <code>weight</code>{' '}
+        (<code>regular</code> or <code>fill</code>), <code>label</code> and <code>color</code>.
+        Leave <code>label</code> empty for decorative icons.
+      </p>
+      <H2>Other ways to import</H2>
+      <p>
+        Every Phosphor icon is also exported from <code>@pixxels/icons</code>, so one import line is
+        enough. The five Figma icons and the name map come from the same package.
+      </p>
+      <CodeBlock
+        code={`import { Activity, figmaIconNames } from '@pixxels/icons';
+
+// The icon the code uses for a Figma name
+const Icon = figmaIconNames.Close; // X`}
       />
       <Note>
-        Leave <code>label</code> empty for decorative icons, so screen readers skip them. Give it a
-        label when the icon stands alone.
+        Request an icon that is missing by writing to roghith002@gmail.com, or find it in the full
+        Phosphor set first. It is usually already there.
       </Note>
     </PageFrame>
   );
