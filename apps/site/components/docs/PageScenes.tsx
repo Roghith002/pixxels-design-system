@@ -14,7 +14,6 @@ import {
   Faders,
   GearSix,
   GithubLogo,
-  PhosphorLogo,
   House,
   Info,
   Lightning,
@@ -147,7 +146,7 @@ function Icons() {
     <div className="ps-iconscene">
       <div className="ps-iconscene__brand">
         <i>
-          <PhosphorLogo size={36} weight="fill" />
+          <img src={asset('/brand/phosphor-logo.png')} alt="" width={56} height={56} />
         </i>
         <div>
           <b>Phosphor Icons</b>

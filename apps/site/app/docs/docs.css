@@ -5690,8 +5690,13 @@
   width: 56px;
   height: 56px;
   border-radius: var(--px-radius-lg);
-  background: var(--px-color-primary-500);
-  color: #fff;
+  overflow: hidden;
+}
+.ps-iconscene__brand img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 .ps-iconscene__brand div {
   display: grid;
@@ -8388,12 +8393,12 @@ nav.dx-toc .dx-toc__top:focus-visible {
   padding: var(--px-space-16) var(--px-space-8);
   border: 1px solid var(--dx-line);
   border-radius: var(--px-radius-sm);
-  color: var(--px-color-primary-700);
+  color: var(--px-color-neutral-900);
   margin: 0;
 }
 .dx-icn__only span {
   font-size: var(--px-text-label-md-size);
-  color: var(--px-color-neutral-800);
+  color: var(--px-color-neutral-700);
 }
 .dx-icn__map {
   overflow-x: auto;
@@ -8414,7 +8419,7 @@ nav.dx-toc .dx-toc__top:focus-visible {
   color: var(--px-color-neutral-700);
 }
 .dx-icn__map td:nth-child(2) {
-  color: var(--px-color-primary-700);
+  color: var(--px-color-neutral-900);
 }
 
 /* principles page */
