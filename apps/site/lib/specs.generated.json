@@ -204,7 +204,7 @@
       "decls": [
         ["background", "color-info-container", "#e9effd"],
         ["border-color", "color-info-a30", "rgb(37 99 235 / .3)"],
-        ["color", "color-info", "#2563eb"]
+        ["color", "color-on-info-container", "#1a46a7"]
       ]
     },
     {
@@ -213,7 +213,7 @@
       "decls": [
         ["background", "color-warning-container", "#fef5e7"],
         ["border-color", "color-warning-a30", "rgb(245 158 11 / .3)"],
-        ["color", "color-warning", "#f59e0b"]
+        ["color", "color-on-warning-container", "#875706"]
       ]
     },
     {
@@ -222,7 +222,7 @@
       "decls": [
         ["background", "color-success-container", "#e8f2ec"],
         ["border-color", "color-success-a30", "rgb(21 128 61 / .3)"],
-        ["color", "color-success", "#15803d"]
+        ["color", "color-on-success-container", "#0f5b2b"]
       ]
     },
     {
@@ -231,7 +231,7 @@
       "decls": [
         ["background", "color-error-container", "#fce9e9"],
         ["border-color", "color-error-a30", "rgb(220 38 38 / .3)"],
-        ["color", "color-error", "#dc2626"]
+        ["color", "color-on-error-container", "#9d1b1b"]
       ]
     },
     {
@@ -1622,6 +1622,11 @@
       ]
     },
     {
+      "selector": ".tab[data-pointer]:focus-visible",
+      "state": true,
+      "decls": [["box-shadow", "none", "none"]]
+    },
+    {
       "selector": ".underline .tab[data-state=active]",
       "state": false,
       "decls": [["color", "color-primary", "#7a3eed"]]
@@ -1920,6 +1925,18 @@
     },
     {
       "selector": ".item:hover:not([aria-current=page])",
+      "state": true,
+      "decls": [
+        [
+          "background",
+          "color-mix(in srgb,color-primary,color-white 30%)",
+          "color-mix(in srgb,#7a3eed,#ffffff 30%)"
+        ],
+        ["font-weight", "font-weight-medium", "500"]
+      ]
+    },
+    {
+      "selector": ".item[data-state=hover]:not([aria-current=page])",
       "state": true,
       "decls": [
         [
@@ -2561,6 +2578,47 @@
       ]
     }
   ],
+  "PhoneInput": [
+    { "selector": ".box", "state": false, "decls": [["gap", "space-8", "8px"]] },
+    {
+      "selector": ".code",
+      "state": false,
+      "decls": [
+        ["gap", "space-6", "6px"],
+        ["min-height", "32px", "32px"],
+        ["padding", "0 space-8 0 space-6", "0 8px 0 6px"],
+        ["margin", "0", "0"],
+        ["border", "0", "0"],
+        ["border-radius", "0", "0"],
+        ["background", "transparent", "transparent"],
+        ["font-size", "text-body-md-size", "14px"],
+        ["line-height", "text-body-md-line-height", "20px"],
+        ["color", "color-on-surface", "#121212"]
+      ]
+    },
+    {
+      "selector": ".code svg:last-child",
+      "state": false,
+      "decls": [["color", "color-primary", "#7a3eed"]]
+    },
+    {
+      "selector": ".code:focus-visible",
+      "state": true,
+      "decls": [
+        ["outline", "2px solid color-primary", "2px solid #7a3eed"],
+        ["border-radius", "radius-xs", "4px"]
+      ]
+    },
+    {
+      "selector": ".dial",
+      "state": false,
+      "decls": [
+        ["width", "52px", "52px"],
+        ["color", "color-on-surface-variant", "#6b6b6b"]
+      ]
+    },
+    { "selector": ".name", "state": false, "decls": [["min-width", "0", "0"]] }
+  ],
   "AdvancedSearch": [
     { "selector": ".root", "state": false, "decls": [["width", "100%", "100%"]] },
     {
@@ -3158,6 +3216,165 @@
       "selector": ".gap",
       "state": false,
       "decls": [["color", "color-on-surface-variant", "#6b6b6b"]]
+    }
+  ],
+  "ColumnVisibility": [
+    {
+      "selector": ".trigger",
+      "state": false,
+      "decls": [
+        ["width", "32px", "32px"],
+        ["height", "32px", "32px"],
+        ["padding", "0", "0"],
+        ["border", "1px solid transparent", "1px solid transparent"],
+        ["border-radius", "radius-xs", "4px"],
+        ["background", "transparent", "transparent"],
+        ["color", "color-primary", "#7a3eed"]
+      ]
+    },
+    {
+      "selector": ".trigger:hover",
+      "state": true,
+      "decls": [["background", "color-primary-a10", "rgb(122 62 237 / .1)"]]
+    },
+    {
+      "selector": ".triggerOpen",
+      "state": false,
+      "decls": [["background", "color-primary-a10", "rgb(122 62 237 / .1)"]]
+    },
+    {
+      "selector": ".trigger:focus-visible",
+      "state": true,
+      "decls": [
+        ["outline", "none", "none"],
+        ["box-shadow", "0 0 0 4px color-focus-ring", "0 0 0 4px rgb(122 62 237 / .2)"]
+      ]
+    },
+    {
+      "selector": ".panel",
+      "state": false,
+      "decls": [
+        ["width", "224px", "224px"],
+        ["background", "color-surface-container-lowest", "#ffffff"],
+        ["border", "1px solid color-outline-2", "1px solid rgb(18 18 18 / .12)"],
+        ["border-radius", "radius-xs", "4px"],
+        [
+          "box-shadow",
+          "shadow-down-md",
+          "0px 2px 4px -2px rgb(18 18 18 / .08), 0px 4px 8px -2px rgb(18 18 18 / .1)"
+        ],
+        ["font-size", "text-body-sm-size", "12px"],
+        ["line-height", "text-body-sm-line-height", "18px"]
+      ]
+    },
+    {
+      "selector": ".head",
+      "state": false,
+      "decls": [
+        ["margin", "0", "0"],
+        ["padding", "space-8 space-12", "8px 12px"],
+        ["color", "color-on-surface-variant", "#6b6b6b"]
+      ]
+    },
+    {
+      "selector": ".list",
+      "state": false,
+      "decls": [
+        ["margin", "0", "0"],
+        ["padding", "0", "0"],
+        ["max-height", "264px", "264px"]
+      ]
+    },
+    {
+      "selector": ".row",
+      "state": false,
+      "decls": [
+        ["gap", "space-8", "8px"],
+        ["min-height", "36px", "36px"],
+        ["padding", "0 space-12", "0 12px"]
+      ]
+    },
+    {
+      "selector": ".row:hover",
+      "state": true,
+      "decls": [["background", "color-primary-a10", "rgb(122 62 237 / .1)"]]
+    },
+    { "selector": ".dragging", "state": false, "decls": [["opacity", ".5", ".5"]] },
+    {
+      "selector": ".handle",
+      "state": false,
+      "decls": [
+        ["padding", "0", "0"],
+        ["border", "0", "0"],
+        ["border-radius", "radius-2xs", "2px"],
+        ["background", "transparent", "transparent"],
+        ["color", "color-on-surface-variant", "#6b6b6b"]
+      ]
+    },
+    {
+      "selector": ".handle:focus-visible",
+      "state": true,
+      "decls": [["outline", "2px solid color-primary", "2px solid #7a3eed"]]
+    },
+    { "selector": ".foot", "state": false, "decls": [["padding", "space-8 space-12", "8px 12px"]] },
+    {
+      "selector": ".foot button",
+      "state": false,
+      "decls": [
+        ["padding", "0", "0"],
+        ["border", "0", "0"],
+        ["background", "transparent", "transparent"],
+        ["color", "color-primary", "#7a3eed"]
+      ]
+    },
+    {
+      "selector": ".foot button:focus-visible",
+      "state": true,
+      "decls": [["outline", "2px solid color-primary", "2px solid #7a3eed"]]
+    }
+  ],
+  "TableImage": [
+    { "selector": ".stack", "state": false, "decls": [["width", "fit-content", "fit-content"]] },
+    {
+      "selector": ".thumb",
+      "state": false,
+      "decls": [
+        ["width", "48px", "48px"],
+        ["height", "36px", "36px"],
+        ["border-radius", "radius-2xs", "2px"]
+      ]
+    },
+    {
+      "selector": ".placeholder",
+      "state": false,
+      "decls": [
+        ["width", "48px", "48px"],
+        ["background", "color-primary-a10", "rgb(122 62 237 / .1)"],
+        ["color", "color-primary", "#7a3eed"]
+      ]
+    },
+    {
+      "selector": ".multi:before",
+      "state": false,
+      "decls": [
+        ["border-radius", "radius-2xs", "2px"],
+        ["background", "color-outline-2", "rgb(18 18 18 / .12)"]
+      ]
+    },
+    {
+      "selector": ".count",
+      "state": false,
+      "decls": [
+        ["min-width", "20px", "20px"],
+        ["height", "20px", "20px"],
+        ["padding", "0 4px", "0 4px"],
+        ["border-radius", "radius-full", "1000px"],
+        ["background", "color-primary", "#7a3eed"],
+        ["color", "color-on-primary", "#ffffff"],
+        ["font-size", "11px", "11px"],
+        ["line-height", "20px", "20px"],
+        ["font-weight", "font-weight-semibold", "600"]
+      ]
     }
   ],
   "CarouselBanner": [

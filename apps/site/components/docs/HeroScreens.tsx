@@ -29,10 +29,11 @@ import {
   Select,
   CountrySelect,
   PhoneInput,
-  Slot,
   COUNTRIES,
   Sidebar,
   SidebarItem,
+  SidebarSubItem,
+  SidebarSubMenu,
   SidebarToggle,
   Tab,
   TabList,
@@ -109,6 +110,8 @@ const PAD: Record<string, [number, number]> = {
   pagination: [24, 24],
   table: [16, 16],
   sidebar: [0, 0],
+  'main-navigation': [0, 0],
+  'sub-navigation': [0, 0],
   toast: [30, 24],
   'carousel-banner': [0, 0],
 };
@@ -118,6 +121,8 @@ const ANCHOR: Record<string, Anchor> = {
   pagination: ['r', 'b'],
   table: ['l', 't'],
   sidebar: ['l', 't'],
+  'main-navigation': ['l', 't'],
+  'sub-navigation': ['l', 't'],
   tabs: ['l', 'c'],
   alert: ['l', 't'],
   chip: ['l', 'c'],
@@ -952,18 +957,27 @@ const SCREENS: Record<string, ReactNode> = {
       />
     </Panel>
   ),
-  slot: (
-    <Panel title="Dashboard layout" foot={false}>
-      <Slot label="Add a chart" />
-      <Slot label="Add a table" />
-    </Panel>
-  ),
 };
+SCREENS['main-navigation'] = SCREENS.sidebar!;
+SCREENS['sub-navigation'] = (
+  <Workspace
+    sidebar
+    over={
+      <div className="hx-subnav">
+        <SidebarSubMenu label="Team">
+          <SidebarSubItem label="Members" selected />
+          <SidebarSubItem label="Roles" />
+          <SidebarSubItem label="Invites" />
+          <SidebarSubItem label="Billing" />
+        </SidebarSubMenu>
+      </div>
+    }
+  />
+);
 SCREENS['chip-dropdown'] = SCREENS.chip!;
 SCREENS['checkbox-dropdown'] = SCREENS.table!;
 SCREENS['table-toolbar'] = SCREENS.table!;
 SCREENS['column-visibility'] = SCREENS.table!;
-SCREENS.overlay = SCREENS.drawer!;
 
 /** One filter drawer, used by the Checkbox and the Radio pages. */
 function Filters({ focus }: { focus: 'checkbox' | 'radio' }) {

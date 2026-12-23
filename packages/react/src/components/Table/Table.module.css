@@ -42,6 +42,9 @@
 .toolbarEnd {
   gap: var(--px-space-12);
 }
+.toolbarEnd label {
+  white-space: nowrap;
+}
 
 /* ---------- table ---------- */
 .scroll {

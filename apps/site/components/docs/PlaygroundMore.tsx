@@ -24,6 +24,9 @@ import {
   Select,
   Sidebar,
   SidebarItem,
+  SidebarMenuItem,
+  SidebarSubItem,
+  SidebarSubMenu,
   SidebarToggle,
   Tab,
   TabList,
@@ -34,11 +37,19 @@ import {
   Toast,
   Tooltip,
   AdvancedSearch,
+  CheckboxDropdown,
+  ChipDropdown,
+  ColumnVisibility,
+  COUNTRIES,
+  CountrySelect,
+  PhoneInput,
+  TableToolbar,
+  Toggle,
   type DateRange,
   type UploadFile,
 } from '../ui';
 import { BANNER_W, bannerSlides, face } from './media';
-import { Cube, Dashboard, GearSix, House, Plus, UsersThree } from '../icons';
+import { Cube, Dashboard, GearSix, House, Plus, Trash, UsersThree } from '../icons';
 
 const ids = (a: string[]) => a.map((id) => ({ id }));
 const noop = () => {};
@@ -617,27 +628,26 @@ function SidebarPg() {
   const [open, setOpen] = useState(true);
   const [sel, setSel] = useState('home');
   const [foot, setFoot] = useState(false);
-  const item = (id: string, label: string, icon: typeof House) => (
-    <SidebarItem
-      key={id}
-      icon={icon}
-      label={label}
-      selected={sel === id}
-      onClick={() => setSel(id)}
-    />
-  );
-  const code = `<Sidebar\n  open={open}\n  header={<SidebarToggle logo={<Logo />} title="Pixxels" onClick={() => setOpen(!open)} />}${foot ? '\n  footer={<SidebarItem icon={GearSix} label="Settings" />}' : ''}\n>\n  <SidebarItem icon={House} label="Home" selected />\n  <SidebarItem icon={Dashboard} label="Dashboard" />\n  <SidebarItem icon={UsersThree} label="Team" />\n</Sidebar>`;
+  const [menus, setMenus] = useState(false);
+  const item = (id: string, label: string, icon: typeof House) => {
+    const Item = menus ? SidebarMenuItem : SidebarItem;
+    return (
+      <Item key={id} icon={icon} label={label} selected={sel === id} onClick={() => setSel(id)} />
+    );
+  };
+  const code = `<Sidebar\n  open={open}\n  header={<SidebarToggle logo={<Logo />} title="Pixxels" onClick={() => setOpen(!open)} />}${foot ? '\n  footer={<SidebarItem icon={GearSix} label="Settings" />}' : ''}\n>\n  <${menus ? 'SidebarMenuItem' : 'SidebarItem'} icon={House} label="Home" selected />\n  <SidebarItem icon={Dashboard} label="Dashboard" />\n  <SidebarItem icon={UsersThree} label="Team" />\n</Sidebar>`;
   return (
     <Shell
       code={code}
       controls={
         <>
           <Sw label="Open (wide)" on={open} onChange={setOpen} />
+          <Sw label="Menu dots" on={menus} onChange={setMenus} />
           <Sw label="Footer item" on={foot} onChange={setFoot} />
         </>
       }
     >
-      <div style={{ height: 320, width: open ? 260 : 72, maxWidth: '100%' }}>
+      <div style={{ height: 320, width: open ? 240 : 80, maxWidth: '100%' }}>
         <Sidebar
           open={open}
           header={
@@ -653,6 +663,32 @@ function SidebarPg() {
           {item('dash', 'Dashboard', Dashboard)}
           {item('team', 'Team', UsersThree)}
         </Sidebar>
+      </div>
+    </Shell>
+  );
+}
+
+function SubNavPg() {
+  const [sel, setSel] = useState(0);
+  const names = ['Members', 'Roles', 'Invites', 'Billing'];
+  return (
+    <Shell
+      code={`<SidebarSubMenu label="Team">\n${names.map((n, i) => `  <SidebarSubItem label="${n}"${sel === i ? ' selected' : ''} />`).join('\n')}\n</SidebarSubMenu>`}
+      controls={
+        <Seg
+          label="Selected"
+          opts={names.map((id) => ({ id }))}
+          value={names[sel]!}
+          onChange={(v) => setSel(names.indexOf(v))}
+        />
+      }
+    >
+      <div style={{ width: 240 }}>
+        <SidebarSubMenu label="Team">
+          {names.map((n, i) => (
+            <SidebarSubItem key={n} label={n} selected={sel === i} onClick={() => setSel(i)} />
+          ))}
+        </SidebarSubMenu>
       </div>
     </Shell>
   );
@@ -1005,7 +1041,315 @@ function ButtonDropdownPg() {
   );
 }
 
+const NEST = [
+  {
+    value: 'design',
+    label: 'Design',
+    options: [
+      { value: 'ux', label: 'UX' },
+      { value: 'brand', label: 'Brand' },
+    ],
+  },
+  {
+    value: 'build',
+    label: 'Build',
+    options: [
+      { value: 'web', label: 'Web' },
+      { value: 'mobile', label: 'Mobile' },
+    ],
+  },
+  { value: 'ship', label: 'Ship' },
+];
+const SIX = COUNTRIES.filter((c) => ['IN', 'NZ', 'LK', 'SE', 'LR', 'US'].includes(c.code));
+
+function NestedPg() {
+  const [v, setV] = useState<string | null>(null);
+  const [help, setHelp] = useState(false);
+  const [req, setReq] = useState(false);
+  const [err, setErr] = useState(false);
+  const [dis, setDis] = useState(false);
+  const a: string[] = ['label="Area"', 'options={options}', 'value={area}', 'onChange={setArea}'];
+  if (req) a.push('required');
+  if (help) a.push('supportingText="Pick one area."');
+  if (err) a.push('error');
+  if (dis) a.push('disabled');
+  return (
+    <Shell
+      start
+      code={`const options = [\n  { value: 'design', label: 'Design', options: [\n    { value: 'ux', label: 'UX' },\n  ] },\n  { value: 'ship', label: 'Ship' },\n];\n\n${tag('Select', a)}`}
+      controls={
+        <>
+          <Sw label="Required" on={req} onChange={setReq} />
+          <Sw label="Supporting text" on={help} onChange={setHelp} />
+          <Sw label="Error" on={err} onChange={setErr} />
+          <Sw label="Disabled" on={dis} onChange={setDis} />
+        </>
+      }
+    >
+      <Select
+        label="Area"
+        options={NEST}
+        value={v}
+        onChange={setV}
+        required={req}
+        supportingText={help ? 'Pick one area.' : undefined}
+        error={err}
+        disabled={dis}
+      />
+    </Shell>
+  );
+}
+
+function CountryPg() {
+  const [v, setV] = useState<string | null>('IN');
+  const [up, setUp] = useState(false);
+  const [help, setHelp] = useState(false);
+  const [req, setReq] = useState(true);
+  const [err, setErr] = useState(false);
+  const [dis, setDis] = useState(false);
+  const a: string[] = ['value={country}', 'onChange={setCountry}'];
+  if (req) a.push('required');
+  if (up) a.push('placement="up"');
+  if (help) a.push('supportingText="Where you live."');
+  if (err) a.push('error');
+  if (dis) a.push('disabled');
+  return (
+    <Shell
+      start
+      code={`const [country, setCountry] = useState<string | null>('IN');\n\n${tag('CountrySelect', a)}`}
+      controls={
+        <>
+          <Sw label="Required" on={req} onChange={setReq} />
+          <Sw label="Open up" on={up} onChange={setUp} />
+          <Sw label="Supporting text" on={help} onChange={setHelp} />
+          <Sw label="Error" on={err} onChange={setErr} />
+          <Sw label="Disabled" on={dis} onChange={setDis} />
+        </>
+      }
+    >
+      <CountrySelect
+        countries={SIX}
+        value={v}
+        onChange={setV}
+        required={req}
+        placement={up ? 'up' : 'down'}
+        supportingText={help ? 'Where you live.' : undefined}
+        error={err}
+        disabled={dis}
+      />
+    </Shell>
+  );
+}
+
+function PhonePg() {
+  const [n, setN] = useState('');
+  const [cc, setCc] = useState('IN');
+  const [up, setUp] = useState(false);
+  const [help, setHelp] = useState(false);
+  const [req, setReq] = useState(true);
+  const [err, setErr] = useState(false);
+  const [dis, setDis] = useState(false);
+  const a: string[] = [
+    'value={number}',
+    'onChange={setNumber}',
+    'country={country}',
+    'onCountryChange={setCountry}',
+  ];
+  if (req) a.push('required');
+  if (up) a.push('placement="up"');
+  if (help) a.push('supportingText="We only call about orders."');
+  if (err) a.push('error');
+  if (dis) a.push('disabled');
+  return (
+    <Shell
+      start
+      code={`const [number, setNumber] = useState('');\nconst [country, setCountry] = useState('IN');\n\n${tag('PhoneInput', a)}`}
+      controls={
+        <>
+          <Sw label="Required" on={req} onChange={setReq} />
+          <Sw label="Open up" on={up} onChange={setUp} />
+          <Sw label="Supporting text" on={help} onChange={setHelp} />
+          <Sw label="Error" on={err} onChange={setErr} />
+          <Sw label="Disabled" on={dis} onChange={setDis} />
+        </>
+      }
+    >
+      <PhoneInput
+        countries={SIX}
+        value={n}
+        onChange={setN}
+        country={cc}
+        onCountryChange={setCc}
+        required={req}
+        placement={up ? 'up' : 'down'}
+        supportingText={help ? 'We only call about orders.' : undefined}
+        error={err}
+        disabled={dis}
+      />
+    </Shell>
+  );
+}
+
+const STATUS = [
+  { value: 'all', label: 'All' },
+  { value: 'open', label: 'Open' },
+  { value: 'closed', label: 'Closed' },
+];
+
+function ChipDropPg() {
+  const [v, setV] = useState<string | undefined>(undefined);
+  const [size, setSize] = useState('lg');
+  const [dis, setDis] = useState(false);
+  const a: string[] = ['items={items}', 'value={status}', 'onChange={setStatus}'];
+  if (size !== 'lg') a.push(`size="${size}"`);
+  if (dis) a.push('disabled');
+  return (
+    <Shell
+      code={`const [status, setStatus] = useState<string>();\n\n${tag('ChipDropdown', a, 'Status')}`}
+      controls={
+        <>
+          <Seg label="Size" opts={ids(['lg', 'sm'])} value={size} onChange={setSize} />
+          <Sw label="Disabled" on={dis} onChange={setDis} />
+        </>
+      }
+    >
+      <div style={{ minHeight: 170 }}>
+        <ChipDropdown items={STATUS} value={v} onChange={setV} size={size as 'lg'} disabled={dis}>
+          Status
+        </ChipDropdown>
+      </div>
+    </Shell>
+  );
+}
+
+function CheckboxDropPg() {
+  const [on, setOn] = useState(false);
+  const [some, setSome] = useState(false);
+  const [dis, setDis] = useState(false);
+  const a: string[] = [
+    'checked={all}',
+    'onCheckedChange={setAll}',
+    'items={items}',
+    'onSelect={onSelect}',
+  ];
+  if (some) a.push('indeterminate');
+  if (dis) a.push('disabled');
+  return (
+    <Shell
+      code={`const [all, setAll] = useState(false);\n\n${tag('CheckboxDropdown', a)}`}
+      controls={
+        <>
+          <Sw label="Some selected" on={some} onChange={setSome} />
+          <Sw label="Disabled" on={dis} onChange={setDis} />
+        </>
+      }
+    >
+      <div style={{ minHeight: 140 }}>
+        <CheckboxDropdown
+          checked={on && !some}
+          indeterminate={some}
+          onCheckedChange={(c) => {
+            setSome(false);
+            setOn(c);
+          }}
+          items={[
+            { value: 'all', label: 'Select all' },
+            { value: 'none', label: 'Clear selection' },
+          ]}
+          onSelect={(x) => {
+            setSome(false);
+            setOn(x === 'all');
+          }}
+          disabled={dis}
+        />
+      </div>
+    </Shell>
+  );
+}
+
+function ToolbarPg() {
+  const [sel, setSel] = useState(false);
+  const [q, setQ] = useState('');
+  const [hid, setHid] = useState(false);
+  return (
+    <Shell
+      code={
+        sel
+          ? '<TableToolbar\n  selectedCount={5}\n  selectedActions={<Button variant="outline" size="sm">Delete</Button>}\n/>'
+          : '<TableToolbar resultsText="24 results available">\n  <Toggle size="sm" label="Show hidden" />\n  <SearchField label="Search" size="sm" value={q} onChange={setQ} />\n  <Button size="sm" leftIcon={Plus}>Create</Button>\n</TableToolbar>'
+      }
+      controls={<Sw label="Rows selected" on={sel} onChange={setSel} />}
+    >
+      <div style={{ width: '100%' }}>
+        {sel ? (
+          <TableToolbar
+            selectedCount={5}
+            selectedActions={
+              <Button variant="outline" size="sm" leftIcon={Trash}>
+                Delete
+              </Button>
+            }
+          />
+        ) : (
+          <TableToolbar resultsText="24 results available">
+            <Toggle
+              size="sm"
+              label="Show hidden"
+              checked={hid}
+              onChange={(e) => setHid(e.target.checked)}
+            />
+            <SearchField label="Search" size="sm" value={q} onChange={setQ} />
+            <Button size="sm" leftIcon={Plus}>
+              Create
+            </Button>
+          </TableToolbar>
+        )}
+      </div>
+    </Shell>
+  );
+}
+
+const COLS = [
+  { id: 'name', label: 'Name' },
+  { id: 'role', label: 'Role' },
+  { id: 'team', label: 'Team' },
+  { id: 'city', label: 'City' },
+  { id: 'status', label: 'Status' },
+];
+
+function ColumnsPg() {
+  const [vis, setVis] = useState(COLS.map((c) => c.id));
+  const [order, setOrder] = useState(COLS);
+  const [drag, setDrag] = useState(false);
+  const a: string[] = ['columns={columns}', 'visible={visible}', 'onChange={setVisible}'];
+  if (drag) a.push('onReorder={setOrder}');
+  return (
+    <Shell
+      code={tag('ColumnVisibility', a)}
+      controls={<Sw label="Reorder handle" on={drag} onChange={setDrag} />}
+    >
+      <div style={{ minHeight: 340, display: 'flex', justifyContent: 'flex-end', width: '100%' }}>
+        <ColumnVisibility
+          columns={order}
+          visible={vis}
+          onChange={setVis}
+          onReorder={
+            drag ? (ids) => setOrder(ids.map((id) => COLS.find((c) => c.id === id)!)) : undefined
+          }
+        />
+      </div>
+    </Shell>
+  );
+}
+
 const MORE: Record<string, () => ReactNode> = {
+  nested: NestedPg,
+  country: CountryPg,
+  phone: PhonePg,
+  chipdropdown: ChipDropPg,
+  checkboxdropdown: CheckboxDropPg,
+  tabletoolbar: ToolbarPg,
+  columnvisibility: ColumnsPg,
   chip: ChipPg,
   badge: BadgePg,
   avatar: AvatarPg,
@@ -1021,6 +1365,7 @@ const MORE: Record<string, () => ReactNode> = {
   tabs: TabsPg,
   breadcrumbs: BreadcrumbsPg,
   sidebar: SidebarPg,
+  subnav: SubNavPg,
   pagination: PaginationPg,
   advsearch: AdvSearchPg,
   table: TablePg,

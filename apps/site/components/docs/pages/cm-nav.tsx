@@ -788,57 +788,90 @@ export function BreadcrumbsPage() {
 }
 
 /* ----------------------------------------------------------------- Sidebar */
-export function SidebarPage() {
-  const [open, setOpen] = useState(true);
-  const [sel, setSel] = useState('home');
-  const mk = () => (
-    <Sidebar
-      open={open}
-      header={
-        <SidebarToggle
-          logo={<Cube size={20} weight="fill" aria-hidden="true" />}
-          title="Pixxels"
-          onClick={() => setOpen(!open)}
-        />
-      }
-      footer={<SidebarItem icon={GearSix} label="Settings" />}
-    >
-      {(
-        [
-          ['home', 'Home', House],
-          ['dash', 'Dashboard', Dashboard],
-          ['team', 'Team', UsersThree],
-        ] as const
-      ).map(([id, label, icon]) => (
-        <SidebarItem
-          key={id}
-          icon={icon}
-          label={label}
-          selected={sel === id}
-          onClick={() => setSel(id)}
-        />
-      ))}
-    </Sidebar>
+const NAV_ICONS = [House, Dashboard, UsersThree, GearSix, Cube];
+const NAV_LABELS = Array.from({ length: 13 }, (_, i) => `Label ${i + 1}`);
+/** Items 1, 4, 5 and 6 open a sub menu, as in the Figma file. */
+const NAV_MENU = new Set([0, 3, 4, 5]);
+
+function NavDemo({
+  open,
+  height = 560,
+  sel = 0,
+}: {
+  open: boolean;
+  height?: number;
+  sel?: number;
+}) {
+  const [on, setOn] = useState(sel);
+  const [wide, setWide] = useState(open);
+  return (
+    <div style={{ height, width: wide ? 240 : 80 }}>
+      <Sidebar
+        open={wide}
+        header={
+          <SidebarToggle
+            logo={<Cube size={20} weight="fill" aria-hidden="true" />}
+            title="Pixxels"
+            onClick={() => setWide(!wide)}
+          />
+        }
+      >
+        {NAV_LABELS.map((label, i) => {
+          const Item = NAV_MENU.has(i) ? SidebarMenuItem : SidebarItem;
+          return (
+            <Item
+              key={label}
+              icon={NAV_ICONS[i % NAV_ICONS.length]}
+              label={label}
+              selected={on === i}
+              onClick={() => setOn(i)}
+            />
+          );
+        })}
+      </Sidebar>
+    </div>
   );
+}
+
+/** One row of the item states in Figma: leading icon, menu icon and icon only. */
+function ItemRow({ state }: { state: 'default' | 'hover' | 'selected' }) {
+  const sel = state === 'selected';
+  const hv = state === 'hover' ? { 'data-state': 'hover' } : {};
+  return (
+    <div className="dx-row" style={{ alignItems: 'flex-start', gap: 24 }}>
+      <div style={{ width: 240 }}>
+        <Sidebar label="Leading icon">
+          <SidebarItem icon={House} label="Label 1" selected={sel} {...hv} />
+        </Sidebar>
+      </div>
+      <div style={{ width: 240 }}>
+        <Sidebar label="Menu icon">
+          <SidebarMenuItem icon={House} label="Label 1" selected={sel} {...hv} />
+        </Sidebar>
+      </div>
+      <div style={{ width: 80 }}>
+        <Sidebar open={false} label="Only icon">
+          <SidebarItem icon={House} label="Label 1" selected={sel} {...hv} />
+        </Sidebar>
+      </div>
+    </div>
+  );
+}
+
+export function MainNavigationPage() {
   return (
     <ComponentPage
-      slug="components/sidebar"
+      slug="components/main-navigation"
       meta={{
-        names:
-          'Sidebar, SidebarToggle, SidebarItem, SidebarMenuItem, SidebarSubMenu, SidebarSubItem',
+        names: 'Sidebar, SidebarToggle, SidebarItem, SidebarMenuItem',
         source: 'Sidebar',
         kind: 'sidebar',
-        added: 'Sidebar with a wide and a narrow mode, sub menus and a footer.',
+        added: 'Main navigation: a side menu with a wide and a narrow mode.',
       }}
       anatomy={
         <Anatomy
           parts={[
-            {
-              label: 'Logo button.',
-              desc: 'Opens and closes the sidebar.',
-              x: 25,
-              y: 4,
-            },
+            { label: 'Logo button.', desc: 'Opens and closes the menu.', x: 25, y: 4 },
             {
               label: 'Items.',
               desc: 'Icon and label. Icon only when narrow.',
@@ -846,20 +879,8 @@ export function SidebarPage() {
               y: 45,
               dir: 'down',
             },
-            {
-              label: 'Selected item.',
-              desc: 'Marks the current page.',
-              x: 12,
-              y: 30,
-              dir: 'down',
-            },
-            {
-              label: 'Footer.',
-              desc: 'For settings or help.',
-              x: 40,
-              y: 95,
-              dir: 'up',
-            },
+            { label: 'Selected item.', desc: 'Marks the current page.', x: 12, y: 30, dir: 'down' },
+            { label: 'Footer.', desc: 'For settings or help.', x: 40, y: 95, dir: 'up' },
           ]}
         >
           <div style={{ height: 260, width: 240 }}>
@@ -882,83 +903,66 @@ export function SidebarPage() {
       examples={
         <>
           <Example
-            title="Wide and narrow"
-            desc="Click the logo to switch. The sidebar fills the height of whatever holds it."
+            title="Open"
+            desc="Icons with labels. Items that open a sub menu end with three dots. The list scrolls when it is longer than the screen. Press the logo to close it."
+            center={false}
             code={`const [open, setOpen] = useState(true);
 
 <Sidebar
   open={open}
   header={<SidebarToggle logo={<Logo />} title="Pixxels" onClick={() => setOpen(!open)} />}
 >
-  <SidebarItem icon={House} label="Home" selected />
-  <SidebarItem icon={Dashboard} label="Dashboard" />
+  <SidebarMenuItem icon={House} label="Label 1" selected />
+  <SidebarItem icon={Dashboard} label="Label 2" />
 </Sidebar>`}
           >
-            <div style={{ height: 320, width: open ? 260 : 72, maxWidth: '100%' }}>{mk()}</div>
+            <NavDemo open height={560} />
           </Example>
           <Example
-            title="Main navigation button"
-            desc="Three kinds of item: an icon with a label, the same with a menu, and an icon on its own in the narrow sidebar. A pointer over an item lightens it."
+            title="Closed"
+            desc="Icons only, in a menu 80 pixels wide. Each icon keeps its label as its accessible name and as a tooltip."
+            center={false}
+            code={`<Sidebar open={false} header={<SidebarToggle logo={<Logo />} />}>
+  <SidebarItem icon={House} label="Label 1" selected />
+</Sidebar>`}
+          >
+            <NavDemo open={false} height={560} />
+          </Example>
+          <Example
+            title="Item: Default"
+            desc="Three kinds of item: an icon with a label, the same with a menu, and an icon on its own in the closed menu."
+            center={false}
+            code={`<SidebarItem icon={House} label="Label 1" />
+<SidebarMenuItem icon={House} label="Label 1" />`}
+          >
+            <ItemRow state="default" />
+          </Example>
+          <Example
+            title="Item: Hover"
+            desc="A pointer over an item lightens it and makes the label heavier. Shown here without a pointer."
+            center={false}
+            code={`<SidebarItem icon={House} label="Label 1" />`}
+          >
+            <ItemRow state="hover" />
+          </Example>
+          <Example
+            title="Item: Selected"
+            desc="The current page has a white background and a filled icon."
             center={false}
             code={`<SidebarItem icon={House} label="Label 1" selected />
 <SidebarMenuItem icon={House} label="Label 1" selected />`}
           >
-            <div className="dx-sm" style={{ maxWidth: 680 }}>
-              {(
-                [
-                  ['Default', false],
-                  ['Selected', true],
-                ] as const
-              ).map(([name, on]) => (
-                <div
-                  key={name}
-                  className="dx-sm__row"
-                  style={{ gridTemplateColumns: '104px 240px 240px 80px' }}
-                >
-                  <div className="dx-sm__k">{name}</div>
-                  {[true, true, false].map((wide, i) => (
-                    <div key={i} className="dx-sm__v" style={{ padding: 0 }}>
-                      <Sidebar open={wide} label={`${name} ${i}`}>
-                        {i === 1 ? (
-                          <SidebarMenuItem icon={House} label="Label 1" selected={on} />
-                        ) : (
-                          <SidebarItem icon={House} label="Label 1" selected={on} />
-                        )}
-                      </Sidebar>
-                    </div>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </Example>
-          <Example
-            title="Sub navigation"
-            desc="A floating panel for the sections inside one item. Open it from a menu item."
-            center={false}
-            code={`<SidebarSubMenu label="Team">
-  <SidebarSubItem label="Members" selected />
-  <SidebarSubItem label="Roles" />
-  <SidebarSubItem label="Billing" />
-</SidebarSubMenu>`}
-          >
-            <div style={{ width: 240 }}>
-              <SidebarSubMenu label="Team">
-                <SidebarSubItem label="Members" selected />
-                <SidebarSubItem label="Roles" />
-                <SidebarSubItem label="Invites" />
-                <SidebarSubItem label="Billing" />
-              </SidebarSubMenu>
-            </div>
+            <ItemRow state="selected" />
           </Example>
         </>
       }
       usage={
         <DocUsage
-          when="Use a sidebar for the main navigation of an app with several areas, such as Home, Dashboard and Team."
+          when="Use main navigation for the areas of an app, such as Home, Dashboard and Team."
           tips={[
             'Keep to five to eight top-level items, and group the rest in a sub menu.',
             'Always mark the current page as selected.',
-            'Use a clear icon for each item, because only the icon shows when the sidebar is narrow.',
+            'Use a clear icon for each item, because only the icon shows when the menu is closed.',
           ]}
           doIt={{
             title: 'use a clear icon and a short label.',
@@ -972,12 +976,12 @@ export function SidebarPage() {
             title: 'put every page of the app in one list.',
             node: <p style={{ margin: 0 }}>40 items…</p>,
           }}
-          related="Tabs for views inside one page."
+          related="Sub navigation for the sections inside one item, Tabs for views inside one page."
         />
       }
       api={
         <Api
-          names="Sidebar, SidebarToggle, SidebarItem, SidebarMenuItem, SidebarSubMenu, SidebarSubItem"
+          names="Sidebar, SidebarToggle, SidebarItem, SidebarMenuItem"
           tables={[
             {
               title: 'Sidebar props',
@@ -986,7 +990,7 @@ export function SidebarPage() {
                   name: 'open',
                   type: 'boolean',
                   def: 'true',
-                  desc: 'Wide (icons and labels) or narrow (icons only).',
+                  desc: 'Open (icons and labels) or closed (icons only).',
                 },
                 {
                   name: 'header',
@@ -1003,23 +1007,15 @@ export function SidebarPage() {
               ],
             },
             {
-              title: 'SidebarItem props',
+              title: 'SidebarItem and SidebarMenuItem props',
               props: [
                 { name: 'label', type: 'string', desc: 'The text. Required.' },
-                {
-                  name: 'icon',
-                  type: 'Icon',
-                  desc: 'The icon before the label.',
-                },
-                {
-                  name: 'selected',
-                  type: 'boolean',
-                  desc: 'Marks the current page.',
-                },
+                { name: 'icon', type: 'Icon', desc: 'The icon before the label.' },
+                { name: 'selected', type: 'boolean', desc: 'Marks the current page.' },
                 {
                   name: 'href',
                   type: 'string',
-                  desc: 'Makes the item a link. Without it, the item is a button.',
+                  desc: 'SidebarItem only. Makes the item a link. Without it, the item is a button.',
                 },
               ],
             },
@@ -1034,8 +1030,178 @@ export function SidebarPage() {
                 {
                   name: 'title',
                   type: 'ReactNode',
-                  desc: 'The product name, shown when the sidebar is wide.',
+                  desc: 'The product name, shown when the menu is open.',
                 },
+              ],
+            },
+          ]}
+        />
+      }
+    />
+  );
+}
+
+export function SubNavigationPage() {
+  const [on, setOn] = useState(0);
+  return (
+    <ComponentPage
+      slug="components/sub-navigation"
+      meta={{
+        names: 'SidebarSubMenu, SidebarSubItem',
+        source: 'Sidebar',
+        kind: 'subnav',
+        added: 'Sub navigation: a small menu for the sections inside one main item.',
+      }}
+      anatomy={
+        <Anatomy
+          parts={[
+            {
+              label: 'Menu.',
+              desc: 'A rounded box that floats beside the main menu.',
+              x: 50,
+              y: 0,
+            },
+            { label: 'Item.', desc: 'One section. Text only.', x: 30, y: 100, dir: 'down' },
+            { label: 'Selected item.', desc: 'Marks the current section.', x: 80, y: 30 },
+          ]}
+        >
+          <div style={{ width: 240 }}>
+            <SidebarSubMenu label="Team">
+              <SidebarSubItem label="Label 1" selected />
+              <SidebarSubItem label="Label 1" />
+              <SidebarSubItem label="Label 1" />
+            </SidebarSubMenu>
+          </div>
+        </Anatomy>
+      }
+      examples={
+        <>
+          <Example
+            title="Default"
+            desc="A rounded box with text items. Open it from a main navigation item that ends with three dots."
+            center={false}
+            code={`<SidebarSubMenu label="Team">
+  <SidebarSubItem label="Label 1" />
+  <SidebarSubItem label="Label 1" />
+  <SidebarSubItem label="Label 1" />
+  <SidebarSubItem label="Label 1" />
+</SidebarSubMenu>`}
+          >
+            <div style={{ width: 240 }}>
+              <SidebarSubMenu label="Team">
+                {[0, 1, 2, 3].map((i) => (
+                  <SidebarSubItem
+                    key={i}
+                    label="Label 1"
+                    selected={on === i}
+                    onClick={() => setOn(i)}
+                  />
+                ))}
+              </SidebarSubMenu>
+            </div>
+          </Example>
+          <Example
+            title="With main navigation"
+            desc="The menu floats beside the item that opened it."
+            center={false}
+            code={`<SidebarMenuItem icon={UsersThree} label="Team" selected />
+
+<SidebarSubMenu label="Team">
+  <SidebarSubItem label="Members" selected />
+  <SidebarSubItem label="Roles" />
+</SidebarSubMenu>`}
+          >
+            <div className="dx-row" style={{ alignItems: 'flex-start', gap: 12 }}>
+              <div style={{ width: 240 }}>
+                <Sidebar label="Main navigation">
+                  <SidebarItem icon={House} label="Home" />
+                  <SidebarMenuItem icon={UsersThree} label="Team" selected />
+                  <SidebarItem icon={Dashboard} label="Dashboard" />
+                </Sidebar>
+              </div>
+              <div style={{ width: 200, marginTop: 64 }}>
+                <SidebarSubMenu label="Team">
+                  <SidebarSubItem label="Members" selected />
+                  <SidebarSubItem label="Roles" />
+                  <SidebarSubItem label="Invites" />
+                </SidebarSubMenu>
+              </div>
+            </div>
+          </Example>
+          <Example
+            title="Item: Default"
+            desc="Plain text on the dark menu."
+            center={false}
+            code={`<SidebarSubItem label="Label 1" />`}
+          >
+            <div style={{ width: 240 }}>
+              <SidebarSubMenu>
+                <SidebarSubItem label="Label 1" />
+              </SidebarSubMenu>
+            </div>
+          </Example>
+          <Example
+            title="Item: Hover"
+            desc="A pointer over an item lightens it. Shown here without a pointer."
+            center={false}
+            code={`<SidebarSubItem label="Label 1" />`}
+          >
+            <div style={{ width: 240 }}>
+              <SidebarSubMenu>
+                <SidebarSubItem label="Label 1" data-state="hover" />
+              </SidebarSubMenu>
+            </div>
+          </Example>
+          <Example
+            title="Item: Selected"
+            desc="The current section has a white background."
+            center={false}
+            code={`<SidebarSubItem label="Label 1" selected />`}
+          >
+            <div style={{ width: 240 }}>
+              <SidebarSubMenu>
+                <SidebarSubItem label="Label 1" selected />
+              </SidebarSubMenu>
+            </div>
+          </Example>
+        </>
+      }
+      usage={
+        <DocUsage
+          when="Use sub navigation for the sections inside one main item, such as Members, Roles and Invites under Team."
+          tips={[
+            'Keep to three to six sections. Use Tabs when there are more.',
+            'Open it from a main item that ends with three dots.',
+            'Mark the current section as selected.',
+          ]}
+          doIt={{
+            title: 'use short, distinct names.',
+            node: <p style={{ margin: 0 }}>Members, Roles, Invites</p>,
+          }}
+          dont={{
+            title: 'nest a second sub menu inside it.',
+            node: <p style={{ margin: 0 }}>Team › Members › Admins</p>,
+          }}
+          related="Main navigation for the areas of the app, Tabs for views inside one page."
+        />
+      }
+      api={
+        <Api
+          names="SidebarSubMenu, SidebarSubItem"
+          tables={[
+            {
+              title: 'SidebarSubMenu props',
+              props: [
+                { name: 'label', type: 'string', desc: 'The accessible name of the group.' },
+                { name: 'children', type: 'ReactNode', desc: 'The SidebarSubItem entries.' },
+              ],
+            },
+            {
+              title: 'SidebarSubItem props',
+              props: [
+                { name: 'label', type: 'string', desc: 'The text. Required.' },
+                { name: 'selected', type: 'boolean', desc: 'Marks the current section.' },
+                { name: 'onClick', type: '() => void', desc: 'Called when the item is pressed.' },
               ],
             },
           ]}

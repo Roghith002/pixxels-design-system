@@ -19,6 +19,8 @@ export interface CheckboxDropdownProps {
   menuLabel?: string;
   disabled?: boolean;
   className?: string;
+  /** Starts with the menu open. Handy for showing the open state. */
+  defaultOpen?: boolean;
 }
 
 /** A checkbox with a small caret that opens a menu. Used in table header rows. */
@@ -32,8 +34,9 @@ export function CheckboxDropdown({
   menuLabel = 'More selection options',
   disabled,
   className,
+  defaultOpen = false,
 }: CheckboxDropdownProps) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(defaultOpen);
   const root = useRef<HTMLDivElement>(null);
   const btn = useRef<HTMLButtonElement>(null);
   const close = useCallback(() => setOpen(false), []);

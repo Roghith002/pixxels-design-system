@@ -1908,34 +1908,6 @@
   transform: rotate(45deg);
   order: 3;
 }
-.wf-slot {
-  place-items: center;
-  height: 56px;
-  border: 1px dashed var(--px-color-neutral-400);
-  border-radius: var(--px-radius-xs);
-  background: var(--px-color-neutral-100);
-  color: var(--px-color-neutral-700);
-  font-size: 11px;
-}
-.wf-over {
-  position: relative;
-  height: 80px;
-  border: 1px solid var(--px-color-neutral-400);
-  border-radius: var(--px-radius-xs);
-  overflow: hidden;
-  background: var(--px-color-neutral-50);
-}
-.wf-over i {
-  position: absolute;
-  inset: 0;
-  background: var(--px-color-black-a50);
-}
-.wf-over b {
-  position: absolute;
-  inset: 22px 28px;
-  border-radius: var(--px-radius-2xs);
-  background: var(--px-color-neutral-50);
-}
 .wf-drawer {
   grid-template-columns: 1fr 78px;
   height: 92px;
@@ -8958,4 +8930,30 @@ nav.dx-toc .dx-toc__top:focus-visible {
   gap: var(--px-space-8);
   min-width: 0;
   padding: var(--px-space-12) var(--px-space-14);
+}
+
+.wf-subnav {
+  display: grid;
+  gap: 6px;
+  align-content: center;
+  height: 92px;
+  padding: 10px;
+  border-radius: var(--px-radius-xs);
+  background: var(--px-color-on-primary-container);
+}
+.wf-subnav i {
+  height: 14px;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 0.28);
+}
+.wf-subnav i.is-on {
+  background: #fff;
+}
+
+.hx-subnav {
+  position: absolute;
+  z-index: 53;
+  top: 140px;
+  left: 252px;
+  width: 220px;
 }

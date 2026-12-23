@@ -170,21 +170,9 @@ export const DOC_GROUPS: DocGroup[] = [
         desc: 'Raises or lowers a number.',
       },
       {
-        slug: 'components/overlay',
-        title: 'Overlay',
-        desc: 'Dims the page behind a drawer or dialog.',
-        status: 'New',
-      },
-      {
         slug: 'components/radio',
         title: 'Radio',
         desc: 'Lets people pick exactly one option.',
-      },
-      {
-        slug: 'components/slot',
-        title: 'Slot',
-        desc: 'A placeholder that holds a place for another component.',
-        status: 'New',
       },
       {
         slug: 'components/tabs',
@@ -308,9 +296,15 @@ export const DOC_GROUPS: DocGroup[] = [
         sub: 'Table',
       },
       {
-        slug: 'components/sidebar',
-        title: 'Sidebar',
-        desc: 'Main navigation and sub navigation for an app.',
+        slug: 'components/main-navigation',
+        title: 'Main navigation',
+        desc: 'The side menu for the main areas of an app.',
+        sub: 'Navigation',
+      },
+      {
+        slug: 'components/sub-navigation',
+        title: 'Sub navigation',
+        desc: 'A small menu for the sections inside one main item.',
         sub: 'Navigation',
       },
     ],
@@ -500,10 +494,17 @@ export const COMPONENT_LIST: ComponentCard[] = [
   },
   {
     cat: 'Navigation',
-    name: 'Sidebar',
+    name: 'Main navigation',
     pv: 'sidebar',
-    slug: 'components/sidebar',
-    desc: 'The main navigation of an app.',
+    slug: 'components/main-navigation',
+    desc: 'The side menu for the main areas of an app.',
+  },
+  {
+    cat: 'Navigation',
+    name: 'Sub navigation',
+    pv: 'subnav',
+    slug: 'components/sub-navigation',
+    desc: 'A small menu for the sections inside one main item.',
   },
   {
     cat: 'Navigation',
@@ -630,19 +631,5 @@ export const COMPONENT_LIST: ComponentCard[] = [
     pv: 'table',
     slug: 'components/column-visibility',
     desc: 'Chooses which table columns show.',
-  },
-  {
-    cat: 'Display',
-    name: 'Slot',
-    pv: 'slot',
-    slug: 'components/slot',
-    desc: 'A placeholder for another component.',
-  },
-  {
-    cat: 'Feedback and overlays',
-    name: 'Overlay',
-    pv: 'overlay',
-    slug: 'components/overlay',
-    desc: 'The dark layer behind drawers and dialogs.',
   },
 ];

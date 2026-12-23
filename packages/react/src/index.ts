@@ -113,8 +113,6 @@ export type {
   ColumnVisibilityItem,
   TableImageProps,
 } from './components/Table';
-export { Slot } from './components/Slot';
-export type { SlotProps } from './components/Slot';
 export type {
   TableProps,
   TableColumn,

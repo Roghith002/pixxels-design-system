@@ -9,12 +9,9 @@ import {
   ColumnVisibility,
   COUNTRIES,
   CountrySelect,
-  Drawer,
-  Overlay,
   PhoneInput,
   SearchField,
   Select,
-  Slot,
   TableImage,
   TableToolbar,
   Toggle,
@@ -26,36 +23,39 @@ import { Api, DocUsage } from './cm-shared';
 const noop = () => {};
 
 /** One labelled row of a state table, like the rows in the Figma frames (Default, Selected, Error and so on). */
-function StateRows({
+const FIELD_W = { width: '100%', maxWidth: 360 };
+
+/** One card for each state, the same way every other component page shows its states. */
+function StateCards({
   rows,
+  codes,
   wide,
 }: {
-  rows: { label: string; node: ReactNode; room?: number; end?: boolean }[];
+  rows: { label: string; desc?: string; node: ReactNode; room?: number; end?: boolean }[];
+  codes: Record<string, string>;
   wide?: boolean;
 }) {
   return (
-    <div className="dx-sm" style={wide ? { maxWidth: '100%' } : undefined}>
+    <>
       {rows.map((r) => (
-        <div key={r.label} className="dx-sm__row">
-          <div className="dx-sm__k">{r.label}</div>
+        <Example key={r.label} title={r.label} desc={r.desc} center={false} code={codes[r.label]}>
           <div
-            className="dx-sm__v"
-            style={
-              r.room
-                ? { minHeight: r.room, justifyContent: r.end ? 'flex-end' : 'flex-start' }
-                : undefined
-            }
+            style={{
+              minHeight: r.room,
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: r.end ? 'flex-end' : 'flex-start',
+            }}
           >
-            {r.node}
+            <div style={wide ? { width: '100%' } : FIELD_W}>{r.node}</div>
           </div>
-        </div>
+        </Example>
       ))}
-    </div>
+    </>
   );
 }
 
 const FIVE = ['IN', 'NZ', 'LK', 'SE', 'LR'].map((c) => COUNTRIES.find((x) => x.code === c)!);
-const FIELD_W = { width: '100%', maxWidth: 360 };
 
 /* ------------------------------------------------------------- Nested select */
 const NESTED = [
@@ -89,6 +89,26 @@ export function NestedSelectPage() {
         kind: 'nested',
         added: 'Nested select: a select whose options open sub options.',
       }}
+      anatomy={
+        <Anatomy
+          wide
+          parts={[
+            { label: 'Label.', desc: 'Says what to choose.', x: 8, y: 0 },
+            { label: 'Value.', desc: 'The chosen option.', x: 20, y: 100, dir: 'down' },
+            {
+              label: 'Caret.',
+              desc: 'Opens the list. Options with sub options have their own.',
+              x: 94,
+              y: 100,
+              dir: 'down',
+            },
+          ]}
+        >
+          <div style={FIELD_W}>
+            <Select label="Area" options={NESTED} value="ux" onChange={noop} />
+          </div>
+        </Anatomy>
+      }
       examples={
         <>
           <Example
@@ -117,6 +137,59 @@ export function NestedSelectPage() {
           >
             <div style={{ ...FIELD_W, minHeight: 320 }}>
               <Select label="Area" options={NESTED} value="ux" onChange={noop} defaultOpen />
+            </div>
+          </Example>
+          <Example
+            title="Dropdown up"
+            desc='Near the bottom of the screen, open the list upward with placement="up".'
+            center={false}
+            code={`<Select label="Area" options={options} value={area} onChange={setArea} placement="up" />`}
+          >
+            <div
+              style={{
+                minHeight: 320,
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'flex-end',
+              }}
+            >
+              <div style={FIELD_W}>
+                <Select
+                  label="Area"
+                  options={NESTED}
+                  value="ux"
+                  onChange={noop}
+                  defaultOpen
+                  placement="up"
+                />
+              </div>
+            </div>
+          </Example>
+          <Example
+            title="Error"
+            desc="Add error and supporting text to say what went wrong."
+            center={false}
+            code={`<Select label="Area" options={options} value={area} onChange={setArea} error supportingText="Choose an area." />`}
+          >
+            <div style={FIELD_W}>
+              <Select
+                label="Area"
+                options={NESTED}
+                value={null}
+                onChange={noop}
+                error
+                supportingText="Choose an area."
+              />
+            </div>
+          </Example>
+          <Example
+            title="Disabled"
+            desc="Stops all input."
+            center={false}
+            code={`<Select label="Area" options={options} value={area} onChange={setArea} disabled />`}
+          >
+            <div style={FIELD_W}>
+              <Select label="Area" options={NESTED} value="ux" onChange={noop} disabled />
             </div>
           </Example>
         </>
@@ -207,75 +280,71 @@ export function CountrySelectPage() {
       }
       examples={
         <>
-          <Example
-            title="States"
-            desc="The same rows as the Figma file. The list can open down or up."
-            center={false}
-            code={`const [country, setCountry] = useState<string | null>('IN');
+          <StateCards
+            codes={{
+              Default: `const [country, setCountry] = useState<string | null>('IN');
 
-<CountrySelect required value={country} onChange={setCountry} />
-<CountrySelect required placement="up" value={country} onChange={setCountry} />
-<CountrySelect required error supportingText="Supporting Text" value={country} onChange={setCountry} />
-<CountrySelect required disabled value={country} onChange={setCountry} />`}
-          >
-            <StateRows
-              rows={[
-                {
-                  label: 'Default',
-                  node: <CountrySelect countries={FIVE} required value={v} onChange={setV} />,
-                },
-                {
-                  label: 'Dropdown down',
-                  room: 350,
-                  node: (
+<CountrySelect required value={country} onChange={setCountry} />`,
+              'Dropdown down': `<CountrySelect required value={country} onChange={setCountry} />`,
+              'Dropdown up': `<CountrySelect required placement="up" value={country} onChange={setCountry} />`,
+              Error: `<CountrySelect required error supportingText="Supporting text" value={country} onChange={setCountry} />`,
+              Disabled: `<CountrySelect required disabled value={country} onChange={setCountry} />`,
+            }}
+            rows={[
+              {
+                label: 'Default',
+                desc: 'The closed field with a chosen country.',
+                node: <CountrySelect countries={FIVE} required value={v} onChange={setV} />,
+              },
+              {
+                label: 'Dropdown down',
+                desc: 'Press the field to open the list below it.',
+                room: 350,
+                node: (
+                  <CountrySelect countries={FIVE} required value="IN" onChange={noop} defaultOpen />
+                ),
+              },
+              {
+                label: 'Dropdown up',
+                desc: 'Near the bottom of the screen, open the list upward with placement="up".',
+                end: true,
+                room: 350,
+                node: (
+                  <div>
                     <CountrySelect
                       countries={FIVE}
                       required
                       value="IN"
                       onChange={noop}
                       defaultOpen
+                      placement="up"
                     />
-                  ),
-                },
-                {
-                  label: 'Dropdown up',
-                  end: true,
-                  room: 350,
-                  node: (
-                    <div>
-                      <CountrySelect
-                        countries={FIVE}
-                        required
-                        value="IN"
-                        onChange={noop}
-                        defaultOpen
-                        placement="up"
-                      />
-                    </div>
-                  ),
-                },
-                {
-                  label: 'Error',
-                  node: (
-                    <CountrySelect
-                      countries={FIVE}
-                      required
-                      error
-                      supportingText="Supporting Text"
-                      value="IN"
-                      onChange={noop}
-                    />
-                  ),
-                },
-                {
-                  label: 'Disabled',
-                  node: (
-                    <CountrySelect countries={FIVE} required disabled value="IN" onChange={noop} />
-                  ),
-                },
-              ]}
-            />
-          </Example>
+                  </div>
+                ),
+              },
+              {
+                label: 'Error',
+                desc: 'Add error and supporting text to say what went wrong.',
+                node: (
+                  <CountrySelect
+                    countries={FIVE}
+                    required
+                    error
+                    supportingText="Supporting Text"
+                    value="IN"
+                    onChange={noop}
+                  />
+                ),
+              },
+              {
+                label: 'Disabled',
+                desc: 'Stops all input.',
+                node: (
+                  <CountrySelect countries={FIVE} required disabled value="IN" onChange={noop} />
+                ),
+              },
+            ]}
+          />
         </>
       }
       usage={
@@ -390,40 +459,58 @@ export function PhoneInputPage() {
       }
       examples={
         <>
-          <Example
-            title="States"
-            desc="The same rows as the Figma file."
-            center={false}
-            code={`const [number, setNumber] = useState('');
+          <StateCards
+            codes={{
+              Default: `const [number, setNumber] = useState('');
 const [country, setCountry] = useState('IN');
 
-<PhoneInput
-  required
-  value={number}
-  onChange={setNumber}
-  country={country}
-  onCountryChange={setCountry}
-/>`}
-          >
-            <StateRows
-              rows={[
-                {
-                  label: 'Default',
-                  node: (
-                    <PhoneInput
-                      countries={FIVE}
-                      required
-                      value={num}
-                      onChange={setNum}
-                      country={cc}
-                      onCountryChange={setCc}
-                    />
-                  ),
-                },
-                {
-                  label: 'Dropdown down',
-                  room: 350,
-                  node: (
+<PhoneInput required value={number} onChange={setNumber} country={country} onCountryChange={setCountry} />`,
+              'Dropdown down': `<PhoneInput required value={number} onChange={setNumber} country={country} onCountryChange={setCountry} />`,
+              'Dropdown up': `<PhoneInput required value={number} onChange={setNumber} country={country} onCountryChange={setCountry} placement="up" />`,
+              Typed: `<PhoneInput required value={number} onChange={setNumber} country={country} onCountryChange={setCountry} />`,
+              Error: `<PhoneInput required value={number} onChange={setNumber} country={country} onCountryChange={setCountry} error supportingText="Supporting text" />`,
+              'Error typed': `<PhoneInput required value={number} onChange={setNumber} country={country} onCountryChange={setCountry} error supportingText="Supporting text" />`,
+              Disabled: `<PhoneInput required value={number} onChange={setNumber} country={country} onCountryChange={setCountry} disabled />`,
+              'Disabled typed': `<PhoneInput required value={number} onChange={setNumber} country={country} onCountryChange={setCountry} disabled />`,
+            }}
+            rows={[
+              {
+                label: 'Default',
+                desc: 'Nothing typed yet. The country code shows the flag and calling code.',
+                node: (
+                  <PhoneInput
+                    countries={FIVE}
+                    required
+                    value={num}
+                    onChange={setNum}
+                    country={cc}
+                    onCountryChange={setCc}
+                  />
+                ),
+              },
+              {
+                label: 'Dropdown down',
+                desc: 'Press the country code to open the list below it.',
+                room: 350,
+                node: (
+                  <PhoneInput
+                    countries={FIVE}
+                    required
+                    value=""
+                    onChange={noop}
+                    country="IN"
+                    onCountryChange={noop}
+                    defaultOpen
+                  />
+                ),
+              },
+              {
+                label: 'Dropdown up',
+                desc: 'Near the bottom of the screen, open the list upward with placement="up".',
+                end: true,
+                room: 350,
+                node: (
+                  <div>
                     <PhoneInput
                       countries={FIVE}
                       required
@@ -432,102 +519,89 @@ const [country, setCountry] = useState('IN');
                       country="IN"
                       onCountryChange={noop}
                       defaultOpen
+                      placement="up"
                     />
-                  ),
-                },
-                {
-                  label: 'Dropdown up',
-                  end: true,
-                  room: 350,
-                  node: (
-                    <div>
-                      <PhoneInput
-                        countries={FIVE}
-                        required
-                        value=""
-                        onChange={noop}
-                        country="IN"
-                        onCountryChange={noop}
-                        defaultOpen
-                        placement="up"
-                      />
-                    </div>
-                  ),
-                },
-                {
-                  label: 'Typed',
-                  node: (
-                    <PhoneInput
-                      countries={FIVE}
-                      required
-                      value="9876543210"
-                      onChange={noop}
-                      country="IN"
-                      onCountryChange={noop}
-                    />
-                  ),
-                },
-                {
-                  label: 'Error',
-                  node: (
-                    <PhoneInput
-                      countries={FIVE}
-                      required
-                      error
-                      supportingText="Supporting Text"
-                      value=""
-                      onChange={noop}
-                      country="IN"
-                      onCountryChange={noop}
-                    />
-                  ),
-                },
-                {
-                  label: 'Error typed',
-                  node: (
-                    <PhoneInput
-                      countries={FIVE}
-                      required
-                      error
-                      supportingText="Supporting Text"
-                      value="9876543210"
-                      onChange={noop}
-                      country="IN"
-                      onCountryChange={noop}
-                    />
-                  ),
-                },
-                {
-                  label: 'Disabled',
-                  node: (
-                    <PhoneInput
-                      countries={FIVE}
-                      required
-                      disabled
-                      value=""
-                      onChange={noop}
-                      country="IN"
-                      onCountryChange={noop}
-                    />
-                  ),
-                },
-                {
-                  label: 'Disabled typed',
-                  node: (
-                    <PhoneInput
-                      countries={FIVE}
-                      required
-                      disabled
-                      value="9876543210"
-                      onChange={noop}
-                      country="IN"
-                      onCountryChange={noop}
-                    />
-                  ),
-                },
-              ]}
-            />
-          </Example>
+                  </div>
+                ),
+              },
+              {
+                label: 'Typed',
+                desc: 'With a number typed.',
+                node: (
+                  <PhoneInput
+                    countries={FIVE}
+                    required
+                    value="9876543210"
+                    onChange={noop}
+                    country="IN"
+                    onCountryChange={noop}
+                  />
+                ),
+              },
+              {
+                label: 'Error',
+                desc: 'Add error and supporting text to say what went wrong.',
+                node: (
+                  <PhoneInput
+                    countries={FIVE}
+                    required
+                    error
+                    supportingText="Supporting Text"
+                    value=""
+                    onChange={noop}
+                    country="IN"
+                    onCountryChange={noop}
+                  />
+                ),
+              },
+              {
+                label: 'Error typed',
+                desc: 'The error style stays while a number is typed.',
+                node: (
+                  <PhoneInput
+                    countries={FIVE}
+                    required
+                    error
+                    supportingText="Supporting Text"
+                    value="9876543210"
+                    onChange={noop}
+                    country="IN"
+                    onCountryChange={noop}
+                  />
+                ),
+              },
+              {
+                label: 'Disabled',
+                desc: 'Stops all input.',
+                node: (
+                  <PhoneInput
+                    countries={FIVE}
+                    required
+                    disabled
+                    value=""
+                    onChange={noop}
+                    country="IN"
+                    onCountryChange={noop}
+                  />
+                ),
+              },
+              {
+                label: 'Disabled typed',
+                desc: 'A disabled field that already holds a number.',
+                node: (
+                  <PhoneInput
+                    countries={FIVE}
+                    required
+                    disabled
+                    value="9876543210"
+                    onChange={noop}
+                    country="IN"
+                    onCountryChange={noop}
+                  />
+                ),
+              },
+            ]}
+          />
         </>
       }
       usage={
@@ -634,27 +708,82 @@ export function ChipDropdownPage() {
         kind: 'chipdropdown',
         added: 'Chip dropdown: a chip that opens a small menu.',
       }}
+      anatomy={
+        <Anatomy
+          parts={[
+            { label: 'Chip.', desc: 'Shows the chosen item, or its own text.', x: 30, y: 0 },
+            { label: 'Caret.', desc: 'Says the chip opens a menu.', x: 88, y: 100, dir: 'down' },
+          ]}
+        >
+          <ChipDropdown items={CHIP_ITEMS} value="open" onChange={noop}>
+            Status
+          </ChipDropdown>
+        </Anatomy>
+      }
       examples={
         <>
           <Example
             title="Default"
-            desc="The chip shows the chosen item, or its own text before anything is chosen."
+            desc="Before anything is chosen, the chip shows its own text."
+            center={false}
+            code={`<ChipDropdown items={items} onChange={setStatus}>
+  Status
+</ChipDropdown>`}
+          >
+            <ChipDropdown items={CHIP_ITEMS} onChange={noop}>
+              Status
+            </ChipDropdown>
+          </Example>
+          <Example
+            title="Chosen"
+            desc="Once an item is chosen, the chip shows that item instead."
             center={false}
             code={`<ChipDropdown items={items} value={status} onChange={setStatus}>
   Status
 </ChipDropdown>`}
           >
-            <div className="dx-row">
-              <ChipDropdown items={CHIP_ITEMS} value={v} onChange={setV}>
-                Status
-              </ChipDropdown>
-              <ChipDropdown items={CHIP_ITEMS} size="sm" onChange={noop}>
-                Status
-              </ChipDropdown>
-              <ChipDropdown items={CHIP_ITEMS} disabled onChange={noop}>
+            <ChipDropdown items={CHIP_ITEMS} value={v} onChange={setV}>
+              Status
+            </ChipDropdown>
+          </Example>
+          <Example
+            title="Open"
+            desc="Press the chip to open the menu."
+            center={false}
+            code={`<ChipDropdown items={items} value={status} onChange={setStatus}>
+  Status
+</ChipDropdown>`}
+          >
+            <div style={{ minHeight: 190 }}>
+              <ChipDropdown items={CHIP_ITEMS} value="open" onChange={noop} defaultOpen>
                 Status
               </ChipDropdown>
             </div>
+          </Example>
+          <Example
+            title="Sizes"
+            desc="Large is the default. Small suits dense toolbars."
+            center={false}
+            code={`<ChipDropdown size="sm" items={items} onChange={setStatus}>Status</ChipDropdown>`}
+          >
+            <div className="dx-row">
+              <ChipDropdown items={CHIP_ITEMS} onChange={noop}>
+                Large
+              </ChipDropdown>
+              <ChipDropdown items={CHIP_ITEMS} size="sm" onChange={noop}>
+                Small
+              </ChipDropdown>
+            </div>
+          </Example>
+          <Example
+            title="Disabled"
+            desc="Stops all input."
+            center={false}
+            code={`<ChipDropdown disabled items={items} onChange={setStatus}>Status</ChipDropdown>`}
+          >
+            <ChipDropdown items={CHIP_ITEMS} disabled onChange={noop}>
+              Status
+            </ChipDropdown>
           </Example>
         </>
       }
@@ -720,6 +849,10 @@ export function ChipDropdownPage() {
 }
 
 /* --------------------------------------------------------- Checkbox dropdown */
+const BOX_ITEMS = [
+  { value: 'all', label: 'Select all' },
+  { value: 'none', label: 'Clear selection' },
+];
 export function CheckboxDropdownPage() {
   const [on, setOn] = useState(false);
   return (
@@ -731,6 +864,21 @@ export function CheckboxDropdownPage() {
         kind: 'checkboxdropdown',
         added: 'Checkbox dropdown: a checkbox with a menu, for table headers.',
       }}
+      anatomy={
+        <Anatomy
+          parts={[
+            { label: 'Checkbox.', desc: 'Selects or clears everything.', x: 25, y: 0 },
+            { label: 'Caret.', desc: 'Opens more choices.', x: 78, y: 100, dir: 'down' },
+          ]}
+        >
+          <CheckboxDropdown
+            checked={false}
+            onCheckedChange={noop}
+            items={BOX_ITEMS}
+            onSelect={noop}
+          />
+        </Anatomy>
+      }
       examples={
         <>
           <Example
@@ -740,38 +888,60 @@ export function CheckboxDropdownPage() {
             code={`<CheckboxDropdown
   checked={all}
   onCheckedChange={setAll}
-  items={[
-    { value: 'all', label: 'Select all' },
-    { value: 'none', label: 'Clear selection' },
-  ]}
+  items={items}
   onSelect={(v) => setAll(v === 'all')}
 />`}
           >
-            <div className="dx-row" style={{ gap: 32 }}>
-              <CheckboxDropdown
-                checked={on}
-                onCheckedChange={setOn}
-                items={[
-                  { value: 'all', label: 'Select all' },
-                  { value: 'none', label: 'Clear selection' },
-                ]}
-                onSelect={(x) => setOn(x === 'all')}
-              />
+            <CheckboxDropdown
+              checked={on}
+              onCheckedChange={setOn}
+              items={BOX_ITEMS}
+              onSelect={(x) => setOn(x === 'all')}
+            />
+          </Example>
+          <Example
+            title="Some selected"
+            desc="Use indeterminate when only some rows are selected."
+            center={false}
+            code={`<CheckboxDropdown checked={false} indeterminate onCheckedChange={setAll} items={items} onSelect={onSelect} />`}
+          >
+            <CheckboxDropdown
+              checked={false}
+              indeterminate
+              onCheckedChange={noop}
+              items={BOX_ITEMS}
+              onSelect={noop}
+            />
+          </Example>
+          <Example
+            title="Dropdown"
+            desc="Press the caret to open the menu."
+            center={false}
+            code={`<CheckboxDropdown checked={all} onCheckedChange={setAll} items={items} onSelect={onSelect} />`}
+          >
+            <div style={{ minHeight: 150 }}>
               <CheckboxDropdown
                 checked={false}
-                indeterminate
                 onCheckedChange={noop}
-                items={[{ value: 'none', label: 'Clear selection' }]}
+                items={BOX_ITEMS}
                 onSelect={noop}
-              />
-              <CheckboxDropdown
-                checked={false}
-                disabled
-                onCheckedChange={noop}
-                items={[]}
-                onSelect={noop}
+                defaultOpen
               />
             </div>
+          </Example>
+          <Example
+            title="Disabled"
+            desc="Stops all input."
+            center={false}
+            code={`<CheckboxDropdown disabled checked={false} onCheckedChange={setAll} items={items} onSelect={onSelect} />`}
+          >
+            <CheckboxDropdown
+              checked={false}
+              disabled
+              onCheckedChange={noop}
+              items={BOX_ITEMS}
+              onSelect={noop}
+            />
           </Example>
         </>
       }
@@ -867,71 +1037,92 @@ export function TableToolbarPage() {
         kind: 'tabletoolbar',
         added: 'Table toolbar: results, tools and actions for selected rows.',
       }}
+      anatomy={
+        <Anatomy
+          wide
+          parts={[
+            { label: 'Results.', desc: 'How many rows match.', x: 10, y: 0 },
+            { label: 'Tools.', desc: 'Search, filter and other tools.', x: 62, y: 0 },
+            { label: 'Main action.', desc: 'One filled button.', x: 94, y: 100, dir: 'down' },
+          ]}
+        >
+          <div style={{ width: '100%' }}>
+            <TableToolbar resultsText="24 results available">
+              <SearchField label="Search" size="sm" value="" onChange={noop} />
+              <Button size="sm" leftIcon={Plus}>
+                Create
+              </Button>
+            </TableToolbar>
+          </div>
+        </Anatomy>
+      }
       examples={
         <>
-          <Example
-            title="Default and selected"
-            desc="With nothing selected the bar shows the result count and tools. When rows are selected it shows how many, with actions for them."
-            center={false}
-            code={`<TableToolbar resultsText="24 results available">
+          <StateCards
+            wide
+            codes={{
+              Default: `<TableToolbar resultsText="24 results available">
+  <Toggle size="sm" label="Show hidden" />
   <SearchField label="Search" size="sm" value={q} onChange={setQ} />
-  <ButtonDropdown variant="outline" size="sm" items={filters} onSelect={setFilter}>Filter</ButtonDropdown>
+  <ColumnVisibility columns={columns} visible={visible} onChange={setVisible} />
+  <Button variant="outline" size="sm" leftIcon={FunnelSimple}>Filter</Button>
   <Button size="sm" leftIcon={Plus}>Create</Button>
-</TableToolbar>
-
-<TableToolbar selectedCount={5} selectedActions={<Button variant="outline" size="sm">Delete</Button>} />`}
-          >
-            <StateRows
-              wide
-              rows={[
-                {
-                  label: 'Default',
-                  node: (
-                    <div style={{ width: '100%' }}>
-                      <TableToolbar resultsText="24 results available">
-                        <Toggle size="sm" label="Show hidden" />
-                        <SearchField label="Search" size="sm" value="" onChange={noop} />
-                        <ColumnVisibility
-                          columns={[
-                            { id: 'name', label: 'Name' },
-                            { id: 'role', label: 'Role' },
-                          ]}
-                          visible={cols}
-                          onChange={setCols}
-                        />
-                        <Button variant="outline" size="sm" leftIcon={FunnelSimple}>
-                          Filter
-                        </Button>
-                        <Button size="sm" leftIcon={Plus}>
-                          Create
-                        </Button>
-                      </TableToolbar>
-                    </div>
-                  ),
-                },
-                {
-                  label: 'Selected',
-                  node: (
-                    <div style={{ width: '100%' }}>
-                      <TableToolbar
-                        selectedCount={5}
-                        selectedActions={
-                          <>
-                            <Button variant="outline" size="sm" leftIcon={Export}>
-                              Export
-                            </Button>
-                            <Button variant="outline" size="sm" leftIcon={Trash}>
-                              Delete
-                            </Button>
-                          </>
-                        }
+</TableToolbar>`,
+              Selected: `<TableToolbar
+  selectedCount={5}
+  selectedActions={<Button variant="outline" size="sm">Delete</Button>}
+/>`,
+            }}
+            rows={[
+              {
+                label: 'Default',
+                desc: 'With nothing selected the bar shows the result count and the tools.',
+                node: (
+                  <div style={{ width: '100%' }}>
+                    <TableToolbar resultsText="24 results available">
+                      <Toggle size="sm" label="Show hidden" />
+                      <SearchField label="Search" size="sm" value="" onChange={noop} />
+                      <ColumnVisibility
+                        columns={[
+                          { id: 'name', label: 'Name' },
+                          { id: 'role', label: 'Role' },
+                        ]}
+                        visible={cols}
+                        onChange={setCols}
                       />
-                    </div>
-                  ),
-                },
-              ]}
-            />
-          </Example>
+                      <Button variant="outline" size="sm" leftIcon={FunnelSimple}>
+                        Filter
+                      </Button>
+                      <Button size="sm" leftIcon={Plus}>
+                        Create
+                      </Button>
+                    </TableToolbar>
+                  </div>
+                ),
+              },
+              {
+                label: 'Selected',
+                desc: 'When rows are selected it shows how many, with actions for them.',
+                node: (
+                  <div style={{ width: '100%' }}>
+                    <TableToolbar
+                      selectedCount={5}
+                      selectedActions={
+                        <>
+                          <Button variant="outline" size="sm" leftIcon={Export}>
+                            Export
+                          </Button>
+                          <Button variant="outline" size="sm" leftIcon={Trash}>
+                            Delete
+                          </Button>
+                        </>
+                      }
+                    />
+                  </div>
+                ),
+              },
+            ]}
+          />
         </>
       }
       usage={
@@ -1011,43 +1202,57 @@ export function ColumnVisibilityPage() {
         kind: 'columnvisibility',
         added: 'Column visibility: choose which table columns show.',
       }}
+      anatomy={
+        <Anatomy
+          wide
+          parts={[
+            { label: 'Button.', desc: 'Opens the list of columns.', x: 94, y: 0 },
+            { label: 'Switch.', desc: 'Shows or hides one column.', x: 55, y: 55 },
+            { label: 'Footer.', desc: 'Hide all and Show all.', x: 55, y: 100, dir: 'down' },
+          ]}
+        >
+          <div style={{ minHeight: 320, display: 'flex', justifyContent: 'flex-end' }}>
+            <ColumnVisibility
+              columns={COLS}
+              visible={COLS.map((c) => c.id)}
+              onChange={noop}
+              defaultOpen
+            />
+          </div>
+        </Anatomy>
+      }
       examples={
         <>
-          <Example
-            title="States"
-            desc="Press the button to open the list. Each column has a switch. Hide all and Show all are at the bottom."
-            center={false}
-            code={`const [visible, setVisible] = useState(['name', 'role', 'team']);
+          <StateCards
+            wide
+            codes={{
+              Default: `const [visible, setVisible] = useState(['name', 'role', 'team']);
 
-<ColumnVisibility columns={columns} visible={visible} onChange={setVisible} />`}
-          >
-            <StateRows
-              rows={[
-                {
-                  label: 'Default',
-                  node: (
-                    <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-                      <ColumnVisibility columns={COLS} visible={vis} onChange={setVis} />
-                    </div>
-                  ),
-                },
-                {
-                  label: 'Dropdown',
-                  room: 330,
-                  node: (
-                    <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-                      <ColumnVisibility
-                        columns={COLS}
-                        visible={vis}
-                        onChange={setVis}
-                        defaultOpen
-                      />
-                    </div>
-                  ),
-                },
-              ]}
-            />
-          </Example>
+<ColumnVisibility columns={columns} visible={visible} onChange={setVisible} />`,
+              Dropdown: `<ColumnVisibility columns={columns} visible={visible} onChange={setVisible} />`,
+            }}
+            rows={[
+              {
+                label: 'Default',
+                desc: 'A button that opens the list of columns.',
+                node: (
+                  <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                    <ColumnVisibility columns={COLS} visible={vis} onChange={setVis} />
+                  </div>
+                ),
+              },
+              {
+                label: 'Dropdown',
+                desc: 'Each column has a switch. Hide all and Show all are at the bottom.',
+                room: 330,
+                node: (
+                  <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                    <ColumnVisibility columns={COLS} visible={vis} onChange={setVis} defaultOpen />
+                  </div>
+                ),
+              },
+            ]}
+          />
           <Example
             title="Reorder"
             desc="Add onReorder to show a handle. People can drag, or hold Alt and press the up or down arrow."
@@ -1162,175 +1367,5 @@ export function TableImageBlock() {
         </div>
       </div>
     </div>
-  );
-}
-
-/* ------------------------------------------------------------------- Overlay */
-export function OverlayPage() {
-  const [open, setOpen] = useState(false);
-  return (
-    <ComponentPage
-      slug="components/overlay"
-      meta={{
-        names: 'Overlay',
-        source: 'Overlay',
-        kind: 'overlay',
-        added: 'Overlay: the dark layer behind drawers and dialogs.',
-      }}
-      examples={
-        <>
-          <Example
-            title="Default"
-            desc="The overlay covers the nearest positioned parent when position is absolute. With the default it covers the screen."
-            center={false}
-            code={`<div style={{ position: 'relative' }}>
-  <Page />
-  <Overlay position="absolute" />
-</div>`}
-          >
-            <div
-              style={{
-                position: 'relative',
-                width: '100%',
-                height: 200,
-                overflow: 'hidden',
-                borderRadius: 8,
-                background: 'var(--px-color-surface-container-lowest)',
-                display: 'grid',
-                placeItems: 'center',
-              }}
-            >
-              <Button>A page behind the overlay</Button>
-              <Overlay position="absolute" />
-            </div>
-          </Example>
-          <Example
-            title="With a drawer"
-            desc="Drawer already draws an overlay for you. Use Overlay on its own for dialogs and other layers you build."
-            center={false}
-            code={`<Drawer open={open} onOpenChange={setOpen} title="Filters">…</Drawer>`}
-          >
-            <Button variant="outline" onClick={() => setOpen(true)}>
-              Open drawer
-            </Button>
-            <Drawer open={open} onOpenChange={setOpen} title="Filters">
-              <p style={{ margin: 0 }}>The page behind is dimmed by the overlay.</p>
-            </Drawer>
-          </Example>
-        </>
-      }
-      usage={
-        <DocUsage
-          when="Use an overlay behind anything that asks people to finish a task before going back to the page, such as a drawer or a dialog."
-          tips={[
-            'Pair it with focus handling. The overlay is only the dark layer, it does not trap focus.',
-            'Let people close the layer by pressing Escape or the overlay itself.',
-            'Use one overlay at a time.',
-          ]}
-          doIt={{
-            title: 'dim the page behind a drawer.',
-            node: <p style={{ margin: 0 }}>Drawer with overlay</p>,
-          }}
-          dont={{
-            title: 'stack two overlays.',
-            node: <p style={{ margin: 0 }}>Overlay on an overlay</p>,
-          }}
-          related="Drawer for a side panel."
-        />
-      }
-      api={
-        <Api
-          names="Overlay"
-          tables={[
-            {
-              title: 'Overlay props',
-              props: [
-                {
-                  name: 'position',
-                  type: "'fixed' | 'absolute'",
-                  def: "'fixed'",
-                  desc: '"fixed" covers the screen. "absolute" covers the nearest positioned parent.',
-                },
-              ],
-            },
-          ]}
-        />
-      }
-    />
-  );
-}
-
-/* ---------------------------------------------------------------------- Slot */
-export function SlotPage() {
-  return (
-    <ComponentPage
-      slug="components/slot"
-      meta={{
-        names: 'Slot',
-        source: 'Slot',
-        kind: 'slot',
-        added: 'Slot: a placeholder for another component.',
-      }}
-      examples={
-        <>
-          <Example
-            title="Default"
-            desc="With nothing inside, a Slot shows its placeholder. Put a component inside and the placeholder goes away."
-            center={false}
-            code={`<Slot />
-<Slot><Button>Save</Button></Slot>`}
-          >
-            <div className="dx-row" style={{ gap: 32 }}>
-              <Slot />
-              <Slot>
-                <Button>Save</Button>
-              </Slot>
-            </div>
-          </Example>
-        </>
-      }
-      usage={
-        <DocUsage
-          when="Use a slot in a layout or a template to mark where another component goes, so the design still reads before the real content is ready."
-          tips={[
-            'Change the label to say what belongs there, such as “Add a chart”.',
-            'Replace every slot before you ship.',
-            'Use it in the Figma file to swap in a component without detaching anything.',
-          ]}
-          doIt={{
-            title: 'say what belongs in the slot.',
-            node: <Slot label="Add a chart" />,
-          }}
-          dont={{
-            title: 'leave a slot in a finished screen.',
-            node: <Slot />,
-          }}
-          related="Drawer and Table for places that often hold slots."
-        />
-      }
-      api={
-        <Api
-          names="Slot"
-          tables={[
-            {
-              title: 'Slot props',
-              props: [
-                {
-                  name: 'children',
-                  type: 'ReactNode',
-                  desc: 'What goes in the slot. Leave empty for the placeholder.',
-                },
-                {
-                  name: 'label',
-                  type: 'string',
-                  def: "'Swap with another component'",
-                  desc: 'Text in the placeholder.',
-                },
-              ],
-            },
-          ]}
-        />
-      }
-    />
   );
 }

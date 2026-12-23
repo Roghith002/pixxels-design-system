@@ -179,17 +179,12 @@ function Preview({ pv }: { pv: string }) {
           ))}
         </div>
       );
-    case 'slot':
+    case 'subnav':
       return (
-        <div className="wf wf-slot" aria-hidden="true">
-          <span>Swap with another component</span>
-        </div>
-      );
-    case 'overlay':
-      return (
-        <div className="wf wf-over" aria-hidden="true">
+        <div className="wf wf-subnav" aria-hidden="true">
+          <i className="is-on" />
           <i />
-          <b />
+          <i />
         </div>
       );
     case 'carousel':

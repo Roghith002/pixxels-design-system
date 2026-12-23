@@ -191,7 +191,7 @@ export const A11Y: Record<string, A11y> = {
       'The separators are decoration and are not read out.',
     ],
   },
-  'components/sidebar': {
+  'components/main-navigation': {
     keys: [
       TAB,
       ['Enter or Space', 'Opens an item, or opens and closes the sidebar from the logo button.'],
@@ -201,6 +201,18 @@ export const A11Y: Record<string, A11y> = {
       'The selected item is marked as the current page.',
       'When narrow, each icon keeps its label as its accessible name.',
       'Do not use an icon alone that people may not recognise. The narrow mode shows icons only.',
+    ],
+  },
+  'components/sub-navigation': {
+    keys: [
+      TAB,
+      ['Enter or Space', 'Opens a section.'],
+      ['Escape', 'Closes the menu and returns to the item that opened it.'],
+    ],
+    notes: [
+      'The menu is a group. Name it with `label`.',
+      'The selected section is marked as the current page.',
+      'Colour alone never shows the selected section. It also changes weight.',
     ],
   },
   'components/pagination': {
@@ -387,21 +399,6 @@ export const A11Y: Record<string, A11y> = {
     notes: [
       'The button is named “Show or hide columns” and says whether the panel is open.',
       'Each column is a switch with its label. Dragging is never the only way to reorder.',
-    ],
-  },
-  'components/overlay': {
-    keys: [],
-    notes: [
-      'The overlay is decorative and hidden from assistive technology.',
-      'It does not trap focus or close anything. Use Drawer, or build the focus handling and Escape key yourself.',
-      'The dim layer must give enough contrast for the content on top. Do not make it lighter.',
-    ],
-  },
-  'components/slot': {
-    keys: [],
-    notes: [
-      'The placeholder is plain text. Replace it before you ship.',
-      'Once a component is inside, the slot adds nothing for assistive technology.',
     ],
   },
   'components/alert': {

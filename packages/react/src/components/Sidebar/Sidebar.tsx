@@ -115,28 +115,29 @@ export function SidebarItem({ icon, label, selected, className, ...rest }: Sideb
 
 /** An item that opens a sub menu. Shows three dots at the end. */
 export function SidebarMenuItem({
-  onClick,
-  ...rest
-}: Omit<SidebarItemProps, 'href'> & {
-  onClick?: ButtonHTMLAttributes<HTMLButtonElement>['onClick'];
-}) {
+  icon,
+  label,
+  selected,
+  className,
+  ...button
+}: Omit<ItemBase, never> & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'type'>) {
   const { open } = useContext(Ctx);
   return (
     <button
       type="button"
       aria-haspopup="menu"
-      aria-current={rest.selected ? 'page' : undefined}
-      aria-label={open ? undefined : rest.label}
-      title={open ? undefined : rest.label}
-      className={cx(styles.item, rest.className)}
-      onClick={onClick}
+      aria-current={selected ? 'page' : undefined}
+      aria-label={open ? undefined : label}
+      title={open ? undefined : label}
+      className={cx(styles.item, className)}
+      {...button}
     >
-      {rest.icon && (
+      {icon && (
         <span className={styles.icon}>
-          <PxIcon icon={rest.icon} size={24} weight={rest.selected ? 'fill' : 'regular'} />
+          <PxIcon icon={icon} size={24} weight={selected ? 'fill' : 'regular'} />
         </span>
       )}
-      {open && <span className={styles.label}>{rest.label}</span>}
+      {open && <span className={styles.label}>{label}</span>}
       {open && (
         <span className={styles.menu}>
           <PxIcon icon={DotsThreeVertical} size={24} />

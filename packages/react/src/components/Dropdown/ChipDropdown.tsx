@@ -10,6 +10,8 @@ export interface ChipDropdownProps extends Omit<ChipProps, 'onClick' | 'caret' |
   /** Value of the chosen item. When set, the chip shows that item's label. */
   value?: string;
   onChange: (value: string) => void;
+  /** Starts with the menu open. Handy for showing the open state. */
+  defaultOpen?: boolean;
 }
 
 /** A chip that opens a small menu. Shows the chosen item as its text. */
@@ -19,9 +21,10 @@ export function ChipDropdown({
   onChange,
   children,
   className,
+  defaultOpen = false,
   ...rest
 }: ChipDropdownProps) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(defaultOpen);
   const root = useRef<HTMLDivElement>(null);
   const close = useCallback(() => setOpen(false), []);
   useDismiss(open, root, close);

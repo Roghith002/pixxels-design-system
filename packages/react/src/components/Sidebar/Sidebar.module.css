@@ -30,6 +30,9 @@
   padding: var(--px-space-16) var(--px-space-12);
   overflow-y: auto;
   flex: 1;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--px-color-primary), var(--px-color-white) 60%)
+    transparent;
 }
 .closed .nav {
   align-items: center;
@@ -98,7 +101,8 @@
   justify-content: center;
   padding: 0 var(--px-space-12);
 }
-.item:hover:not([aria-current='page']) {
+.item:hover:not([aria-current='page']),
+.item[data-state='hover']:not([aria-current='page']) {
   background: color-mix(in srgb, var(--px-color-primary), var(--px-color-white) 30%);
   font-weight: var(--px-font-weight-medium);
 }

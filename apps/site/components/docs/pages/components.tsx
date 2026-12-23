@@ -4,18 +4,6 @@ import Tabs from '../Tabs';
 import CodeBlock from '../CodeBlock';
 import Playground from '../PlaygroundMore';
 
-const NO_PLAYGROUND = new Set([
-  'nested',
-  'country',
-  'phone',
-  'chipdropdown',
-  'checkboxdropdown',
-  'tabletoolbar',
-  'columnvisibility',
-  'overlay',
-  'slot',
-]);
-const hasPlayground = (kind: string) => !NO_PLAYGROUND.has(kind);
 import { AnatomySpec, ExampleCard, Properties } from '../ButtonKit';
 import Specs from '../Specs';
 import Redline from '../Redline';
@@ -121,7 +109,15 @@ const BLUEPRINT = new Map<
   ['components/toggle', undefined],
   ['components/file-upload', { width: 440 }],
   ['components/breadcrumbs', undefined],
-  ['components/sidebar', undefined],
+  ['components/main-navigation', { width: 240 }],
+  ['components/sub-navigation', { width: 240 }],
+  ['components/nested-select', { width: 280 }],
+  ['components/country-select', { width: 280 }],
+  ['components/phone-input', { width: 300 }],
+  ['components/chip-dropdown', undefined],
+  ['components/checkbox-dropdown', undefined],
+  ['components/table-toolbar', { width: 540 }],
+  ['components/column-visibility', undefined],
   ['components/pagination', { width: 520 }],
   ['components/advanced-search', { width: 440 }],
   ['components/badge', undefined],
@@ -164,6 +160,15 @@ const REDLINE_TARGET: Record<string, string> = {
   'components/text-area': '[class*="Field-module__box__"]',
   'components/chip-input': '[class*="Field-module__box__"]',
   'components/select': '[class*="Field-module__box__"]',
+  'components/nested-select': '[class*="Field-module__box__"]',
+  'components/country-select': '[class*="Field-module__box__"]',
+  'components/phone-input': '[class*="PhoneInput-module__box__"]',
+  'components/chip-dropdown': '[class*="Chip-module__root__"]',
+  'components/checkbox-dropdown': '[class*="Dropdown-module__anchor__"]',
+  'components/table-toolbar': '[class*="Table-module__toolbar__"]',
+  'components/column-visibility': '[class*="ColumnVisibility-module__trigger__"]',
+  'components/main-navigation': '[class*="Sidebar-module__sidebar__"]',
+  'components/sub-navigation': '[class*="Sidebar-module__sub__"]',
   'components/multi-select': '[class*="Field-module__box__"]',
   'components/date-picker': '[class*="Field-module__box__"]',
   'components/search-field': '[class*="SearchField-module__inner__"]',
@@ -198,7 +203,15 @@ const SPEC_MODULES: Record<string, string[]> = {
   'components/file-upload': ['FileUpload'],
   'components/tabs': ['Tabs'],
   'components/breadcrumbs': ['Breadcrumbs'],
-  'components/sidebar': ['Sidebar'],
+  'components/main-navigation': ['Sidebar'],
+  'components/sub-navigation': ['Sidebar'],
+  'components/nested-select': ['Dropdown'],
+  'components/country-select': ['Dropdown'],
+  'components/phone-input': ['PhoneInput', 'Dropdown'],
+  'components/chip-dropdown': ['Chip', 'Dropdown'],
+  'components/checkbox-dropdown': ['Dropdown', 'Checkbox'],
+  'components/table-toolbar': ['Table'],
+  'components/column-visibility': ['ColumnVisibility', 'Toggle'],
   'components/pagination': ['Table'],
   'components/advanced-search': ['AdvancedSearch'],
   'components/badge': ['Badge'],
@@ -351,15 +364,9 @@ export function ComponentPage({
                         label: 'Examples',
                         panel: (
                           <>
-                            {hasPlayground(m.kind) && (
-                              <>
-                                <H2>Playground</H2>
-                                <p>
-                                  Change the switches. The preview and the code update together.
-                                </p>
-                                <Playground kind={m.kind} />
-                              </>
-                            )}
+                            <H2>Playground</H2>
+                            <p>Change the switches. The preview and the code update together.</p>
+                            <Playground kind={m.kind} />
                             {examples}
                           </>
                         ),
