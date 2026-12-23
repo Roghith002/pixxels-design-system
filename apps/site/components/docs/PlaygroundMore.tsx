@@ -495,21 +495,21 @@ function UploadPg() {
     list === 'none'
       ? []
       : list === 'uploading'
-        ? [{ id: '1', name: 'logo.png', sizeLabel: '2.4 MB', status: 'uploading', progress: 60 }]
+        ? [{ id: '1', name: 'Codes.csv', sizeLabel: '20 kb', status: 'uploading', progress: 55 }]
         : list === 'uploaded'
-          ? [{ id: '1', name: 'logo.png', sizeLabel: '2.4 MB', status: 'uploaded' }]
+          ? [{ id: '1', name: 'Codes.csv', sizeLabel: '20 kb', status: 'uploaded' }]
           : [
               {
                 id: '1',
-                name: 'logo.png',
+                name: 'Codes.csv',
                 status: 'error',
                 errorMessage: 'Upload failed. Try again.',
               },
             ];
   const a: string[] = ['onFilesSelected={(files) => upload(files)}'];
-  if (help) a.push('helpText="PNG or PDF, up to 5 MB"');
+  if (help) a.push('helpText="Maximum file size is 5MB"');
   if (multi) a.push('multiple');
-  if (err) a.push('error="Choose a file under 5 MB."');
+  if (err) a.push('error="Supporting Text"');
   if (dis) a.push('disabled');
   if (list !== 'none') a.push('files={files}', 'onRemove={(f) => remove(f.id)}');
   return (
@@ -535,9 +535,9 @@ function UploadPg() {
         onFilesSelected={noop}
         files={files}
         onRemove={noop}
-        helpText={help ? 'PNG or PDF, up to 5 MB' : undefined}
+        helpText={help ? 'Maximum file size is 5MB' : undefined}
         multiple={multi}
-        error={err ? 'Choose a file under 5 MB.' : undefined}
+        error={err ? 'Supporting Text' : undefined}
         disabled={dis}
       />
     </Shell>

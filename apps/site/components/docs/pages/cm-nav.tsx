@@ -280,34 +280,44 @@ export function FileUploadPage() {
             },
           ]}
         >
-          <FileUpload onFilesSelected={noop} helpText="PNG or PDF, up to 5 MB" />
+          <FileUpload onFilesSelected={noop} helpText="Maximum file size is 5MB" />
         </Anatomy>
       }
       examples={
         <>
           <Example
             title="Default"
+            desc="A dashed drop area with a picture, a title, the size limit and a Browse files button."
             center={false}
             code={`<FileUpload
   onFilesSelected={(files) => upload(files)}
-  helpText="PNG or PDF, up to 5 MB"
-  accept=".png,.pdf"
+  helpText="Maximum file size is 5MB"
   multiple
 />`}
           >
             <div className="dx-stack">
-              <FileUpload onFilesSelected={noop} helpText="PNG or PDF, up to 5 MB" multiple />
+              <FileUpload onFilesSelected={noop} helpText="Maximum file size is 5MB" multiple />
             </div>
           </Example>
           <Example
-            title="With files"
-            desc="You pass the list. The component shows progress and errors."
+            title="Drag and drop"
+            desc="While a file is dragged over the area, it turns lilac with a purple dashed border. The component does this on its own. Here it is forced on so you can see it."
+            center={false}
+            code={`<FileUpload onFilesSelected={upload} helpText="Maximum file size is 5MB" dragging />`}
+          >
+            <div className="dx-stack">
+              <FileUpload onFilesSelected={noop} helpText="Maximum file size is 5MB" dragging />
+            </div>
+          </Example>
+          <Example
+            title="Uploading"
+            desc="Each file gets a row with its name, size and a progress bar. The close icon cancels it."
             center={false}
             code={`<FileUpload
   onFilesSelected={upload}
+  helpText="Maximum file size is 5MB"
   files={[
-    { id: '1', name: 'logo.png', sizeLabel: '2.4 MB', status: 'uploaded' },
-    { id: '2', name: 'brief.pdf', sizeLabel: '1 MB', status: 'uploading', progress: 40 },
+    { id: '1', name: 'Codes.csv', sizeLabel: '20 kb', status: 'uploading', progress: 55 },
   ]}
   onRemove={(f) => remove(f.id)}
 />`}
@@ -316,21 +326,66 @@ export function FileUploadPage() {
               <FileUpload
                 onFilesSelected={noop}
                 onRemove={noop}
+                helpText="Maximum file size is 5MB"
                 files={[
                   {
                     id: '1',
-                    name: 'logo.png',
-                    sizeLabel: '2.4 MB',
-                    status: 'uploaded',
+                    name: 'Codes.csv',
+                    sizeLabel: '20 kb',
+                    status: 'uploading',
+                    progress: 55,
                   },
                   {
                     id: '2',
-                    name: 'brief.pdf',
-                    sizeLabel: '1 MB',
+                    name: 'Codes.csv',
+                    sizeLabel: '20 kb',
                     status: 'uploading',
-                    progress: 40,
+                    progress: 55,
                   },
                 ]}
+              />
+            </div>
+          </Example>
+          <Example
+            title="Uploaded"
+            desc="When a file is done the bar goes away and only the close icon stays."
+            center={false}
+            code={`<FileUpload
+  onFilesSelected={upload}
+  helpText="Maximum file size is 5MB"
+  files={[
+    { id: '1', name: 'Codes.csv', sizeLabel: '20 kb', status: 'uploaded' },
+  ]}
+  onRemove={(f) => remove(f.id)}
+/>`}
+          >
+            <div className="dx-stack">
+              <FileUpload
+                onFilesSelected={noop}
+                onRemove={noop}
+                helpText="Maximum file size is 5MB"
+                files={[
+                  { id: '1', name: 'Codes.csv', sizeLabel: '20 kb', status: 'uploaded' },
+                  { id: '2', name: 'Codes.csv', sizeLabel: '20 kb', status: 'uploaded' },
+                ]}
+              />
+            </div>
+          </Example>
+          <Example
+            title="Error"
+            desc="Pass error to turn the area red and show a message under it."
+            center={false}
+            code={`<FileUpload
+  onFilesSelected={upload}
+  helpText="Maximum file size is 5MB"
+  error="Supporting Text"
+/>`}
+          >
+            <div className="dx-stack">
+              <FileUpload
+                onFilesSelected={noop}
+                helpText="Maximum file size is 5MB"
+                error="Supporting Text"
               />
             </div>
           </Example>
@@ -409,8 +464,14 @@ export function FileUploadPage() {
                   desc: 'Stops the area being used.',
                 },
                 {
+                  name: 'dragging',
+                  type: 'boolean',
+                  desc: 'Forces the drag-over look. The component sets it on its own during a drag.',
+                },
+                {
                   name: 'buttonLabel',
                   type: 'string',
+                  def: "'Browse files'",
                   desc: 'The text of the Browse button.',
                 },
               ],

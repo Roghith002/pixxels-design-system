@@ -1,6 +1,5 @@
 import { useId, useRef, useState, type DragEvent, type ReactNode } from 'react';
-import { PxIcon, CloudArrowUp, File, CheckCircle, WarningCircle, X } from '@pixxels/icons';
-import { Button } from '../Button';
+import { PxIcon, File, WarningCircle, X } from '@pixxels/icons';
 import { cx } from '../../utils/cx';
 import styles from './FileUpload.module.css';
 
@@ -33,6 +32,8 @@ export interface FileUploadProps {
   accept?: string;
   multiple?: boolean;
   disabled?: boolean;
+  /** Shows the drag-over look without a drag. Handy for documenting that state. */
+  dragging?: boolean;
   buttonLabel?: string;
   className?: string;
 }
@@ -48,16 +49,18 @@ export function FileUpload({
   accept,
   multiple,
   disabled,
-  buttonLabel = 'Browse',
+  dragging: forceDrag,
+  buttonLabel = 'Browse files',
   className,
 }: FileUploadProps) {
   const id = useId();
   const input = useRef<HTMLInputElement>(null);
-  const [dragging, setDragging] = useState(false);
+  const [over, setOver] = useState(false);
+  const dragging = forceDrag || over;
 
   const onDrop = (e: DragEvent) => {
     e.preventDefault();
-    setDragging(false);
+    setOver(false);
     if (disabled) return;
     const dropped = Array.from(e.dataTransfer.files);
     if (dropped.length) onFilesSelected(multiple ? dropped : dropped.slice(0, 1));
@@ -74,15 +77,15 @@ export function FileUpload({
         )}
         onDragOver={(e) => {
           e.preventDefault();
-          if (!disabled) setDragging(true);
+          if (!disabled) setOver(true);
         }}
-        onDragLeave={() => setDragging(false)}
+        onDragLeave={() => setOver(false)}
         onDrop={onDrop}
       >
         <span className={styles.badge}>
-          <PxIcon icon={CloudArrowUp} size={32} />
+          <UploadArt />
         </span>
-        <div>
+        <div className={styles.text}>
           <p className={styles.title}>{title}</p>
           {helpText && <p className={styles.help}>{helpText}</p>}
         </div>
@@ -102,14 +105,14 @@ export function FileUpload({
             e.target.value = '';
           }}
         />
-        <Button
-          variant="outline"
-          size="sm"
+        <button
+          type="button"
+          className={styles.browse}
           disabled={disabled}
           onClick={() => input.current?.click()}
         >
           {buttonLabel}
-        </Button>
+        </button>
       </div>
       {error && (
         <p className={styles.error} role="alert">
@@ -120,32 +123,32 @@ export function FileUpload({
         <ul className={styles.list}>
           {files.map((f) => (
             <li key={f.id} className={cx(styles.file, f.status === 'error' && styles.fileError)}>
-              <span className={styles.fileIcon}>
-                <PxIcon icon={f.status === 'error' ? WarningCircle : File} size={24} />
+              <span className={cx(styles.fileIcon, f.status === 'error' && styles.fileIconError)}>
+                <PxIcon
+                  icon={f.status === 'error' ? WarningCircle : File}
+                  size={24}
+                  weight={f.status === 'error' ? 'regular' : 'fill'}
+                />
               </span>
               <span className={styles.fileBody}>
                 <span className={styles.fileName}>{f.name}</span>
                 <span className={cx(styles.fileMeta, f.status === 'error' && styles.fileMetaError)}>
                   {f.status === 'error' ? (f.errorMessage ?? 'Upload failed') : f.sizeLabel}
                 </span>
-                {f.status === 'uploading' && (
-                  <span
-                    className={styles.progress}
-                    role="progressbar"
-                    aria-label={`Uploading ${f.name}`}
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                    aria-valuenow={f.progress ?? 0}
-                  >
-                    <span className={styles.bar} style={{ width: `${f.progress ?? 0}%` }} />
-                  </span>
-                )}
               </span>
-              {f.status === 'uploaded' && (
-                <span className={styles.done}>
-                  <PxIcon icon={CheckCircle} size={24} weight="fill" label="Uploaded" />
+              {f.status === 'uploading' && (
+                <span
+                  className={styles.progress}
+                  role="progressbar"
+                  aria-label={`Uploading ${f.name}`}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={f.progress ?? 0}
+                >
+                  <span className={styles.bar} style={{ width: `${f.progress ?? 0}%` }} />
                 </span>
               )}
+              {f.status === 'uploaded' && <span className={styles.sr}>Uploaded</span>}
               {onRemove && (
                 <button
                   type="button"
@@ -161,5 +164,40 @@ export function FileUpload({
         </ul>
       )}
     </div>
+  );
+}
+
+/** The picture in the drop area: three sheets of paper and an upload badge. */
+function UploadArt() {
+  return (
+    <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+      <g transform="rotate(-24 23.7 32.2)">
+        <rect x="11.2" y="16.7" width="25" height="31" rx="3" fill="#B99DEC" />
+        <rect x="14.2" y="19.7" width="13" height="1.5" rx="0.75" fill="#fff" />
+        <rect x="14.2" y="22.7" width="7" height="1.5" rx="0.75" fill="#fff" />
+      </g>
+      <g transform="rotate(24 40.2 32.2)">
+        <rect x="27.7" y="16.7" width="25" height="31" rx="3" fill="#C6AAF6" />
+        <path d="M46 16.7 L52.7 23.4 H49 a3 3 0 0 1 -3 -3 Z" fill="#D6C3F9" />
+      </g>
+      <path
+        d="M20.5 14.5 H38.5 L46.5 22.5 V47.5 a3 3 0 0 1 -3 3 H20.5 a3 3 0 0 1 -3 -3 V17.5 a3 3 0 0 1 3 -3 Z"
+        fill="#7A3EED"
+      />
+      <path d="M38.5 14.5 L46.5 22.5 H41.5 a3 3 0 0 1 -3 -3 Z" fill="#D6C3F9" />
+      <rect x="20.5" y="17.5" width="13" height="1.5" rx="0.75" fill="#fff" />
+      <rect x="20.5" y="20.5" width="7" height="1.5" rx="0.75" fill="#fff" />
+      <circle cx="32" cy="38" r="7" fill="#fff" />
+      <g
+        fill="none"
+        stroke="#7A3EED"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M32 39.8 V34.2 M29.8 36.2 L32 34 L34.2 36.2" />
+        <path d="M29 38.6 V40.6 H35 V38.6" />
+      </g>
+    </svg>
   );
 }
