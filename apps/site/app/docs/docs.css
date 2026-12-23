@@ -1204,19 +1204,35 @@
 .dx-side ul a[aria-current='page'] {
   box-shadow: inset 2px 0 0 var(--px-color-primary-500);
 }
-/* a small heading that groups related components, such as Dropdown */
+/* a folding heading that groups related components, such as Dropdown */
 .dx-side__sub {
-  margin: var(--px-space-12) 0 var(--px-space-2) 0;
-  padding: 0 var(--px-space-14);
-  color: var(--px-color-neutral-600);
-  font-size: var(--px-text-label-sm-size);
-  line-height: var(--px-text-label-sm-line-height);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  margin: 0;
 }
-.dx-side__in a {
-  padding-left: var(--px-space-24);
+.dx-side__sub button {
+  display: flex;
+  align-items: center;
+  gap: var(--px-space-8);
+  width: 100%;
+  padding: var(--px-space-8) var(--px-space-12);
+  border: 0;
+  border-radius: var(--px-radius-xs);
+  background: transparent;
+  color: var(--px-color-neutral-900);
+  font: inherit;
+  font-size: var(--px-text-body-md-size);
+  line-height: var(--px-text-body-md-line-height);
+  text-align: start;
+  cursor: pointer;
+}
+.dx-side__sub button:hover {
+  background: var(--px-color-neutral-200);
+}
+.dx-side__sub button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--px-color-focus-ring);
+}
+.dx-side ul .dx-side__in a {
+  padding-left: var(--px-space-36, 36px);
 }
 
 /* wide pages (home and gallery) */

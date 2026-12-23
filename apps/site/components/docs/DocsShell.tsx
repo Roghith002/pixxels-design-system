@@ -6,7 +6,7 @@ import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import { DOC_GROUPS, ALL_PAGES, neighbours } from '@/lib/docs';
 import { asset, FIGMA_COMMUNITY_URL, GITHUB } from '@/lib/base';
 import { GithubMark } from '../GithubMark';
-import { CaretDown, MagnifyingGlass } from '../icons';
+import { CaretDown, CaretRight, MagnifyingGlass } from '../icons';
 import { FigmaMark } from '../FigmaMark';
 import Helpful from './Helpful';
 
@@ -99,6 +99,11 @@ export default function DocsShell({ children }: { children: React.ReactNode }) {
   const wide = slug === 'get-started' || slug === 'components';
   const groupOf = DOC_GROUPS.find((g) => g.pages.some((p) => p.slug === slug))?.title;
   const [open, setOpen] = useState<Record<string, boolean>>({ 'Get started': true });
+  const subOf = DOC_GROUPS.flatMap((g) => g.pages).find((p) => p.slug === slug)?.sub;
+  const [subOpen, setSubOpen] = useState<Record<string, boolean>>({});
+  useEffect(() => {
+    if (subOf) setSubOpen((o) => (o[subOf] ? o : { ...o, [subOf]: true }));
+  }, [subOf]);
   useEffect(() => {
     if (groupOf) setOpen((o) => (o[groupOf] ? o : { ...o, [groupOf]: true }));
   }, [groupOf]);
@@ -199,11 +204,25 @@ export default function DocsShell({ children }: { children: React.ReactNode }) {
                     {g.pages.map((p, i) => (
                       <Fragment key={p.slug}>
                         {p.sub && g.pages[i - 1]?.sub !== p.sub && (
-                          <li className="dx-side__sub" role="presentation">
-                            {p.sub}
+                          <li className="dx-side__sub">
+                            <button
+                              type="button"
+                              aria-expanded={!!subOpen[p.sub]}
+                              onClick={() => setSubOpen((o) => ({ ...o, [p.sub!]: !o[p.sub!] }))}
+                            >
+                              {subOpen[p.sub] ? (
+                                <CaretDown size={14} aria-hidden="true" />
+                              ) : (
+                                <CaretRight size={14} aria-hidden="true" />
+                              )}
+                              {p.sub}
+                            </button>
                           </li>
                         )}
-                        <li className={p.sub ? 'dx-side__in' : undefined}>
+                        <li
+                          className={p.sub ? 'dx-side__in' : undefined}
+                          hidden={!!p.sub && !subOpen[p.sub]}
+                        >
                           <Link
                             href={`/docs/${p.slug}/`}
                             aria-current={slug === p.slug ? 'page' : undefined}
