@@ -17,7 +17,7 @@ type Note = { token: string; use: string };
 
 function Scene({ name, notes, children }: { name: string; notes: Note[]; children: ReactNode }) {
   return (
-    <div className="dx-ts dx-sp dx-el">
+    <div className="dx-ts dx-sp dx-elv">
       <div className="dx-ts__stage" role="img" aria-label={`${name} example with shadows`}>
         <div inert>{children}</div>
       </div>
@@ -240,7 +240,7 @@ export function SeparateScene() {
       name="Three ways to separate a surface"
       notes={[
         { token: 'color-outline-2', use: 'A border' },
-        { token: 'color-surface-container-high', use: 'A different surface colour' },
+        { token: 'surface-container-high', use: 'A different surface colour' },
         { token: 'shadow-down-sm', use: 'A shadow' },
       ]}
     >

@@ -8284,12 +8284,13 @@ nav.dx-toc .dx-toc__top:focus-visible {
     grid-template-columns: 1fr;
   }
 }
-.dx-article .dx-el .dx-sp__notes li {
-  grid-template-columns: 200px minmax(0, 1fr);
+.dx-article .dx-elv .dx-sp__notes li {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--px-space-4);
 }
-@media (max-width: 720px) {
-  .dx-article .dx-el .dx-sp__notes li {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--px-space-4);
-  }
+.dx-article .dx-elv .dx-sp__notes code {
+  justify-self: start;
+}
+.dx-elv .dx-sp__notes code {
+  overflow-wrap: anywhere;
 }
