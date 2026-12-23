@@ -822,11 +822,11 @@
   padding: var(--px-space-20) var(--px-space-8);
   border-right: 1px solid var(--dx-line);
   border-bottom: 1px solid var(--dx-line);
-  color: var(--px-color-primary-700);
+  color: var(--px-color-neutral-900);
 }
 .dx-icons li span {
   font-size: var(--px-text-label-md-size);
-  color: var(--px-color-neutral-800);
+  color: var(--px-color-neutral-700);
   text-align: center;
   word-break: break-word;
 }
