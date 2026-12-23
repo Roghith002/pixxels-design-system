@@ -8145,3 +8145,151 @@ nav.dx-toc .dx-toc__top:focus-visible {
   background: transparent;
   padding: 0;
 }
+
+/* Elevation page */
+.dx-el__strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--px-space-32);
+  padding: var(--px-space-24);
+  margin: var(--px-space-16) 0 var(--px-space-24);
+  background: var(--px-color-neutral-100);
+  border-radius: var(--px-radius-md);
+}
+.dx-el__strip > div {
+  display: grid;
+  gap: var(--px-space-12);
+  justify-items: center;
+}
+.dx-el__strip i {
+  display: block;
+  width: 72px;
+  height: 56px;
+  background: var(--px-color-surface-container-lowest);
+  border-radius: var(--px-radius-xs);
+}
+.dx-el__strip span {
+  font-size: var(--px-text-label-md-size);
+  color: var(--px-color-neutral-700);
+}
+.dx-el__card {
+  padding: var(--px-space-12) var(--px-space-16);
+  background: var(--px-color-surface-container-lowest);
+  border-radius: var(--px-radius-xs);
+}
+.dx-el__pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--px-space-16);
+}
+.dx-el__stack {
+  display: grid;
+  gap: var(--px-space-16);
+  justify-items: start;
+}
+.dx-el__stack > .dx-el__card {
+  width: 100%;
+}
+.dx-el__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--px-space-16);
+}
+.dx-el__lift {
+  display: inline-flex;
+}
+.dx-el__item {
+  display: block;
+  padding: var(--px-space-8) var(--px-space-12);
+}
+.dx-el__more {
+  display: block;
+  margin-top: var(--px-space-12);
+}
+.dx-el__layers {
+  display: grid;
+  gap: 0;
+}
+.dx-el__sep {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--px-space-12);
+  padding: var(--px-space-16);
+  background: var(--px-color-surface-container-lowest);
+  border-radius: var(--px-radius-xs);
+}
+.dx-el__sep .dx-el__card {
+  padding: var(--px-space-12);
+}
+.dx-el__group {
+  display: grid;
+  gap: var(--px-space-12);
+  width: 180px;
+}
+.dx-el__white {
+  padding: var(--px-space-24);
+  background: var(--px-color-surface-container-lowest);
+}
+.dx-el__screen {
+  position: relative;
+  height: 180px;
+  overflow: hidden;
+  border-radius: var(--px-radius-sm);
+  background: var(--px-color-surface-container-lowest);
+}
+.dx-el__screen--short {
+  height: 140px;
+}
+.dx-el__page {
+  display: grid;
+  gap: var(--px-space-8);
+  padding: var(--px-space-16);
+}
+.dx-el__page i {
+  display: block;
+  height: 20px;
+  border-radius: var(--px-radius-2xs);
+  background: var(--px-color-neutral-100);
+}
+.dx-el__scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--px-color-scrim);
+}
+.dx-el__drawer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 52%;
+  padding: var(--px-space-16);
+  background: var(--px-color-surface-container-lowest);
+}
+.dx-el__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--px-space-8);
+  padding: var(--px-space-12) var(--px-space-16);
+  background: var(--px-color-surface-container-lowest);
+}
+@media (max-width: 720px) {
+  .dx-el__pair,
+  .dx-el__sep {
+    grid-template-columns: 1fr;
+  }
+}
+.dx-article .dx-el .dx-sp__notes li {
+  grid-template-columns: 200px minmax(0, 1fr);
+}
+@media (max-width: 720px) {
+  .dx-article .dx-el .dx-sp__notes li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--px-space-4);
+  }
+}

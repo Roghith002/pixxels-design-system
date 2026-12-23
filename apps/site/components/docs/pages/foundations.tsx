@@ -25,6 +25,18 @@ import {
   NestedScene as RadiusNested,
   SmallScene as RadiusSmall,
 } from '../RadiusScenes';
+import {
+  EdgePair,
+  GroupPair,
+  HighScene as ElevationHigh,
+  HoverScene as ElevationHover,
+  LayersScene as ElevationLayers,
+  LowScene as ElevationLow,
+  MediumScene as ElevationMedium,
+  MenuPair,
+  SeparateScene as ElevationSeparate,
+  UpScene as ElevationUp,
+} from '../ElevationScenes';
 import TypeScenes from '../TypeScenes';
 import { Tile } from './home';
 import { byPrefix, colourRoles } from '@/lib/tokens';
@@ -1046,19 +1058,97 @@ export function Radius() {
   );
 }
 
+const ELEVATION_BANDS = [
+  {
+    id: 'Low',
+    names: ['down-xs', 'down-sm'],
+    text: (
+      <>
+        A slight lift. <code>down-xs</code> and <code>down-sm</code> are single, tight shadows for a
+        card that sits just above the page. No published component rests on them yet. Use them when
+        a border would be too hard, and keep them for a few things, not every card.
+      </>
+    ),
+  },
+  {
+    id: 'Medium',
+    names: ['down-md', 'down-lg'],
+    text: (
+      <>
+        Things that respond or float. <code>down-md</code> is the shadow a button or chip gets on
+        hover, and the one dropdown lists and menus use. <code>down-lg</code> is for a toast, which
+        floats clearly above the page.
+      </>
+    ),
+  },
+  {
+    id: 'High',
+    names: ['down-xl', 'down-2xl', 'down-3xl'],
+    text: (
+      <>
+        The highest layers. <code>down-3xl</code> is the drawer panel, which sits over the whole
+        page and a dimmed backdrop. <code>down-xl</code> and <code>down-2xl</code> are for large
+        floating surfaces of your own, such as a dialog. Their soft, wide shadow needs room to
+        spread.
+      </>
+    ),
+  },
+  {
+    id: 'Up',
+    names: ['up-xs', 'up-sm', 'up-md', 'up-lg', 'up-xl', 'up-2xl', 'up-3xl'],
+    text: (
+      <>
+        The same seven steps, pointing upward. Use them when a surface is attached to the bottom
+        edge, such as an action bar, so the shadow falls on the content above it. Pick the step the
+        same way as for a down shadow.
+      </>
+    ),
+  },
+];
+
 export function Elevation() {
   const sh = byPrefix('--px-shadow-');
+  const STRIP = ['none', 'down-sm', 'down-md', 'down-lg', 'down-3xl'];
+  const sceneFor: Record<string, React.ReactNode> = {
+    Low: <ElevationLow />,
+    Medium: <ElevationMedium />,
+    High: <ElevationHigh />,
+    Up: <ElevationUp />,
+  };
   return (
     <PageFrame
       group="Foundations"
       title="Elevation"
-      desc="Shadows that show which layer sits above another."
+      desc="Shadows and layers, and how to choose a level."
       scene="elevation"
+      tabs={[
+        {
+          id: 'overview',
+          label: 'Overview',
+          h2: ['How elevation works', 'Shadow and colour', 'Principles'],
+        },
+        { id: 'levels', label: 'Levels', h2: ELEVATION_BANDS.map((b) => b.id) },
+        {
+          id: 'usage',
+          label: 'Usage',
+          h2: ['Match the level to the job', 'Change with interaction', 'Separate surfaces', TDD],
+        },
+        {
+          id: 'accessibility',
+          label: 'Accessibility',
+          h2: ['Edges and contrast', 'Shadow is not the only cue'],
+        },
+        {
+          id: 'code',
+          label: 'Code',
+          h2: ['Use elevation in code', 'Surfaces and scrim', 'Stacking order'],
+        },
+      ]}
     >
       <p>
-        The higher something sits, the stronger its shadow. Use down shadows for things that rise
-        from the page, such as cards and menus, and up shadows for things attached to the bottom
-        edge, such as a bottom bar.
+        Elevation shows which layer sits above another. Use it for things that float, such as menus,
+        toasts and drawers, and for things that respond to a pointer. Used sparingly, it points
+        people to what matters now.
       </p>
       <Why>
         Shadows tell people which layer sits on which, so each step is stronger than the one before.
@@ -1066,17 +1156,176 @@ export function Elevation() {
         more natural than a single blur. They are black at low opacity, so they work on any surface
         colour.
       </Why>
-      <H2>Shadows</H2>
-      <ul className="dx-sh">
-        {sh.map((t) => (
-          <li key={t.name}>
-            <div style={{ boxShadow: `var(${t.name})` }} />
-            <code>{t.name.replace('--px-shadow-', '')}</code>
-          </li>
+
+      <H2>How elevation works</H2>
+      <p>
+        There are 14 shadow tokens: seven steps from <code>xs</code> to <code>3xl</code>, each in a{' '}
+        <code>down</code> and an <code>up</code> direction. The higher the step, the further the
+        surface seems to float, so the shadow gets larger and softer. Down shadows are for most
+        things. Up shadows are for surfaces attached to the bottom edge.
+      </p>
+      <div className="dx-el__strip" aria-hidden="true">
+        {STRIP.map((n) => (
+          <div key={n}>
+            <i style={{ boxShadow: n === 'none' ? 'none' : `var(--px-shadow-${n})` }} />
+            <span>{n === 'none' ? 'flat' : n.replace('down-', '')}</span>
+          </div>
         ))}
+      </div>
+      <H2>Shadow and colour</H2>
+      <p>
+        A shadow is one way to show a layer. A border or a change of surface colour does the same
+        job more quietly. The surface-container colours, from <code>lowest</code> to{' '}
+        <code>highest</code>, set one surface apart from another, and <code>color-scrim</code> dims
+        everything behind a drawer or a dialog. Reach for these first on flat areas, and keep
+        shadows for things that float.
+      </p>
+      <H2>Principles</H2>
+      <ul className="dx-tg__rules">
+        <li>
+          <b>Few levels</b>
+          <span>
+            The fewer shadows a screen has, the more each one says. Use a shadow when something
+            floats or responds, not to decorate.
+          </span>
+        </li>
+        <li>
+          <b>Higher means stronger</b>
+          <span>
+            A menu sits above a card, and a drawer sits above a menu. The shadow gets larger and
+            softer as the layer rises, so people read the order at a glance.
+          </span>
+        </li>
+        <li>
+          <b>Stay with the defaults</b>
+          <span>
+            Components arrive with the right shadow for their job. Don’t change it. Pick a level
+            only for surfaces you build yourself.
+          </span>
+        </li>
       </ul>
+
+      {ELEVATION_BANDS.flatMap((b) => [
+        <H2 key={b.id}>{b.id}</H2>,
+        <p key={b.id + 'p'}>{b.text}</p>,
+        <ul className="dx-sh" key={b.id + 'u'}>
+          {sh
+            .filter((t) => b.names.includes(t.name.replace('--px-shadow-', '')))
+            .map((t) => (
+              <li key={t.name}>
+                <div style={{ boxShadow: `var(${t.name})` }} />
+                <code>{t.name.replace('--px-shadow-', '')}</code>
+              </li>
+            ))}
+        </ul>,
+        <div key={b.id + 's'}>{sceneFor[b.id]}</div>,
+      ])}
+
+      <H2>Match the level to the job</H2>
+      <p>
+        Ask what the surface does. A card that holds content is part of the page, so a border is
+        enough. A menu that opens above it floats, so it takes <code>down-md</code>. A drawer or a
+        dialog that covers the page takes the highest level. A surface should never be higher than
+        the thing it sits on.
+      </p>
+      <ElevationLayers />
+      <H2>Change with interaction</H2>
+      <p>
+        A shadow can show that something responds. Buttons and chips add <code>down-md</code> when
+        the pointer is over them and lose it again when pressed. Every similar element behaves the
+        same way. Don’t add a hover shadow to something people can’t act on.
+      </p>
+      <ElevationHover />
+      <H2>Separate surfaces</H2>
+      <p>
+        You have three ways to set one surface apart from another: a border, a surface colour, or a
+        shadow. Use the quietest that works. A border or colour is enough for content that sits on
+        the page. Keep the shadow for what floats.
+      </p>
+      <ElevationSeparate />
+      <H2>{TDD}</H2>
+      <DoDont
+        doIt={{
+          title: 'Group cards on the page with a border and space between them.',
+          children: <GroupPair good />,
+        }}
+        dont={{
+          title: 'Give every card a strong shadow. Nothing then stands out.',
+          children: <GroupPair good={false} />,
+        }}
+      />
+      <DoDont
+        doIt={{
+          title: 'Give a small menu a medium shadow.',
+          children: <MenuPair good />,
+        }}
+        dont={{
+          title:
+            'Use the highest shadow on a small menu. It looks heavier than the thing it holds.',
+          children: <MenuPair good={false} />,
+        }}
+      />
+
+      <H2>Edges and contrast</H2>
+      <p>
+        A floating surface needs an edge people can see. Shadows are soft and low in opacity, so on
+        a light page a small shadow alone can be hard to see. Where the edge matters, as with a
+        field, a button or a card that holds a form, add a border or a fill as well. WCAG 2.2 asks
+        for a contrast ratio of at least 3 to 1 between the edge of a control and what is beside it.
+      </p>
+      <DoDont
+        doIt={{
+          title: 'Add a border to a floating card on a light page.',
+          children: <EdgePair good />,
+        }}
+        dont={{
+          title: 'Rely on a faint shadow for the edge. On some screens it disappears.',
+          children: <EdgePair good={false} />,
+        }}
+      />
+      <H2>Shadow is not the only cue</H2>
+      <p>
+        Never use a shadow as the only sign of something that matters. A shadow won’t reach people
+        who use high contrast settings, and it doesn’t come through to a screen reader. If a surface
+        is a dialog, mark it as one in code, and if a button responds on hover, give it a visible
+        focus ring too.
+      </p>
+
       <H2>Use elevation in code</H2>
       <CodeBlock lang="css" code={`.menu { box-shadow: var(--px-shadow-down-md); }`} />
+      <p>A hover shadow, the same way the Button does it:</p>
+      <CodeBlock
+        lang="css"
+        code={`.tile { transition: box-shadow 0.15s; }
+.tile:hover { box-shadow: var(--px-shadow-down-md); }`}
+      />
+      <p>All shadow tokens:</p>
+      <CodeBlock lang="css" code={sh.map((t) => `${t.name}`).join('\n')} />
+      <H2>Surfaces and scrim</H2>
+      <p>Show a layer with colour instead of a shadow, and dim the page behind a drawer:</p>
+      <CodeBlock
+        lang="css"
+        code={`.panel { background: var(--px-color-surface-container-high); }
+
+.backdrop { background: var(--px-color-scrim); }`}
+      />
+      <H2>Stacking order</H2>
+      <p>
+        Shadows show how high a layer looks. <code>z-index</code> decides what is in front. The
+        components set their own values, from lowest to highest:
+      </p>
+      <CodeBlock
+        lang="css"
+        code={`/*   1  Table header, which stays in view while the table scrolls */
+/*  20  Dropdown, date picker and search menus */
+/* 1000 Drawer backdrop and tooltip */
+/* 1001 Drawer panel */
+/* 1100 Toast */`}
+      />
+      <p>
+        If you build an overlay of your own, place it between these values so it doesn’t cover a
+        toast or end up behind a drawer.
+      </p>
     </PageFrame>
   );
 }
