@@ -2,116 +2,290 @@
 import { useMemo, useState } from 'react';
 import type { Token } from '@/lib/tokens';
 
-const KINDS: [string, string][] = [
+type Cat = 'color' | 'type' | 'space' | 'radius' | 'shadow' | 'grid';
+
+const CATS: [Cat | 'all', string][] = [
   ['all', 'All'],
   ['color', 'Colour'],
-  ['text', 'Type'],
+  ['type', 'Type'],
   ['space', 'Spacing'],
   ['radius', 'Radius'],
   ['shadow', 'Shadow'],
-  ['other', 'Other'],
+  ['grid', 'Grid'],
 ];
-const kind = (n: string) => {
-  const m = n.match(/^--px-([a-z]+)-/);
-  const k = m?.[1] ?? 'other';
-  return ['color', 'text', 'space', 'radius', 'shadow'].includes(k) ? k : 'other';
-};
 
-/** Every token, filterable. The list is read from the real token file when the site is built. */
+const FAMILIES = ['primary', 'success', 'warning', 'error', 'info', 'neutral'];
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+type Where = { cat: Cat; group: string; note: string; order: number };
+
+/** Puts one token into a category and a named group, with a one-line purpose for the group. */
+function where(name: string): Where {
+  const n = name.replace(/^--px-/, '');
+  if (n.startsWith('color-')) {
+    const rest = n.slice(6);
+    const parts = rest.split('-');
+    const last = parts[parts.length - 1];
+    if (/^a\d+$/.test(last))
+      return {
+        cat: 'color',
+        group: 'Transparent shades',
+        note: 'The same colours at fixed levels of transparency. Names end in an a and a number, such as primary-a90.',
+        order: 300,
+      };
+    if (/^\d+$/.test(last) && FAMILIES.includes(parts[0]))
+      return {
+        cat: 'color',
+        group: `${cap(parts[0])} palette`,
+        note: 'Raw shades, from light to dark. Components read a role instead of a shade.',
+        order: 100 + FAMILIES.indexOf(parts[0]),
+      };
+    return {
+      cat: 'color',
+      group: 'Roles',
+      note: 'Colours named by their job, such as primary or surface. Use these in components.',
+      order: 0,
+    };
+  }
+  if (n.startsWith('font-'))
+    return {
+      cat: 'type',
+      group: 'Font',
+      note: 'The typeface and its four weights.',
+      order: 0,
+    };
+  if (n.startsWith('text-')) {
+    const [style, size] = n.slice(5).split('-');
+    return {
+      cat: 'type',
+      group: `${cap(style)} ${size}`,
+      note: `Size, line height and weight for this style. The ready-made class is px-text-${style}-${size}.`,
+      order: 10,
+    };
+  }
+  if (n.startsWith('space-'))
+    return {
+      cat: 'space',
+      group: 'Spacing scale',
+      note: 'Steps from 0 to 256px for gaps, padding and margins.',
+      order: 0,
+    };
+  if (n.startsWith('radius-'))
+    return {
+      cat: 'radius',
+      group: 'Corner radius',
+      note: 'Steps from square to fully round.',
+      order: 0,
+    };
+  if (n.startsWith('shadow-')) {
+    const down = n.startsWith('shadow-down');
+    return {
+      cat: 'shadow',
+      group: down ? 'Down shadows' : 'Up shadows',
+      note: down
+        ? 'Shadows that fall below a surface. Most raised things use these.'
+        : 'Shadows that fall above a surface, for things attached to the bottom edge.',
+      order: down ? 0 : 1,
+    };
+  }
+  const dev = n.split('-')[1];
+  return {
+    cat: 'grid',
+    group: `${cap(dev)} grid`,
+    note: 'Column count, gutter and margin for this screen size.',
+    order: ['desktop', 'tablet', 'mobile'].indexOf(dev),
+  };
+}
+
+const px = (v: string) => (/^-?\d+(\.\d+)?px$/.test(v) ? parseFloat(v) : null);
+
+function Preview({ t, cat }: { t: Token; cat: Cat }) {
+  const n = t.name;
+  if (cat === 'color' && /^(#|rgb)/.test(t.resolved))
+    return (
+      <i className="dx-tkp dx-tkp--sw" style={{ background: `var(${n})` }} aria-hidden="true" />
+    );
+  if (cat === 'space') {
+    const w = px(t.resolved);
+    return (
+      <i
+        className="dx-tkp dx-tkp--bar"
+        style={{ width: Math.max(2, Math.min(w ?? 0, 96)) }}
+        aria-hidden="true"
+      />
+    );
+  }
+  if (cat === 'radius')
+    return (
+      <i className="dx-tkp dx-tkp--rad" style={{ borderRadius: `var(${n})` }} aria-hidden="true" />
+    );
+  if (cat === 'shadow')
+    return (
+      <i className="dx-tkp dx-tkp--sh" style={{ boxShadow: `var(${n})` }} aria-hidden="true" />
+    );
+  if (cat === 'type' && n.endsWith('-size'))
+    return (
+      <b className="dx-tkp dx-tkp--ty" style={{ fontSize: `var(${n})` }} aria-hidden="true">
+        Aa
+      </b>
+    );
+  if (cat === 'type' && n.includes('-weight'))
+    return (
+      <b className="dx-tkp dx-tkp--ty" style={{ fontWeight: `var(${n})` }} aria-hidden="true">
+        Aa
+      </b>
+    );
+  return <span className="dx-tkp" aria-hidden="true" />;
+}
+
+/** Every token, searchable and grouped. The list is read from the real token file when the site is built. */
 export default function TokenTable({ tokens }: { tokens: Token[] }) {
   const [q, setQ] = useState('');
-  const [k, setK] = useState('all');
+  const [cat, setCat] = useState<Cat | 'all'>('all');
+  const [plain, setPlain] = useState(false);
   const [copied, setCopied] = useState('');
-  const rows = useMemo(() => {
+
+  const all = useMemo(() => tokens.map((t) => ({ t, w: where(t.name) })), [tokens]);
+  const counts = useMemo(() => {
+    const c: Record<string, number> = { all: all.length };
+    all.forEach(({ w }) => (c[w.cat] = (c[w.cat] ?? 0) + 1));
+    return c;
+  }, [all]);
+
+  const groups = useMemo(() => {
     const s = q.trim().toLowerCase();
-    return tokens.filter(
-      (t) =>
-        (k === 'all' || kind(t.name) === k) &&
+    const rows = all.filter(
+      ({ t, w }) =>
+        (cat === 'all' || w.cat === cat) &&
         (!s || t.name.toLowerCase().includes(s) || t.resolved.toLowerCase().includes(s)),
     );
-  }, [tokens, q, k]);
+    const map = new Map<string, { w: Where; rows: typeof rows }>();
+    rows.forEach((r) => {
+      const key = `${r.w.cat}|${r.w.group}`;
+      if (!map.has(key)) map.set(key, { w: r.w, rows: [] });
+      map.get(key)!.rows.push(r);
+    });
+    const order = CATS.map(([id]) => id);
+    return {
+      total: rows.length,
+      list: [...map.values()].sort(
+        (a, b) => order.indexOf(a.w.cat) - order.indexOf(b.w.cat) || a.w.order - b.w.order,
+      ),
+    };
+  }, [all, q, cat]);
+
   const copy = async (name: string) => {
     try {
-      await navigator.clipboard.writeText(`var(${name})`);
+      await navigator.clipboard.writeText(plain ? name : `var(${name})`);
       setCopied(name);
       setTimeout(() => setCopied(''), 1500);
     } catch {
       /* ignore */
     }
   };
+
   return (
-    <div className="dx-tok">
-      <div className="dx-tok__bar">
-        <input
-          type="search"
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          placeholder="Search tokens, for example primary or 16px"
-          aria-label="Search tokens"
-        />
-        <div role="group" aria-label="Filter by type">
-          {KINDS.map(([id, l]) => (
+    <div className="dx-tok dx-tkb">
+      <div className="dx-tkb__bar">
+        <div className="dx-tok__bar">
+          <input
+            type="search"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="Search tokens, for example primary or 16px"
+            aria-label="Search tokens"
+          />
+          <div role="group" aria-label="Copy as">
             <button
-              key={id}
               type="button"
-              aria-pressed={k === id}
-              className={k === id ? 'is-on' : ''}
-              onClick={() => setK(id)}
+              aria-pressed={!plain}
+              className={!plain ? 'is-on' : ''}
+              onClick={() => setPlain(false)}
             >
-              {l}
+              var( )
             </button>
-          ))}
+            <button
+              type="button"
+              aria-pressed={plain}
+              className={plain ? 'is-on' : ''}
+              onClick={() => setPlain(true)}
+            >
+              Name only
+            </button>
+          </div>
+        </div>
+        <div className="dx-tok__bar dx-tkb__cats" role="group" aria-label="Filter by category">
+          <div>
+            {CATS.map(([id, l]) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={cat === id}
+                className={cat === id ? 'is-on' : ''}
+                onClick={() => setCat(id)}
+              >
+                {l} <span>{counts[id] ?? 0}</span>
+              </button>
+            ))}
+          </div>
         </div>
       </div>
       <p className="dx-tok__count" role="status">
-        {rows.length} of {tokens.length} tokens
+        {groups.total} of {tokens.length} tokens
       </p>
-      <div className="dx-table" role="group" aria-label="Tokens" tabIndex={0}>
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Token</th>
-              <th scope="col">Value</th>
-              <th scope="col">
-                <span className="dx-sr">Copy</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.slice(0, 400).map((t) => (
-              <tr key={t.name}>
-                <th scope="row">
-                  <code>{t.name}</code>
-                </th>
-                <td>
-                  {kind(t.name) === 'color' && /^(#|rgb)/.test(t.resolved) && (
-                    <i
-                      className="dx-tok__sw"
-                      style={{ background: t.resolved }}
-                      aria-hidden="true"
-                    />
-                  )}
-                  <code>{t.resolved}</code>
-                  {t.value !== t.resolved && (
-                    <span className="dx-mute"> from {t.value.replace(/^var\(|\)$/g, '')}</span>
-                  )}
-                </td>
-                <td>
-                  <button
-                    type="button"
-                    className="dx-tok__cp"
-                    onClick={() => copy(t.name)}
-                    aria-label={`Copy var(${t.name})`}
-                  >
-                    {copied === t.name ? 'Copied' : 'Copy'}
-                  </button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      {rows.length === 0 && <p className="dx-mute">No tokens match. Try a shorter word.</p>}
+      {groups.list.map(({ w, rows }) => (
+        <section key={`${w.cat}|${w.group}`} className="dx-tkb__group" aria-label={w.group}>
+          <h3 className="dx-tkb__h">
+            {w.group} <span>{rows.length}</span>
+          </h3>
+          <p className="dx-tkb__note">{w.note}</p>
+          <div className="dx-table" role="group" aria-label={`${w.group} tokens`} tabIndex={0}>
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">
+                    <span className="dx-sr">Preview</span>
+                  </th>
+                  <th scope="col">Token</th>
+                  <th scope="col">Value</th>
+                  <th scope="col">
+                    <span className="dx-sr">Copy</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map(({ t }) => (
+                  <tr key={t.name}>
+                    <td className="dx-tkb__pre">
+                      <Preview t={t} cat={w.cat} />
+                    </td>
+                    <th scope="row">
+                      <code>{t.name}</code>
+                    </th>
+                    <td>
+                      <code>{t.resolved}</code>
+                      {t.value !== t.resolved && (
+                        <span className="dx-mute"> from {t.value.replace(/^var\(|\)$/g, '')}</span>
+                      )}
+                    </td>
+                    <td>
+                      <button
+                        type="button"
+                        className="dx-tok__cp"
+                        onClick={() => copy(t.name)}
+                        aria-label={`Copy ${plain ? t.name : `var(${t.name})`}`}
+                      >
+                        {copied === t.name ? 'Copied' : 'Copy'}
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ))}
+      {groups.total === 0 && <p className="dx-mute">No tokens match. Try a shorter word.</p>}
     </div>
   );
 }
