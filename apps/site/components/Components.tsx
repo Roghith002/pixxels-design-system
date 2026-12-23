@@ -1,14 +1,51 @@
 'use client';
 import { Fragment, useEffect, useRef, useState } from 'react';
+import { asset } from '@/lib/base';
 import { Badge, Button, Checkbox, Radio, Toggle, TextField, Alert, Tabs, TabList, Tab } from './ui';
 
 const FAMILIES = [
-  { n: '01', t: 'Actions', names: 'Button · IconButton · ButtonDropdown' },
-  { n: '02', t: 'Inputs', names: 'TextField · TextArea · SearchField · ChipInput' },
-  { n: '03', t: 'Selection', names: 'Checkbox · Radio · Toggle · NumberStepper' },
-  { n: '04', t: 'Data display', names: 'Badge · Chip · Avatar · Table' },
-  { n: '05', t: 'Feedback', names: 'Alert · Toast · Tooltip · Drawer' },
-  { n: '06', t: 'Navigation', names: 'Tabs · Breadcrumbs · Sidebar · Pagination' },
+  {
+    n: '01',
+    t: 'Actions',
+    names: 'Button · IconButton · ButtonDropdown',
+    href: '/docs/components/#g-Actions',
+    cta: 'Browse actions',
+  },
+  {
+    n: '02',
+    t: 'Inputs',
+    names: 'TextField · TextArea · SearchField · ChipInput',
+    href: '/docs/components/#g-Inputs',
+    cta: 'Browse inputs',
+  },
+  {
+    n: '03',
+    t: 'Selection',
+    names: 'Checkbox · Radio · Toggle · NumberStepper',
+    href: '/docs/components/#g-Inputs',
+    cta: 'Browse selection controls',
+  },
+  {
+    n: '04',
+    t: 'Data display',
+    names: 'Badge · Chip · Avatar · Table',
+    href: '/docs/components/#g-Display',
+    cta: 'Browse data display',
+  },
+  {
+    n: '05',
+    t: 'Feedback',
+    names: 'Alert · Toast · Tooltip · Drawer',
+    href: '/docs/components/#g-Feedback%20and%20overlays',
+    cta: 'Browse feedback',
+  },
+  {
+    n: '06',
+    t: 'Navigation',
+    names: 'Tabs · Breadcrumbs · Sidebar · Pagination',
+    href: '/docs/components/#g-Navigation',
+    cta: 'Browse navigation',
+  },
 ] as const;
 
 function Preview({ i }: { i: number }) {
@@ -150,7 +187,10 @@ export function ComponentsSection() {
               </div>
               <div className="st__body">
                 <p>{f.names}</p>
-                <span className="st__soon">Docs soon</span>
+                <a className="st__cta" href={asset(f.href)}>
+                  {f.cta}
+                  <span aria-hidden="true"> →</span>
+                </a>
               </div>
             </li>
           </Fragment>

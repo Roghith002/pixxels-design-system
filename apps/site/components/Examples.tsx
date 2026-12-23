@@ -1,6 +1,14 @@
 'use client';
 import { Fragment, useEffect, useRef } from 'react';
 import { SCREENS, Screen } from './ExamplesScreens';
+import { asset } from '@/lib/base';
+
+const SCREEN_LINK: Record<string, [string, string]> = {
+  login: ['/docs/components/text-field/', 'See text field'],
+  form: ['/docs/components/select/', 'See select'],
+  table: ['/docs/components/table/', 'See table'],
+  settings: ['/docs/components/sidebar/', 'See sidebar'],
+};
 
 function useReveal() {
   const ref = useRef<HTMLElement>(null);
@@ -82,7 +90,10 @@ export function ExamplesSection() {
               </div>
               <div className="st__body">
                 <p>{s.names}</p>
-                <span className="st__soon">Docs soon</span>
+                <a className="st__cta" href={asset(SCREEN_LINK[s.id][0])}>
+                  {SCREEN_LINK[s.id][1]}
+                  <span aria-hidden="true"> →</span>
+                </a>
               </div>
             </li>
           </Fragment>

@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef } from 'react';
-import { GITHUB } from '@/lib/base';
+import { GITHUB, asset } from '@/lib/base';
 
 /* The closing section: where to go next. Items that do not exist yet say so. */
 const STORYBOOK = 'pnpm --filter @pixxels/react storybook';
@@ -17,7 +17,12 @@ const ROWS = [
     d: 'Storybook shows every component with its variants and states. Run it from the project:',
     code: STORYBOOK,
   },
-  { n: '03', t: 'Read the docs', d: 'Install guides and a page for every component.', soon: true },
+  {
+    n: '03',
+    t: 'Read the docs',
+    d: 'Install guides, foundations and a page for every component.',
+    docs: true,
+  },
   { n: '04', t: 'Get the Figma file', d: 'The same components, designed in Figma.', soon: true },
 ] as const;
 
@@ -74,6 +79,11 @@ export function ClosingSection() {
                 <a href={GITHUB} target="_blank" rel="noreferrer">
                   View on GitHub<span className="sl__sr"> (opens in a new tab)</span>{' '}
                   <span aria-hidden="true">↗</span>
+                </a>
+              )}
+              {'docs' in r && (
+                <a href={asset('/docs/')}>
+                  Open the docs <span aria-hidden="true">→</span>
                 </a>
               )}
               {'soon' in r && <span className="cl__soon">Coming soon</span>}

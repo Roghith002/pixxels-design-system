@@ -1,5 +1,6 @@
 'use client';
 import { Fragment, useEffect, useRef } from 'react';
+import { asset } from '@/lib/base';
 import {
   PxIcon,
   Plus,
@@ -45,26 +46,54 @@ const CELLS = [
     band: 'Look',
     range: '[01–02]',
     t: 'Colour',
+    href: '/docs/foundations/colour/',
+    cta: 'Explore colour',
     n: '01',
     col: 0,
     wide: true,
     names: 'Primary 50–900 · Neutral 50–900',
   },
-  { t: 'Type', n: '02', col: 2, names: 'Display · Heading · Title · Body · Label' },
+  {
+    t: 'Type',
+    href: '/docs/foundations/typography/',
+    cta: 'Explore typography',
+    n: '02',
+    col: 2,
+    names: 'Display · Heading · Title · Body · Label',
+  },
   {
     band: 'Structure',
     range: '[03–05]',
     t: 'Spacing',
+    href: '/docs/foundations/spacing/',
+    cta: 'Explore spacing',
     n: '03',
     col: 0,
     names: 'Steps from 0 to 256',
   },
-  { t: 'Radius', n: '04', col: 1, names: 'Corner radius, none to full' },
-  { t: 'Elevation', n: '05', col: 2, tint: true, names: 'Down shadows, xs to 3xl' },
+  {
+    t: 'Radius',
+    href: '/docs/foundations/radius/',
+    cta: 'Explore radius',
+    n: '04',
+    col: 1,
+    names: 'Corner radius, none to full',
+  },
+  {
+    t: 'Elevation',
+    href: '/docs/foundations/elevation/',
+    cta: 'Explore elevation',
+    n: '05',
+    col: 2,
+    tint: true,
+    names: 'Down shadows, xs to 3xl',
+  },
   {
     band: 'Symbols',
     range: '[06]',
     t: 'Icons',
+    href: '/docs/foundations/icons/',
+    cta: 'Explore icons',
     n: '06',
     col: 0,
     full: true,
@@ -221,7 +250,10 @@ export function Foundations() {
               </div>
               <div className="st__body">
                 <p>{c.names}</p>
-                <span className="st__soon">Docs soon</span>
+                <a className="st__cta" href={asset(c.href)}>
+                  {c.cta}
+                  <span aria-hidden="true"> →</span>
+                </a>
               </div>
             </li>
           </Fragment>

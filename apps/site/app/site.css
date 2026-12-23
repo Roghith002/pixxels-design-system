@@ -7914,3 +7914,28 @@ html.has-pixel-cursor .hero2__stage input {
     text-align: left;
   }
 }
+
+/* Landing cards: the link to the matching docs page */
+.st__cta {
+  margin-top: auto;
+  padding-top: var(--px-space-16);
+  color: var(--px-color-primary-700);
+  font-size: var(--px-text-label-lg-size);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  width: fit-content;
+}
+.cp .st__cta {
+  padding-top: var(--px-space-8);
+}
+.st__cta:hover {
+  color: var(--px-color-primary-900);
+  text-decoration-color: currentColor;
+}
+.st__cta:focus-visible {
+  outline: 2px solid var(--px-color-primary-500);
+  outline-offset: 3px;
+  border-radius: 2px;
+}

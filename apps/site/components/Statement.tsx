@@ -2,6 +2,7 @@
 import { useEffect, useRef } from 'react';
 import { Button } from './ui';
 import { Screen } from './ExamplesScreens';
+import { asset } from '@/lib/base';
 
 const SWATCH = ['50', '100', '300', '500', '700', '900'] as const;
 
@@ -10,16 +11,22 @@ const PATHS = [
     n: '01',
     t: 'Design',
     d: 'Colour, type, spacing, components and icons in one Figma library, all built on shared tokens.',
+    href: '/docs/get-started/design/',
+    cta: 'Start designing',
   },
   {
     n: '02',
     t: 'Build',
     d: 'The same components in React, with 297 tokens as CSS variables and TypeScript types.',
+    href: '/docs/get-started/develop/',
+    cta: 'Start building',
   },
   {
     n: '03',
     t: 'Ship',
     d: 'What you designed is what goes live. Every screen looks and behaves the same in Figma and in code.',
+    href: '/docs/get-started/#how-it-fits-together',
+    cta: 'See how it fits together',
   },
 ] as const;
 
@@ -138,7 +145,10 @@ export function Statement() {
             <div className="st__body">
               <h3>{p.t}</h3>
               <p>{p.d}</p>
-              <span className="st__soon">Docs soon</span>
+              <a className="st__cta" href={asset(p.href)}>
+                {p.cta}
+                <span aria-hidden="true"> →</span>
+              </a>
             </div>
           </li>
         ))}
