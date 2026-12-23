@@ -1060,7 +1060,7 @@ export function Radius() {
 
 const ELEVATION_BANDS = [
   {
-    id: 'Low',
+    id: 'Subtle',
     names: ['down-xs', 'down-sm'],
     text: (
       <>
@@ -1082,7 +1082,7 @@ const ELEVATION_BANDS = [
     ),
   },
   {
-    id: 'High',
+    id: 'Strong',
     names: ['down-xl', 'down-2xl', 'down-3xl'],
     text: (
       <>
@@ -1093,28 +1093,16 @@ const ELEVATION_BANDS = [
       </>
     ),
   },
-  {
-    id: 'Up',
-    names: ['up-xs', 'up-sm', 'up-md', 'up-lg', 'up-xl', 'up-2xl', 'up-3xl'],
-    text: (
-      <>
-        The same seven steps, pointing upward. Use them when a surface is attached to the bottom
-        edge, such as an action bar, so the shadow falls on the content above it. Pick the step the
-        same way as for a down shadow.
-      </>
-    ),
-  },
 ];
 
 export function Elevation() {
   const sh = byPrefix('--px-shadow-');
-  const STRIP = ['none', 'down-sm', 'down-md', 'down-lg', 'down-3xl'];
   const sceneFor: Record<string, React.ReactNode> = {
-    Low: <ElevationLow />,
+    Subtle: <ElevationLow />,
     Medium: <ElevationMedium />,
-    High: <ElevationHigh />,
-    Up: <ElevationUp />,
+    Strong: <ElevationHigh />,
   };
+  const STEPS = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl'];
   return (
     <PageFrame
       group="Foundations"
@@ -1127,7 +1115,7 @@ export function Elevation() {
           label: 'Overview',
           h2: ['How elevation works', 'Shadow and colour', 'Principles'],
         },
-        { id: 'levels', label: 'Levels', h2: ELEVATION_BANDS.map((b) => b.id) },
+        { id: 'scale', label: 'Scale', h2: ['Down', 'Up'] },
         {
           id: 'usage',
           label: 'Usage',
@@ -1146,9 +1134,10 @@ export function Elevation() {
       ]}
     >
       <p>
-        Elevation shows which layer sits above another. Use it for things that float, such as menus,
-        toasts and drawers, and for things that respond to a pointer. Used sparingly, it points
-        people to what matters now.
+        Elevation adds depth and hierarchy to the interface by using shadows. It helps distinguish
+        elements from the background, show interactivity, and guide people’s attention. Levels range
+        from subtle shadows for small components to stronger shadows for surfaces that need
+        prominence.
       </p>
       <Why>
         Shadows tell people which layer sits on which, so each step is stronger than the one before.
@@ -1164,13 +1153,15 @@ export function Elevation() {
         surface seems to float, so the shadow gets larger and softer. Down shadows are for most
         things. Up shadows are for surfaces attached to the bottom edge.
       </p>
-      <div className="dx-el__strip" aria-hidden="true">
-        {STRIP.map((n) => (
-          <div key={n}>
-            <i style={{ boxShadow: n === 'none' ? 'none' : `var(--px-shadow-${n})` }} />
-            <span>{n === 'none' ? 'flat' : n.replace('down-', '')}</span>
-          </div>
-        ))}
+      <div className="dx-el__matrix" role="img" aria-label="The 14 shadow steps, up and down">
+        {['up', 'down'].flatMap((d) => [
+          <b key={d}>{cap(d)}</b>,
+          ...STEPS.map((n) => (
+            <div key={d + n}>
+              <i style={{ boxShadow: `var(--px-shadow-${d}-${n})` }}>{n.toUpperCase()}</i>
+            </div>
+          )),
+        ])}
       </div>
       <H2>Shadow and colour</H2>
       <p>
@@ -1205,8 +1196,14 @@ export function Elevation() {
         </li>
       </ul>
 
+      <H2>Down</H2>
+      <p>
+        Down shadows fall below a surface, so it looks as if it rises from the page. Most things use
+        them. There are seven steps, <code>xs</code> to <code>3xl</code>. The higher the step, the
+        larger and softer the shadow.
+      </p>
       {ELEVATION_BANDS.flatMap((b) => [
-        <H2 key={b.id}>{b.id}</H2>,
+        <H3 key={b.id}>{b.id}</H3>,
         <p key={b.id + 'p'}>{b.text}</p>,
         <ul className="dx-sh" key={b.id + 'u'}>
           {sh
@@ -1220,6 +1217,23 @@ export function Elevation() {
         </ul>,
         <div key={b.id + 's'}>{sceneFor[b.id]}</div>,
       ])}
+      <H2>Up</H2>
+      <p>
+        Up shadows fall above a surface. Use them when a surface is attached to the bottom edge,
+        such as an action bar, so the shadow falls on the content above it. The seven steps match
+        the down shadows, so pick a step the same way.
+      </p>
+      <ul className="dx-sh">
+        {sh
+          .filter((t) => t.name.startsWith('--px-shadow-up-'))
+          .map((t) => (
+            <li key={t.name}>
+              <div style={{ boxShadow: `var(${t.name})` }} />
+              <code>{t.name.replace('--px-shadow-', '')}</code>
+            </li>
+          ))}
+      </ul>
+      <ElevationUp />
 
       <H2>Match the level to the job</H2>
       <p>

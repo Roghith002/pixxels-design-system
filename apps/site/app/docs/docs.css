@@ -8147,31 +8147,37 @@ nav.dx-toc .dx-toc__top:focus-visible {
 }
 
 /* Elevation page */
-.dx-el__strip {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: var(--px-space-32);
+.dx-el__matrix {
+  display: grid;
+  grid-template-columns: 56px repeat(7, minmax(0, 1fr));
+  gap: var(--px-space-16);
+  align-items: center;
   padding: var(--px-space-24);
   margin: var(--px-space-16) 0 var(--px-space-24);
   background: var(--px-color-neutral-100);
   border-radius: var(--px-radius-md);
 }
-.dx-el__strip > div {
-  display: grid;
-  gap: var(--px-space-12);
-  justify-items: center;
+.dx-el__matrix b {
+  font-size: var(--px-text-label-md-size);
+  font-weight: 500;
+  color: var(--px-color-neutral-700);
 }
-.dx-el__strip i {
-  display: block;
-  width: 72px;
-  height: 56px;
+.dx-el__matrix i {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
   background: var(--px-color-surface-container-lowest);
   border-radius: var(--px-radius-xs);
+  font-style: normal;
+  font-size: var(--px-text-label-sm-size);
+  color: var(--px-color-on-surface);
 }
-.dx-el__strip span {
-  font-size: var(--px-text-label-md-size);
-  color: var(--px-color-neutral-700);
+@media (max-width: 720px) {
+  .dx-el__matrix {
+    grid-template-columns: 36px repeat(7, minmax(0, 1fr));
+    gap: var(--px-space-8);
+    padding: var(--px-space-12);
+  }
 }
 .dx-el__card {
   padding: var(--px-space-12) var(--px-space-16);
