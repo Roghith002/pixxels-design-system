@@ -8549,3 +8549,47 @@ nav.dx-toc .dx-toc__top:focus-visible {
 .dx-article .dx-prn + p {
   margin-top: var(--px-space-16);
 }
+
+/* accessibility page */
+.dx-acc__stage {
+  min-height: 120px;
+  margin: var(--px-space-16) 0;
+}
+.dx-acc__status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--px-space-8);
+}
+.dx-acc__dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.dx-acc__bare input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 40px;
+  padding: 0 var(--px-space-12);
+  border: 1px solid var(--px-color-neutral-300);
+  border-radius: var(--px-radius-xs);
+  background: var(--px-color-surface-container-lowest);
+  font: inherit;
+}
+.dx-article .dx-acc__who {
+  width: 100%;
+}
+.dx-article .dx-acc__checks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--px-space-24);
+  margin: var(--px-space-16) 0;
+}
+.dx-article .dx-acc__checks h3 {
+  margin: 0 0 var(--px-space-8);
+}
+@media (max-width: 760px) {
+  .dx-article .dx-acc__checks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

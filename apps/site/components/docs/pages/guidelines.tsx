@@ -1,5 +1,13 @@
 import Link from 'next/link';
-import { DoDont, H2, Note, Why } from '../parts';
+import { DoDont, H2, H3, Note, Why } from '../parts';
+import {
+  ColourPair,
+  ContrastPair,
+  ErrorPair,
+  FocusDemo,
+  LabelPair,
+  TargetDemo,
+} from '../AccessScenes';
 import { CalmPair, Principle, StatePair } from '../PrincipleScenes';
 
 const TDD = 'Do and don’t';
@@ -213,6 +221,44 @@ export function Principles() {
   );
 }
 
+const WHO: [string, string, string, string][] = [
+  ['Seeing', 'Low vision', 'A migraine', 'Bright sunlight on a screen'],
+  ['Hearing', 'Deaf or hard of hearing', 'An ear infection', 'A noisy train'],
+  ['Moving', 'Limited use of one hand', 'A broken wrist', 'Holding a baby'],
+  ['Thinking', 'Dyslexia', 'Anxiety', 'A busy office'],
+];
+
+const CHECKS: [string, string[]][] = [
+  [
+    'Keyboard',
+    [
+      'Can you do the whole task with only the keyboard, in a sensible order?',
+      'Is the focus ring always visible?',
+    ],
+  ],
+  [
+    'Screen reader',
+    [
+      'Do icon-only buttons have an accessible name?',
+      'Did you try it with a screen reader at least once?',
+    ],
+  ],
+  [
+    'Colour and size',
+    [
+      'Is meaning ever shown by colour alone? Add text or an icon too.',
+      'Does the page still work when text is zoomed to 200 percent?',
+    ],
+  ],
+  [
+    'Content',
+    [
+      'Does every input have a visible label, not only a placeholder?',
+      'Does every error say what to fix?',
+    ],
+  ],
+];
+
 /* ------------------------------------------------------------ Accessibility */
 export function AccessibilityGuide() {
   return (
@@ -222,24 +268,122 @@ export function AccessibilityGuide() {
       desc="How Pixxels helps you build screens that more people can use."
       scene="accessibility"
       tabs={[
-        { id: 'contrast', label: 'Contrast', h2: ['Colour contrast'] },
-        { id: 'interaction', label: 'Interaction', h2: ['Focus', 'Target size', 'Motion'] },
-        { id: 'checklist', label: 'Checklist', h2: ['Team checklist'] },
+        {
+          id: 'overview',
+          label: 'Overview',
+          h2: ['Who it helps', 'Our goal', 'What Pixxels covers, and what you check', 'Principles'],
+        },
+        {
+          id: 'see',
+          label: 'See',
+          h2: ['Colour contrast', 'Colour alone', 'Text size and zoom', 'Motion'],
+        },
+        {
+          id: 'reach',
+          label: 'Reach',
+          h2: ['Focus and keyboard', 'Target size', 'Landmarks and headings'],
+        },
+        {
+          id: 'understand',
+          label: 'Understand',
+          h2: ['Labels and names', 'Errors and help text', 'Plain language'],
+        },
+        { id: 'check', label: 'Check', h2: ['Team checklist', 'How to test'] },
       ]}
     >
+      <p>
+        An accessible screen is one that people of different abilities can use. That helps more
+        people than you might expect, and it makes the screen better for everyone.
+      </p>
+      <Why>
+        Fixing access at the end is slow and costly. Building it into the components means most of
+        the work is already done when you start, and your effort goes into the parts only you can
+        decide, such as your content and your layout.
+      </Why>
+
+      <H2>Who it helps</H2>
+      <p>
+        Everyone has an impairment at some point. It may be permanent, temporary or only for the
+        moment. Design for the whole range and you design for all three.
+      </p>
+      <div className="dx-table dx-acc__who" role="group" aria-label="Who it helps" tabIndex={0}>
+        <table>
+          <thead>
+            <tr>
+              <th>Area</th>
+              <th>Permanent</th>
+              <th>Temporary</th>
+              <th>For the moment</th>
+            </tr>
+          </thead>
+          <tbody>
+            {WHO.map(([a, p, t, s]) => (
+              <tr key={a}>
+                <th scope="row">{a}</th>
+                <td>{p}</td>
+                <td>{t}</td>
+                <td>{s}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <H2>Our goal</H2>
       <p>
         Pixxels aims to meet WCAG 2.2 level AA. That is a goal we design and test towards, not a
         certificate: the system has not had an outside audit yet. Components still need to be
         checked in your own product, because content and layout change the result.
       </p>
+      <H2>What Pixxels covers, and what you check</H2>
+      <p>
+        Components bring keyboard use, visible focus and screen reader names, and their colours are
+        tested for contrast. They cannot know your words, your page order or what a control does in
+        your product. Those are yours to check.
+      </p>
       <Note>
         Every component page has an Accessibility tab with its keyboard keys and screen reader
-        notes.
+        notes. See the <Link href="/docs/components/">components</Link>.
       </Note>
+      <H2>Principles</H2>
+      <ul className="dx-tg__rules">
+        <li>
+          <b>Use the real control</b>
+          <span>
+            A button, a link or a field from the system already works with a keyboard and a screen
+            reader. Build your own only when you must, and test it more.
+          </span>
+        </li>
+        <li>
+          <b>Never colour alone</b>
+          <span>
+            Add words or an icon to anything that uses colour to say something, such as an error.
+          </span>
+        </li>
+        <li>
+          <b>Reach it with the keyboard</b>
+          <span>
+            Everything that can be clicked can be reached and used with keys, in an order that makes
+            sense.
+          </span>
+        </li>
+        <li>
+          <b>Give everything a name</b>
+          <span>Fields have visible labels. Icon-only buttons have a name for screen readers.</span>
+        </li>
+        <li>
+          <b>Let people adjust</b>
+          <span>
+            Text can grow, layouts can reflow and motion can be switched off, and the screen keeps
+            working.
+          </span>
+        </li>
+      </ul>
 
       <H2>Colour contrast</H2>
       <p>
-        Text needs a contrast ratio of at least 4.5 to 1 (3 to 1 for large text). These ratios are
+        Text needs a contrast ratio of at least 4.5 to 1 (3 to 1 for large text). The edge of a
+        control, such as a field border or an icon that carries meaning, needs at least 3 to 1.
+        Disabled controls are exempt from the rule, but keep them readable. These ratios are
         calculated from the real token values when the docs are built.
       </p>
       <div className="dx-table" role="group" aria-label="Contrast ratios" tabIndex={0}>
@@ -289,7 +433,7 @@ export function AccessibilityGuide() {
                     />
                     <code>{bg}</code>
                   </td>
-                  <td>{r.toFixed(2)} : 1</td>
+                  <td style={{ whiteSpace: 'nowrap' }}>{r.toFixed(2)} : 1</td>
                   <td>{r >= 4.5 ? 'Pass' : r >= 3 ? 'Large text only' : 'Fail'}</td>
                 </tr>
               );
@@ -297,41 +441,127 @@ export function AccessibilityGuide() {
           </tbody>
         </table>
       </div>
-
-      <H2>Focus</H2>
+      <DoDont
+        doIt={{
+          title: 'Keep supporting text dark enough to read.',
+          children: <ContrastPair good />,
+        }}
+        dont={{
+          title: 'Use light grey for text that people need. It fails in bright light.',
+          children: <ContrastPair good={false} />,
+        }}
+      />
+      <H2>Colour alone</H2>
       <p>
-        Every interactive component shows a visible focus ring when reached with the keyboard. It
-        uses the <code>color-focus-ring</code> token as a soft halo. Never remove it. If you build
-        your own control, use the same token.
+        Some people cannot tell red from green, and everyone loses colour in bright light. Pair
+        colour with a word or an icon, so the meaning survives without it.
       </p>
-
-      <H2>Target size</H2>
+      <DoDont
+        doIt={{
+          title: 'Show the status with an icon and a word as well as colour.',
+          children: <ColourPair good />,
+        }}
+        dont={{
+          title: 'Show the status with a coloured dot and nothing else.',
+          children: <ColourPair good={false} />,
+        }}
+      />
+      <H2>Text size and zoom</H2>
       <p>
-        Buttons and fields come in 32, 40 and 48 pixel heights. Use 40 for most screens, and 32
-        where space is tight.
+        Use the type tokens, which are set in pixels but should still work when a person enlarges
+        the text. Check the screen at 200 percent zoom. Text should wrap, nothing should be cut off,
+        and no sideways scrolling should be needed.
       </p>
-
       <H2>Motion</H2>
       <p>
         Tooltip, toast and drawer move only a little, and they respect the system setting{' '}
-        <code>prefers-reduced-motion</code>.
+        <code>prefers-reduced-motion</code>. Do the same for any motion you add.
+      </p>
+
+      <H2>Focus and keyboard</H2>
+      <p>
+        Every interactive component shows a visible focus ring when reached with the keyboard. It
+        uses the <code>color-focus-ring</code> token as a soft halo. Never remove it. If you build
+        your own control, use the same token. Keep the tab order the same as the reading order.
+      </p>
+      <FocusDemo />
+      <H2>Target size</H2>
+      <p>
+        Buttons and fields come in 32, 40 and 48 pixel heights. Use 40 for most screens, and 32
+        where space is tight. Leave space between small controls so a finger or a shaky hand can
+        pick the right one.
+      </p>
+      <TargetDemo />
+      <H2>Landmarks and headings</H2>
+      <p>
+        Give each page one main heading and put sections under smaller headings in order. Screen
+        reader users move by headings and landmarks, so a clear outline is their map. Add a link at
+        the top that skips past repeated navigation.
+      </p>
+
+      <H2>Labels and names</H2>
+      <p>
+        Every field has a visible label that stays on screen while people type. A placeholder
+        disappears and is not a label. An icon-only button needs a name that a screen reader can
+        say, so <code>IconButton</code> requires a <code>label</code>.
+      </p>
+      <DoDont
+        doIt={{
+          title: 'Keep a visible label above the field.',
+          children: <LabelPair good />,
+        }}
+        dont={{
+          title: 'Use only a placeholder. The label vanishes as soon as someone types.',
+          children: <LabelPair good={false} />,
+        }}
+      />
+      <H2>Errors and help text</H2>
+      <p>
+        Say what went wrong and how to fix it, next to the field it belongs to. Do not rely on the
+        red border alone.
+      </p>
+      <DoDont
+        doIt={{
+          title: 'Tell people what to fix, beside the field.',
+          children: <ErrorPair good />,
+        }}
+        dont={{
+          title: 'Show only a red border. People are left to guess.',
+          children: <ErrorPair good={false} />,
+        }}
+      />
+      <H2>Plain language</H2>
+      <p>
+        Short, plain words are easier for everyone, including people reading in a second language or
+        in a hurry. See <Link href="/docs/guidelines/content/">Content and writing</Link> for the
+        rules.
       </p>
 
       <H2>Team checklist</H2>
-      <ul>
-        <li>Can you do the whole task with only the keyboard, in a sensible order?</li>
-        <li>Is the focus ring always visible?</li>
-        <li>Does every input have a visible label, not only a placeholder?</li>
-        <li>Is meaning ever shown by colour alone? Add text or an icon too.</li>
-        <li>Do icon-only buttons have an accessible name?</li>
-        <li>Does the page still work when text is zoomed to 200 percent?</li>
-        <li>Did you try it with a screen reader at least once?</li>
-      </ul>
+      <p>Ask these before you ship. Each answer should be yes.</p>
+      <div className="dx-acc__checks">
+        {CHECKS.map(([t, items]) => (
+          <div key={t}>
+            <H3>{t}</H3>
+            <ul>
+              {items.map((i) => (
+                <li key={i}>{i}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <H2>How to test</H2>
+      <ol>
+        <li>Put the mouse away and do the task with the keyboard only.</li>
+        <li>Zoom the page to 200 percent and look for cut-off text.</li>
+        <li>Turn on a screen reader and listen to the page from the top.</li>
+        <li>Run an automated checker as a first pass. It finds some problems, not all.</li>
+      </ol>
     </PageFrame>
   );
 }
 
-/* ------------------------------------------------------------ Content */
 export function Content() {
   return (
     <PageFrame

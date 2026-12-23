@@ -237,10 +237,10 @@ function Accessibility() {
       </div>
       <div className="ps-a11y__row">
         <Badge type="success" icon={CheckCircle}>
-          AA 7.1 : 1
+          AA 4.5 : 1
         </Badge>
         <Badge type="success" icon={CheckCircle}>
-          Target 44px
+          Target 40px
         </Badge>
         <Badge type="success" icon={CheckCircle}>
           Reduced motion
