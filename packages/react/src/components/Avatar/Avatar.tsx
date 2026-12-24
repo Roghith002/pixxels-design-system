@@ -73,7 +73,15 @@ export function LabelledAvatar({
   ...rest
 }: LabelledAvatarProps) {
   return (
-    <span className={cx('px-root', styles.labelled, className)} {...rest}>
+    <span
+      className={cx(
+        'px-root',
+        styles.labelled,
+        size === 'lg' ? undefined : size === 'sm' ? styles.labelledSm : styles.labelledMd,
+        className,
+      )}
+      {...rest}
+    >
       {/* The name is written next to the avatar, so the avatar itself is hidden from screen readers. */}
       <Avatar src={src} initials={initials ?? initialsOf(name)} size={size} aria-hidden="true" />
       <span className={styles.text}>

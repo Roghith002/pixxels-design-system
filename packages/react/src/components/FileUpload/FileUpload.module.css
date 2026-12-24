@@ -12,7 +12,8 @@
   align-items: center;
   gap: var(--px-space-16);
   box-sizing: border-box;
-  padding: var(--px-space-32) var(--px-space-24);
+  /* Figma draws the dashed border inside the box: 240px tall. */
+  padding: calc(var(--px-space-32) - 1px) calc(var(--px-space-24) - 1px);
   background: var(--px-color-surface-bright);
   border: 1px dashed var(--px-color-outline-3);
   border-radius: var(--px-radius-xs);
@@ -51,7 +52,7 @@
 .title {
   margin: 0;
   font-size: var(--px-text-title-lg-size, 20px);
-  line-height: var(--px-text-title-lg-line-height, 26px);
+  line-height: 24px;
   font-weight: var(--px-font-weight-semibold);
   color: var(--px-color-on-surface);
 }
@@ -87,7 +88,7 @@
   display: flex;
   align-items: center;
   gap: var(--px-space-12);
-  padding: var(--px-space-12);
+  padding: calc(var(--px-space-12) - 1px);
   background: var(--px-color-surface-container-lowest);
   border: 1px solid var(--px-color-outline-2);
   border-radius: var(--px-radius-xs);
@@ -174,7 +175,7 @@
 
 .browse {
   box-sizing: border-box;
-  padding: var(--px-space-6);
+  padding: calc(var(--px-space-6) - 1px);
   border: 1px solid var(--px-color-outline-2);
   border-radius: var(--px-radius-xs);
   background: var(--px-color-surface-container-lowest);

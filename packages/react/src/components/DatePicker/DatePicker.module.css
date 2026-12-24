@@ -3,7 +3,9 @@
   width: fit-content;
   box-sizing: border-box;
   background: var(--px-color-surface-container-lowest);
-  border: 1px solid var(--px-color-outline-2);
+  /* Drawn inside the box, as in Figma, so the picker is exactly 336px tall with its footer. */
+  outline: 1px solid var(--px-color-outline-2);
+  outline-offset: -1px;
   border-radius: var(--px-radius-xs);
   font-family: var(--px-font-family);
   color: var(--px-color-on-surface);
@@ -14,7 +16,7 @@
 .calendar {
   display: flex;
   flex-direction: column;
-  width: 330px;
+  width: 332px;
 }
 
 /* ---------- header ---------- */
@@ -48,8 +50,9 @@
   gap: var(--px-space-12);
 }
 .body {
-  padding: 0 var(--px-space-12) var(--px-space-12);
-  min-height: 214px;
+  box-sizing: border-box;
+  padding: var(--px-space-12);
+  min-height: 236px;
 }
 
 /* ---------- day grid ---------- */
@@ -62,7 +65,7 @@
   grid-template-columns: repeat(7, 1fr);
 }
 .weekday {
-  height: 22px;
+  height: 20px;
   text-align: center;
   font-size: var(--px-text-label-md-size);
   line-height: var(--px-text-label-md-line-height);
@@ -170,7 +173,7 @@ button.pickerLabel {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--px-space-6) var(--px-space-12);
+  padding: calc(var(--px-space-6) - 1px) var(--px-space-12) var(--px-space-6);
   border-top: 1px solid var(--px-color-outline-2);
 }
 .footerEnd {

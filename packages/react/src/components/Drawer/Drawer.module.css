@@ -3,6 +3,7 @@
   inset: 0;
   z-index: 1000;
   background: var(--px-color-scrim);
+  backdrop-filter: blur(2px);
   animation: fadeIn 160ms ease;
 }
 .panel {
@@ -18,7 +19,7 @@
   background: var(--px-color-surface-container-lowest);
   border-inline-start: 1px solid var(--px-color-outline-3);
   font-family: var(--px-font-family);
-  box-shadow: var(--px-shadow-down-3xl);
+  box-shadow: var(--px-shadow-down-2xl);
   animation: slideIn 200ms ease;
   outline: none;
 }

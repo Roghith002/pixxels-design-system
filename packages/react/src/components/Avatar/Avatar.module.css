@@ -50,14 +50,14 @@
   min-width: 0;
 }
 .name {
-  font-size: var(--px-text-body-md-size);
-  line-height: var(--px-text-body-md-line-height);
+  font-size: var(--px-text-title-md-size);
+  line-height: var(--px-text-title-md-line-height);
   font-weight: var(--px-font-weight-semibold);
   color: var(--px-color-on-surface);
 }
 .secondary {
-  font-size: var(--px-text-body-sm-size);
-  line-height: var(--px-text-body-sm-line-height);
+  font-size: var(--px-text-body-md-size);
+  line-height: var(--px-text-body-md-line-height);
   color: var(--px-color-on-surface-variant);
 }
 
@@ -70,4 +70,22 @@
 }
 .group > * {
   border: 2px solid var(--px-color-surface-container-low);
+}
+
+/* Smaller avatars use smaller name lines (Large 48 / Medium 40 / Small 32 in the Figma file). */
+.labelledMd .name,
+.labelledSm .name {
+  font-size: var(--px-text-title-sm-size);
+  line-height: 20px;
+}
+.labelledMd .secondary,
+.labelledSm .secondary {
+  font-size: var(--px-text-body-sm-size);
+  line-height: 18px;
+}
+.labelledSm .name {
+  line-height: 16px;
+}
+.labelledSm .secondary {
+  line-height: 16px;
 }

@@ -29,7 +29,7 @@
   transition: background-color 120ms ease;
 }
 .lg {
-  height: 54px;
+  height: 56px;
   padding: 0 var(--px-space-12);
   font-size: var(--px-text-title-md-size);
   line-height: var(--px-text-title-md-line-height);

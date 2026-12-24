@@ -60,9 +60,9 @@
   top: 0;
   z-index: 1;
   height: 40px;
-  padding: 0 var(--px-space-8);
+  padding: 0 var(--px-space-6);
   background: var(--px-color-surface-container-lowest);
-  border-bottom: 1px solid var(--px-color-outline-2);
+  box-shadow: inset 0 -1px 0 var(--px-color-outline-2);
   text-align: start;
   font-size: var(--px-text-body-lg-size);
   line-height: var(--px-text-body-lg-line-height);
@@ -91,7 +91,6 @@
 }
 .row {
   height: 56px;
-  border-bottom: 1px solid var(--px-color-outline-2);
   transition: background-color 120ms ease;
 }
 .row:hover {
@@ -105,10 +104,19 @@
   background: var(--px-color-success-container);
 }
 .td {
-  padding: var(--px-space-8);
+  box-shadow: inset 0 -1px 0 var(--px-color-outline-2);
+  padding: var(--px-space-8) var(--px-space-6);
   font-size: var(--px-text-body-lg-size);
   line-height: var(--px-text-body-lg-line-height);
   vertical-align: middle;
+}
+.th:first-child,
+.td:first-child {
+  padding-inline-start: var(--px-space-16);
+}
+.th:last-child,
+.td:last-child {
+  padding-inline-end: var(--px-space-16);
 }
 .checkCell {
   width: 1%;

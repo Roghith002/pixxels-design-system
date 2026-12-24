@@ -21,7 +21,7 @@
   align-items: center;
   height: 64px;
   flex-shrink: 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--px-color-primary), var(--px-color-white) 30%);
+  border-bottom: 1px solid var(--px-color-primary-400);
 }
 .nav {
   display: flex;
@@ -58,7 +58,7 @@
   cursor: pointer;
 }
 .toggle:hover {
-  background: color-mix(in srgb, var(--px-color-primary), var(--px-color-white) 30%);
+  background: var(--px-color-primary-600);
 }
 .toggle:focus-visible {
   outline: none;
@@ -72,7 +72,7 @@
   height: 32px;
   flex-shrink: 0;
   border: 1px solid var(--px-color-white-a40, rgb(255 255 255 / 0.4));
-  border-radius: 4.8px;
+  border-radius: var(--px-radius-xs);
 }
 
 .item {
@@ -82,7 +82,7 @@
   box-sizing: border-box;
   width: 100%;
   height: 48px;
-  padding: 0 var(--px-space-8) 0 var(--px-space-12);
+  padding: 0 var(--px-space-8);
   margin: 0;
   border: 0;
   border-radius: var(--px-radius-xs);
@@ -103,7 +103,8 @@
 }
 .item:hover:not([aria-current='page']),
 .item[data-state='hover']:not([aria-current='page']) {
-  background: color-mix(in srgb, var(--px-color-primary), var(--px-color-white) 30%);
+  /* One step darker than the bar so the white text keeps AA contrast (6.5:1). */
+  background: var(--px-color-primary-600);
   font-weight: var(--px-font-weight-medium);
 }
 .item:focus-visible {

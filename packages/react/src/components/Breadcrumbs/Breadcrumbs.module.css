@@ -15,6 +15,12 @@
   align-items: center;
   gap: var(--px-space-6);
 }
+.lg .item {
+  min-height: 32px;
+}
+.sm .item {
+  min-height: 24px;
+}
 .sep {
   display: inline-flex;
   color: var(--px-color-on-surface-variant);

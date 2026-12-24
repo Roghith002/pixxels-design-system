@@ -583,6 +583,38 @@ export function TabsPage() {
               ))}
             </div>
           </Example>
+          <Example
+            title="Sizes, expand and badge"
+            center={false}
+            code={`<Tabs defaultValue="a" size="lg">…</Tabs>
+<Tabs defaultValue="a" size="sm" expand>…</Tabs>
+
+<Tab value="b" badge={3}>Activity</Tab>
+<Tab value="c" disabled>Files</Tab>`}
+          >
+            <div className="dx-stack">
+              <Tabs defaultValue="a" size="lg">
+                <TabList aria-label="Large">
+                  <Tab value="a">Overview</Tab>
+                  <Tab value="b" badge={3}>
+                    Activity
+                  </Tab>
+                  <Tab value="c" disabled>
+                    Files
+                  </Tab>
+                </TabList>
+              </Tabs>
+              <Tabs defaultValue="a" size="sm" expand>
+                <TabList aria-label="Small, expanded">
+                  <Tab value="a">Overview</Tab>
+                  <Tab value="b" badge={3}>
+                    Activity
+                  </Tab>
+                  <Tab value="c">Files</Tab>
+                </TabList>
+              </Tabs>
+            </div>
+          </Example>
         </>
       }
       usage={

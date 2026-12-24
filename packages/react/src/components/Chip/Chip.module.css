@@ -4,7 +4,7 @@
   box-sizing: border-box;
   border: 1px solid var(--px-color-primary-a30);
   background: var(--px-color-primary-container);
-  color: var(--px-color-on-surface);
+  color: var(--px-color-primary);
   font-family: var(--px-font-family);
   font-size: var(--px-text-body-md-size);
   line-height: var(--px-text-body-md-line-height);
@@ -29,6 +29,9 @@
 }
 .root:focus-within {
   box-shadow: 0 0 0 4px var(--px-color-focus-ring);
+}
+.removable {
+  color: var(--px-color-on-surface);
 }
 .disabled {
   opacity: 0.6;

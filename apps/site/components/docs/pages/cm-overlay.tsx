@@ -251,6 +251,38 @@ export function ToastPage() {
             </div>
           </Example>
           <Example
+            title="With an action"
+            center={false}
+            code={`<Toast status="success" action={<Button size="sm" variant="outline">Undo</Button>} onClose={dismiss}>
+  Message deleted
+</Toast>`}
+          >
+            <div className="dx-stack">
+              <Toast
+                status="success"
+                action={
+                  <Button size="sm" variant="outline">
+                    Undo
+                  </Button>
+                }
+                onClose={noop}
+              >
+                Message deleted
+              </Toast>
+              <Toast
+                status="warning"
+                action={
+                  <Button size="sm" variant="outline">
+                    Review
+                  </Button>
+                }
+                onClose={noop}
+              >
+                Storage is almost full
+              </Toast>
+            </div>
+          </Example>
+          <Example
             title="Show a toast from your code"
             desc="Put ToastProvider once near the top of your app. Then call toast() anywhere inside it."
             code={`// once, near the top of your app
@@ -418,6 +450,29 @@ export function TooltipPage() {
             <Tooltip content="Copy the link">
               <Button variant="outline">Share</Button>
             </Tooltip>
+          </Example>
+          <Example
+            title="Sides and arrow"
+            desc="Choose which side the tooltip opens on. Add align to move the arrow, or hideArrow to remove it."
+            code={`<Tooltip content="Top" side="top">…</Tooltip>
+<Tooltip content="Right" side="right">…</Tooltip>
+<Tooltip content="Bottom, start" side="bottom" align="start">…</Tooltip>
+<Tooltip content="No arrow" hideArrow>…</Tooltip>`}
+          >
+            <div className="dx-row">
+              {(['top', 'right', 'bottom', 'left'] as const).map((side) => (
+                <Tooltip key={side} content={`Opens on the ${side}`} side={side}>
+                  <Button variant="outline" size="sm">
+                    {side}
+                  </Button>
+                </Tooltip>
+              ))}
+              <Tooltip content="No arrow" hideArrow>
+                <Button variant="outline" size="sm">
+                  No arrow
+                </Button>
+              </Tooltip>
+            </div>
           </Example>
           <Example title="Info icon" code={`<InfoTooltip content="Used to sign you in." />`}>
             <div className="dx-row">

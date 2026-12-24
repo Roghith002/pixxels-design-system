@@ -56,7 +56,14 @@ export function Chip({
   );
   return (
     <span
-      className={cx('px-root', styles.root, styles[size], disabled && styles.disabled, className)}
+      className={cx(
+        'px-root',
+        styles.root,
+        styles[size],
+        onRemove && styles.removable,
+        disabled && styles.disabled,
+        className,
+      )}
       {...rest}
     >
       {onClick ? (

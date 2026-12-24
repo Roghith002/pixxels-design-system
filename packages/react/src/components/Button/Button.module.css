@@ -34,15 +34,24 @@
   font-size: var(--px-text-body-md-size);
   line-height: var(--px-text-body-md-line-height);
 }
-.hasLabel.lg,
-.hasLabel.md {
+.hasLabel.lg {
   padding-inline: 11px;
 }
 .hasLabel.md {
-  padding-inline: 11px;
+  padding-inline: 7px;
 }
 .hasLabel.sm {
+  padding-inline: 5px;
+}
+/* With an icon on both sides the Figma buttons are 4px narrower (Large and Medium) */
+.hasLabel.bothIcons.lg {
   padding-inline: 9px;
+}
+.hasLabel.bothIcons.md {
+  padding-inline: 5px;
+}
+.hasLabel.bothIcons.sm {
+  padding-inline: 5px;
 }
 .iconOnly.lg {
   width: 48px;
@@ -132,4 +141,12 @@
 .filled .count {
   background: var(--px-color-surface-container-lowest);
   color: var(--px-color-primary);
+}
+
+.sm .count {
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  font-size: 12px;
+  line-height: 16px;
 }

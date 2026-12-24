@@ -1,6 +1,7 @@
 .overlay {
   inset: 0;
   background: var(--px-color-scrim);
+  backdrop-filter: blur(2px);
 }
 .fixed {
   position: fixed;

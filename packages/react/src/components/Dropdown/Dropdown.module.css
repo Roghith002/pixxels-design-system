@@ -20,7 +20,7 @@
   background: var(--px-color-surface-container-lowest);
   border: 1px solid var(--px-color-outline-2);
   border-radius: var(--px-radius-xs);
-  box-shadow: var(--px-shadow-down-md);
+  box-shadow: var(--px-shadow-down-lg);
   overflow: hidden;
 }
 .popupUp {
@@ -43,8 +43,9 @@
   gap: var(--px-space-8);
   box-sizing: border-box;
   width: 100%;
-  padding: 0 var(--px-space-14);
+  padding: 0 var(--px-space-10);
   border: 0;
+  box-shadow: inset 0 -1px 0 var(--px-color-outline-2);
   background: transparent;
   text-align: start;
   font: inherit;
@@ -55,6 +56,9 @@
 }
 .md .item {
   min-height: 48px;
+}
+.item:last-child {
+  box-shadow: none;
 }
 .sm .item {
   min-height: 40px;
@@ -117,10 +121,10 @@
 .trigger {
   cursor: pointer;
   justify-content: space-between;
-  padding-inline-start: var(--px-space-12);
+  padding-inline-start: calc(var(--px-space-10) - 1px);
 }
 .triggerMulti {
-  padding-block: var(--px-space-8);
+  padding-block: calc(var(--px-space-8) - 1px);
 }
 .value {
   display: flex;
@@ -160,12 +164,16 @@
   gap: var(--px-space-8);
   box-sizing: border-box;
   min-height: 48px;
-  padding-block: var(--px-space-10);
-  padding-inline-end: var(--px-space-12);
+  padding-block: var(--px-space-12);
+  padding-inline-end: var(--px-space-10);
+  box-shadow: inset 0 -1px 0 var(--px-color-outline-2);
   font-size: var(--px-text-body-md-size);
   line-height: var(--px-text-body-md-line-height);
   color: var(--px-color-on-surface);
   cursor: pointer;
+}
+.option:last-child {
+  box-shadow: none;
 }
 .option[data-active] {
   background: var(--px-color-primary-a10);
@@ -185,7 +193,7 @@
   flex-shrink: 0;
   width: 18px;
   height: 18px;
-  border: 2px solid var(--px-color-control-border-strong);
+  border: 2px solid var(--px-color-on-surface-variant);
   border-radius: var(--px-radius-2xs);
   background: var(--px-color-surface-container-lowest);
   color: var(--px-color-on-primary);

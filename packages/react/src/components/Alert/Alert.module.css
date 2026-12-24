@@ -5,6 +5,7 @@
   overflow: hidden;
   border-radius: var(--px-radius-xs);
   font-family: var(--px-font-family);
+  box-shadow: var(--px-shadow-down-lg);
 }
 .stripe {
   width: 4px;
@@ -46,9 +47,9 @@
   min-width: 0;
 }
 .heading {
-  font-size: var(--px-text-title-md-size);
-  line-height: var(--px-text-title-md-line-height);
-  font-weight: var(--px-text-title-md-weight);
+  font-size: var(--px-text-body-lg-size);
+  line-height: var(--px-text-body-lg-line-height);
+  font-weight: var(--px-text-body-lg-weight-emphasized);
   margin: 0;
 }
 .message {
@@ -83,6 +84,10 @@
 }
 
 /* Tonal */
+.tonal .body {
+  /* The 1px border is inside the box in Figma, so take it off the padding. */
+  padding: calc(var(--px-space-20) - 1px);
+}
 .tonal {
   border: 1px solid var(--px-color-outline-1);
   color: var(--px-color-on-surface);
@@ -162,4 +167,62 @@
 .filled.info {
   background: var(--px-color-info);
   color: var(--px-color-on-info);
+}
+
+/* Colours for the action buttons, one set per status (as in the Figma file). */
+.neutral {
+  --alert-solid: var(--px-color-on-surface);
+  --alert-on-solid: var(--px-color-surface-container-lowest);
+  --alert-soft: var(--px-color-surface);
+  --alert-on-soft: var(--px-color-on-surface);
+}
+.success {
+  --alert-solid: var(--px-color-success);
+  --alert-on-solid: var(--px-color-on-success);
+  --alert-soft: var(--px-color-success-container);
+  --alert-on-soft: var(--px-color-on-success-container);
+}
+.warning {
+  --alert-solid: var(--px-color-warning);
+  --alert-on-solid: var(--px-color-on-warning);
+  --alert-soft: var(--px-color-warning-container);
+  --alert-on-soft: var(--px-color-on-warning-container);
+}
+.error {
+  --alert-solid: var(--px-color-error);
+  --alert-on-solid: var(--px-color-on-error);
+  --alert-soft: var(--px-color-error-container);
+  --alert-on-soft: var(--px-color-on-error-container);
+}
+.info {
+  --alert-solid: var(--px-color-info);
+  --alert-on-solid: var(--px-color-on-info);
+  --alert-soft: var(--px-color-info-container);
+  --alert-on-soft: var(--px-color-on-info-container);
+}
+.tonal .close {
+  color: var(--px-color-on-surface-variant);
+}
+.tonal .actions > :first-child {
+  background: var(--alert-solid);
+  border-color: transparent;
+  color: var(--alert-on-solid);
+}
+.tonal .actions > :not(:first-child) {
+  background: var(--px-color-surface-container-lowest);
+  border-color: var(--px-color-outline-2);
+  color: var(--alert-solid);
+}
+.tonal.warning .actions > :not(:first-child) {
+  color: var(--px-color-on-warning-container);
+}
+.filled .actions > :first-child {
+  background: var(--alert-soft);
+  border-color: transparent;
+  color: var(--alert-on-soft);
+}
+.filled .actions > :not(:first-child) {
+  background: transparent;
+  border-color: var(--alert-soft);
+  color: var(--alert-on-solid);
 }

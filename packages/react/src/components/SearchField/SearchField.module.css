@@ -14,7 +14,7 @@
   box-sizing: border-box;
   width: 100%;
   background: var(--px-color-surface-container-lowest);
-  border: 1px solid var(--px-color-outline-2);
+  border: 1px solid var(--px-color-outline-strong);
   border-radius: var(--px-radius-xs);
   overflow: hidden;
   transition:

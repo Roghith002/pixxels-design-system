@@ -24,12 +24,12 @@ const contrast = (a, b) => {
 };
 const v = (name) => vars[`--px-${name}`];
 
-test('colour token counts: 134 primitive + 41 semantic = 175', () => {
+test('colour token counts: 134 primitive + 42 semantic = 176', () => {
   const prim = Object.values(source.primitive.color).reduce((n, g) => n + Object.keys(g).length, 0);
   const sem = Object.keys(source.semantic.color).length;
   assert.equal(prim, 134);
-  assert.equal(sem, 41);
-  assert.equal(prim + sem, 175);
+  assert.equal(sem, 42);
+  assert.equal(prim + sem, 176);
 });
 
 test('every CSS variable in tokens.css is unique', () => {

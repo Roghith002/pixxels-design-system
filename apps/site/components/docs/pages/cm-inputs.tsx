@@ -599,6 +599,19 @@ export function TextAreaPage() {
               <TextArea label="Notes" error supportingText="Write at least one line." rows={3} />
             </div>
           </Example>
+          <Example
+            title="Required, typed and disabled"
+            center={false}
+            code={`<TextArea label="Notes" required rows={3} />
+<TextArea label="Notes" defaultValue="Sent to the design team." rows={3} />
+<TextArea label="Notes" disabled rows={3} />`}
+          >
+            <div className="dx-stack">
+              <TextArea label="Notes" required placeholder="Write a note" rows={3} />
+              <TextArea label="Notes" defaultValue="Sent to the design team." rows={3} />
+              <TextArea label="Notes" placeholder="Write a note" disabled rows={3} />
+            </div>
+          </Example>
         </>
       }
       usage={
@@ -719,6 +732,23 @@ export function ChipInputPage() {
           >
             <div className="dx-stack">
               <ChipInput label="Tags" value={a} onChange={setA} />
+            </div>
+          </Example>
+          <Example
+            title="Error and disabled"
+            center={false}
+            code={`<ChipInput label="Tags" value={[]} onChange={setTags} error supportingText="Add at least one tag." />
+<ChipInput label="Tags" value={['Design']} onChange={setTags} disabled />`}
+          >
+            <div className="dx-stack">
+              <ChipInput
+                label="Tags"
+                value={[]}
+                onChange={noop}
+                error
+                supportingText="Add at least one tag."
+              />
+              <ChipInput label="Tags" value={['Design']} onChange={noop} disabled />
             </div>
           </Example>
         </>
@@ -878,6 +908,19 @@ export function SearchFieldPage() {
               />
             </div>
           </Example>
+          <Example
+            title="Sizes and disabled"
+            center={false}
+            code={`<SearchField size="lg" value={query} onChange={setQuery} />
+<SearchField size="sm" value={query} onChange={setQuery} />
+<SearchField disabled value="" onChange={() => {}} />`}
+          >
+            <div className="dx-stack">
+              <SearchField size="lg" value="Design" onChange={noop} />
+              <SearchField size="sm" value="" onChange={noop} placeholder="Search" />
+              <SearchField value="" onChange={noop} disabled placeholder="Search" />
+            </div>
+          </Example>
         </>
       }
       usage={
@@ -1005,6 +1048,29 @@ export function StepperPage() {
 <NumberStepper label="Seats" value={seats} onChange={setSeats} min={0} max={20} />`}
           >
             <NumberStepper label="Seats" value={n} onChange={setN} min={0} max={20} />
+          </Example>
+          <Example
+            title="Supporting text, error and disabled"
+            code={`<NumberStepper label="Seats" value={3} onChange={setSeats} supportingText="Up to 20 seats." />
+<NumberStepper label="Seats" value={0} onChange={setSeats} error supportingText="Choose at least 1." />
+<NumberStepper label="Seats" value={3} onChange={setSeats} disabled />`}
+          >
+            <div className="dx-row">
+              <NumberStepper
+                label="Seats"
+                value={3}
+                onChange={noop}
+                supportingText="Up to 20 seats."
+              />
+              <NumberStepper
+                label="Seats"
+                value={0}
+                onChange={noop}
+                error
+                supportingText="Choose at least 1."
+              />
+              <NumberStepper label="Seats" value={3} onChange={noop} disabled />
+            </div>
           </Example>
         </>
       }
@@ -1344,6 +1410,30 @@ export function MultiSelectPage() {
               <MultiSelect label="Teams" options={OPTS} value={v} onChange={setV} />
             </div>
           </Example>
+          <Example
+            title="Error and disabled"
+            center={false}
+            code={`<MultiSelect label="Teams" options={options} value={[]} onChange={setTeams} error supportingText="Choose a team." />
+<MultiSelect label="Teams" options={options} value={['design']} onChange={setTeams} disabled />`}
+          >
+            <div className="dx-stack">
+              <MultiSelect
+                label="Teams"
+                options={OPTS}
+                value={[]}
+                onChange={noop}
+                error
+                supportingText="Choose a team."
+              />
+              <MultiSelect
+                label="Teams"
+                options={OPTS}
+                value={['design']}
+                onChange={noop}
+                disabled
+              />
+            </div>
+          </Example>
         </>
       }
       usage={
@@ -1471,6 +1561,36 @@ export function RadioPage() {
               <Radio value="m" label="M" />
               <Radio value="l" label="L" />
             </RadioGroup>
+          </Example>
+          <Example
+            title="Required, error and disabled"
+            code={`<RadioGroup label="Plan" required value={plan} onChange={setPlan} error supportingText="Choose a plan.">
+  <Radio value="free" label="Free" />
+  <Radio value="team" label="Team" />
+</RadioGroup>
+
+<RadioGroup label="Plan" value="team" onChange={setPlan} disabled>
+  <Radio value="free" label="Free" />
+  <Radio value="team" label="Team" />
+</RadioGroup>`}
+          >
+            <div className="dx-stack">
+              <RadioGroup
+                label="Plan"
+                required
+                value=""
+                onChange={noop}
+                error
+                supportingText="Choose a plan."
+              >
+                <Radio value="free" label="Free" />
+                <Radio value="team" label="Team" />
+              </RadioGroup>
+              <RadioGroup label="Plan" value="team" onChange={noop} disabled>
+                <Radio value="free" label="Free" />
+                <Radio value="team" label="Team" />
+              </RadioGroup>
+            </div>
           </Example>
         </>
       }
@@ -1636,6 +1756,28 @@ export function ButtonDropdownPage() {
           >
             <div style={{ minHeight: 170 }}>
               <ButtonDropdown variant="outline" items={ITEMS} onSelect={noop}>
+                Actions
+              </ButtonDropdown>
+            </div>
+          </Example>
+          <Example
+            title="Sizes and disabled"
+            code={`<ButtonDropdown size="lg" items={items} onSelect={run}>Actions</ButtonDropdown>
+<ButtonDropdown size="md" items={items} onSelect={run}>Actions</ButtonDropdown>
+<ButtonDropdown size="sm" items={items} onSelect={run}>Actions</ButtonDropdown>
+<ButtonDropdown disabled items={items} onSelect={run}>Actions</ButtonDropdown>`}
+          >
+            <div className="dx-row">
+              <ButtonDropdown size="lg" items={ITEMS} onSelect={noop}>
+                Actions
+              </ButtonDropdown>
+              <ButtonDropdown size="md" items={ITEMS} onSelect={noop}>
+                Actions
+              </ButtonDropdown>
+              <ButtonDropdown size="sm" items={ITEMS} onSelect={noop}>
+                Actions
+              </ButtonDropdown>
+              <ButtonDropdown disabled items={ITEMS} onSelect={noop}>
                 Actions
               </ButtonDropdown>
             </div>

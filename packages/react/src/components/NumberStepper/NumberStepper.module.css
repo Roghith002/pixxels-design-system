@@ -15,7 +15,7 @@
   align-items: stretch;
   box-sizing: border-box;
   height: 48px;
-  border: 1px solid var(--px-color-outline-2);
+  border: 1px solid var(--px-color-outline-strong);
   border-radius: var(--px-radius-xs);
   background: var(--px-color-surface-container-lowest);
   overflow: hidden;
@@ -57,7 +57,7 @@
   padding: 0 var(--px-space-10);
   margin: 0;
   border: 0;
-  border-inline: 1px solid var(--px-color-outline-2);
+  border-inline: 1px solid var(--px-color-outline-strong);
   outline: none;
   background: transparent;
   text-align: center;

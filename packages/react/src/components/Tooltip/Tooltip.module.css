@@ -7,9 +7,10 @@
   background: var(--px-color-neutral-800);
   color: var(--px-color-white);
   font-family: var(--px-font-family);
-  font-size: var(--px-text-label-md-size);
-  line-height: var(--px-text-label-md-line-height);
+  font-size: var(--px-text-body-sm-size);
+  line-height: 16px;
   font-weight: var(--px-font-weight-medium);
+  box-shadow: var(--px-shadow-down-md);
   animation: fade 120ms ease;
 }
 .title {
@@ -19,7 +20,7 @@
   display: block;
   margin-top: var(--px-space-4);
   font-size: var(--px-text-label-md-size);
-  line-height: 18px;
+  line-height: 16px;
   font-weight: var(--px-font-weight-regular);
   color: var(--px-color-white-a80, rgb(255 255 255 / 0.8));
 }

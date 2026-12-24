@@ -92,7 +92,7 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function 
       disabled={disabled}
       className={className}
     >
-      <div className={cx(f.box, chipStyles.alignTop)}>
+      <div className={cx(f.box, chipStyles.alignTop, chipStyles.areaBox)}>
         <textarea
           ref={ref}
           id={fid}

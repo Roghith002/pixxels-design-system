@@ -6,7 +6,8 @@
   box-sizing: border-box;
   width: 100%;
   min-height: 56px;
-  padding: var(--px-space-12) var(--px-space-20);
+  /* 56px in Figma: the 1px border is inside the box. */
+  padding: calc(var(--px-space-12) - 1px) calc(var(--px-space-20) - 1px);
   border: 1px solid;
   border-radius: var(--px-radius-xs);
   color: var(--px-color-on-surface);
@@ -42,7 +43,7 @@
   border: 0;
   background: none;
   cursor: pointer;
-  color: inherit;
+  color: var(--px-color-on-surface-variant);
   border-radius: var(--px-radius-xs);
 }
 .close:focus-visible {
@@ -50,10 +51,12 @@
   box-shadow: 0 0 0 4px var(--px-color-focus-ring);
 }
 .neutral {
+  --toast-accent: var(--px-color-on-surface);
   background: var(--px-color-surface);
   border-color: var(--px-color-black-a40);
 }
 .success {
+  --toast-accent: var(--px-color-success);
   background: var(--px-color-success-container);
   border-color: var(--px-color-success-a40);
 }
@@ -61,13 +64,16 @@
   color: var(--px-color-success);
 }
 .warning {
+  --toast-accent: var(--px-color-on-warning-container);
   background: var(--px-color-warning-container);
   border-color: var(--px-color-warning-a40);
 }
 .warning .icon {
-  color: var(--px-color-warning);
+  /* The amber of Figma is only 2:1 on its light background, so the icon uses the darker brown (6:1). */
+  color: var(--px-color-on-warning-container);
 }
 .error {
+  --toast-accent: var(--px-color-error);
   background: var(--px-color-error-container);
   border-color: var(--px-color-error-a40);
 }
@@ -75,6 +81,7 @@
   color: var(--px-color-error);
 }
 .info {
+  --toast-accent: var(--px-color-info);
   background: var(--px-color-info-container);
   border-color: var(--px-color-info-a40);
 }
@@ -119,4 +126,11 @@
   .enter {
     animation: none;
   }
+}
+
+/* The action button: white, thin outline, text in the status colour (as in the Figma file). */
+.end > :not(.close) {
+  background: var(--px-color-surface-container-lowest);
+  border-color: var(--px-color-outline-2);
+  color: var(--toast-accent);
 }

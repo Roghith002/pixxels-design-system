@@ -80,7 +80,7 @@
   width: 18px;
   height: 18px;
   border-radius: var(--px-radius-2xs);
-  border: 1px solid var(--px-color-control-border);
+  border: 1px solid var(--px-color-on-surface-variant);
   background: var(--px-color-surface-container-lowest);
   color: var(--px-color-on-primary);
   pointer-events: none;

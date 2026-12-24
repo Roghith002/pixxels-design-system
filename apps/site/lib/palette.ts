@@ -223,6 +223,7 @@ const ROLES: [string, string][] = [
   ['--px-color-outline-3', 'var(--px-color-black-a16)'],
   ['--px-color-outline-4', 'var(--px-color-black-a20)'],
   ['--px-color-outline-5', 'var(--px-color-black-a24)'],
+  ['--px-color-outline-strong', '#8c8c8c'],
   ['--px-color-scrim', 'var(--px-color-black-a70)'],
   ['--px-color-control-track', 'var(--px-color-neutral-400)'],
   ['--px-color-control-border', 'var(--px-color-neutral-500)'],

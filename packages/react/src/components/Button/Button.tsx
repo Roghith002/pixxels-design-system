@@ -6,7 +6,7 @@ import styles from './Button.module.css';
 export type ButtonType = 'filled' | 'tonal' | 'outline' | 'text';
 export type ButtonSize = 'lg' | 'md' | 'sm';
 
-const iconSize: Record<ButtonSize, PxIconSize> = { lg: 24, md: 24, sm: 20 };
+const iconSize: Record<ButtonSize, PxIconSize> = { lg: 24, md: 24, sm: 16 };
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /** Visual style. Default "filled". */
@@ -46,6 +46,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
         styles[variant],
         styles[size],
         styles.hasLabel,
+        leftIcon && rightIcon && styles.bothIcons,
         className,
       )}
       {...rest}

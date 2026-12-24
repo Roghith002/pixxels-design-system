@@ -16,9 +16,6 @@
   font-weight: var(--px-font-weight-medium);
   color: var(--px-color-on-surface);
 }
-.required {
-  margin-inline-start: 1px;
-}
 .info {
   display: inline-flex;
   color: var(--px-color-on-surface-variant);
@@ -40,10 +37,11 @@
   gap: var(--px-space-10);
   box-sizing: border-box;
   width: 100%;
+  /* 48px in Figma: the 1px border is inside the box (12 + 24 + 12, or 14 + 20 + 14). */
   min-height: 48px;
-  padding: var(--px-space-8) var(--px-space-10) var(--px-space-8) var(--px-space-14);
+  padding: calc(var(--px-space-12) - 1px) calc(var(--px-space-10) - 1px);
   background: var(--px-color-surface-container-lowest);
-  border: 1px solid var(--px-color-outline-2);
+  border: 1px solid var(--px-color-outline-strong);
   border-radius: var(--px-radius-xs);
   transition:
     box-shadow 120ms ease,
@@ -60,11 +58,14 @@
 .error .box:focus-within {
   box-shadow: 0 0 0 4px var(--px-color-error-a40);
 }
-.disabled {
-  opacity: 0.6;
-}
 .disabled .box {
   cursor: not-allowed;
+  background:
+    linear-gradient(var(--px-color-black-a4), var(--px-color-black-a4)),
+    var(--px-color-surface-container-lowest);
+}
+.disabled .box > * {
+  opacity: 0.6;
 }
 
 .input {

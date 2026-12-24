@@ -77,7 +77,7 @@
   width: 20px;
   height: 20px;
   border-radius: var(--px-radius-full);
-  border: 2px solid var(--px-color-control-border);
+  border: 2px solid var(--px-color-on-surface-variant);
   background: var(--px-color-surface-container-lowest);
   pointer-events: none;
 }

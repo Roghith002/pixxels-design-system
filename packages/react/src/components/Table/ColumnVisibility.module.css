@@ -78,6 +78,9 @@
 .foot {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 40px;
   padding: var(--px-space-8) var(--px-space-12);
   border-top: 1px solid var(--px-color-outline-2);
 }
