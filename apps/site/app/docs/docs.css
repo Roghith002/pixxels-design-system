@@ -8957,3 +8957,99 @@ nav.dx-toc .dx-toc__top:focus-visible {
   left: 252px;
   width: 220px;
 }
+
+/* Overview tab */
+.ov__lead {
+  max-width: 62ch;
+  margin: 0 0 var(--px-space-32);
+  font-size: var(--px-text-title-lg-size);
+  line-height: 1.5;
+  color: var(--px-color-on-surface);
+}
+.ov__glance {
+  display: grid;
+  margin: 0 0 var(--px-space-40);
+}
+.ov__glance > div {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: var(--px-space-24);
+  padding: var(--px-space-16) 0;
+  border-top: 1px solid var(--dx-line);
+}
+.ov__glance > div:last-child {
+  border-bottom: 1px solid var(--dx-line);
+}
+.ov__glance dt {
+  font-weight: 600;
+  color: var(--px-color-on-surface);
+}
+.ov__glance dd {
+  max-width: 64ch;
+  margin: 0;
+  color: var(--px-color-on-surface-variant);
+}
+.ov__related {
+  display: grid;
+  gap: var(--px-space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ov__related li {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: var(--px-space-24);
+}
+.ov__related a {
+  font-weight: 600;
+}
+.ov__related span {
+  color: var(--px-color-on-surface-variant);
+}
+@media (max-width: 720px) {
+  .ov__glance > div,
+  .ov__related li {
+    grid-template-columns: 1fr;
+    gap: var(--px-space-4);
+  }
+}
+.ov ul.ov__related {
+  margin: 0;
+  padding-left: 0;
+}
+.ov ul.ov__related li {
+  margin: 0;
+  padding-left: 0;
+}
+.ov__variants {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--px-space-24) var(--px-space-16);
+  margin: 0 0 var(--px-space-40);
+}
+.ov__variants--wide {
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+.ov__v {
+  display: grid;
+  gap: var(--px-space-8);
+  margin: 0;
+}
+.ov__vpv {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 96px;
+  padding: var(--px-space-16);
+  border-radius: var(--px-radius-md);
+  background: var(--px-color-neutral-100);
+}
+.ov__vpv > * {
+  max-width: 100%;
+}
+.ov__v figcaption {
+  font-size: var(--px-text-body-sm-size);
+  line-height: var(--px-text-body-sm-line-height);
+  color: var(--px-color-on-surface-variant);
+}

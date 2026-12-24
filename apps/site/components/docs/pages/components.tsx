@@ -13,6 +13,7 @@ import ButtonSpecs from '../ButtonSpecs';
 import { AlertFigure, ButtonFigure, DrawerFigure, TooltipFigure } from '../Figures';
 import A11yTab from '../A11yTab';
 import ComponentHero from '../Heroes';
+import OverviewTab from '../OverviewTab';
 import {
   Anatomy,
   Changelog,
@@ -225,6 +226,11 @@ const SPEC_MODULES: Record<string, string[]> = {
   'components/alert': ['Alert'],
 };
 
+/** Tab order on every component page. */
+const TAB_ORDER = ['overview', 'specs', 'usage', 'examples', 'accessibility', 'code', 'changelog'];
+const inOrder = <T extends { id: string }>(list: T[]) =>
+  [...list].sort((a, b) => TAB_ORDER.indexOf(a.id) - TAB_ORDER.indexOf(b.id));
+
 export function ComponentPage({
   slug,
   examples,
@@ -334,8 +340,13 @@ export function ComponentPage({
       </div>
       <Tabs
         toc
-        tabs={
-          isButton
+        tabs={inOrder([
+          {
+            id: 'overview',
+            label: 'Overview',
+            panel: <OverviewTab slug={slug} source={m.source} />,
+          },
+          ...(isButton
             ? buttonTabs
             : [
                 ...(isButton
@@ -451,8 +462,8 @@ export function ComponentPage({
                     />
                   ),
                 },
-              ]
-        }
+              ]),
+        ])}
       />
     </>
   );
