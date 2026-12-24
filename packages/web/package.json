@@ -1,6 +1,6 @@
 {
   "name": "@pixxels/web",
-  "version": "0.0.0",
+  "version": "0.2.0",
   "description": "Pixxels web components. Use the same components in plain HTML, Vue, Angular, or any other framework.",
   "license": "SEE LICENSE IN LICENSE",
   "author": "Roghith JM",

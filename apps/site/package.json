@@ -1,7 +1,7 @@
 {
   "name": "@pixxels/site",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.0.1",
   "description": "The Pixxels Design System website: home page, docs and licence.",
   "scripts": {
     "dev": "next dev",
