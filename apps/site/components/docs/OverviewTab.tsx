@@ -5,6 +5,16 @@ import { pageFor } from '@/lib/docs';
 import { storyUrl } from '@/lib/storybook';
 import { FIGMA_COMMUNITY_URL, GITHUB } from '@/lib/base';
 
+/** The components that are also in @pixxels/web today. */
+const WEB = new Set([
+  'components/alert',
+  'components/badge',
+  'components/button',
+  'components/checkbox',
+  'components/text-field',
+  'components/toggle',
+]);
+
 /**
  * The first tab of every component page: what it is, when to use it, what it is made of, where to
  * get it, what is new and what to read next. Short on purpose. The detail lives in the other tabs.
@@ -25,7 +35,13 @@ export default function OverviewTab({ slug, source }: { slug: string; source: st
       status: 'Available',
       link: { text: '@pixxels/react', href: 'https://www.npmjs.com/package/@pixxels/react' },
     },
-    { name: 'Web components', status: 'Coming soon', link: null },
+    {
+      name: 'Web components',
+      status: WEB.has(slug) ? 'Available' : 'Not yet',
+      link: WEB.has(slug)
+        ? { text: '@pixxels/web', href: 'https://www.npmjs.com/package/@pixxels/web' }
+        : null,
+    },
     {
       name: 'Figma',
       status: FIGMA_COMMUNITY_URL ? 'Available' : 'Coming soon',
