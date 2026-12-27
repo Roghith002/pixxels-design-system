@@ -303,6 +303,16 @@ export function WhatsNew() {
       <Changelog
         entries={[
           {
+            version: '0.4.0',
+            date: 'December 2026',
+            notes: [
+              'Two new text styles, Caption (12/16) and Overline (10/15), as tokens and as styles in Figma.',
+              'Tooltip text, Avatar email and the small Button count badge use the new styles.',
+              'Drawer and File upload headings now match Figma. Number stepper is 164px wide, like Figma.',
+              'The docs previews and Specs tab show the exact component sizes, at any browser zoom.',
+            ],
+          },
+          {
             version: '0.3.0',
             date: 'December 2026',
             notes: [
