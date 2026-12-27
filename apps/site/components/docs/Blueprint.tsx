@@ -312,6 +312,15 @@ export default function Blueprint({
           else if (yo >= 0.3 * Math.min(a.h, b2.h) && dh >= 1 && dh <= 64)
             g = { x: a.x + a.w, y: Math.max(a.y, b2.y), w: dh, h: yo, axis: 'h' };
           if (!g) continue;
+          // A header that pushes its parts to opposite sides leaves free space, not a design gap.
+          // Skip it when the space is not on the spacing scale.
+          const spread = /space-(between|around|evenly)/.test(getComputedStyle(c).justifyContent);
+          const size = g.axis === 'v' ? g.h : g.w;
+          if (
+            spread &&
+            !(Math.abs(size - Math.round(size)) < 0.25 && SPACE_SCALE.has(Math.round(size)))
+          )
+            continue;
           const dup = gaps.some(
             (o) =>
               o.axis === g!.axis &&
