@@ -303,6 +303,25 @@ export function WhatsNew() {
       <Changelog
         entries={[
           {
+            version: '0.3.0',
+            date: 'December 2026',
+            notes: [
+              'Web components for every component, so you can use Pixxels in plain HTML, Vue and Angular.',
+              'New tokens for border width, control sizes, icon sizes and space 28. 311 tokens in total.',
+              'Components use these tokens for focus rings, borders and sizes. Nothing changes visually.',
+              'Closer match to the Figma file, with a darker outline colour for input borders.',
+            ],
+          },
+          {
+            version: '0.2.0',
+            date: 'December 2026',
+            notes: [
+              'Country select, Phone input, Column visibility and Table image.',
+              'File upload matches the Figma design.',
+              'Badge text passes WCAG AA contrast. All packages ship the licence agreement.',
+            ],
+          },
+          {
             version: '0.1.0',
             date: 'December 2026',
             notes: [

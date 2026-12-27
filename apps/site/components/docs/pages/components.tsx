@@ -313,6 +313,11 @@ export function ComponentPage({
         <Changelog
           entries={[
             {
+              version: '0.3.0',
+              date: 'December 2026',
+              notes: ['Sizes, borders and focus rings now use tokens. No visual change.'],
+            },
+            {
               version: '0.1.0',
               date: 'December 2026',
               notes: [m.added, 'First public release.'],
@@ -453,6 +458,13 @@ export function ComponentPage({
                   panel: (
                     <Changelog
                       entries={[
+                        {
+                          version: '0.3.0',
+                          date: 'December 2026',
+                          notes: [
+                            'Sizes, borders and focus rings now use tokens. No visual change.',
+                          ],
+                        },
                         {
                           version: '0.1.0',
                           date: 'December 2026',
