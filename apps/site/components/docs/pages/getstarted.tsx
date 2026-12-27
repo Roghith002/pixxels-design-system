@@ -118,8 +118,8 @@ export function Design() {
 const WebSetup = () => (
   <>
     <Note>
-      This package is in beta. It has six components so far, with no dark mode yet. Use the React
-      library for anything not listed here.
+      This package is in beta. It has all thirty-six components, with no dark mode yet. Picking a
+      date range is the one thing only the React library does for now.
     </Note>
     <CodeBlock lang="bash" code={`npm install @pixxels/web`} />
     <p>

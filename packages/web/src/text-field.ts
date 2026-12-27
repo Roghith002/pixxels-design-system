@@ -96,7 +96,7 @@ export class PxTextField extends LitElement {
         min-height: 48px;
         padding: var(--px-space-8) var(--px-space-10) var(--px-space-8) var(--px-space-14);
         background: var(--px-color-surface-container-lowest);
-        border: 1px solid var(--px-color-outline-2);
+        border: 1px solid var(--px-color-outline-strong);
         border-radius: var(--px-radius-xs);
         transition:
           box-shadow 120ms ease,

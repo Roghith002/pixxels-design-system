@@ -19,7 +19,7 @@ export interface TabsProps {
   onValueChange?: (value: string) => void;
   /** Look of the tabs. Default "underline". */
   type?: TabsType;
-  /** lg = 54px, sm = 40px. Default "lg". */
+  /** lg = 56px, sm = 40px. Default "lg". */
   size?: TabsSize;
   /** Tabs share the full width instead of fitting their labels. */
   expand?: boolean;

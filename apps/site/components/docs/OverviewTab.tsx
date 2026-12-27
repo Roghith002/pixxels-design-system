@@ -11,8 +11,38 @@ const WEB = new Set([
   'components/badge',
   'components/button',
   'components/checkbox',
+  'components/chip',
+  'components/breadcrumbs',
+  'components/carousel-banner',
+  'components/chip-input',
+  'components/main-navigation',
+  'components/pagination',
+  'components/sub-navigation',
+  'components/table',
+  'components/table-toolbar',
+  'components/tabs',
+  'components/multi-select',
+  'components/number-stepper',
+  'components/radio',
+  'components/search-field',
+  'components/select',
+  'components/text-area',
   'components/text-field',
   'components/toggle',
+  'components/tooltip',
+  'components/toast',
+  'components/drawer',
+  'components/button-dropdown',
+  'components/date-picker',
+  'components/file-upload',
+  'components/country-select',
+  'components/phone-input',
+  'components/avatar',
+  'components/chip-dropdown',
+  'components/checkbox-dropdown',
+  'components/advanced-search',
+  'components/column-visibility',
+  'components/nested-select',
 ]);
 
 /**
@@ -36,8 +66,8 @@ export default function OverviewTab({ slug, source }: { slug: string; source: st
       link: { text: '@pixxels/react', href: 'https://www.npmjs.com/package/@pixxels/react' },
     },
     {
-      name: 'Web components',
-      status: WEB.has(slug) ? 'Available' : 'Not yet',
+      name: 'Vue, Angular and plain HTML',
+      status: WEB.has(slug) ? 'Available' : 'React only for now',
       link: WEB.has(slug)
         ? { text: '@pixxels/web', href: 'https://www.npmjs.com/package/@pixxels/web' }
         : null,
@@ -95,7 +125,7 @@ export default function OverviewTab({ slug, source }: { slug: string; source: st
                       {w.link.text}
                     </a>
                   ) : (
-                    <span className="dx-mute">Not yet</span>
+                    <span className="dx-mute">None yet</span>
                   )}
                 </td>
               </tr>
