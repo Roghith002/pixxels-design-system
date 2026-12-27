@@ -126,6 +126,11 @@ const over = (top: Rgba, under: Rgba): Rgba => {
     1,
   ];
 };
+// A border is a whole number of CSS pixels. Browsers zoomed in or out report 0.8px or 1.25px for a 1px border.
+const bw = (v: string) => {
+  const n = parseFloat(v);
+  return Number.isFinite(n) && n > 0 ? Math.max(1, Math.round(n)) : 0;
+};
 const px = (v: string) => `${Math.round(parseFloat(v) * 100) / 100}px`;
 
 type Read = {
@@ -151,9 +156,7 @@ function readButton(root: HTMLElement | null): Read | null {
   // Figma keeps the border inside the box, so the CSS padding (11px) plus the 1px border is its 12px.
   const fix = (p: string, b: string) => {
     const v = parseFloat(p);
-    return [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 24, 32].includes(v)
-      ? p
-      : String(v + parseFloat(b));
+    return [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 24, 28, 32].includes(v) ? p : String(v + bw(b));
   };
   const pl = px(fix(cs.paddingLeft, cs.borderLeftWidth));
   const pr = px(fix(cs.paddingRight, cs.borderRightWidth));
@@ -166,7 +169,7 @@ function readButton(root: HTMLElement | null): Read | null {
     font: `${px(cs.fontSize)} / ${px(cs.lineHeight)}, ${cs.fontWeight}`,
     fill: parse(cs.backgroundColor),
     text: parse(cs.color),
-    border: px(cs.borderTopWidth),
+    border: px(String(bw(cs.borderTopWidth))),
     borderColor: parse(cs.borderTopColor),
     shadow: cs.boxShadow === 'none' ? 'None' : 'Drop shadow (shadow-down-md)',
     stage: parse(stageCs.backgroundColor) ?? [255, 255, 255, 1],

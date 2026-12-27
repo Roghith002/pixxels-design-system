@@ -50,8 +50,14 @@ const ROW = 28;
 
 const num = (v: string) => (Number.isFinite(parseFloat(v)) ? parseFloat(v) : 0);
 
+// A border is a whole number of CSS pixels. Browsers zoomed in or out report 0.8px or 1.25px for a 1px border.
+const bw = (v: string) => {
+  const n = parseFloat(v);
+  return Number.isFinite(n) && n > 0 ? Math.max(1, Math.round(n)) : 0;
+};
+
 const SPACE_SCALE = new Set([
-  0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 24, 32, 40, 48, 56, 64, 80, 96, 128,
+  0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 24, 28, 32, 40, 48, 56, 64, 80, 96, 128,
 ]);
 
 /**
@@ -69,12 +75,12 @@ const padBox = (
     return !SPACE_SCALE.has(p) && SPACE_SCALE.has(p + b) ? p + b : p;
   };
   const o = (k: 'Top' | 'Right' | 'Bottom' | 'Left') =>
-    parent && num(parent.paddingTop) === 0 ? num(parent[`border${k}Width`]) : 0;
+    parent && num(parent.paddingTop) === 0 ? bw(parent[`border${k}Width`]) : 0;
   return [
-    side(num(c.paddingTop), num(c.borderTopWidth), o('Top')),
-    side(num(c.paddingRight), num(c.borderRightWidth), o('Right')),
-    side(num(c.paddingBottom), num(c.borderBottomWidth), o('Bottom')),
-    side(num(c.paddingLeft), num(c.borderLeftWidth), o('Left')),
+    side(num(c.paddingTop), bw(c.borderTopWidth), o('Top')),
+    side(num(c.paddingRight), bw(c.borderRightWidth), o('Right')),
+    side(num(c.paddingBottom), bw(c.borderBottomWidth), o('Bottom')),
+    side(num(c.paddingLeft), bw(c.borderLeftWidth), o('Left')),
   ];
 };
 const fmt = (n: number) =>
@@ -339,7 +345,7 @@ export default function Blueprint({
         rootRadius,
         pad: padBox(cs, el.parentElement ? getComputedStyle(el.parentElement) : null),
         radius: rootRadius,
-        border: num(cs.borderTopWidth),
+        border: bw(cs.borderTopWidth),
         gaps: gaps.slice(0, 8),
         parts: parts.slice(0, 6),
         bg: toRgb(cs.backgroundColor),
