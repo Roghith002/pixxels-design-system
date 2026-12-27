@@ -140,9 +140,9 @@ export class PxFileUpload extends LitElement {
       }
       .title {
         margin: 0;
-        font-size: var(--px-text-title-lg-size, 20px);
-        line-height: 24px;
-        font-weight: var(--px-font-weight-semibold);
+        font-size: var(--px-text-title-lg-size);
+        line-height: var(--px-text-title-lg-line-height);
+        font-weight: var(--px-text-title-lg-weight-emphasized);
         color: var(--px-color-on-surface);
       }
       .help {

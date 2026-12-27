@@ -313,7 +313,7 @@
   line-height: var(--px-text-body-lg-line-height);
   color: var(--px-color-neutral-800);
 }
-.dx-article h2 {
+.dx-article h2:not(:where(.px-root) *) {
   margin: var(--px-space-48) 0 var(--px-space-12);
   padding-top: var(--px-space-8);
   font-size: var(--px-text-heading-md-size);
@@ -321,7 +321,7 @@
   font-weight: var(--px-text-heading-md-weight-emphasized);
   scroll-margin-top: calc(var(--dx-top) + 16px);
 }
-.dx-article h3 {
+.dx-article h3:not(:where(.px-root) *) {
   margin: var(--px-space-32) 0 var(--px-space-8);
   font-size: var(--px-text-title-lg-size);
   line-height: var(--px-text-title-lg-line-height);
@@ -330,20 +330,24 @@
 }
 /* The page's own text. The stages that show real components are left out, so a component keeps the
    sizes and spacing it brings with it. */
-.dx-article :is(p, li):not(:where(.dx-ex__stage, .dx-pg__stage, .dx-dd__stage, .dx-an, .dx-sm) *) {
+.dx-article
+  :is(p, li):not(:where(.dx-ex__stage, .dx-pg__stage, .dx-dd__stage, .dx-an, .dx-sm, .px-root) *) {
   font-size: var(--px-text-body-lg-size);
   line-height: var(--px-text-body-lg-line-height);
 }
-.dx-article p:not(:where(.dx-ex__stage, .dx-pg__stage, .dx-dd__stage, .dx-an, .dx-sm) *) {
+.dx-article p:not(:where(.dx-ex__stage, .dx-pg__stage, .dx-dd__stage, .dx-an, .dx-sm, .px-root) *) {
   margin: 0 0 var(--px-space-16);
   max-width: 70ch;
 }
-.dx-article :is(ul, ol):not(:where(.dx-ex__stage, .dx-pg__stage, .dx-dd__stage, .dx-an, .dx-sm) *) {
+.dx-article
+  :is(ul, ol):not(:where(.dx-ex__stage, .dx-pg__stage, .dx-dd__stage, .dx-an, .dx-sm, .px-root) *) {
   margin: 0 0 var(--px-space-16);
   padding-left: var(--px-space-24);
   max-width: 70ch;
 }
-.dx-article li + li:not(:where(.dx-ex__stage, .dx-pg__stage, .dx-dd__stage, .dx-an, .dx-sm) *) {
+.dx-article
+  li
+  + li:not(:where(.dx-ex__stage, .dx-pg__stage, .dx-dd__stage, .dx-an, .dx-sm, .px-root) *) {
   margin-top: var(--px-space-8);
 }
 .dx-article code {

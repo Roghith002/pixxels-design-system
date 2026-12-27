@@ -106,7 +106,7 @@ export class PxNumberStepper extends LitElement {
         opacity: 0.4;
       }
       .input {
-        width: 68px;
+        width: 66px;
         padding: 0 var(--px-space-10);
         margin: 0;
         border: 0;

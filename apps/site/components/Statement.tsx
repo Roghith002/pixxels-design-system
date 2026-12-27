@@ -17,7 +17,7 @@ const PATHS = [
   {
     n: '02',
     t: 'Build',
-    d: 'The same components in React, with 297 tokens as CSS variables and TypeScript types.',
+    d: 'The same components in React and as web components, with tokens as CSS variables and TypeScript types.',
     href: '/docs/get-started/develop/',
     cta: 'Start building',
   },

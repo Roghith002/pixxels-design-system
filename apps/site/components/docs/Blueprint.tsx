@@ -19,6 +19,7 @@ type Part = {
 };
 type Meas = {
   el: Box;
+  hExtra: number;
   pad: [number, number, number, number];
   radius: number;
   border: number;
@@ -350,6 +351,14 @@ export default function Blueprint({
       setM({
         extras: ex,
         el: eb,
+        // When the border sits on the parent, the element measured is that much shorter than the box.
+        hExtra: (() => {
+          const par = el.parentElement ? getComputedStyle(el.parentElement) : null;
+          const own = bw(cs.borderTopWidth) + bw(cs.borderBottomWidth);
+          return par && own === 0 && num(par.paddingTop) === 0
+            ? bw(par.borderTopWidth) + bw(par.borderBottomWidth)
+            : 0;
+        })(),
         root: rb,
         rootRadius,
         pad: padBox(cs, el.parentElement ? getComputedStyle(el.parentElement) : null),
@@ -478,7 +487,7 @@ export default function Blueprint({
 
   const rows: SpecRow[] = [];
   if (m) {
-    rows.push({ name: 'Height', value: `${fmt(m.el.h)}px` });
+    rows.push({ name: 'Height', value: `${fmt(m.el.h + m.hExtra)}px` });
     for (const k of marks) rows.push({ name: k.name, value: `${k.label}px`, token: k.token });
     if (m.radius > 0)
       rows.push({
@@ -597,7 +606,7 @@ export default function Blueprint({
                 y={Y(m.el.y + m.el.h / 2) + 5}
                 textAnchor="end"
               >
-                {fmt(m.el.h)}px
+                {fmt(m.el.h + m.hExtra)}px
               </text>
               {/* corner radius */}
               {radiusCall && (
