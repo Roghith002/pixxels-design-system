@@ -1,5 +1,17 @@
 # @pixxels/web
 
+## 0.4.0
+
+### Patch Changes
+
+- a5fa6a3: Drawer and File upload headings now use the Title Large Emphasized style (20/26, semibold) so they match Figma. Number stepper is now 164px wide, the same as Figma.
+- 62d9b4e: New Caption (12/16) and Overline (10/15) text styles for the smallest regular text. Tooltip description and the small Labelled avatar email line now use Caption.
+
+  The count number on the Small button is now 20px wide with 10/15 text, as in Figma. The web Button now has this Small count too.
+
+- Updated dependencies [62d9b4e]
+  - @pixxels/tokens@0.4.0
+
 ## 0.3.0
 
 ### Minor Changes

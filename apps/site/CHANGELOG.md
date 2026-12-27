@@ -1,5 +1,15 @@
 # @pixxels/site
 
+## 0.0.3
+
+### Patch Changes
+
+- Updated dependencies [a5fa6a3]
+- Updated dependencies [62d9b4e]
+  - @pixxels/react@0.4.0
+  - @pixxels/tokens@0.4.0
+  - @pixxels/icons@0.4.0
+
 ## 0.0.2
 
 ### Patch Changes
