@@ -92,6 +92,7 @@ export class PxPagination extends LitElement {
         background: var(--px-color-surface-container-lowest);
         font: inherit;
         font-size: var(--px-text-body-md-size);
+        line-height: var(--px-text-body-md-line-height);
         color: var(--px-color-on-surface);
       }
       .pageButton {

@@ -109,6 +109,7 @@ export class PxCheckbox extends LitElement {
         margin: 0;
         opacity: 0;
         cursor: inherit;
+        font: inherit;
       }
       .halo {
         position: absolute;

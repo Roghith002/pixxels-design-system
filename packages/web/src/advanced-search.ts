@@ -73,6 +73,7 @@ export class PxAdvancedSearch extends PxMenuBase {
         background: transparent;
         font: inherit;
         font-size: var(--px-text-body-md-size);
+        line-height: var(--px-text-body-md-line-height);
         font-weight: var(--px-font-weight-medium);
         color: var(--px-color-on-surface);
         cursor: pointer;
@@ -97,6 +98,7 @@ export class PxAdvancedSearch extends PxMenuBase {
         background: transparent;
         font: inherit;
         font-size: var(--px-text-body-md-size);
+        line-height: var(--px-text-body-md-line-height);
         color: var(--px-color-on-surface);
       }
       .input::placeholder {

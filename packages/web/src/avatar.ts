@@ -23,18 +23,21 @@ const avatarCss = css`
     font-weight: var(--px-font-weight-semibold);
     width: 40px;
     height: 40px;
-    font-size: 20px;
+    font-size: var(--px-text-title-lg-size);
+    line-height: var(--px-text-title-lg-line-height);
   }
   .avatar.lg {
     width: 48px;
     height: 48px;
-    font-size: 24px;
-    font-weight: var(--px-font-weight-medium);
+    font-size: var(--px-text-heading-sm-size);
+    line-height: var(--px-text-heading-sm-line-height);
+    font-weight: var(--px-text-heading-sm-weight-emphasized);
   }
   .avatar.sm {
     width: 32px;
     height: 32px;
-    font-size: 16px;
+    font-size: var(--px-text-title-md-size);
+    line-height: var(--px-text-title-md-line-height);
   }
   .avatar.image {
     border: 0;

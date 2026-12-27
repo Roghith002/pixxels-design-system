@@ -195,6 +195,7 @@ export class PxDatePicker extends LitElement {
         background: transparent;
         font: inherit;
         font-size: var(--px-text-body-md-size);
+        line-height: var(--px-text-body-md-line-height);
         color: var(--px-color-on-surface);
         cursor: pointer;
       }
@@ -228,6 +229,7 @@ export class PxDatePicker extends LitElement {
         background: transparent;
         font: inherit;
         font-size: var(--px-text-body-md-size);
+        line-height: var(--px-text-body-md-line-height);
         color: var(--px-color-on-surface);
         cursor: pointer;
       }

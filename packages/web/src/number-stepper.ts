@@ -116,6 +116,7 @@ export class PxNumberStepper extends LitElement {
         text-align: center;
         font: inherit;
         font-size: var(--px-text-body-md-size);
+        line-height: var(--px-text-body-md-line-height);
         font-weight: var(--px-font-weight-medium);
         color: var(--px-color-on-surface);
         appearance: textfield;

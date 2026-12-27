@@ -80,6 +80,7 @@ export class PxToggle extends LitElement {
         margin: 0;
         opacity: 0;
         cursor: inherit;
+        font: inherit;
       }
       .knob {
         position: absolute;
