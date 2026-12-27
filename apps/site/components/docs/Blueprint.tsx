@@ -49,6 +49,34 @@ const RM_FULL = 150; // room on the right for the vertical-spacing labels
 const ROW = 28;
 
 const num = (v: string) => (Number.isFinite(parseFloat(v)) ? parseFloat(v) : 0);
+
+const SPACE_SCALE = new Set([
+  0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 24, 32, 40, 48, 56, 64, 80, 96, 128,
+]);
+
+/**
+ * Padding as the design file draws it. In Figma the border sits inside the box, so a 20px padding with a
+ * 1px border is one 20px padding. In CSS the border is added on top, so the stylesheet takes it off the
+ * padding (19px + 1px border). When the CSS value is off the spacing scale but adding the border puts it
+ * back on the scale, the border is added back. A border on the parent counts when the element has none.
+ */
+const padBox = (
+  c: CSSStyleDeclaration,
+  parent?: CSSStyleDeclaration | null,
+): [number, number, number, number] => {
+  const side = (p: number, own: number, outer: number) => {
+    const b = own || (p > 0 ? outer : 0);
+    return !SPACE_SCALE.has(p) && SPACE_SCALE.has(p + b) ? p + b : p;
+  };
+  const o = (k: 'Top' | 'Right' | 'Bottom' | 'Left') =>
+    parent && num(parent.paddingTop) === 0 ? num(parent[`border${k}Width`]) : 0;
+  return [
+    side(num(c.paddingTop), num(c.borderTopWidth), o('Top')),
+    side(num(c.paddingRight), num(c.borderRightWidth), o('Right')),
+    side(num(c.paddingBottom), num(c.borderBottomWidth), o('Bottom')),
+    side(num(c.paddingLeft), num(c.borderLeftWidth), o('Left')),
+  ];
+};
 const fmt = (n: number) =>
   Math.abs(n - Math.round(n)) < 0.25 ? `${Math.round(n)}` : `${Math.round(n * 10) / 10}`;
 
@@ -299,12 +327,7 @@ export default function Blueprint({
           {
             name: x.name,
             box: box(n.getBoundingClientRect()),
-            pad: [
-              num(c.paddingTop),
-              num(c.paddingRight),
-              num(c.paddingBottom),
-              num(c.paddingLeft),
-            ] as [number, number, number, number],
+            pad: padBox(c, n.parentElement ? getComputedStyle(n.parentElement) : null),
           },
         ];
       });
@@ -314,7 +337,7 @@ export default function Blueprint({
         el: eb,
         root: rb,
         rootRadius,
-        pad: [num(cs.paddingTop), num(cs.paddingRight), num(cs.paddingBottom), num(cs.paddingLeft)],
+        pad: padBox(cs, el.parentElement ? getComputedStyle(el.parentElement) : null),
         radius: rootRadius,
         border: num(cs.borderTopWidth),
         gaps: gaps.slice(0, 8),

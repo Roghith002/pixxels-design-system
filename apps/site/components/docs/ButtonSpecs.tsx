@@ -315,11 +315,11 @@ export default function ButtonSpecs() {
             </tr>
             <tr>
               <th scope="row">Side padding, with a label</th>
-              <td>11px</td>
-              <td>11px</td>
-              <td>9px</td>
+              <td>12px</td>
+              <td>8px</td>
+              <td>6px</td>
               <td>
-                <span className="dx-mute">No exact token</span>
+                <code>space-12</code>, <code>space-8</code>, <code>space-6</code>
               </td>
             </tr>
             <tr>

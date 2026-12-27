@@ -148,8 +148,15 @@ function readButton(root: HTMLElement | null): Read | null {
   if (!b || !root) return null;
   const cs = getComputedStyle(b);
   const stageCs = getComputedStyle(root);
-  const pl = px(cs.paddingLeft);
-  const pr = px(cs.paddingRight);
+  // Figma keeps the border inside the box, so the CSS padding (11px) plus the 1px border is its 12px.
+  const fix = (p: string, b: string) => {
+    const v = parseFloat(p);
+    return [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 24, 32].includes(v)
+      ? p
+      : String(v + parseFloat(b));
+  };
+  const pl = px(fix(cs.paddingLeft, cs.borderLeftWidth));
+  const pr = px(fix(cs.paddingRight, cs.borderRightWidth));
   return {
     height: px(String(b.offsetHeight)),
     width: px(String(b.offsetWidth)),
