@@ -65,7 +65,7 @@ export class PxCheckboxDropdown extends PxMenuBase {
       }
       .mini:focus-visible {
         outline: none;
-        box-shadow: 0 0 0 4px var(--px-color-focus-ring);
+        box-shadow: 0 0 0 var(--px-border-width-focus-ring) var(--px-color-focus-ring);
       }
       .mini:disabled {
         cursor: not-allowed;

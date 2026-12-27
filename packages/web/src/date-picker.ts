@@ -113,7 +113,7 @@ export class PxDatePicker extends LitElement {
         display: inline-flex;
         width: fit-content;
         background: var(--px-color-surface-container-lowest);
-        outline: 1px solid var(--px-color-outline-2);
+        outline: var(--px-border-width-default) solid var(--px-color-outline-2);
         outline-offset: -1px;
         border-radius: var(--px-radius-xs);
         color: var(--px-color-on-surface);
@@ -153,7 +153,7 @@ export class PxDatePicker extends LitElement {
         align-items: center;
         justify-content: center;
         width: 32px;
-        height: 32px;
+        height: var(--px-size-control-sm);
         padding: 0;
         border: 0;
         border-radius: var(--px-radius-xs);
@@ -166,7 +166,7 @@ export class PxDatePicker extends LitElement {
       }
       button:focus-visible {
         outline: none;
-        box-shadow: 0 0 0 4px var(--px-color-focus-ring);
+        box-shadow: 0 0 0 var(--px-border-width-focus-ring) var(--px-color-focus-ring);
       }
       .body {
         padding: var(--px-space-12);
@@ -190,7 +190,7 @@ export class PxDatePicker extends LitElement {
         width: 100%;
         height: 32px;
         padding: 0;
-        border: 1px solid transparent;
+        border: var(--px-border-width-default) solid transparent;
         border-radius: var(--px-radius-xs);
         background: transparent;
         font: inherit;
@@ -245,8 +245,9 @@ export class PxDatePicker extends LitElement {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: calc(var(--px-space-6) - 1px) var(--px-space-12) var(--px-space-6);
-        border-top: 1px solid var(--px-color-outline-2);
+        padding: calc(var(--px-space-6) - var(--px-border-width-default)) var(--px-space-12)
+          var(--px-space-6);
+        border-top: var(--px-border-width-default) solid var(--px-color-outline-2);
       }
       .footEnd {
         display: inline-flex;
@@ -531,7 +532,7 @@ export class PxDateField extends LitElement {
       }
       .cal:focus-visible {
         outline: none;
-        box-shadow: 0 0 0 4px var(--px-color-focus-ring);
+        box-shadow: 0 0 0 var(--px-border-width-focus-ring) var(--px-color-focus-ring);
       }
       .cal:disabled {
         cursor: not-allowed;

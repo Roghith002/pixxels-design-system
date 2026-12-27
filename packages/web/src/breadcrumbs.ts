@@ -107,7 +107,7 @@ export class PxBreadcrumbs extends LitElement {
       .link:focus-visible,
       .more:focus-visible {
         outline: none;
-        box-shadow: 0 0 0 4px var(--px-color-focus-ring);
+        box-shadow: 0 0 0 var(--px-border-width-focus-ring) var(--px-color-focus-ring);
       }
       .current,
       .current:hover {

@@ -4,7 +4,7 @@
   gap: var(--px-space-4);
   height: 32px;
   padding: 0 var(--px-space-6);
-  border: 1px solid;
+  border: var(--px-border-width-default) solid;
   border-radius: var(--px-radius-sm);
   font-size: var(--px-text-body-md-size);
   line-height: var(--px-text-body-md-line-height);

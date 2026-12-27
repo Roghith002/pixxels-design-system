@@ -84,7 +84,7 @@ export class PxCheckbox extends LitElement {
         color: var(--px-color-on-surface);
       }
       .supporting {
-        margin: 0 0 0 28px;
+        margin: 0 0 0 var(--px-space-28);
         font-size: var(--px-text-body-sm-size);
         line-height: var(--px-text-body-sm-line-height);
         color: var(--px-color-on-surface-variant);
@@ -132,7 +132,7 @@ export class PxCheckbox extends LitElement {
         width: 18px;
         height: 18px;
         border-radius: var(--px-radius-2xs);
-        border: 1px solid var(--px-color-control-border);
+        border: var(--px-border-width-default) solid var(--px-color-control-border);
         background: var(--px-color-surface-container-lowest);
         color: var(--px-color-on-primary);
         pointer-events: none;

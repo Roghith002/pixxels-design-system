@@ -82,7 +82,7 @@ export class PxTooltip extends LitElement {
       }
       .arrow {
         position: absolute;
-        width: 16px;
+        width: var(--px-size-icon-sm);
         height: 8px;
         background: var(--px-color-neutral-800);
       }
@@ -146,7 +146,7 @@ export class PxTooltip extends LitElement {
       :host([side='left']) .arrow,
       :host([side='right']) .arrow {
         width: 8px;
-        height: 16px;
+        height: var(--px-size-icon-sm);
         top: calc(50% - 8px);
       }
       :host([side='left']) .arrow {

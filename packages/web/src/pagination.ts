@@ -86,8 +86,8 @@ export class PxPagination extends LitElement {
       .pageButton,
       select {
         box-sizing: border-box;
-        height: 32px;
-        border: 1px solid var(--px-color-outline-strong);
+        height: var(--px-size-control-sm);
+        border: var(--px-border-width-default) solid var(--px-color-outline-strong);
         border-radius: var(--px-radius-xs);
         background: var(--px-color-surface-container-lowest);
         font: inherit;
@@ -118,7 +118,7 @@ export class PxPagination extends LitElement {
       .pageButton:focus-visible,
       select:focus-visible {
         outline: none;
-        box-shadow: 0 0 0 4px var(--px-color-focus-ring);
+        box-shadow: 0 0 0 var(--px-border-width-focus-ring) var(--px-color-focus-ring);
       }
       .pageButton:disabled {
         opacity: 0.6;

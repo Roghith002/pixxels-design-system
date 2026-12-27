@@ -54,9 +54,9 @@ export class PxSearchField extends LitElement {
         box-sizing: border-box;
         width: 100%;
         height: 48px;
-        padding: 0 calc(var(--px-space-12) - 1px);
+        padding: 0 calc(var(--px-space-12) - var(--px-border-width-default));
         background: var(--px-color-surface-container-lowest);
-        border: 1px solid var(--px-color-outline-strong);
+        border: var(--px-border-width-default) solid var(--px-color-outline-strong);
         border-radius: var(--px-radius-xs);
         font-family: var(--px-font-family);
         transition:
@@ -66,11 +66,11 @@ export class PxSearchField extends LitElement {
       .sm {
         height: 32px;
         gap: var(--px-space-8);
-        padding: 0 calc(var(--px-space-8) - 1px);
+        padding: 0 calc(var(--px-space-8) - var(--px-border-width-default));
       }
       .box:focus-within {
         border-color: var(--px-color-primary);
-        box-shadow: 0 0 0 4px var(--px-color-primary-a40);
+        box-shadow: 0 0 0 var(--px-border-width-focus-ring) var(--px-color-primary-a40);
       }
       .disabled {
         opacity: 0.6;
@@ -111,7 +111,7 @@ export class PxSearchField extends LitElement {
       }
       .clear:focus-visible {
         outline: none;
-        box-shadow: 0 0 0 4px var(--px-color-focus-ring);
+        box-shadow: 0 0 0 var(--px-border-width-focus-ring) var(--px-color-focus-ring);
       }
     `,
   ];

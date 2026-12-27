@@ -30,7 +30,7 @@
   color: var(--px-color-on-surface-variant);
 }
 .supporting {
-  margin: 0 0 0 28px;
+  margin: 0 0 0 var(--px-space-28);
   font-size: var(--px-text-body-sm-size);
   line-height: var(--px-text-body-sm-line-height);
   color: var(--px-color-on-surface-variant);
@@ -81,7 +81,7 @@
   width: 18px;
   height: 18px;
   border-radius: var(--px-radius-2xs);
-  border: 1px solid var(--px-color-on-surface-variant);
+  border: var(--px-border-width-default) solid var(--px-color-on-surface-variant);
   background: var(--px-color-surface-container-lowest);
   color: var(--px-color-on-primary);
   pointer-events: none;

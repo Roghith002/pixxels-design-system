@@ -7,8 +7,9 @@
   width: 100%;
   min-height: 56px;
   /* 56px in Figma: the 1px border is inside the box. */
-  padding: calc(var(--px-space-12) - 1px) calc(var(--px-space-20) - 1px);
-  border: 1px solid;
+  padding: calc(var(--px-space-12) - var(--px-border-width-default))
+    calc(var(--px-space-20) - var(--px-border-width-default));
+  border: var(--px-border-width-default) solid;
   border-radius: var(--px-radius-xs);
   color: var(--px-color-on-surface);
   font-family: var(--px-font-family);
@@ -48,7 +49,7 @@
 }
 .close:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 4px var(--px-color-focus-ring);
+  box-shadow: 0 0 0 var(--px-border-width-focus-ring) var(--px-color-focus-ring);
 }
 .neutral {
   --toast-accent: var(--px-color-on-surface);

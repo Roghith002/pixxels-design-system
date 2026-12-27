@@ -10,7 +10,7 @@
   height: 48px;
   overflow: hidden;
   background: var(--px-color-surface-container-lowest);
-  border: 1px solid var(--px-color-outline-2);
+  border: var(--px-border-width-default) solid var(--px-color-outline-2);
   border-radius: var(--px-radius-xs);
   transition:
     box-shadow 120ms ease,
@@ -21,7 +21,7 @@
 }
 .bar:focus-within {
   border-color: var(--px-color-primary);
-  box-shadow: 0 0 0 4px var(--px-color-primary-a40);
+  box-shadow: 0 0 0 var(--px-border-width-focus-ring) var(--px-color-primary-a40);
 }
 .category {
   display: inline-flex;
@@ -100,7 +100,7 @@
   inset-inline-start: 0;
   min-width: 160px;
   background: var(--px-color-surface-container-lowest);
-  border: 1px solid var(--px-color-outline-2);
+  border: var(--px-border-width-default) solid var(--px-color-outline-2);
   border-radius: var(--px-radius-xs);
   box-shadow: var(--px-shadow-down-md);
   overflow: hidden;

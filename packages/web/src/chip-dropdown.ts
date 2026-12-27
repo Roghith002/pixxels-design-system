@@ -42,10 +42,10 @@ export class PxChipDropdown extends PxMenuBase {
         display: inline-flex;
         align-items: center;
         box-sizing: border-box;
-        height: 32px;
+        height: var(--px-size-control-sm);
         padding: 0 5px 0 var(--px-space-8);
         gap: var(--px-space-4);
-        border: 1px solid var(--px-color-primary-a30);
+        border: var(--px-border-width-default) solid var(--px-color-primary-a30);
         border-radius: var(--px-radius-sm);
         background: var(--px-color-primary-container);
         color: var(--px-color-primary);
@@ -67,7 +67,7 @@ export class PxChipDropdown extends PxMenuBase {
       }
       .chip:focus-visible {
         outline: none;
-        box-shadow: 0 0 0 4px var(--px-color-focus-ring);
+        box-shadow: 0 0 0 var(--px-border-width-focus-ring) var(--px-color-focus-ring);
       }
       .chip:disabled {
         opacity: 0.6;

@@ -74,7 +74,7 @@ export class PxPhoneInput extends LitElement {
       }
       .box {
         gap: var(--px-space-8);
-        padding-inline-start: calc(var(--px-space-8) - 1px);
+        padding-inline-start: calc(var(--px-space-8) - var(--px-border-width-default));
       }
       .code {
         display: inline-flex;
@@ -85,7 +85,7 @@ export class PxPhoneInput extends LitElement {
         padding: 0 var(--px-space-8) 0 var(--px-space-6);
         margin: 0;
         border: 0;
-        border-inline-end: 1px solid var(--px-color-outline-2);
+        border-inline-end: var(--px-border-width-default) solid var(--px-color-outline-2);
         border-radius: 0;
         background: transparent;
         font: inherit;
@@ -158,7 +158,7 @@ export class PxPhoneInput extends LitElement {
         flex: 1;
         min-width: 0;
         padding-inline-start: var(--px-space-12);
-        border-inline-start: 1px solid var(--px-color-outline-2);
+        border-inline-start: var(--px-border-width-default) solid var(--px-color-outline-2);
       }
     `,
   ];

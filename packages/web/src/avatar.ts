@@ -18,7 +18,7 @@ const avatarCss = css`
     overflow: hidden;
     border-radius: var(--px-radius-full);
     background: var(--px-color-primary-container);
-    border: 1px solid var(--px-color-primary-a30);
+    border: var(--px-border-width-default) solid var(--px-color-primary-a30);
     color: var(--px-color-primary);
     font-weight: var(--px-font-weight-semibold);
     width: 40px;

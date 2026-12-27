@@ -242,7 +242,7 @@ export class PxTab extends LitElement {
       }
       .tonal,
       .filled {
-        border: 1px solid var(--px-color-primary);
+        border: var(--px-border-width-default) solid var(--px-color-primary);
         border-radius: var(--px-radius-xs);
       }
       .tonal.selected {

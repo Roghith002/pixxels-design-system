@@ -72,7 +72,7 @@ export class PxRadio extends LitElement {
         color: var(--px-color-on-surface);
       }
       .supporting {
-        margin: 0 0 0 28px;
+        margin: 0 0 0 var(--px-space-28);
         font-size: var(--px-text-body-sm-size);
         line-height: var(--px-text-body-sm-line-height);
         color: var(--px-color-on-surface-variant);

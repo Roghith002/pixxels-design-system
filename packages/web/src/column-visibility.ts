@@ -69,9 +69,9 @@ export class PxColumnVisibility extends LitElement {
         align-items: center;
         justify-content: center;
         width: 32px;
-        height: 32px;
+        height: var(--px-size-control-sm);
         padding: 0;
-        border: 1px solid transparent;
+        border: var(--px-border-width-default) solid transparent;
         border-radius: var(--px-radius-xs);
         background: transparent;
         color: var(--px-color-primary);
@@ -83,7 +83,7 @@ export class PxColumnVisibility extends LitElement {
       }
       .trigger:focus-visible {
         outline: none;
-        box-shadow: 0 0 0 4px var(--px-color-focus-ring);
+        box-shadow: 0 0 0 var(--px-border-width-focus-ring) var(--px-color-focus-ring);
       }
       .panel {
         position: absolute;
@@ -92,7 +92,7 @@ export class PxColumnVisibility extends LitElement {
         inset-inline-end: 0;
         width: 224px;
         background: var(--px-color-surface-container-lowest);
-        border: 1px solid var(--px-color-outline-2);
+        border: var(--px-border-width-default) solid var(--px-color-outline-2);
         border-radius: var(--px-radius-xs);
         box-shadow: var(--px-shadow-down-md);
         font-size: var(--px-text-body-sm-size);
@@ -141,7 +141,7 @@ export class PxColumnVisibility extends LitElement {
         align-items: center;
         min-height: 40px;
         padding: var(--px-space-8) var(--px-space-12);
-        border-top: 1px solid var(--px-color-outline-2);
+        border-top: var(--px-border-width-default) solid var(--px-color-outline-2);
       }
       .foot button {
         padding: 0;

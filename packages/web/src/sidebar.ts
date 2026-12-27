@@ -57,7 +57,7 @@ export class PxSidebar extends LitElement {
         align-items: center;
         height: 64px;
         flex-shrink: 0;
-        border-bottom: 1px solid var(--px-color-primary-400);
+        border-bottom: var(--px-border-width-default) solid var(--px-color-primary-400);
       }
       .nav {
         display: flex;
@@ -154,7 +154,8 @@ export class PxSidebarToggle extends LitElement {
         width: 32px;
         height: 32px;
         flex-shrink: 0;
-        border: 1px solid var(--px-color-white-a40, rgb(255 255 255 / 0.4));
+        border: var(--px-border-width-default) solid
+          var(--px-color-white-a40, rgb(255 255 255 / 0.4));
         border-radius: var(--px-radius-xs);
       }
     `,
@@ -338,7 +339,8 @@ export class PxSidebarSubMenu extends LitElement {
         padding: var(--px-space-12);
         border-radius: var(--px-radius-sm);
         background: var(--px-color-on-primary-container);
-        border: 1px solid color-mix(in srgb, var(--px-color-primary), var(--px-color-white) 30%);
+        border: var(--px-border-width-default) solid
+          color-mix(in srgb, var(--px-color-primary), var(--px-color-white) 30%);
       }
     `,
   ];

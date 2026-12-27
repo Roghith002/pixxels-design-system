@@ -39,9 +39,10 @@ export const fieldStyles = css`
     width: 100%;
     min-height: 48px;
     box-sizing: border-box;
-    padding: calc(var(--px-space-12) - 1px) calc(var(--px-space-10) - 1px);
+    padding: calc(var(--px-space-12) - var(--px-border-width-default))
+      calc(var(--px-space-10) - var(--px-border-width-default));
     background: var(--px-color-surface-container-lowest);
-    border: 1px solid var(--px-color-outline-strong);
+    border: var(--px-border-width-default) solid var(--px-color-outline-strong);
     border-radius: var(--px-radius-xs);
     transition:
       box-shadow 120ms ease,
@@ -49,14 +50,14 @@ export const fieldStyles = css`
   }
   .box:focus-within {
     border-color: var(--px-color-primary);
-    box-shadow: 0 0 0 4px var(--px-color-primary-a40);
+    box-shadow: 0 0 0 var(--px-border-width-focus-ring) var(--px-color-primary-a40);
   }
   .error .box {
     background: var(--px-color-error-container);
     border-color: var(--px-color-error);
   }
   .error .box:focus-within {
-    box-shadow: 0 0 0 4px var(--px-color-error-a40);
+    box-shadow: 0 0 0 var(--px-border-width-focus-ring) var(--px-color-error-a40);
   }
   .disabled .box {
     cursor: not-allowed;

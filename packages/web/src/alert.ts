@@ -119,10 +119,10 @@ export class PxAlert extends LitElement {
       }
       .close:focus-visible {
         outline: none;
-        box-shadow: 0 0 0 4px var(--px-color-focus-ring);
+        box-shadow: 0 0 0 var(--px-border-width-focus-ring) var(--px-color-focus-ring);
       }
       .tonal {
-        border: 1px solid var(--px-color-outline-1);
+        border: var(--px-border-width-default) solid var(--px-color-outline-1);
         color: var(--px-color-on-surface);
       }
       .tonal .message {

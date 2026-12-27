@@ -81,7 +81,7 @@ export class PxTable extends LitElement {
         width: 100%;
         overflow: hidden;
         background: var(--px-color-surface-container-lowest);
-        border: 1px solid var(--px-color-outline-2);
+        border: var(--px-border-width-default) solid var(--px-color-outline-2);
         border-radius: var(--px-radius-lg);
         font-family: var(--px-font-family);
         color: var(--px-color-on-surface);
@@ -173,7 +173,7 @@ export class PxTable extends LitElement {
       .sort:focus-visible,
       .check input:focus-visible {
         outline: none;
-        box-shadow: 0 0 0 4px var(--px-color-focus-ring);
+        box-shadow: 0 0 0 var(--px-border-width-focus-ring) var(--px-color-focus-ring);
       }
       .empty {
         padding: var(--px-space-32);

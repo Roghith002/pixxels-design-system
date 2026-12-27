@@ -57,7 +57,7 @@ export class PxChipInput extends LitElement {
       .box {
         flex-wrap: wrap;
         gap: var(--px-space-8);
-        padding-block: calc(var(--px-space-8) - 1px);
+        padding-block: calc(var(--px-space-8) - var(--px-border-width-default));
         cursor: text;
       }
       .input {

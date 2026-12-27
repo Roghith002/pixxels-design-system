@@ -43,7 +43,7 @@ export class PxChip extends LitElement {
         height: 32px;
         padding: 0 5px;
         gap: var(--px-space-8);
-        border: 1px solid var(--px-color-primary-a30);
+        border: var(--px-border-width-default) solid var(--px-color-primary-a30);
         border-radius: var(--px-radius-sm);
         background: var(--px-color-primary-container);
         color: var(--px-color-primary);
@@ -63,7 +63,7 @@ export class PxChip extends LitElement {
         box-shadow: var(--px-shadow-down-md);
       }
       .root:focus-within {
-        box-shadow: 0 0 0 4px var(--px-color-focus-ring);
+        box-shadow: 0 0 0 var(--px-border-width-focus-ring) var(--px-color-focus-ring);
       }
       .removable {
         color: var(--px-color-on-surface);

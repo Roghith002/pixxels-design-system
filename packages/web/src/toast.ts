@@ -58,8 +58,9 @@ export class PxToast extends LitElement {
         gap: var(--px-space-24);
         width: 100%;
         min-height: 56px;
-        padding: calc(var(--px-space-12) - 1px) calc(var(--px-space-20) - 1px);
-        border: 1px solid;
+        padding: calc(var(--px-space-12) - var(--px-border-width-default))
+          calc(var(--px-space-20) - var(--px-border-width-default));
+        border: var(--px-border-width-default) solid;
         border-radius: var(--px-radius-xs);
         color: var(--px-color-on-surface);
         box-shadow: var(--px-shadow-down-lg);
@@ -99,7 +100,7 @@ export class PxToast extends LitElement {
       }
       .close:focus-visible {
         outline: none;
-        box-shadow: 0 0 0 4px var(--px-color-focus-ring);
+        box-shadow: 0 0 0 var(--px-border-width-focus-ring) var(--px-color-focus-ring);
       }
       :host([status='success']) {
         --toast-accent: var(--px-color-success);

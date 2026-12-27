@@ -101,9 +101,10 @@ export class PxFileUpload extends LitElement {
         flex-direction: column;
         align-items: center;
         gap: var(--px-space-16);
-        padding: calc(var(--px-space-32) - 1px) calc(var(--px-space-24) - 1px);
+        padding: calc(var(--px-space-32) - var(--px-border-width-default))
+          calc(var(--px-space-24) - var(--px-border-width-default));
         background: var(--px-color-surface-bright);
-        border: 1px dashed var(--px-color-outline-3);
+        border: var(--px-border-width-default) dashed var(--px-color-outline-3);
         border-radius: var(--px-radius-xs);
         text-align: center;
         transition:
@@ -166,8 +167,8 @@ export class PxFileUpload extends LitElement {
       .browse {
         display: inline-flex;
         align-items: center;
-        padding: calc(var(--px-space-6) - 1px) var(--px-space-16);
-        border: 1px solid var(--px-color-primary);
+        padding: calc(var(--px-space-6) - var(--px-border-width-default)) var(--px-space-16);
+        border: var(--px-border-width-default) solid var(--px-color-primary);
         border-radius: var(--px-radius-xs);
         background: transparent;
         font: inherit;
@@ -186,7 +187,7 @@ export class PxFileUpload extends LitElement {
       .browse:focus-visible,
       .remove:focus-visible {
         outline: none;
-        box-shadow: 0 0 0 4px var(--px-color-focus-ring);
+        box-shadow: 0 0 0 var(--px-border-width-focus-ring) var(--px-color-focus-ring);
       }
       .list {
         display: flex;
@@ -201,9 +202,9 @@ export class PxFileUpload extends LitElement {
         display: flex;
         align-items: center;
         gap: var(--px-space-12);
-        padding: calc(var(--px-space-12) - 1px);
+        padding: calc(var(--px-space-12) - var(--px-border-width-default));
         background: var(--px-color-surface-container-lowest);
-        border: 1px solid var(--px-color-outline-2);
+        border: var(--px-border-width-default) solid var(--px-color-outline-2);
         border-radius: var(--px-radius-xs);
       }
       .file.bad {
@@ -214,8 +215,8 @@ export class PxFileUpload extends LitElement {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 32px;
-        height: 32px;
+        width: var(--px-size-icon-xl);
+        height: var(--px-size-icon-xl);
         flex-shrink: 0;
         border-radius: var(--px-radius-full);
         background: var(--px-color-primary-container);

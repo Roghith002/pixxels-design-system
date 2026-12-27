@@ -1,12 +1,12 @@
 .alignTop {
   align-items: flex-start;
-  padding-block: calc(var(--px-space-14) - 1px);
+  padding-block: calc(var(--px-space-14) - var(--px-border-width-default));
 }
 .chips {
   flex-wrap: wrap;
   gap: var(--px-space-8);
   cursor: text;
-  padding-block: calc(var(--px-space-8) - 1px);
+  padding-block: calc(var(--px-space-8) - var(--px-border-width-default));
 }
 .multiline {
   min-height: 160px;
@@ -15,7 +15,7 @@
 }
 .input {
   min-width: 80px;
-  height: 32px;
+  height: var(--px-size-control-sm);
 }
 .areaBox {
   /* Text area is 160px tall by default (184px with label), and grows with its rows. */

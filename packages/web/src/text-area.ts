@@ -61,7 +61,7 @@ export class PxTextArea extends LitElement {
       .box {
         align-items: flex-start;
         min-height: 160px;
-        padding-block: calc(var(--px-space-14) - 1px);
+        padding-block: calc(var(--px-space-14) - var(--px-border-width-default));
       }
       .input {
         resize: vertical;

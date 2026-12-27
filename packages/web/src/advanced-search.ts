@@ -52,7 +52,7 @@ export class PxAdvancedSearch extends PxMenuBase {
         height: 48px;
         overflow: hidden;
         background: var(--px-color-surface-container-lowest);
-        border: 1px solid var(--px-color-outline-strong);
+        border: var(--px-border-width-default) solid var(--px-color-outline-strong);
         border-radius: var(--px-radius-xs);
         transition:
           box-shadow 120ms ease,
@@ -60,7 +60,7 @@ export class PxAdvancedSearch extends PxMenuBase {
       }
       .bar:focus-within {
         border-color: var(--px-color-primary);
-        box-shadow: 0 0 0 4px var(--px-color-primary-a40);
+        box-shadow: 0 0 0 var(--px-border-width-focus-ring) var(--px-color-primary-a40);
       }
       .category {
         display: inline-flex;

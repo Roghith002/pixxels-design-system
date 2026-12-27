@@ -18,7 +18,7 @@
   inset-inline-start: 0;
   box-sizing: border-box;
   background: var(--px-color-surface-container-lowest);
-  border: 1px solid var(--px-color-outline-2);
+  border: var(--px-border-width-default) solid var(--px-color-outline-2);
   border-radius: var(--px-radius-xs);
   box-shadow: var(--px-shadow-down-lg);
   overflow: hidden;
@@ -85,8 +85,8 @@
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
-  width: 24px;
-  height: 24px;
+  width: var(--px-size-icon-lg);
+  height: var(--px-size-icon-lg);
 }
 
 /* ---------- Checkbox + caret ---------- */
@@ -100,8 +100,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 16px;
-  height: 24px;
+  width: var(--px-size-icon-sm);
+  height: var(--px-size-icon-lg);
   padding: 0;
   border: 0;
   background: transparent;
@@ -111,7 +111,7 @@
 }
 .miniCaret:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 4px var(--px-color-focus-ring);
+  box-shadow: 0 0 0 var(--px-border-width-focus-ring) var(--px-color-focus-ring);
 }
 .miniCaret:disabled {
   cursor: not-allowed;
@@ -121,10 +121,10 @@
 .trigger {
   cursor: pointer;
   justify-content: space-between;
-  padding-inline-start: calc(var(--px-space-10) - 1px);
+  padding-inline-start: calc(var(--px-space-10) - var(--px-border-width-default));
 }
 .triggerMulti {
-  padding-block: calc(var(--px-space-8) - 1px);
+  padding-block: calc(var(--px-space-8) - var(--px-border-width-default));
 }
 .value {
   display: flex;

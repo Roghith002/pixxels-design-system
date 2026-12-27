@@ -78,7 +78,7 @@ export class PxButton extends LitElement {
         flex-shrink: 0;
         gap: var(--px-space-8);
         margin: 0;
-        border: 1px solid transparent;
+        border: var(--px-border-width-default) solid transparent;
         border-radius: var(--px-radius-xs);
         font-family: var(--px-font-family);
         font-size: var(--px-text-body-lg-size);
@@ -124,7 +124,7 @@ export class PxButton extends LitElement {
         width: 40px;
       }
       .iconOnly.sm {
-        width: 32px;
+        width: var(--px-size-icon-xl);
       }
       .filled {
         background: var(--px-color-primary);
@@ -165,7 +165,7 @@ export class PxButton extends LitElement {
       }
       .root:focus-visible {
         outline: none;
-        box-shadow: 0 0 0 4px var(--px-color-focus-ring);
+        box-shadow: 0 0 0 var(--px-border-width-focus-ring) var(--px-color-focus-ring);
       }
       .root:disabled {
         opacity: 0.6;

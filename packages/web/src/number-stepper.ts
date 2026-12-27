@@ -68,15 +68,15 @@ export class PxNumberStepper extends LitElement {
       .row {
         display: inline-flex;
         align-items: stretch;
-        height: 48px;
-        border: 1px solid var(--px-color-outline-strong);
+        height: var(--px-size-control-lg);
+        border: var(--px-border-width-default) solid var(--px-color-outline-strong);
         border-radius: var(--px-radius-xs);
         background: var(--px-color-surface-container-lowest);
         overflow: hidden;
         transition: box-shadow 120ms ease;
       }
       .row:focus-within {
-        box-shadow: 0 0 0 4px var(--px-color-primary-a40);
+        box-shadow: 0 0 0 var(--px-border-width-focus-ring) var(--px-color-primary-a40);
         border-color: var(--px-color-primary);
       }
       .btn {
@@ -99,7 +99,7 @@ export class PxNumberStepper extends LitElement {
       }
       .btn:focus-visible {
         outline: none;
-        box-shadow: inset 0 0 0 2px var(--px-color-primary);
+        box-shadow: inset 0 0 0 var(--px-border-width-strong) var(--px-color-primary);
       }
       .btn:disabled {
         cursor: not-allowed;
@@ -110,7 +110,7 @@ export class PxNumberStepper extends LitElement {
         padding: 0 var(--px-space-10);
         margin: 0;
         border: 0;
-        border-inline: 1px solid var(--px-color-outline-strong);
+        border-inline: var(--px-border-width-default) solid var(--px-color-outline-strong);
         outline: none;
         background: transparent;
         text-align: center;

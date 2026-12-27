@@ -66,7 +66,7 @@ export class PxDrawer extends LitElement {
         max-width: 100vw;
         width: 600px;
         background: var(--px-color-surface-container-lowest);
-        border-inline-start: 1px solid var(--px-color-outline-3);
+        border-inline-start: var(--px-border-width-default) solid var(--px-color-outline-3);
         box-shadow: var(--px-shadow-down-2xl);
         animation: slideIn 200ms ease;
         outline: none;
@@ -80,7 +80,7 @@ export class PxDrawer extends LitElement {
         justify-content: space-between;
         gap: var(--px-space-10);
         padding: var(--px-space-16);
-        border-bottom: 1px solid var(--px-color-outline-3);
+        border-bottom: var(--px-border-width-default) solid var(--px-color-outline-3);
         flex-shrink: 0;
       }
       .title {
@@ -101,7 +101,7 @@ export class PxDrawer extends LitElement {
       }
       .close:focus-visible {
         outline: none;
-        box-shadow: 0 0 0 4px var(--px-color-focus-ring);
+        box-shadow: 0 0 0 var(--px-border-width-focus-ring) var(--px-color-focus-ring);
       }
       .body {
         flex: 1;
@@ -117,7 +117,7 @@ export class PxDrawer extends LitElement {
         justify-content: flex-end;
         gap: var(--px-space-16);
         padding: var(--px-space-12) var(--px-space-16);
-        border-top: 1px solid var(--px-color-outline-3);
+        border-top: var(--px-border-width-default) solid var(--px-color-outline-3);
         flex-shrink: 0;
       }
       .footer.has {
