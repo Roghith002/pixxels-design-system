@@ -171,9 +171,11 @@ export class PxLabelledAvatar extends LitElement {
         font-size: var(--px-text-body-sm-size);
         line-height: 18px;
       }
-      :host([size='sm']) .name,
-      :host([size='sm']) .secondary {
+      :host([size='sm']) .name {
         line-height: 16px;
+      }
+      :host([size='sm']) .secondary {
+        line-height: var(--px-text-caption-md-line-height);
       }
     `,
   ];

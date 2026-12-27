@@ -189,6 +189,15 @@ export class PxButton extends LitElement {
         background: var(--px-color-surface-container-lowest);
         color: var(--px-color-primary);
       }
+      .sm .count {
+        min-width: 20px;
+        height: 20px;
+        padding: 0;
+        border-radius: var(--px-radius-full);
+        font-size: var(--px-text-overline-md-size);
+        line-height: var(--px-text-overline-md-line-height);
+        font-weight: var(--px-text-overline-md-weight);
+      }
     `,
   ];
 

@@ -90,5 +90,5 @@
   line-height: 16px;
 }
 .labelledSm .secondary {
-  line-height: 16px;
+  line-height: var(--px-text-caption-md-line-height);
 }

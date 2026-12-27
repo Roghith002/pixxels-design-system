@@ -75,9 +75,9 @@ export class PxTooltip extends LitElement {
       .desc {
         display: block;
         margin-top: var(--px-space-4);
-        font-size: var(--px-text-label-md-size);
-        line-height: 16px;
-        font-weight: var(--px-font-weight-regular);
+        font-size: var(--px-text-caption-md-size);
+        line-height: var(--px-text-caption-md-line-height);
+        font-weight: var(--px-text-caption-md-weight);
         color: rgb(255 255 255 / 0.8);
       }
       .arrow {

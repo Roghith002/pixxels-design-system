@@ -60,12 +60,12 @@ test('brand values match Figma', () => {
   assert.equal(v('radius-full'), '1000px');
 });
 
-test('30 text utility classes plus 30 emphasized', () => {
+test('17 text utility classes plus 17 emphasized', () => {
   const classes = [...util.matchAll(/^\.(px-text-[a-z]+-[a-z]+(?:-emphasized)?) \{/gm)].map(
     (m) => m[1],
   );
-  assert.equal(classes.length, 30);
-  assert.equal(classes.filter((c) => !c.endsWith('-emphasized')).length, 15);
+  assert.equal(classes.length, 34);
+  assert.equal(classes.filter((c) => !c.endsWith('-emphasized')).length, 17);
 });
 
 test('WCAG AA contrast for key text pairs (4.5:1)', () => {
