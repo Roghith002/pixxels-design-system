@@ -122,13 +122,30 @@ export default function DocsShell({ children }: { children: React.ReactNode }) {
     setMenu(false);
     window.scrollTo(0, 0);
   }, [path]);
+  /* While the menu is open on a phone or tablet, the page behind it stays still,
+     the current page is brought into view, and Escape closes it. */
+  useEffect(() => {
+    if (!menu) return;
+    const html = document.documentElement;
+    const before = html.style.overflow;
+    html.style.overflow = 'hidden';
+    document.querySelector('.dx-side a[aria-current="page"]')?.scrollIntoView({ block: 'center' });
+    const key = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenu(false);
+    };
+    window.addEventListener('keydown', key);
+    return () => {
+      html.style.overflow = before;
+      window.removeEventListener('keydown', key);
+    };
+  }, [menu]);
   return (
     <div className="dx">
       <header className="dx-top">
         <button
           type="button"
           className="dx-top__menu"
-          aria-label="Menu"
+          aria-label={menu ? 'Close menu' : 'Menu'}
           aria-expanded={menu}
           onClick={() => setMenu((m) => !m)}
         >

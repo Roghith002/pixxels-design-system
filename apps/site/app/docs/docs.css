@@ -9156,3 +9156,44 @@ nav.dx-toc .dx-toc__top:focus-visible {
     color: var(--px-color-neutral-700);
   }
 }
+
+/* ===== The menu on phones and tablets =====
+   It opens over the whole page, below the header, and scrolls on its own.
+   The page behind it stays still while it is open. */
+.dx-side {
+  overscroll-behavior: contain;
+}
+@media (max-width: 960px) {
+  .dx-side {
+    inset: var(--dx-top) 0 0 0;
+    width: 100%;
+    height: calc(100dvh - var(--dx-top));
+    max-height: none;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: var(--px-space-16) var(--px-space-24) var(--px-space-64, 64px);
+    box-shadow: none;
+    background: var(--px-color-neutral-50);
+    border-right: 0;
+  }
+  /* The hamburger turns into a cross while the menu is open. */
+  .dx-top__menu[aria-expanded='true'] i:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+  .dx-top__menu[aria-expanded='true'] i:nth-child(2) {
+    opacity: 0;
+  }
+  .dx-top__menu[aria-expanded='true'] i:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+  .dx-top__menu i {
+    transition:
+      transform 0.2s ease,
+      opacity 0.2s ease;
+  }
+}
+@media (max-width: 960px) and (prefers-reduced-motion: reduce) {
+  .dx-top__menu i {
+    transition: none;
+  }
+}
