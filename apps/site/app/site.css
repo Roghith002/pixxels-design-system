@@ -7939,3 +7939,10 @@ html.has-pixel-cursor .hero2__stage input {
   outline-offset: 3px;
   border-radius: 2px;
 }
+
+/* ===== Responsive tidy-up: keep the home hero inside very small screens ===== */
+.hero2__table {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: clip;
+}

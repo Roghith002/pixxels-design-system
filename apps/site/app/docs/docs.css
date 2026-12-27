@@ -9057,3 +9057,102 @@ nav.dx-toc .dx-toc__top:focus-visible {
   line-height: var(--px-text-body-sm-line-height);
   color: var(--px-color-on-surface-variant);
 }
+
+/* ===== Responsive tidy-up =====
+   Five widths: small phone (to 480), phone (to 767), tablet (768 to 1023),
+   desktop (1024 to 1599) and large desktop (1600 and up). */
+
+/* The search button never wraps its label. */
+.dx-top__search span {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+@media (max-width: 1023px) {
+  .dx-top__search {
+    width: 220px;
+  }
+  .dx-top__search kbd {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .dx-top__search {
+    width: 36px;
+    justify-content: center;
+    padding: 0;
+  }
+  .dx-top__search span {
+    display: none;
+  }
+}
+
+/* Small phones: the Colour screen fits the width. */
+@media (max-width: 480px) {
+  .dx-cscreen {
+    overflow-x: clip;
+  }
+  .dx-cscreen__card {
+    min-width: 0;
+    padding: var(--px-space-24);
+  }
+  .dx-cscreen__r > .dx-cpin {
+    left: calc(-1 * var(--px-space-16));
+  }
+  .dx-cscreen__opts .dx-cscreen__r--end > .dx-cpin {
+    left: auto;
+    right: calc(-1 * var(--px-space-16));
+  }
+}
+
+/* Large desktop: the page stops growing at 1920px and sits in the middle,
+   so the menu, the article and "On this page" stay close together. */
+@media (min-width: 1921px) {
+  .dx-top {
+    padding-inline: max(var(--px-space-32), calc((100% - 1920px) / 2 + var(--px-space-32)));
+  }
+  .dx-body {
+    max-width: 1920px;
+    margin-inline: auto;
+    border-inline: 1px solid var(--dx-line);
+  }
+}
+
+/* Small phones: variant previews stack one per row, so wide ones such as the
+   Number stepper never push the page sideways. */
+@media (max-width: 480px) {
+  .ov__variants,
+  .ov__variants--wide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ov__v {
+    min-width: 0;
+  }
+}
+
+/* Phones: each measurement reads as one small card (number, name, value, token)
+   instead of four squeezed columns. */
+@media (max-width: 760px) {
+  .dx-an__row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--px-space-16);
+    row-gap: var(--px-space-2, 2px);
+    align-items: start;
+  }
+  .dx-an__row > .dx-an__m {
+    grid-row: 1 / span 3;
+  }
+  .dx-an__row > .dx-an__part,
+  .dx-an__row > .dx-an__val,
+  .dx-an__row > code {
+    grid-column: 2;
+    flex: none;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  .dx-an__row > code {
+    color: var(--px-color-neutral-700);
+  }
+}
