@@ -96,7 +96,7 @@ export default function DocsShell({ children }: { children: React.ReactNode }) {
   const slug = norm(path) || 'get-started';
   const dlg = useRef<HTMLDialogElement>(null);
   const [menu, setMenu] = useState(false);
-  const wide = slug === 'get-started' || slug === 'components';
+  const wide = slug === 'components';
   const groupOf = DOC_GROUPS.find((g) => g.pages.some((p) => p.slug === slug))?.title;
   const [open, setOpen] = useState<Record<string, boolean>>({ 'Get started': true });
   const subOf = DOC_GROUPS.flatMap((g) => g.pages).find((p) => p.slug === slug)?.sub;

@@ -138,6 +138,7 @@ export function PageHead({
   meta,
   hero,
   card,
+  after,
 }: {
   group: string;
   title: string;
@@ -147,6 +148,8 @@ export function PageHead({
   hero?: boolean;
   /** The grey title card used next to a hero (component pages and framed pages). */
   card?: boolean;
+  /** Something small under the intro, such as the version. */
+  after?: React.ReactNode;
 }) {
   return (
     <header
@@ -168,6 +171,7 @@ export function PageHead({
         )}
       </h1>
       <p>{desc}</p>
+      {after}
       {hero && (
         <dl className="dx-facts">
           <div>

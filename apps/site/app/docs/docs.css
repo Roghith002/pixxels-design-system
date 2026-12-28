@@ -9405,3 +9405,79 @@ nav.dx-toc .is-sub a {
 .dx-an__list li {
   padding-left: 36px;
 }
+
+/* Get started overview: the install line and buttons sit at the top of the content,
+   and the version pill sits in the grey title card. */
+.dx-pill--ver {
+  margin-top: var(--px-space-24);
+}
+.dx-article .dx-lede {
+  margin-bottom: var(--px-space-24);
+}
+.dx-start .dx-install {
+  margin: 0 0 var(--px-space-20);
+}
+.dx-start {
+  margin-bottom: var(--px-space-32);
+}
+
+/* The overview hero: one gradient behind the whole band, a mild check pattern behind the screen,
+   and the title in white. The toast sits in the corner of the picture, a little smaller than life. */
+.dx-bhero__over {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  z-index: 3;
+  width: 420px;
+  transform: scale(0.72);
+  transform-origin: right bottom;
+  pointer-events: none;
+}
+
+.dx-top2--band {
+  position: relative;
+  background:
+    radial-gradient(60% 90% at 100% 0%, var(--px-color-primary-400) 0%, transparent 65%),
+    radial-gradient(70% 80% at 0% 100%, var(--px-color-primary-700) 0%, transparent 70%),
+    var(--px-color-primary-600);
+}
+.dx-top2--band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* One 48px tile: a thin line along the top and left, and a small square on each crossing. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cg fill='white'%3E%3Crect width='48' height='1' fill-opacity='.14'/%3E%3Crect width='1' height='48' fill-opacity='.14'/%3E%3Cg fill-opacity='.4'%3E%3Crect x='0' y='0' width='3' height='3'/%3E%3Crect x='46' y='0' width='2' height='3'/%3E%3Crect x='0' y='46' width='3' height='2'/%3E%3Crect x='46' y='46' width='2' height='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  background-size: 48px 48px;
+  mask-image: linear-gradient(90deg, transparent 30%, #000 70%);
+}
+.dx-top2--band > * {
+  position: relative;
+}
+.dx-top2--band .dx-bhero--mesh {
+  background: transparent;
+}
+.dx-top2--band .dx-head--card {
+  background: transparent;
+}
+.dx-top2--band .dx-head--card h1,
+.dx-top2--band .dx-head--card p {
+  color: var(--px-color-neutral-50);
+}
+.dx-top2--band .dx-head--card .dx-head__crumb {
+  color: var(--px-color-primary-50);
+}
+.dx-top2--band .dx-pill {
+  background: transparent;
+  border-color: var(--px-color-primary-200);
+  color: var(--px-color-neutral-50);
+}
+.dx-top2--band .dx-pill i {
+  background: var(--px-color-neutral-50);
+}
+@media (max-width: 1180px) {
+  .dx-top2--band::before {
+    mask-image: none;
+    opacity: 0.6;
+  }
+}

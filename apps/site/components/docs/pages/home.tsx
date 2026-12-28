@@ -2,7 +2,8 @@ import Link from 'next/link';
 import CodeBlock from '../CodeBlock';
 import CopyButton from '../CopyButton';
 import { H2 } from '../parts';
-import { Alert, Avatar, Badge, Button, Checkbox, Chip, TextField, Toggle } from '../../ui';
+import PageFrame from '../PageFrame';
+import { Toast } from '../../ui';
 import { GITHUB } from '@/lib/base';
 import { COMPONENT_LIST } from '@/lib/docs';
 
@@ -39,66 +40,35 @@ export function Tile({
 
 export function DocsHome() {
   return (
-    <>
-      <section className="dx-hero" aria-labelledby="dx-hero-h">
-        <div className="dx-hero__copy">
-          <span className="dx-pill">
-            <i /> Version 0.4.0
-          </span>
-          <h1 id="dx-hero-h">Design and build with Pixxels</h1>
-          <p>
-            Design tokens, icons and React components that look and behave the same in Figma and in
-            code. Install them, or start from the library, and ship screens that stay on system.
-          </p>
-          <div className="dx-install">
-            <code>{INSTALL}</code>
-            <CopyButton text={INSTALL} />
-          </div>
-          <div className="dx-hero__cta">
-            <Link className="dx-btn dx-btn--fill" href="/docs/get-started/develop/">
-              Get started <Arrow />
-            </Link>
-            <Link className="dx-btn" href="/docs/components/">
-              Browse components
-            </Link>
-          </div>
+    <PageFrame
+      group="Get started"
+      title="Design and build with Pixxels"
+      desc="Tokens, icons and React components that look and behave the same in Figma and in code."
+      screen="overview"
+      over={<Toast status="success">Priya Nair was added to Design.</Toast>}
+      after={
+        <span className="dx-pill dx-pill--ver">
+          <i /> Version 0.4.0
+        </span>
+      }
+    >
+      <p className="dx-lede">
+        Install them, or start from the library, and ship screens that stay on system.
+      </p>
+      <div className="dx-start">
+        <div className="dx-install">
+          <code>{INSTALL}</code>
+          <CopyButton text={INSTALL} />
         </div>
-        <div className="dx-hero__art" aria-hidden="true" {...({ inert: true } as object)}>
-          <i className="dx-x dx-x--tl" />
-          <i className="dx-x dx-x--tr" />
-          <i className="dx-x dx-x--bl" />
-          <i className="dx-x dx-x--br" />
-          <div className="dx-hero__card">
-            <div className="dx-hero__row">
-              <Avatar name="Ada Lovelace" />
-              <div>
-                <b>Ada Lovelace</b>
-                <span>Design systems</span>
-              </div>
-              <Badge type="success">Active</Badge>
-            </div>
-            <TextField label="Work email" defaultValue="ada@example.com" readOnly />
-            <div className="dx-hero__row dx-hero__row--wrap">
-              <Chip>Design</Chip>
-              <Chip>Code</Chip>
-              <Chip>Tokens</Chip>
-            </div>
-            <Checkbox label="Send me release notes" defaultChecked />
-            <Toggle label="Early access" defaultChecked />
-            <div className="dx-hero__row dx-hero__row--end">
-              <Button variant="outline" size="sm">
-                Cancel
-              </Button>
-              <Button size="sm">Save changes</Button>
-            </div>
-          </div>
-          <div className="dx-hero__alert">
-            <Alert status="success" heading="Saved">
-              Your changes are live.
-            </Alert>
-          </div>
+        <div className="dx-hero__cta">
+          <Link className="dx-btn dx-btn--fill" href="/docs/get-started/develop/">
+            Get started <Arrow />
+          </Link>
+          <Link className="dx-btn" href="/docs/components/">
+            Browse components
+          </Link>
         </div>
-      </section>
+      </div>
 
       <ul className="dx-stats" aria-label="Pixxels at a glance">
         <li>
@@ -253,7 +223,7 @@ export function Save() {
         </a>
         .
       </p>
-    </>
+    </PageFrame>
   );
 }
 

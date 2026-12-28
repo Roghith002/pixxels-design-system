@@ -329,7 +329,7 @@ export function ComponentPage({
   ];
   return (
     <>
-      <div className="dx-top2 dx-top2--hero">
+      <div className="dx-top2 dx-top2--hero dx-top2--band">
         <PageHead
           group="Components"
           title={p.title}

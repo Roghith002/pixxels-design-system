@@ -2,7 +2,7 @@ import Link from 'next/link';
 import CodeBlock from '../CodeBlock';
 import { H2, Note, PageHead } from '../parts';
 import PageFrame from '../PageFrame';
-import { GITHUB, SITE_URL } from '@/lib/base';
+import { FIGMA_COMMUNITY_URL, GITHUB, SITE_URL } from '@/lib/base';
 
 const Card = ({ href, t, d }: { href: string; t: string; d: string }) => (
   <Link className="dx-card" href={href}>
@@ -87,10 +87,19 @@ export function Design() {
         and styles, plus the components built from them. Names match the code, so what you design is
         what a developer builds.
       </p>
-      <Note>The public Figma link will be added here when the file is published.</Note>
+      {FIGMA_COMMUNITY_URL && (
+        <Note>
+          The library is free on Figma Community.{' '}
+          <a href={FIGMA_COMMUNITY_URL} target="_blank" rel="noreferrer">
+            Open Pixxels Design System in Figma
+            <span className="sl__sr"> (opens in a new tab)</span>
+          </a>
+          .
+        </Note>
+      )}
       <H2>Designing with it</H2>
       <ol>
-        <li>Duplicate the Figma file, or add it as a library once it is published.</li>
+        <li>Duplicate the Figma file, then turn it on as a library under Assets.</li>
         <li>
           Pick colours, type and spacing from the variables instead of typing values, so your design
           stays on the system.

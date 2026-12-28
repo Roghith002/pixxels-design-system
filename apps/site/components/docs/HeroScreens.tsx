@@ -113,9 +113,10 @@ const PAD: Record<string, [number, number]> = {
   'main-navigation': [0, 0],
   'sub-navigation': [0, 0],
   toast: [30, 24],
+  overview: [0, 0],
   'carousel-banner': [0, 0],
 };
-const SCALE: Record<string, number> = { 'carousel-banner': 0.39 };
+const SCALE: Record<string, number> = { 'carousel-banner': 0.39, overview: 0.52 };
 type Anchor = ['l' | 'c' | 'r', 't' | 'c' | 'b'];
 const ANCHOR: Record<string, Anchor> = {
   pagination: ['r', 'b'],
@@ -129,6 +130,7 @@ const ANCHOR: Record<string, Anchor> = {
   breadcrumbs: ['l', 't'],
   'carousel-banner': ['r', 'c'],
   toast: ['c', 't'],
+  overview: ['l', 't'],
   button: ['r', 'c'],
   avatar: ['l', 'c'],
   'button-dropdown': ['r', 't'],
@@ -289,6 +291,7 @@ type Extras = {
   pagination?: ReactNode;
   over?: ReactNode;
   sidebar?: boolean;
+  whole?: boolean;
   tableFocus?: boolean;
   avatarFocus?: boolean;
   badgeFocus?: boolean;
@@ -303,7 +306,7 @@ function Workspace(x: Extras) {
     .filter(Boolean)
     .join(' ');
   return (
-    <div className={cls}>
+    <div className={cls} data-focus={x.whole ? 'true' : undefined}>
       <div className="hx-sbwrap" data-focus={x.sidebar ? 'true' : undefined}>
         <Sidebar open footer={<SidebarItem icon={GearSix} label="Settings" />}>
           <SidebarToggle logo={logo} title="Pixxels" />
@@ -669,6 +672,13 @@ const SCREENS: Record<string, ReactNode> = {
     />
   ),
   table: <Workspace tableFocus />,
+  /* The Get started overview: the whole product screen, not one component. */
+  overview: (
+    <Workspace
+      whole
+      header={<PageHead title="Team" sub="Invite people and choose what they can open." />}
+    />
+  ),
   pagination: (
     <Workspace
       pagination={

@@ -2,6 +2,7 @@ import { Children, isValidElement, type ReactNode } from 'react';
 import { H2, PageHead } from './parts';
 import Tabs from './Tabs';
 import PageScene from './PageScenes';
+import HeroScreen from './HeroScreens';
 
 export type FrameTab = { id: string; label: string; h2: string[] };
 
@@ -15,6 +16,9 @@ export default function PageFrame({
   desc,
   status,
   scene,
+  screen,
+  over,
+  after,
   tabs,
   children,
 }: {
@@ -22,7 +26,13 @@ export default function PageFrame({
   title: string;
   desc: string;
   status?: string;
-  scene: string;
+  /** The drawn picture for the hero. */
+  scene?: string;
+  /** Or a real product screen, built from the components (see HeroScreens). */
+  screen?: string;
+  /** Sits on top of the hero picture, in its corner, at normal size (for example a toast). */
+  over?: ReactNode;
+  after?: ReactNode;
   tabs?: FrameTab[];
   children: ReactNode;
 }) {
@@ -44,13 +54,26 @@ export default function PageFrame({
   }
   return (
     <>
-      <div className="dx-top2 dx-top2--hero">
-        <PageHead card group={group} title={title} desc={desc} status={status} />
-        <div className="dx-bhero dx-bhero--mesh" aria-hidden="true">
-          <div className="dx-bhero__scene dx-pscene" inert>
-            <PageScene id={scene} />
+      <div className="dx-top2 dx-top2--hero dx-top2--band">
+        <PageHead card group={group} title={title} desc={desc} status={status} after={after} />
+        {screen ? (
+          <div
+            className="dx-bhero dx-bhero--mesh"
+            role="img"
+            aria-label={`${title}, shown in a real screen`}
+          >
+            <div className="dx-bhero__scene" inert>
+              <HeroScreen slug={screen} />
+            </div>
+            {over && <div className="dx-bhero__over">{over}</div>}
           </div>
-        </div>
+        ) : (
+          <div className="dx-bhero dx-bhero--mesh" aria-hidden="true">
+            <div className="dx-bhero__scene dx-pscene" inert>
+              {scene && <PageScene id={scene} />}
+            </div>
+          </div>
+        )}
       </div>
       <Tabs toc tabs={panels} />
     </>
