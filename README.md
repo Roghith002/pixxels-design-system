@@ -7,12 +7,12 @@ Docs: https://roghith002.github.io/pixxels-design-system/docs/
 
 ## Packages
 
-| Package           | Purpose                                                                    |
-| ----------------- | -------------------------------------------------------------------------- |
-| `@pixxels/tokens` | Colour, typography, spacing, radius, elevation and grid tokens             |
-| `@pixxels/icons`  | Icon components wrapping Phosphor Icons                                    |
-| `@pixxels/react`  | React components                                                           |
-| `@pixxels/web`    | Web components (Lit) for Vue, Angular and plain HTML. Beta, not yet on npm |
+| Package           | Purpose                                                        |
+| ----------------- | -------------------------------------------------------------- |
+| `@pixxels/tokens` | Colour, typography, spacing, radius, elevation and grid tokens |
+| `@pixxels/icons`  | Icon components wrapping Phosphor Icons                        |
+| `@pixxels/react`  | React components                                               |
+| `@pixxels/web`    | Web components (Lit) for Vue, Angular and plain HTML. Beta     |
 
 The documentation site lives in `apps/site`.
 

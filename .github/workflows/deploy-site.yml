@@ -30,8 +30,12 @@ jobs:
         env:
           NEXT_PUBLIC_BASE_PATH: /pixxels-design-system
       - name: Build Storybook into the site
+        id: storybook
         continue-on-error: true
         run: pnpm --filter @pixxels/react exec storybook build -o ../../apps/site/out/storybook
+      - name: Warn if Storybook failed
+        if: steps.storybook.outcome == 'failure'
+        run: echo "::warning title=Storybook build failed::The site was deployed without a working Storybook. Open the Storybook step above to see why."
       - uses: actions/upload-pages-artifact@v3
         with:
           path: apps/site/out
