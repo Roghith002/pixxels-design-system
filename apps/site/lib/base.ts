@@ -7,4 +7,4 @@ export const GITHUB = 'https://github.com/Roghith002/pixxels-design-system';
 /** Designer's portfolio. The footer shows the name without a link when this is empty. */
 export const PORTFOLIO = 'https://roghith.framer.website/';
 /** Paste the Pixxels Figma Community link between the quotes to switch the Figma buttons on. */
-export const FIGMA_COMMUNITY_URL = '';
+export const FIGMA_COMMUNITY_URL = 'https://www.figma.com/community/file/1719365473250509645';

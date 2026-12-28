@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef } from 'react';
-import { GITHUB, asset } from '@/lib/base';
+import { FIGMA_COMMUNITY_URL, GITHUB, asset } from '@/lib/base';
 
 /* The closing section: where to go next. Items that do not exist yet say so. */
 const STORYBOOK = 'pnpm --filter @pixxels/react storybook';
@@ -23,7 +23,7 @@ const ROWS = [
     d: 'Install guides, foundations and a page for every component.',
     docs: true,
   },
-  { n: '04', t: 'Get the Figma file', d: 'The same components, designed in Figma.', soon: true },
+  { n: '04', t: 'Get the Figma file', d: 'The same components, designed in Figma.', figma: true },
 ] as const;
 
 export function ClosingSection() {
@@ -86,7 +86,15 @@ export function ClosingSection() {
                   Open the docs <span aria-hidden="true">→</span>
                 </a>
               )}
-              {'soon' in r && <span className="cl__soon">Coming soon</span>}
+              {'figma' in r &&
+                (FIGMA_COMMUNITY_URL ? (
+                  <a href={FIGMA_COMMUNITY_URL} target="_blank" rel="noreferrer">
+                    Open in Figma<span className="sl__sr"> (opens in a new tab)</span>{' '}
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                ) : (
+                  <span className="cl__soon">Coming soon</span>
+                ))}
             </div>
           </li>
         ))}

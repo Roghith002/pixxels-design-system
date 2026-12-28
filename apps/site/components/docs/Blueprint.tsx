@@ -133,8 +133,8 @@ function orderRows<T extends { label: string }>(
   }
   return best;
 }
-const fmt = (n: number) =>
-  Math.abs(n - Math.round(n)) < 0.25 ? `${Math.round(n)}` : `${Math.round(n * 10) / 10}`;
+// Sizes come out as whole pixels. Small values keep a half pixel, because a 2.5px gap is real.
+const fmt = (n: number) => (n < 10 ? `${Math.round(n * 2) / 2}` : `${Math.round(n)}`);
 
 function toRgb(c: string): string {
   const t = document.createElement('i');
@@ -280,20 +280,14 @@ export default function Blueprint({
   useEffect(() => {
     const h = host.current;
     if (!h) return;
-    const measure = () => {
+    const measureNow = () => {
       const root = h.firstElementChild as HTMLElement | null;
       const el = ((target && h.querySelector(target)) || root) as HTMLElement | null;
       if (!el || !root) return;
       const t = readTokens();
       const ib = h.getBoundingClientRect();
-      // How much the diagram is magnified. Read it from the transform itself: dividing by
-      // offsetWidth is wrong because the browser rounds that to a whole number, which made a
-      // 40px button read as 39.7px on some screens.
-      const zoomEl = h.closest('.dx-bp__zoom');
-      const tf = zoomEl ? getComputedStyle(zoomEl).transform : 'none';
-      const mt = tf.match(/^matrix\(([^,]+),/);
-      const cur =
-        mt && Number.isFinite(parseFloat(mt[1])) && parseFloat(mt[1]) > 0 ? parseFloat(mt[1]) : 1;
+      // The diagram is measured at its real size (see measure below), so no scaling to undo.
+      const cur = 1;
       const box = (b: DOMRect): Box => ({
         x: (b.left - ib.left) / cur,
         y: (b.top - ib.top) / cur,
@@ -443,6 +437,18 @@ export default function Blueprint({
           fixedScale ??
           Math.min(3, Math.max(1, Math.floor(((compact ? 190 : 460) / Math.max(rb.w, 1)) * 2) / 2)),
       });
+    };
+    // Measure with the magnification switched off for a moment. Browsers snap a magnified box to
+    // whole screen pixels, which made some sizes read a few tenths of a pixel off.
+    const measure = () => {
+      const z = h.closest<HTMLElement>('.dx-bp__zoom');
+      const prev = z ? z.style.transform : '';
+      if (z) z.style.transform = 'none';
+      try {
+        measureNow();
+      } finally {
+        if (z) z.style.transform = prev;
+      }
     };
     measure();
     const ro = new ResizeObserver(measure);
