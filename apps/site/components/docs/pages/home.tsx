@@ -43,7 +43,7 @@ export function DocsHome() {
       <section className="dx-hero" aria-labelledby="dx-hero-h">
         <div className="dx-hero__copy">
           <span className="dx-pill">
-            <i /> Version 0.1.0, the first release
+            <i /> Version 0.4.0
           </span>
           <h1 id="dx-hero-h">Design and build with Pixxels</h1>
           <p>
@@ -102,7 +102,7 @@ export function DocsHome() {
 
       <ul className="dx-stats" aria-label="Pixxels at a glance">
         <li>
-          <b>297</b>
+          <b>319</b>
           <span>design tokens</span>
         </li>
         <li>
@@ -110,7 +110,7 @@ export function DocsHome() {
           <span>React components</span>
         </li>
         <li>
-          <b>3</b>
+          <b>4</b>
           <span>packages on npm</span>
         </li>
         <li>
@@ -264,8 +264,8 @@ export function ComponentsIndex({ children }: { children: React.ReactNode }) {
         <span className="dx-head__crumb">Components</span>
         <h1>Components</h1>
         <p>
-          Everything in <code>@pixxels/react</code>. Pages with live examples, usage and props are
-          marked Docs. The rest are coming.
+          Everything in <code>@pixxels/react</code>. Every component has a page with live examples,
+          usage and props.
         </p>
       </header>
       {children}

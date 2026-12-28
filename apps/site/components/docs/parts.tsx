@@ -182,7 +182,7 @@ export function PageHead({
           )}
           <div>
             <dt>Version</dt>
-            <dd>0.1.0</dd>
+            <dd>0.4.0</dd>
           </div>
         </dl>
       )}

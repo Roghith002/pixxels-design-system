@@ -103,7 +103,7 @@ export function BuildersSection() {
           </header>
           <dl className="bf__facts">
             <div>
-              <dt>297</dt>
+              <dt>319</dt>
               <dd>design tokens as CSS variables</dd>
             </div>
             <div>
@@ -123,7 +123,7 @@ export function BuildersSection() {
             <span aria-hidden="true">[02]</span>
           </header>
           <div className="bf__start">
-            <p>Not on npm yet, so start from the project on GitHub.</p>
+            <p>Install from npm, or start from the project on GitHub.</p>
             <CopyLine text={CLONE} label="the clone command" />
             <a className="bk__btn" href={GITHUB} target="_blank" rel="noreferrer">
               View on GitHub<span className="sl__sr"> (opens in a new tab)</span>

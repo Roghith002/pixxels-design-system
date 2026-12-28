@@ -23,7 +23,7 @@ const quad = (a0: number, b0: number, a1: number, b1: number) =>
 
 const LAYERS = [
   { name: 'Figma', note: 'The design file', tone: '100', side: '300' },
-  { name: 'Tokens', note: '297 values, shared by both', tone: '200', side: '500' },
+  { name: 'Tokens', note: '319 values, shared by both', tone: '200', side: '500' },
   { name: 'Code', note: 'React components', tone: '300', side: '700' },
 ] as const;
 

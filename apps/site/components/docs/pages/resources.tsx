@@ -190,11 +190,11 @@ export function WhyPixxels() {
           <span>documented components</span>
         </li>
         <li>
-          <b>3</b>
+          <b>4</b>
           <span>packages on npm</span>
         </li>
         <li>
-          <b>0.1.0</b>
+          <b>0.4.0</b>
           <span>current version</span>
         </li>
       </ul>

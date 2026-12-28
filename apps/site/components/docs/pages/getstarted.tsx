@@ -60,9 +60,9 @@ export function Overview() {
         and a developer can talk about “primary” or “space-16” and mean the same thing.
       </p>
       <Note>
-        Status. Pixxels 0.1.0 is the first release and is on npm as <code>@pixxels/react</code>,{' '}
-        <code>@pixxels/tokens</code> and <code>@pixxels/icons</code>. It is early, so expect
-        changes. Docs for more components are on the way.
+        Status. Pixxels 0.4.0 is on npm as <code>@pixxels/react</code>, <code>@pixxels/tokens</code>
+        , <code>@pixxels/icons</code> and <code>@pixxels/web</code>. It is still early, so expect
+        changes between versions.
       </Note>
       <p>
         <a href={GITHUB} target="_blank" rel="noreferrer">

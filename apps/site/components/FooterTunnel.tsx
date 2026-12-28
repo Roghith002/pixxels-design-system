@@ -161,7 +161,7 @@ export default function FooterTunnel() {
       const textured: import('three').MeshBasicMaterial[] = [
         chip(steps[3], false),
         chip(steps[0], true),
-        text('297', 'design tokens'),
+        text('319', 'design tokens'),
         text('Same', 'in Figma and in code'),
       ];
       const markMat = new THREE.MeshBasicMaterial({ transparent: true, side: THREE.DoubleSide });
