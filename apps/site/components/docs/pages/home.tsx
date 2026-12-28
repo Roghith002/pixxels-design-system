@@ -229,16 +229,13 @@ export function Save() {
 
 export function ComponentsIndex({ children }: { children: React.ReactNode }) {
   return (
-    <>
-      <header className="dx-head">
-        <span className="dx-head__crumb">Components</span>
-        <h1>Components</h1>
-        <p>
-          Everything in <code>@pixxels/react</code>. Every component has a page with live examples,
-          usage and props.
-        </p>
-      </header>
+    <PageFrame
+      group="Components"
+      title="Components"
+      desc="Everything in @pixxels/react. Every component has a page with live examples, usage and props."
+      scene="components"
+    >
       {children}
-    </>
+    </PageFrame>
   );
 }

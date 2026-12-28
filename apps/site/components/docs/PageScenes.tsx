@@ -589,7 +589,79 @@ function Contact() {
   );
 }
 
+function FoundationsScene() {
+  return (
+    <div className="ps-found">
+      <div className="ps-found__ramp">
+        {STEPS.map((n) => (
+          <i key={n} style={{ background: `var(--px-color-primary-${n})` }} />
+        ))}
+      </div>
+      <div className="ps-found__row">
+        <div className="ps-found__card">
+          <b>Aa</b>
+          <code>type</code>
+        </div>
+        <div className="ps-found__card">
+          <span>
+            {[8, 16, 24, 40].map((n) => (
+              <i key={n} style={{ width: n * 1.6 }} />
+            ))}
+          </span>
+          <code>space</code>
+        </div>
+        <div className="ps-found__card">
+          <span>
+            {['xs', 'md', 'xl'].map((r) => (
+              <em key={r} style={{ borderRadius: `var(--px-radius-${r})` }} />
+            ))}
+          </span>
+          <code>radius</code>
+        </div>
+        <div className="ps-found__card" style={{ boxShadow: 'var(--px-shadow-down-lg)' }}>
+          <span>
+            <em style={{ borderRadius: 'var(--px-radius-md)' }} />
+          </span>
+          <code>elevation</code>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ComponentsScene() {
+  return (
+    <div className="ps-comps">
+      <div className="ps-comps__row">
+        <Button variant="filled" size="md">
+          Create
+        </Button>
+        <Button variant="outline" size="md">
+          Cancel
+        </Button>
+        <Badge type="success" icon={CheckCircle}>
+          Active
+        </Badge>
+        <AvatarGroup>
+          {['emily-carter', 'ryan-brooks', 'aiko-tanaka'].map((g) => (
+            <Avatar key={g} src={face(g)} name={g.replace('-', ' ')} size="md" />
+          ))}
+        </AvatarGroup>
+      </div>
+      <div className="ps-comps__row">
+        <TextField label="Email" placeholder="name@company.com" readOnly />
+      </div>
+      <div className="ps-comps__row">
+        <Checkbox label="Remember me" defaultChecked />
+        <Toggle aria-label="Notifications" defaultChecked />
+      </div>
+    </div>
+  );
+}
+
 const SCENES: Record<string, () => ReactNode> = {
+  foundations: FoundationsScene,
+  components: ComponentsScene,
   colour: Colour,
   typography: Typography,
   spacing: Spacing,

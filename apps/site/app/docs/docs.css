@@ -9481,3 +9481,75 @@ nav.dx-toc .is-sub a {
     opacity: 0.6;
   }
 }
+
+/* Hero pictures for the Foundations and Components index pages. */
+.ps-found {
+  display: grid;
+  gap: 20px;
+  padding: 8px 8px 0 4px;
+}
+.ps-found__ramp {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 8px;
+}
+.ps-found__ramp i {
+  aspect-ratio: 1;
+  border-radius: var(--px-radius-md);
+}
+.ps-found__row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.ps-found__card {
+  display: grid;
+  gap: 16px;
+  justify-items: center;
+  align-content: space-between;
+  min-height: 132px;
+  padding: 20px 12px 14px;
+  border: 1px solid var(--px-color-neutral-200);
+  border-radius: var(--px-radius-xl);
+  background: var(--px-color-neutral-50);
+}
+.ps-found__card b {
+  font-size: 44px;
+  line-height: 1;
+  font-weight: 600;
+  color: var(--px-color-primary-600);
+}
+.ps-found__card span {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+.ps-found__card span:has(em) {
+  flex-direction: row;
+  align-items: flex-end;
+}
+.ps-found__card span i {
+  display: block;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--px-color-primary-500);
+}
+.ps-found__card span em {
+  display: block;
+  width: 28px;
+  height: 28px;
+  border: 3px solid var(--px-color-primary-500);
+  background: var(--px-color-primary-50);
+}
+.ps-comps {
+  display: grid;
+  gap: 28px;
+  padding: 8px 8px 0 4px;
+}
+.ps-comps__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}

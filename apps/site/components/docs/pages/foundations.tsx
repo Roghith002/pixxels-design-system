@@ -59,13 +59,12 @@ const v = (name: string) => `var(--px-color-${name})`;
 
 export function FoundationsHome() {
   return (
-    <>
-      <PageHead
-        hero
-        group="Foundations"
-        title="Foundations"
-        desc="The decisions behind every Pixxels component: colour, type, space, shape and depth."
-      />
+    <PageFrame
+      group="Foundations"
+      title="Foundations"
+      desc="The decisions behind every Pixxels component: colour, type, space, shape and depth."
+      scene="foundations"
+    >
       <p>
         Foundations are the small, shared rules that make screens feel like one product. Each one is
         stored as design tokens, so Figma and code use exactly the same values.
@@ -134,7 +133,7 @@ export function FoundationsHome() {
           art={<span className="dx-tk">--px-color-primary</span>}
         />
       </div>
-    </>
+    </PageFrame>
   );
 }
 
