@@ -84,6 +84,55 @@ const padBox = (
     side(num(c.paddingLeft), bw(c.borderLeftWidth), o('Left')),
   ];
 };
+/**
+ * Puts the labels under the component in an order, and on a side, where no label sits on another
+ * mark's dashed line. Every mark drops a line down to its own row, so a label can be crossed by
+ * the lines of the marks whose rows are lower. With at most six marks, trying every order and every
+ * side is quick. When several answers are equally clean, the usual side wins.
+ */
+function orderRows<T extends { label: string }>(
+  list: T[],
+  xOf: (k: T) => number,
+  usualLeft: (k: T) => boolean,
+): (T & { left: boolean })[] {
+  const fallback = list.map((k) => ({ ...k, left: usualLeft(k) }));
+  if (list.length < 2 || list.length > 6) return fallback;
+  const cost = (order: T[], sides: boolean[]) => {
+    let c = 0;
+    order.forEach((a, ra) => {
+      const w = a.label.length * 9 + 24;
+      const x0 = sides[ra] ? xOf(a) - 22 - w : xOf(a) + 22;
+      const x1 = sides[ra] ? xOf(a) - 22 : xOf(a) + 22 + w;
+      order.forEach((b, rb) => {
+        if (rb > ra && xOf(b) > x0 - 4 && xOf(b) < x1 + 4) c += 1;
+      });
+      if (sides[ra] !== usualLeft(a)) c += 0.01;
+    });
+    return c;
+  };
+  const perms = (arr: T[]): T[][] =>
+    arr.length <= 1
+      ? [arr]
+      : arr.flatMap((x, i) =>
+          perms([...arr.slice(0, i), ...arr.slice(i + 1)]).map((p) => [x, ...p]),
+        );
+  let best = fallback;
+  let bestCost = cost(
+    list,
+    list.map((k) => usualLeft(k)),
+  );
+  for (const p of perms(list)) {
+    for (let bits = 0; bits < 1 << p.length; bits++) {
+      const sides = p.map((_, n) => Boolean(bits & (1 << n)));
+      const c = cost(p, sides);
+      if (c < bestCost - 1e-9) {
+        best = p.map((k, n) => ({ ...k, left: sides[n] }));
+        bestCost = c;
+      }
+    }
+  }
+  return best;
+}
 const fmt = (n: number) =>
   Math.abs(n - Math.round(n)) < 0.25 ? `${Math.round(n)}` : `${Math.round(n * 10) / 10}`;
 
@@ -214,6 +263,19 @@ export default function Blueprint({
   const host = useRef<HTMLDivElement>(null);
   const [m, setM] = useState<Meas | null>(null);
   const [tok, setTok] = useState<Tokens | null>(null);
+  const scroller = useRef<HTMLDivElement>(null);
+  const [box, setBox] = useState({ w: 0, h: 0 });
+
+  // The size of the card, so the component can sit in the middle of it.
+  useEffect(() => {
+    const el = scroller.current;
+    if (!el) return;
+    const read = () => setBox({ w: el.clientWidth, h: el.clientHeight });
+    read();
+    const ro = new ResizeObserver(read);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   useEffect(() => {
     const h = host.current;
@@ -224,7 +286,14 @@ export default function Blueprint({
       if (!el || !root) return;
       const t = readTokens();
       const ib = h.getBoundingClientRect();
-      const cur = ib.width / (h.offsetWidth || 1) || 1;
+      // How much the diagram is magnified. Read it from the transform itself: dividing by
+      // offsetWidth is wrong because the browser rounds that to a whole number, which made a
+      // 40px button read as 39.7px on some screens.
+      const zoomEl = h.closest('.dx-bp__zoom');
+      const tf = zoomEl ? getComputedStyle(zoomEl).transform : 'none';
+      const mt = tf.match(/^matrix\(([^,]+),/);
+      const cur =
+        mt && Number.isFinite(parseFloat(mt[1])) && parseFloat(mt[1]) > 0 ? parseFloat(mt[1]) : 1;
       const box = (b: DOMRect): Box => ({
         x: (b.left - ib.left) / cur,
         y: (b.top - ib.top) / cur,
@@ -383,8 +452,11 @@ export default function Blueprint({
   }, [target, depth, compact, fixedScale, extras.map((x) => x.selector).join('|')]);
 
   const S = m?.scale ?? 1;
-  const X = (v: number) => LM + v * S;
-  const Y = (v: number) => TM + v * S;
+  // Where the component's top-left corner sits in the card. Set once the marks are counted below.
+  let OX = LM;
+  let OY = TM;
+  const X = (v: number) => OX + v * S;
+  const Y = (v: number) => OY + v * S;
   const tspace = (px: number) => tok?.space.get(Math.round(px * 2) / 2);
 
   /* ---- spacing numbers: the only things drawn on the figure ---- */
@@ -448,8 +520,23 @@ export default function Blueprint({
       );
     });
   }
+  if (m) {
+    // Centre the component in the card. Across, it moves over only as far as the height line and
+    // the labels still fit; down, the same space goes above and below.
+    const hCount = marks.filter((k) => k.cap === 'h').length;
+    const maxBottom = Math.max(m.el.y + m.el.h, m.root.y + m.root.h);
+    const below = Math.max(0, (maxBottom - m.h) * S) + 30 + hCount * ROW + 16;
+    OX = Math.max(LM, Math.min((box.w - m.w * S) / 2, box.w - m.w * S - RM));
+    OY = Math.max(Math.max(TM, below), (box.h - m.h * S) / 2);
+  }
   const vMarks = marks.filter((k) => k.cap === 'v');
-  const hMarks = marks.filter((k) => k.cap === 'h').sort((a, b) => b.mx - a.mx);
+  const hMarks = m
+    ? orderRows(
+        marks.filter((k) => k.cap === 'h').sort((a, b) => b.mx - a.mx),
+        (k) => X(k.mx),
+        (k) => k.mx > m.el.x + m.el.w * 0.6,
+      )
+    : [];
   const rightEdge = m ? X(m.el.x + m.el.w) : 0;
   const bottom = m ? Y(Math.max(m.el.y + m.el.h, m.root.y + m.root.h)) : 0;
   // vertical-spacing labels go in a column on the right, pushed apart where they would touch
@@ -466,8 +553,10 @@ export default function Blueprint({
     vPlaced.length ? vPlaced[vPlaced.length - 1].ty + 20 : 0,
     radiusCall ? radiusCall.y + 24 : 0,
   );
-  const stageW = m ? LM + m.w * S + RM : undefined;
-  const stageH = m ? Math.max(bottom + 30 + hMarks.length * ROW + 16, rightBottom + 16) : undefined;
+  const stageW = m ? Math.max(OX + m.w * S + RM, box.w) : undefined;
+  const stageH = m
+    ? Math.max(2 * OY + m.h * S, bottom + 30 + hMarks.length * ROW + 16, rightBottom + 16, box.h)
+    : undefined;
 
   const cols: { role: string; rgb: string; token?: string }[] = [];
   if (m && tok) {
@@ -507,9 +596,9 @@ export default function Blueprint({
 
   return (
     <div className="dx-bp">
-      <div className="dx-bp__scroll">
+      <div className="dx-bp__scroll" ref={scroller}>
         <div className="dx-bp__stage" style={{ width: stageW, height: stageH }}>
-          <div className="dx-bp__zoom" style={{ left: LM, top: TM, transform: `scale(${S})` }}>
+          <div className="dx-bp__zoom" style={{ left: OX, top: OY, transform: `scale(${S})` }}>
             <div
               ref={host}
               className={`dx-bp__host${width ? ' dx-bp__host--w' : ''}`}
@@ -651,7 +740,7 @@ export default function Blueprint({
                 const mx = X(k.mx);
                 const my = Y(k.my);
                 const ry = bottom + 28 + i * ROW;
-                const left = k.mx > m.el.x + m.el.w * 0.6;
+                const left = k.left;
                 const half = k.len / 2;
                 return (
                   <g key={k.key}>

@@ -9302,3 +9302,106 @@ nav.dx-toc .is-sub a {
     line-height: 24px;
   }
 }
+
+/* Spec diagrams: rulers stay sharp at every zoom, and a row of diagrams has one height */
+.dx-bp__dim line {
+  shape-rendering: crispEdges;
+  stroke-width: 1.5;
+}
+.dx-bs__grid {
+  align-items: stretch;
+}
+.dx-bs__fig {
+  display: flex;
+  flex-direction: column;
+}
+.dx-bs__fig .dx-bp,
+.dx-bs__fig .dx-bp__scroll {
+  flex: 1;
+}
+.dx-bs__fig .dx-bp {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Spec diagrams sit on a soft dot grid, like a whiteboard */
+.dx-bp__scroll {
+  background-color: var(--px-color-neutral-50);
+  background-image: radial-gradient(circle, var(--px-color-neutral-400) 1px, transparent 1.4px);
+  background-size: 20px 20px;
+  background-position: 10px 10px;
+  background-attachment: local;
+}
+
+/* ===== More room between the things inside the content ===== */
+@media (min-width: 961px) {
+  .dx-article h2:not(:where(.px-root:not(.dx-tabs)) *) {
+    margin: 64px 0 24px;
+  }
+  .dx-article h3:not(:where(.px-root:not(.dx-tabs)) *) {
+    margin: 40px 0 16px;
+  }
+  .dx-article
+    p:not(
+      :where(.dx-ex__stage, .dx-pg__stage, .dx-dd__stage, .dx-an, .dx-sm, .px-root:not(.dx-tabs)) *
+    ),
+  .dx-article
+    :is(ul, ol):not(
+      :where(.dx-ex__stage, .dx-pg__stage, .dx-dd__stage, .dx-an, .dx-sm, .px-root:not(.dx-tabs)) *
+    ) {
+    margin-bottom: 20px;
+  }
+  .dx-article
+    :is(p, li):not(
+      :where(.dx-ex__stage, .dx-pg__stage, .dx-dd__stage, .dx-an, .dx-sm, .px-root:not(.dx-tabs)) *
+    ) {
+    line-height: 28px;
+  }
+  .dx-article
+    li
+    + li:not(
+      :where(.dx-ex__stage, .dx-pg__stage, .dx-dd__stage, .dx-an, .dx-sm, .px-root:not(.dx-tabs)) *
+    ) {
+    margin-top: 12px;
+  }
+  .dx-table th,
+  .dx-table td {
+    padding: 16px 20px;
+  }
+  .dx-bp,
+  .dx-table,
+  .dx-article .dx-code,
+  .dx-dd,
+  .dx-ex {
+    margin-bottom: 32px;
+  }
+  .dx-note {
+    margin: 32px 0;
+    padding: 20px 24px;
+  }
+  .dx-dd,
+  .dx-bs__grid,
+  .dx-vg {
+    gap: 24px;
+  }
+  .ov__variants {
+    gap: 32px 24px;
+  }
+}
+@media (min-width: 1200px) {
+  .dx-article h2:not(:where(.px-root:not(.dx-tabs)) *) {
+    margin: 80px 0 24px;
+  }
+}
+
+/* The numbered list under an anatomy picture sits inside its own box, so it gets room all round */
+.dx-an__list {
+  margin: 0;
+  padding: 20px 24px 24px;
+}
+.dx-an__list li + li {
+  margin-top: 12px;
+}
+.dx-an__list li {
+  padding-left: 36px;
+}
