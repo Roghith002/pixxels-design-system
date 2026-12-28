@@ -4,6 +4,7 @@
 //   llms.txt            a short index of the docs, for AI tools
 //   llms-full.txt       every docs page in one plain-text file
 //   components.json     every component: import name, props, types, defaults, docs link
+//   (DESIGN.md is written afterwards by gen-design.mjs)
 //   docs/<page>/index.md   a plain-text copy of each docs page
 //
 // Everything is generated from the real source and the built pages, so it cannot drift.
@@ -360,6 +361,7 @@ Machine-readable files:
 
 - [components.json](${SITE}/components.json): every component with its props, types, defaults and tokens
 - [llms-full.txt](${SITE}/llms-full.txt): all documentation in one file
+- [DESIGN.md](${SITE}/DESIGN.md): how Pixxels looks and behaves: principles, tokens, states, accessibility and content rules
 `;
 for (const g of groups) {
   const list = pages.filter((p) => p.group === g.title);

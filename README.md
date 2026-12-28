@@ -19,7 +19,7 @@ The documentation site lives in `apps/site`.
 ## For AI coding tools
 
 The docs publish plain-text files that AI tools can read: `llms.txt`, `llms-full.txt` and
-`components.json`. See https://roghith002.github.io/pixxels-design-system/docs/get-started/ai-ready/
+`components.json`. [DESIGN.md](DESIGN.md) describes how Pixxels looks and behaves in one file. See https://roghith002.github.io/pixxels-design-system/docs/get-started/ai-ready/
 
 ## Principles
 

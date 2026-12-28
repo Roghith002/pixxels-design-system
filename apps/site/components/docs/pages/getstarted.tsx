@@ -464,6 +464,15 @@ export function AiReady() {
             </tr>
             <tr>
               <th scope="row">
+                <a href={`${SITE_URL}/DESIGN.md`}>DESIGN.md</a>
+              </th>
+              <td>
+                How Pixxels looks and behaves in one file: principles, colour, type, spacing,
+                states, accessibility and writing rules.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">
                 <code>…/index.md</code>
               </th>
               <td>
