@@ -158,6 +158,7 @@ export function TokenStory() {
   const marks = useRef<(HTMLDivElement | null)[]>([]);
   const [a, setA] = useState(0);
   const [flat, setFlat] = useState(false);
+  const prog = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const rm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -184,6 +185,34 @@ export function TokenStory() {
     );
     marks.current.forEach((m) => m && io.observe(m));
     return () => io.disconnect();
+  }, [flat]);
+
+  // Smooth progress: how far the page has scrolled between the first and the last step.
+  useEffect(() => {
+    if (flat) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const first = marks.current[0];
+      const last = marks.current[STEPS.length - 1];
+      if (!first || !last || !prog.current) return;
+      const mid = innerHeight / 2;
+      const a0 = first.getBoundingClientRect().top;
+      const a1 = last.getBoundingClientRect().top;
+      const p = a1 === a0 ? 0 : Math.min(1, Math.max(0, (mid - a0) / (a1 - a0)));
+      prog.current.style.setProperty('--pg', p.toFixed(4));
+    };
+    const queue = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    return () => {
+      removeEventListener('scroll', queue);
+      removeEventListener('resize', queue);
+      cancelAnimationFrame(raf);
+    };
   }, [flat]);
 
   const go = (i: number) =>
@@ -225,19 +254,26 @@ export function TokenStory() {
               </div>
             ))}
           </div>
-          <div className="sty__prog" role="group" aria-label="Steps">
-            {STEPS.map((s, i) => (
-              <button
-                key={s.id}
-                type="button"
-                className={a === i ? 'is-on' : ''}
-                aria-label={`Step ${i + 1} of ${STEPS.length}: ${s.t}`}
-                aria-current={a === i ? 'step' : undefined}
-                onClick={() => go(i)}
-              >
-                <i />
-              </button>
-            ))}
+          <div className="sty__prog" ref={prog} role="group" aria-label="Steps">
+            <span className="sty__count" aria-hidden="true">
+              {String(a + 1).padStart(2, '0')} / {String(STEPS.length).padStart(2, '0')}
+            </span>
+            <div className="sty__track">
+              <i className="sty__fill" aria-hidden="true" />
+              {STEPS.map((s, i) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  className={`${a === i ? 'is-on' : ''}${a >= i ? ' is-past' : ''}`}
+                  style={{ left: `${(i / (STEPS.length - 1)) * 100}%` }}
+                  aria-label={`Step ${i + 1} of ${STEPS.length}: ${s.t}`}
+                  aria-current={a === i ? 'step' : undefined}
+                  onClick={() => go(i)}
+                >
+                  <i />
+                </button>
+              ))}
+            </div>
           </div>
         </div>
         <div className="sty__r">

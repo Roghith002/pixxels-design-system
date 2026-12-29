@@ -1,5 +1,7 @@
 'use client';
 export {
+  Check,
+  UserPlus,
   X,
   ArrowLeft,
   List,

@@ -60,7 +60,7 @@ export const SCREENS: { id: ScreenId; t: string; names: string }[] = [
 /* Every screen is laid out at its real desktop size, then scaled down to fit its card. */
 const SIZE: Record<ScreenId, [number, number]> = {
   login: [1440, 900],
-  form: [720, 1040],
+  form: [720, 1091],
   table: [1440, 735],
   settings: [1440, 1024],
 };

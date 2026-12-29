@@ -1,12 +1,14 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { Badge, Button, Checkbox, TextField, Toggle } from './ui';
+import { Button, Checkbox, IconButton, Radio, RadioGroup, TextField } from './ui';
+import { ArrowUpRight, Check, Copy, GithubLogo, UserPlus, X } from './icons';
 import { GITHUB } from '@/lib/base';
 
 /* Three columns in the page's spec-sheet style: what you get, how to start, and it working. */
 const CLONE = `git clone ${GITHUB}.git`;
+const INSTALL = 'npm install @pixxels/react @pixxels/tokens';
 
-function CopyLine({ text, label }: { text: string; label: string }) {
+function CopyLine({ text, label, tag }: { text: string; label: string; tag: string }) {
   const [done, setDone] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -21,14 +23,114 @@ function CopyLine({ text, label }: { text: string; label: string }) {
     }
   };
   return (
-    <div className="bp__use">
+    <div className="cmd">
+      <span className="cmd__tag">{tag}</span>
       <code>{text.replace(/(?<!\/)\/(?!\/)/g, '\u200b/')}</code>
-      <button type="button" onClick={copy} aria-label={`Copy ${label}`}>
-        {done ? 'Copied' : 'Copy'}
+      <button
+        type="button"
+        className={`cmd__copy${done ? ' is-done' : ''}`}
+        onClick={copy}
+        aria-label={`Copy ${label}`}
+      >
+        {done ? <Check size={16} weight="bold" /> : <Copy size={16} />}
+        <span>{done ? 'Copied' : 'Copy'}</span>
       </button>
       <span className="sl__sr" role="status">
         {done ? `${label} copied` : ''}
       </span>
+    </div>
+  );
+}
+
+/* A small invite dialog on top of a dimmed app, built from the real components. */
+function InviteDialog() {
+  const [email, setEmail] = useState('');
+  const [role, setRole] = useState('editor');
+  const [sent, setSent] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const valid = /^\S+@\S+\.\S+$/.test(email);
+  const send = () => {
+    if (!valid || sent) return;
+    setSent(true);
+    timer.current = setTimeout(() => {
+      setSent(false);
+      setEmail('');
+    }, 2200);
+  };
+  return (
+    <div className="md">
+      <div className="md__app" aria-hidden="true" inert>
+        <div className="md__side">
+          <i />
+          <i />
+          <i />
+          <i />
+        </div>
+        <div className="md__main">
+          <div className="md__bar">
+            <b />
+            <span />
+          </div>
+          <div className="md__cards">
+            <i />
+            <i />
+            <i />
+          </div>
+          <div className="md__rows">
+            {Array.from({ length: 6 }, (_, k) => (
+              <div key={k}>
+                <i />
+                <b />
+                <span />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div className="md__scrim" aria-hidden="true" />
+      <form
+        className="md__dlg"
+        role="dialog"
+        aria-labelledby="md-t"
+        onSubmit={(e) => {
+          e.preventDefault();
+          send();
+        }}
+      >
+        <header className="md__head">
+          <span className="md__tile" aria-hidden="true">
+            <UserPlus size={22} />
+          </span>
+          <div>
+            <h4 id="md-t">Invite people to your workspace</h4>
+            <p>They will get an email with a link to join.</p>
+          </div>
+          <IconButton variant="text" size="md" icon={X} label="Close" type="button" />
+        </header>
+        <div className="md__body">
+          <TextField
+            label="Email address"
+            placeholder="name@company.com"
+            value={email}
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) => setEmail(e.target.value)}
+          />
+          <RadioGroup label="Role" value={role} onChange={setRole} name="invite-role">
+            <Radio value="viewer" label="Viewer" />
+            <Radio value="editor" label="Editor" />
+            <Radio value="admin" label="Admin" />
+          </RadioGroup>
+          <Checkbox label="Send a welcome email" defaultChecked />
+        </div>
+        <footer className="md__foot">
+          <Button variant="outline" size="md" type="button">
+            Cancel
+          </Button>
+          <Button variant="filled" size="md" type="submit" disabled={!valid && !sent}>
+            {sent ? 'Invite sent' : 'Send invite'}
+          </Button>
+        </footer>
+      </form>
     </div>
   );
 }
@@ -124,9 +226,15 @@ export function BuildersSection() {
           </header>
           <div className="bf__start">
             <p>Install from npm, or start from the project on GitHub.</p>
-            <CopyLine text={CLONE} label="the clone command" />
-            <a className="bk__btn" href={GITHUB} target="_blank" rel="noreferrer">
-              View on GitHub<span className="sl__sr"> (opens in a new tab)</span>
+            <div className="bf__cmds">
+              <CopyLine text={INSTALL} label="the install command" tag="npm" />
+              <CopyLine text={CLONE} label="the clone command" tag="Clone" />
+            </div>
+            <a className="gh" href={GITHUB} target="_blank" rel="noreferrer">
+              <GithubLogo size={20} weight="fill" aria-hidden="true" />
+              View on GitHub
+              <ArrowUpRight size={16} weight="bold" aria-hidden="true" />
+              <span className="sl__sr"> (opens in a new tab)</span>
             </a>
           </div>
         </section>
@@ -141,29 +249,7 @@ export function BuildersSection() {
             <i className="bd__x bd__x--tr" />
             <i className="bd__x bd__x--bl" />
             <i className="bd__x bd__x--br" />
-            <div className="bw__card">
-              <div className="bw__top">
-                <h4>Invite a teammate</h4>
-                <Badge type="success">Active</Badge>
-              </div>
-              <TextField
-                label="Email"
-                placeholder="name@company.com"
-                supportingText="They will get an invite by email."
-              />
-              <div className="bw__row">
-                <Checkbox label="Send invite" defaultChecked />
-                <Toggle label="Admin" />
-              </div>
-              <div className="bw__btns">
-                <Button variant="filled" size="lg">
-                  Save
-                </Button>
-                <Button variant="outline" size="lg">
-                  Cancel
-                </Button>
-              </div>
-            </div>
+            <InviteDialog />
           </div>
         </section>
       </div>

@@ -63,7 +63,6 @@ function StatesLive() {
   const [text, setText] = useState('');
   const [agree, setAgree] = useState(false);
   const [news, setNews] = useState(false);
-  const [live, setLive] = useState(false);
   const [showCur, setShowCur] = useState(false);
   const [down, setDown] = useState(false);
   const [pulse, setPulse] = useState<{ n: number; x: number; y: number } | null>(null);
@@ -164,7 +163,7 @@ function StatesLive() {
   }, []);
 
   useEffect(() => {
-    if (live || !inView || reduce) return;
+    if (!inView || reduce) return;
     const my = ++run.current;
     const ok = () => run.current === my;
     (async () => {
@@ -276,71 +275,16 @@ function StatesLive() {
       run.current++;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [live, inView, reduce]);
+  }, [inView, reduce]);
 
-  // Real mouse takes over; the drawn cursor steps aside.
-  const takeOver = (e: React.PointerEvent) => {
-    if (live || e.pointerType !== 'mouse') return;
-    run.current++;
-    setLive(true);
-    setShowCur(false);
-    setKeyHint(false);
-    setDown(false);
-    setSt(initial());
-    setText('');
-    setAgree(false);
-    setNews(false);
-    setNow({ key: null, state: 'Default' });
-  };
-  const resume = () => {
-    setLive(false);
-  };
-
-  const bind = (key: Key) =>
-    live
-      ? {
-          onPointerEnter: () =>
-            put(
-              key,
-              key === 'create' && blocked ? 'Disabled' : key === 'email' ? st.email : 'Hover',
-            ),
-          onPointerLeave: () => {
-            if (key !== 'email') put(key, 'Default');
-          },
-          onPointerDown: () => {
-            if (key === 'create' && !blocked) put('create', 'Pressed');
-          },
-          onPointerUp: () => {
-            if (key === 'create' && !blocked) put('create', 'Hover');
-          },
-          onFocus: (e: React.FocusEvent) => {
-            if (key === 'email') put('email', text ? 'Typing' : 'Focus');
-            else if ((e.target as HTMLElement).matches(':focus-visible')) put(key, 'Focus');
-          },
-          onBlur: () => {
-            if (key === 'email')
-              put('email', text ? (validEmail(text) ? 'Typed' : 'Error') : 'Default');
-            else put(key, 'Default');
-          },
-        }
-      : {};
-
-  const pin = (key: Key) => (live ? undefined : PIN[st[key]]);
+  const pin = (key: Key) => PIN[st[key]];
   const emailState = st.email;
   const cur_ = now.state;
   const note = LEGEND.find((l) => l.n === cur_)?.note ?? '';
 
   return (
     <div className={`sd${panel ? ' sd--open' : ''}`}>
-      <div
-        className="sd__stage"
-        data-notrail
-        ref={stage}
-        onPointerMove={takeOver}
-        onPointerLeave={() => {
-          if (live) setTimeout(resume, 1800);
-        }}
-      >
+      <div className="sd__stage" data-notrail ref={stage}>
         <i className="st__x st__x--tl" style={{ opacity: 1 }} />
         <i className="st__x st__x--tr" style={{ opacity: 1 }} />
         <i className="st__x st__x--bl" style={{ opacity: 1 }} />
@@ -358,7 +302,6 @@ function StatesLive() {
               refs.current.email = el;
             }}
             data-pin={pin('email')}
-            {...bind('email')}
           >
             <TextField
               label="Email"
@@ -366,11 +309,7 @@ function StatesLive() {
               value={text}
               error={emailState === 'Error'}
               supportingText={emailState === 'Error' ? 'Enter a valid email address.' : undefined}
-              onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                setText(e.target.value);
-                if (live) put('email', 'Typing');
-              }}
-              readOnly={!live}
+              readOnly
             />
           </div>
           <div className="sd__rows">
@@ -379,33 +318,19 @@ function StatesLive() {
                 refs.current.check = el;
               }}
               data-pin={pin('check')}
-              {...bind('check')}
               className="sd__it"
             >
-              <Checkbox
-                label="I agree to the terms"
-                checked={agree}
-                onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                  if (live) setAgree(e.target.checked);
-                }}
-              />
+              <Checkbox label="I agree to the terms" checked={agree} onChange={() => {}} />
             </div>
             <div
               ref={(el) => {
                 refs.current.toggle = el;
               }}
               data-pin={pin('toggle')}
-              {...bind('toggle')}
               className="sd__it sd__it--between"
             >
               <span className="sd__lbl">Send me product updates</span>
-              <Toggle
-                aria-label="Send me product updates"
-                checked={news}
-                onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                  if (live) setNews(e.target.checked);
-                }}
-              />
+              <Toggle aria-label="Send me product updates" checked={news} onChange={() => {}} />
             </div>
           </div>
           <div
@@ -413,7 +338,6 @@ function StatesLive() {
               refs.current.create = el;
             }}
             data-pin={pin('create')}
-            {...bind('create')}
             className="sd__btn"
           >
             <Button variant="filled" size="lg" disabled={blocked}>
@@ -430,7 +354,7 @@ function StatesLive() {
             {now.state}
           </div>
         )}
-        {pulse && !live && (
+        {pulse && (
           <span
             className="sd__pulse"
             key={pulse.n}
@@ -442,7 +366,7 @@ function StatesLive() {
         )}
         <div
           ref={curEl}
-          className={`sd__cur${showCur && !live ? '' : ' is-hidden'}${down ? ' is-down' : ''}`}
+          className={`sd__cur${showCur ? '' : ' is-hidden'}${down ? ' is-down' : ''}`}
           aria-hidden="true"
         >
           <svg width="22" height="26" viewBox="0 0 22 26">
@@ -455,16 +379,11 @@ function StatesLive() {
             />
           </svg>
         </div>
-        {keyHint && !live && (
+        {keyHint && (
           <span className="sd__key" aria-hidden="true">
             Tab
           </span>
         )}
-        <p className="sd__hint">
-          {live
-            ? 'You are in control. Move, tab and type.'
-            : 'Move your mouse over the form to take over.'}
-        </p>
       </div>
       <button
         type="button"
@@ -479,7 +398,7 @@ function StatesLive() {
         <div className="st__row">
           <span>Right now</span>
           <span className="sl__live" aria-hidden="true">
-            {live ? 'Live' : 'Demo'}
+            Demo
           </span>
         </div>
         <div className="sd__now">
@@ -587,7 +506,7 @@ export function StatesSection() {
         </div>
         <p className="st__lede">
           <span className="sl__only-live">
-            Watch the controls change state, then take over with your own mouse and keyboard.
+            Watch the controls move through every state, one by one.
           </span>
           <span className="sl__only-phone">
             Every state is designed for each control, so nothing is left to guess.
