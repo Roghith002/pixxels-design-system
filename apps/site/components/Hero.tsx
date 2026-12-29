@@ -494,10 +494,14 @@ export function Hero() {
           .slice(1)
           .map((th) => Math.round(boxOf(th)?.x ?? 0));
         const trs = Array.from(t.querySelectorAll<HTMLElement>('tbody tr')).map((tr) => boxOf(tr));
-        const rows = trs.length
+        // Only rows that sit above the pagination bar are on show; the rest are clipped by the card.
+        const foot = t.querySelector<HTMLElement>('[data-part="pagination"]');
+        const footTop = (foot && boxOf(foot)?.y) || tb.y + tb.h;
+        const shown = trs.filter((b) => b && b.y + b.h <= footTop + 1);
+        const rows = shown.length
           ? [
-              ...trs.map((b) => Math.round(b?.y ?? 0)),
-              Math.round((trs[trs.length - 1]?.y ?? 0) + (trs[trs.length - 1]?.h ?? 0)),
+              ...shown.map((b) => Math.round(b?.y ?? 0)),
+              Math.round((shown[shown.length - 1]?.y ?? 0) + (shown[shown.length - 1]?.h ?? 0)),
             ]
           : [];
         const g: Geo = {
@@ -549,7 +553,7 @@ export function Hero() {
     : [];
   const guideX = geo
     ? wide
-      ? [0, 4, 6, 8, 10, 12, 14].map((i) => gridCols[i]).concat(gridCols[15] + gridW)
+      ? gridCols.flatMap((cx) => [cx, cx + gridW])
       : [geo.x, ...geo.cols, geo.x + geo.w]
     : [];
   useEffect(() => {
@@ -817,6 +821,24 @@ export function Hero() {
                   style={{
                     transform: `translate3d(${cx}px,${geo.y + geo.h + 20}px,0)`,
                     height: Math.max(0, geo.sh - 24 - (geo.y + geo.h + 20)),
+                  }}
+                />
+              </span>
+            ))}
+            {geo.rows.map((ry) => (
+              <span key={`h${ry}`}>
+                <i
+                  className="gd__dh"
+                  style={{
+                    transform: `translate3d(24px,${ry}px,0)`,
+                    width: Math.max(0, geo.x - 44),
+                  }}
+                />
+                <i
+                  className="gd__dh"
+                  style={{
+                    transform: `translate3d(${geo.x + geo.w + 20}px,${ry}px,0)`,
+                    width: Math.max(0, geo.sw - 24 - (geo.x + geo.w + 20)),
                   }}
                 />
               </span>
