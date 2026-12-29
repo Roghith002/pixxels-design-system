@@ -159,16 +159,6 @@ export default function DocsShell({ children }: { children: React.ReactNode }) {
           <span>Docs</span>
         </a>
         <div className="dx-top__right">
-          <button
-            type="button"
-            className="dx-top__search"
-            onClick={() => dlg.current?.showModal()}
-            aria-label="Search the docs (Ctrl or Command K)"
-          >
-            <MagnifyingGlass size={16} aria-hidden="true" />
-            <span>Search the docs</span>
-            <kbd>⌘K</kbd>
-          </button>
           <a
             className="dx-top__icon"
             href={GITHUB}
@@ -203,6 +193,16 @@ export default function DocsShell({ children }: { children: React.ReactNode }) {
       </header>
       <div className={`dx-body${wide ? ' dx-body--wide' : ''}`}>
         <aside className={`dx-side${menu ? ' is-open' : ''}`} aria-label="Docs">
+          <button
+            type="button"
+            className="dx-side__search"
+            onClick={() => dlg.current?.showModal()}
+            aria-label="Search the docs (Ctrl or Command K)"
+          >
+            <MagnifyingGlass size={16} aria-hidden="true" />
+            <span>Search the docs</span>
+            <kbd>⌘K</kbd>
+          </button>
           <nav>
             {DOC_GROUPS.map((g) => {
               const on = !!open[g.title];
