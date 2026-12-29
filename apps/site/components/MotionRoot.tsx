@@ -79,7 +79,7 @@ export default function MotionRoot() {
           duration: 0.7,
           stagger: 0.06,
           ease: 'power3.out',
-          scrollTrigger: { trigger: sec, start: 'top 70%', once: true },
+          scrollTrigger: { trigger: sec, start: 'top 70%', toggleActions: 'play reset play reset' },
         });
       });
       // section heads
@@ -90,7 +90,7 @@ export default function MotionRoot() {
           duration: 0.6,
           stagger: 0.08,
           ease: 'power3.out',
-          scrollTrigger: { trigger: h, start: 'top 85%', once: true },
+          scrollTrigger: { trigger: h, start: 'top 85%', toggleActions: 'play reset play reset' },
         }),
       );
       // headlines: each word rises out from behind a mask, once
@@ -126,7 +126,7 @@ export default function MotionRoot() {
             duration: 0.8,
             stagger: 0.05,
             ease: 'power4.out',
-            scrollTrigger: { trigger: h, start: 'top 88%', once: true },
+            scrollTrigger: { trigger: h, start: 'top 88%', toggleActions: 'play reset play reset' },
           },
         );
       });
@@ -147,7 +147,11 @@ export default function MotionRoot() {
           opacity: 0,
           duration: 0.6,
           stagger: { each: 0.004, from: 'random' },
-          scrollTrigger: { trigger: '#paths', start: 'top 80%', once: true },
+          scrollTrigger: {
+            trigger: '#paths',
+            start: 'top 80%',
+            toggleActions: 'play reset play reset',
+          },
         });
       // wave ribbon words drift
       q('[data-word]').forEach((w, i) =>
@@ -179,7 +183,7 @@ export default function MotionRoot() {
           duration: 0.5,
           stagger: 0.06,
           ease: 'power3.out',
-          scrollTrigger: { trigger: h, start: 'top 80%', once: true },
+          scrollTrigger: { trigger: h, start: 'top 80%', toggleActions: 'play reset play reset' },
         });
       }
       if (has('[data-pop]'))
@@ -188,7 +192,11 @@ export default function MotionRoot() {
           opacity: 0,
           duration: 0.5,
           ease: 'back.out(1.7)',
-          scrollTrigger: { trigger: '[data-pop]', start: 'top 90%', once: true },
+          scrollTrigger: {
+            trigger: '[data-pop]',
+            start: 'top 90%',
+            toggleActions: 'play reset play reset',
+          },
         });
       // route line
       const r = document.querySelector<SVGPathElement>('[data-route]');
@@ -202,7 +210,11 @@ export default function MotionRoot() {
             clipPath: 'inset(0 0% 0 0)',
             duration: 1.2,
             ease: 'power2.out',
-            scrollTrigger: { trigger: '.route', start: 'top 75%', once: true },
+            scrollTrigger: {
+              trigger: '.route',
+              start: 'top 75%',
+              toggleActions: 'play reset play reset',
+            },
           },
         );
         void L;
@@ -212,7 +224,7 @@ export default function MotionRoot() {
           scaleY: 0,
           duration: 0.8,
           ease: 'power2.out',
-          scrollTrigger: { trigger: l, start: 'top 85%', once: true },
+          scrollTrigger: { trigger: l, start: 'top 85%', toggleActions: 'play reset play reset' },
         }),
       );
     };
@@ -265,10 +277,35 @@ export default function MotionRoot() {
       common();
       if (has('.token-strip span')) gsap.set('.token-strip span', { opacity: 1 });
     });
+    // Sections play their entrance every time they scroll into view, not only the first time.
+    // The component adds "is-in" once; here it is taken away when the section is fully out of
+    // view and given back as it returns.
+    const watchers: IntersectionObserver[] = [];
+    const wire = () => {
+      q('.is-armed').forEach((el) => {
+        if (el.dataset.replay) return;
+        el.dataset.replay = '1';
+        const on = new IntersectionObserver(
+          (es) => {
+            if (es.some((e) => e.isIntersecting)) el.classList.add('is-in');
+          },
+          { rootMargin: '0px 0px -10% 0px' },
+        );
+        const off = new IntersectionObserver((es) => {
+          if (es.every((e) => !e.isIntersecting)) el.classList.remove('is-in');
+        });
+        on.observe(el);
+        off.observe(el);
+        watchers.push(on, off);
+      });
+    };
+    const wireTimer = window.setTimeout(wire, 600);
     const refresh = () => ScrollTrigger.refresh();
     window.addEventListener('px-loader-done', refresh);
     return () => {
       window.removeEventListener('px-loader-done', refresh);
+      window.clearTimeout(wireTimer);
+      watchers.forEach((w) => w.disconnect());
       mm.revert();
       ScrollTrigger.getAll().forEach((t) => t.kill());
       root.classList.remove('js-motion');
