@@ -7946,3 +7946,144 @@ html.has-pixel-cursor .hero2__stage input {
   max-width: 100%;
   overflow-x: clip;
 }
+
+/* ===== Landing: spacing, rounded section edges, headline masks, scroll motion ===== */
+/* One rhythm: every section has the same space above and below. */
+:root {
+  --sec-y: 144px;
+  --sec-round: 32px;
+}
+@media (max-width: 1100px) {
+  :root {
+    --sec-y: 112px;
+  }
+}
+@media (max-width: 640px) {
+  :root {
+    --sec-y: 80px;
+    --sec-round: 24px;
+  }
+}
+.st {
+  padding-top: var(--sec-y);
+  padding-bottom: var(--sec-y);
+}
+.st__head {
+  padding-bottom: var(--px-space-56, 56px);
+}
+.bd {
+  padding-top: var(--sec-y);
+  padding-bottom: var(--sec-y);
+}
+
+/* Sections that change background overlap the one before with large rounded corners. */
+#tokens,
+#foundations,
+#examples,
+#builders {
+  position: relative;
+  margin-top: calc(-1 * var(--sec-round));
+  border-radius: var(--sec-round) var(--sec-round) 0 0;
+}
+#statement,
+#tokens,
+#states,
+#examples {
+  padding-bottom: calc(var(--sec-y) + var(--sec-round));
+}
+#tokens {
+  padding-bottom: var(--sec-round);
+}
+#foundations {
+  z-index: 2;
+}
+#tokens {
+  z-index: 1;
+}
+#examples {
+  z-index: 2;
+}
+#builders {
+  z-index: 3;
+}
+
+/* Headlines: each word rises out from behind a mask. */
+.mk {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  font-style: normal;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.mk__i {
+  display: inline-block;
+  font-style: normal;
+  will-change: transform;
+}
+.js-motion .st__h:not([data-split]),
+.js-motion .bd__head h2:not([data-split]) {
+  visibility: visible;
+}
+
+/* The States section stays put while Examples slides over it. */
+#states {
+  position: sticky;
+  z-index: 0;
+}
+
+/* Scroll-linked motion, where the browser supports it. Nothing here runs for reduced motion. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    body {
+      timeline-scope: --px-ex;
+    }
+    #examples {
+      view-timeline: --px-ex block;
+    }
+    @keyframes px-frame-in {
+      from {
+        transform: scale(0.96);
+      }
+      to {
+        transform: scale(1);
+      }
+    }
+    @keyframes px-recede {
+      from {
+        opacity: 1;
+        transform: scale(1);
+      }
+      to {
+        opacity: 0.45;
+        transform: scale(0.97);
+      }
+    }
+    @keyframes px-drift {
+      from {
+        transform: translateY(14px);
+      }
+      to {
+        transform: translateY(-14px);
+      }
+    }
+    #components .st__paths,
+    #foundations .st__paths {
+      transform-origin: 50% 0;
+      animation: px-frame-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+    #states > * {
+      transform-origin: 50% 100%;
+      animation: px-recede linear both;
+      animation-timeline: --px-ex;
+      animation-range: entry 0% entry 100%;
+    }
+    #examples .st__preview {
+      animation: px-drift linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}

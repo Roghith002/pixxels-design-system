@@ -93,6 +93,54 @@ export default function MotionRoot() {
           scrollTrigger: { trigger: h, start: 'top 85%', once: true },
         }),
       );
+      // headlines: each word rises out from behind a mask, once
+      q('.st__h, .bd__head h2').forEach((h) => {
+        if (h.dataset.split) return;
+        h.dataset.split = '1';
+        const wrap = (node: Node) => {
+          Array.from(node.childNodes).forEach((c) => {
+            if (c.nodeType === 3) {
+              const frag = document.createDocumentFragment();
+              (c.textContent || '').split(/(\s+)/).forEach((part) => {
+                if (!part) return;
+                if (/^\s+$/.test(part)) return void frag.append(part);
+                const m = document.createElement('i');
+                m.className = 'mk';
+                const inner = document.createElement('i');
+                inner.className = 'mk__i';
+                inner.textContent = part;
+                m.append(inner);
+                frag.append(m);
+              });
+              c.replaceWith(frag);
+            } else if (c.nodeType === 1) wrap(c);
+          });
+        };
+        wrap(h);
+        const words = h.querySelectorAll('.mk__i');
+        gsap.fromTo(
+          words,
+          { yPercent: 110 },
+          {
+            yPercent: 0,
+            duration: 0.8,
+            stagger: 0.05,
+            ease: 'power4.out',
+            scrollTrigger: { trigger: h, start: 'top 88%', once: true },
+          },
+        );
+      });
+      // the States section stays put while the next one slides over it
+      const st = document.getElementById('states');
+      if (st && !st.dataset.pin) {
+        st.dataset.pin = '1';
+        const pin = () => {
+          st.style.top = `${Math.min(0, window.innerHeight - st.offsetHeight)}px`;
+        };
+        pin();
+        window.addEventListener('resize', pin);
+        ScrollTrigger.addEventListener('refresh', pin);
+      }
       // dot field follows the pointer area lightly
       if (has('[data-dot]') && has('#paths'))
         gsap.from('[data-dot]', {
