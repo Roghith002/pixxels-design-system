@@ -348,7 +348,7 @@ export function Hero() {
     {
       key: 'user',
       header: 'User',
-      ...(level === 0 ? { width: 240 } : {}),
+      ...(level === 0 ? { width: 239.6 } : {}),
       cell: (u: User) => (
         <span data-part="avatar" className="part">
           <LabelledAvatar name={u.name} secondary={u.email} src={u.photo} size="sm" />
@@ -356,21 +356,21 @@ export function Hero() {
       ),
     },
     ...(level < 3
-      ? [{ key: 'role', header: 'Role', sortable: true, width: 110, cell: (u: User) => u.role }]
+      ? [{ key: 'role', header: 'Role', sortable: true, width: 141.36, cell: (u: User) => u.role }]
       : []),
     ...(showExtra && level < 1
-      ? [{ key: 'phone', header: 'Phone Number', width: 150, cell: (u: User) => u.phone }]
+      ? [{ key: 'phone', header: 'Phone Number', width: 141.36, cell: (u: User) => u.phone }]
       : []),
     ...(showExtra && level < 2
-      ? [{ key: 'dept', header: 'Department', width: 130, cell: (u: User) => u.dept }]
+      ? [{ key: 'dept', header: 'Department', width: 141.36, cell: (u: User) => u.dept }]
       : []),
     ...(showExtra && level < 1
-      ? [{ key: 'city', header: 'Location', width: 120, cell: (u: User) => u.city }]
+      ? [{ key: 'city', header: 'Location', width: 141.36, cell: (u: User) => u.city }]
       : []),
     {
       key: 'status',
       header: 'Status',
-      width: 130,
+      width: 141.36,
       cell: (u: User) => (
         <span data-part="badge" className="part">
           {u.active ? (
@@ -386,7 +386,7 @@ export function Hero() {
       ),
     },
     ...(showExtra && level < 2
-      ? [{ key: 'date', header: 'Date', width: 120, cell: (u: User) => u.date }]
+      ? [{ key: 'date', header: 'Date', width: 149.6, cell: (u: User) => u.date }]
       : []),
   ];
 
@@ -501,9 +501,9 @@ export function Hero() {
             ]
           : [];
         const g: Geo = {
-          x: Math.round(tb.x),
+          x: Math.round(tb.x * 10) / 10,
           y: Math.round(tb.y),
-          w: Math.round(tb.w),
+          w: Math.round(tb.w * 10) / 10,
           h: Math.round(tb.h),
           cols,
           rows,
@@ -524,7 +524,7 @@ export function Hero() {
       const W = s.clientWidth;
       // width: the table takes about 60% of the stage. height: it must leave room for the nav (80px), the band and the stage padding, so the hero always fits the window.
       const band = document.querySelector<HTMLElement>('.hero2__band')?.offsetHeight ?? 201;
-      const byWidth = (W * 0.6) / 1064;
+      const byWidth = (W * 0.7) / 1147;
       const byHeight = (window.innerHeight - 80 - band - 120) / 451;
       const z =
         window.innerWidth <= 1180
@@ -538,6 +538,20 @@ export function Hero() {
     return () => ro.disconnect();
   }, []);
   useLayoutEffect(remeasure); // after every render, so the outline follows the part
+  // The table sits on a 16-column grid: about 15px at each side and 13px between columns, at the table's own scale.
+  const wide = typeof window !== 'undefined' && window.innerWidth > 1180;
+  const gridG = 13.03 * tz;
+  const gridW = geo ? 57.64 * tz : 0;
+  const gridCols = geo
+    ? wide
+      ? Array.from({ length: 16 }, (_, i) => geo.x + 15.86 * tz + i * (gridW + gridG))
+      : [...geo.cols, geo.x + geo.w].slice(0, -1)
+    : [];
+  const guideX = geo
+    ? wide
+      ? [0, 4, 6, 8, 10, 12, 14].map((i) => gridCols[i]).concat(gridCols[15] + gridW)
+      : [geo.x, ...geo.cols, geo.x + geo.w]
+    : [];
   useEffect(() => {
     const s = stage.current;
     if (!s) return;
@@ -745,33 +759,23 @@ export function Hero() {
 
         {geo && (
           <div className="tg" aria-hidden="true">
-            {[...geo.cols, geo.x + geo.w].slice(0, -1).map((cx, i, a) => {
-              const nx = i + 1 < a.length ? a[i + 1] : geo.x + geo.w;
-              return (
-                <span key={`c${cx}`}>
-                  <i
-                    className="tg__col"
-                    style={{
-                      transform: `translate3d(${cx}px,${geo.y}px,0)`,
-                      width: Math.max(0, nx - cx - 8),
-                      height: geo.h,
-                    }}
-                  />
-                  <b
-                    className="tg__no"
-                    style={{ transform: `translate3d(${cx}px,${geo.y - 18}px,0)` }}
-                  >
-                    {i + 1}
-                  </b>
-                </span>
-              );
-            })}
-            {geo.rows.map((ry) => (
-              <i
-                key={`r${ry}`}
-                className="tg__row"
-                style={{ transform: `translate3d(${geo.x}px,${ry}px,0)`, width: geo.w }}
-              />
+            {gridCols.map((cx, i) => (
+              <span key={`c${i}`}>
+                <i
+                  className="tg__col"
+                  style={{
+                    transform: `translate3d(${cx}px,${geo.y}px,0)`,
+                    width: gridW,
+                    height: geo.h,
+                  }}
+                />
+                <b
+                  className="tg__no"
+                  style={{ transform: `translate3d(${cx}px,${geo.y - 18}px,0)` }}
+                >
+                  {i + 1}
+                </b>
+              </span>
             ))}
           </div>
         )}
@@ -799,7 +803,7 @@ export function Hero() {
                 height: geo.h,
               }}
             />
-            {[geo.x, ...geo.cols, geo.x + geo.w].map((cx) => (
+            {guideX.map((cx) => (
               <span key={`v${cx}`}>
                 <i
                   className="gd__dv"
@@ -813,24 +817,6 @@ export function Hero() {
                   style={{
                     transform: `translate3d(${cx}px,${geo.y + geo.h + 20}px,0)`,
                     height: Math.max(0, geo.sh - 24 - (geo.y + geo.h + 20)),
-                  }}
-                />
-              </span>
-            ))}
-            {geo.rows.map((ry) => (
-              <span key={`h${ry}`}>
-                <i
-                  className="gd__dh"
-                  style={{
-                    transform: `translate3d(24px,${ry}px,0)`,
-                    width: Math.max(0, geo.x - 44),
-                  }}
-                />
-                <i
-                  className="gd__dh"
-                  style={{
-                    transform: `translate3d(${geo.x + geo.w + 20}px,${ry}px,0)`,
-                    width: Math.max(0, geo.sw - 24 - (geo.x + geo.w + 20)),
                   }}
                 />
               </span>

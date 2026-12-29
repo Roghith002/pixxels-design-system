@@ -8760,3 +8760,83 @@ html.has-pixel-cursor .hero2__stage input {
     transition: none;
   }
 }
+
+/* Hero table: a 16-column grid (about 15px at each side, 13px between columns).
+   The checkbox and User take the left, the six other columns take two grid columns each,
+   and every toolbar and pagination control starts or ends on a grid column. */
+@media (min-width: 1181px) {
+  .hero2__table {
+    --cw: 57.64px;
+    --cg: 13.03px;
+    width: 1147px;
+  }
+  .hero2__table table {
+    table-layout: fixed;
+    width: 100%;
+  }
+  .hero2__table th:nth-child(1) {
+    width: 51.43px;
+  }
+  .hero2__table [role='toolbar'],
+  .hero2__table [data-part='pagination'] > div {
+    display: grid;
+    grid-template-columns: repeat(16, var(--cw));
+    column-gap: var(--cg);
+    align-items: center;
+    padding-inline: 14.86px;
+  }
+  .hero2__table [role='toolbar'] > :first-child {
+    grid-column: 1 / 5;
+    padding: 0;
+  }
+  .hero2__table [class*='toolbarEnd'] {
+    display: contents;
+  }
+  .hero2__table [role='toolbar'] .part {
+    display: flex;
+    min-width: 0;
+    grid-row: 1;
+  }
+  .hero2__table [role='toolbar'] [data-part='toggle'] {
+    grid-column: 5 / 7;
+  }
+  .hero2__table [role='toolbar'] [data-part='search'] {
+    grid-column: 7 / 11;
+  }
+  .hero2__table [role='toolbar'] [data-part='search'] > *,
+  .hero2__table [role='toolbar'] [data-part='config'] > *,
+  .hero2__table [role='toolbar'] [data-part='create'] > * {
+    width: 100%;
+  }
+  .hero2__table [role='toolbar'] [data-part='columns'] {
+    grid-column: 11 / 12;
+    justify-self: start;
+  }
+  .hero2__table [role='toolbar'] [data-part='filter'] {
+    grid-column: 11 / 13;
+    justify-self: end;
+    /* Icon (32px) + one gutter, so the filter fills the rest and every gap between the buttons equals the gutter. */
+    width: calc(2 * var(--cw) + var(--cg) - 32px - var(--cg));
+  }
+  .hero2__table [role='toolbar'] [data-part='filter'] > * {
+    width: 100%;
+  }
+  .hero2__table [role='toolbar'] [data-part='config'] {
+    grid-column: 13 / 15;
+  }
+  .hero2__table [role='toolbar'] [data-part='create'] {
+    grid-column: 15 / 17;
+  }
+  .hero2__table [data-part='pagination'] > div > :first-child {
+    grid-column: 1 / 6;
+    padding: 0;
+  }
+  /* Previous starts on column 12, Next ends on column 16, the numbers are spaced evenly between them. */
+  .hero2__table [data-part='pagination'] nav {
+    grid-column: 12 / 17;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0;
+  }
+}
