@@ -212,6 +212,9 @@ html:not(.has-loader) .loader {
   stroke-dashoffset: 1;
   animation: ld-draw var(--t, 0.6s) var(--ease-soft) var(--d, 0s) forwards;
 }
+.loader__svg .ld-faint {
+  stroke-opacity: 0.4;
+}
 .loader__svg .ld-bar {
   stroke-width: 2;
   stroke-linecap: round;
@@ -258,7 +261,7 @@ html:not(.has-loader) .loader {
 }
 .loader__facts dl div {
   display: grid;
-  grid-template-columns: 9ch 1fr;
+  grid-template-columns: 15ch 1fr;
   gap: var(--px-space-8);
 }
 .loader__facts dt,
@@ -275,7 +278,7 @@ html:not(.has-loader) .loader {
   margin: 0;
   padding: 0;
   list-style: none;
-  min-width: 260px;
+  min-width: 300px;
   display: grid;
   gap: 0;
 }
@@ -283,6 +286,15 @@ html:not(.has-loader) .loader {
   opacity: 0;
   animation: ld-fade 0.2s linear forwards;
   animation-delay: calc(0.5s + var(--i) * 0.17s);
+}
+.loader__boot li {
+  display: flex;
+  align-items: baseline;
+}
+.loader__boot li b {
+  margin-left: auto;
+  padding-left: var(--px-space-24);
+  font-weight: inherit;
 }
 .loader__boot li span {
   display: inline-block;

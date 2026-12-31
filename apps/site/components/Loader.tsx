@@ -8,6 +8,7 @@ type Item = {
   g: 0 | 1 | 2 | 3 | 4;
   soft?: boolean;
   bar?: boolean;
+  faint?: boolean;
 };
 type Plan = {
   w: number;
@@ -26,25 +27,26 @@ const GROUPS: { d: number; t: number; step: number }[] = [
 ];
 const HOLD = 2.9;
 
-// Bottom strip, set where the hero's own band sits. Wording is ours.
-const BOOT = [
-  'Initialize design system',
-  'Load colour tokens',
-  'Load typography',
-  'Load spacing scale',
-  'Load icon set',
-  'Load components',
-  'Connect Figma library',
-  'Connect React package',
-  'Run checks',
-  'Start experience',
+// Bottom strip, set where the hero's own band sits. The numbers are the same ones the Numbers section shows.
+const BOOT: [string, number][] = [
+  ['Colour', 176],
+  ['Text', 68],
+  ['Space', 23],
+  ['Shadow', 14],
+  ['Radius', 12],
+  ['Inputs', 16],
+  ['Actions', 4],
+  ['Navigation', 6],
+  ['Display', 7],
+  ['Feedback and overlays', 4],
 ];
 const FACTS: [string, string][] = [
-  ['Type', 'Design system'],
-  ['Version', 'V1.0'],
-  ['Focus', 'Components and tokens for Figma and React'],
-  ['Licence', 'Free to use and modify'],
-]; // seconds until the screen starts to fade
+  ['Components', '37'],
+  ['Tokens', '319'],
+  ['Packages', '4, on npm'],
+  ['Made by', 'Roghith JM'],
+];
+// seconds until the screen starts to fade
 
 const vis = (r: DOMRect) => r.width > 1 && r.height > 1;
 
@@ -78,8 +80,6 @@ function plan(): Plan {
       b = stage.bottom - 24;
     add({ k: 'line', a: { x1: 0, y1: t, x2: W, y2: t }, g: 0 });
     add({ k: 'line', a: { x1: W, y1: b, x2: 0, y2: b }, g: 0 });
-    add({ k: 'line', a: { x1: 24, y1: stop, x2: 24, y2: 0 }, g: 0 });
-    add({ k: 'line', a: { x1: W - 24, y1: 0, x2: W - 24, y2: stop }, g: 0 });
   } else {
     add({ k: 'line', a: { x1: 0, y1: 2, x2: W, y2: 2 }, g: 0 });
     add({ k: 'line', a: { x1: W, y1: H - 2, x2: 0, y2: H - 2 }, g: 0 });
@@ -91,8 +91,18 @@ function plan(): Plan {
   if (table && wide) {
     add({ k: 'line', a: { x1: 0, y1: table.top, x2: W, y2: table.top }, g: 1, soft: true });
     add({ k: 'line', a: { x1: W, y1: table.bottom, x2: 0, y2: table.bottom }, g: 1, soft: true });
-    add({ k: 'line', a: { x1: table.left, y1: stop, x2: table.left, y2: 0 }, g: 1, soft: true });
-    add({ k: 'line', a: { x1: table.right, y1: 0, x2: table.right, y2: stop }, g: 1, soft: true });
+    add({
+      k: 'line',
+      a: { x1: table.left, y1: stop, x2: table.left, y2: nav ? nav.bottom : 0 },
+      g: 1,
+      soft: true,
+    });
+    add({
+      k: 'line',
+      a: { x1: table.right, y1: nav ? nav.bottom : 0, x2: table.right, y2: stop },
+      g: 1,
+      soft: true,
+    });
   }
 
   // boxes
@@ -129,6 +139,8 @@ function plan(): Plan {
         k: 'line',
         a: { x1: table.left, y1: th.bottom, x2: table.right, y2: th.bottom },
         g: 3,
+        soft: true,
+        faint: true,
       });
     document.querySelectorAll('.hero2__table tbody tr').forEach((tr, i, all) => {
       const r = R(tr);
@@ -140,27 +152,61 @@ function plan(): Plan {
           ? { x1: table.left, y1: r.bottom, x2: table.right, y2: r.bottom }
           : { x1: table.right, y1: r.bottom, x2: table.left, y2: r.bottom },
         g: 3,
+        soft: true,
+        faint: true,
       });
       void all;
     });
-    const last = Array.from(document.querySelectorAll('.hero2__table tbody tr'))
-      .filter((tr) => !clipped(tr, tr.getBoundingClientRect()))
-      .pop();
-    const lr = R(last ?? null);
-    document.querySelectorAll('.hero2__table thead th').forEach((e, i) => {
-      if (i < 2) return;
-      const r = R(e);
-      if (r && lr && vis(r))
+    // the 16-column grid: both edges of every column band
+    const bands = Array.from(
+      document.querySelectorAll('.hero2__table ~ .tg .tg__col, .tg .tg__col'),
+    )
+      .map((e) => R(e))
+      .filter((r): r is DOMRect => !!r && vis(r));
+    const edges = bands.flatMap((r) => [r.left, r.right]);
+    // rulers outside the table only: nothing of the grid is drawn inside the table
+    edges.forEach((x) => {
+      if (wide && stage) {
         add({
           k: 'line',
-          a:
-            i % 2
-              ? { x1: r.left, y1: table.top, x2: r.left, y2: lr.bottom }
-              : { x1: r.left, y1: lr.bottom, x2: r.left, y2: table.top },
+          a: { x1: x, y1: table.top - 20, x2: x, y2: stage.top + 24 },
+          g: 3,
+          soft: true,
+          faint: true,
+        });
+        add({
+          k: 'line',
+          a: { x1: x, y1: table.bottom + 20, x2: x, y2: stage.bottom - 24 },
           g: 3,
           soft: true,
         });
+      }
     });
+    // row rulers outside the table, on the row boundaries
+    if (wide && stage) {
+      const ys = [
+        ...(th ? [th.bottom] : []),
+        ...Array.from(document.querySelectorAll('.hero2__table tbody tr'))
+          .filter((tr) => !clipped(tr, tr.getBoundingClientRect()))
+          .map((tr) => tr.getBoundingClientRect().bottom),
+      ];
+      ys.forEach((y) => {
+        add({
+          k: 'line',
+          a: { x1: 24, y1: y, x2: table.left - 20, y2: y },
+          g: 3,
+          soft: true,
+          faint: true,
+        });
+        add({
+          k: 'line',
+          a: { x1: W - 24, y1: y, x2: table.right + 20, y2: y },
+          g: 3,
+          soft: true,
+          faint: true,
+        });
+      });
+    }
   }
 
   // photos and badges
@@ -189,7 +235,9 @@ function plan(): Plan {
       if (
         !p ||
         getComputedStyle(p).visibility === 'hidden' ||
-        p.closest('[aria-hidden="true"], .sr-only')
+        p.closest(
+          '[aria-hidden="true"], .sr-only, button, [role="combobox"], input, [data-part="badge"], [data-part="search"], [data-part="filter"], [data-part="config"], [data-part="create"]',
+        )
       )
         continue;
       const rg = document.createRange();
@@ -316,15 +364,14 @@ export default function Loader() {
       {p?.band && (
         <div className="loader__info" style={{ top: p.band.top }}>
           <h2 className="loader__big">
-            Pixxels,
-            <br />a design system
+            One design system
             <br />
-            for Figma
+            behind every part
             <br />
-            and React.
+            of your product.
           </h2>
           <div className="loader__facts">
-            <p className="loader__welcome">Welcome to Pixxels</p>
+            <p className="loader__welcome">A product that looks and behaves the same everywhere.</p>
             <dl>
               {FACTS.map(([k, v]) => (
                 <div key={k}>
@@ -335,13 +382,14 @@ export default function Loader() {
             </dl>
           </div>
           <ol className="loader__boot">
-            {BOOT.map((t, i) => (
+            {BOOT.map(([t, n], i) => (
               <li
                 key={t}
                 className={i === BOOT.length - 1 ? 'is-last' : undefined}
                 style={{ ['--i' as string]: i }}
               >
                 <span>{String(i + 1).padStart(3, '0')}</span> {t}
+                <b>{n}</b>
               </li>
             ))}
           </ol>
@@ -356,7 +404,7 @@ export default function Loader() {
               ['--d' as string]: `${g.d + Math.min(n * g.step, 0.7)}s`,
               ['--t' as string]: `${g.t}s`,
             };
-            const cls = `ld-d${it.soft ? ' ld-soft' : ''}${it.bar ? ' ld-bar' : ''}`;
+            const cls = `ld-d${it.soft ? ' ld-soft' : ''}${it.bar ? ' ld-bar' : ''}${it.faint ? ' ld-faint' : ''}`;
             if (it.k === 'line')
               return (
                 <line
