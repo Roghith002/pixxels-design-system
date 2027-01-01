@@ -36,12 +36,6 @@ export function Tile({
   );
 }
 
-const Go = ({ href, children }: { href: string; children: React.ReactNode }) => (
-  <Link href={href} className="oy-go">
-    {children} <Arrow />
-  </Link>
-);
-
 const PATHS = [
   {
     k: 'Designers',
@@ -163,31 +157,6 @@ export function DocsHome() {
             <Arrow />
           </Link>
         </div>
-      </section>
-
-      <section className="oy-name">
-        <span className="oy-k">One name, everywhere</span>
-        <h2 className="oy-big">
-          <span>Name it once.</span> Use it anywhere.
-        </h2>
-        <p>The same name works in Figma, in CSS and in React.</p>
-        <div className="oy-chain" aria-label="The same name in Figma, CSS and React">
-          <span>
-            <small>Figma</small>
-            <code>color / primary</code>
-          </span>
-          <Arrow />
-          <span>
-            <small>CSS</small>
-            <code>--px-color-primary</code>
-          </span>
-          <Arrow />
-          <span>
-            <small>React</small>
-            <code>{'<Button variant="filled" />'}</code>
-          </span>
-        </div>
-        <Go href="/docs/foundations/colour/">Explore foundations</Go>
       </section>
 
       <section className="oy-more">

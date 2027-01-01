@@ -11575,3 +11575,25 @@ nav.dx-toc .is-sub a {
   padding-left: 0;
   margin-left: 0;
 }
+
+/* Path cards: a neutral picture area, so the parts inside are the only colour. */
+.oy-path__pic {
+  background: var(--px-color-neutral-200);
+}
+
+/* Overview: section headings one step smaller. */
+.dx-article .oy-paths h2,
+.dx-article .oy-start h2,
+.dx-article .oy-inside h2,
+.dx-article .oy-more h2 {
+  font-size: 28px;
+  line-height: 1.2;
+}
+@media (max-width: 900px) {
+  .dx-article .oy-paths h2,
+  .dx-article .oy-start h2,
+  .dx-article .oy-inside h2,
+  .dx-article .oy-more h2 {
+    font-size: 24px;
+  }
+}
