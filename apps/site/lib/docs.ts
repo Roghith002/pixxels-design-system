@@ -24,7 +24,6 @@ export const DOC_GROUPS: DocGroup[] = [
         slug: 'get-started/ai-ready',
         title: 'AI-ready',
         desc: 'Plain-text docs and data that AI coding tools can read.',
-        status: 'New',
       },
       {
         slug: 'get-started/about',

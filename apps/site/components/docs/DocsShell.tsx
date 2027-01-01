@@ -7,6 +7,8 @@ import { DOC_GROUPS, ALL_PAGES, neighbours } from '@/lib/docs';
 import { asset, FIGMA_COMMUNITY_URL, GITHUB } from '@/lib/base';
 import { GithubMark } from '../GithubMark';
 import { CaretDown, MagnifyingGlass } from '../icons';
+import { Badge, Button } from '../ui';
+import type { Icon } from '@pixxels/icons';
 import { FigmaMark } from '../FigmaMark';
 import Helpful from './Helpful';
 
@@ -156,39 +158,32 @@ export default function DocsShell({ children }: { children: React.ReactNode }) {
         <a className="dx-top__brand" href={asset('/')} aria-label="Pixxels Design System, home">
           <img src={asset('/brand/logomark.png')} alt="" width={32} height={32} />
           <img src={asset('/brand/wordmark-dark.png')} alt="Pixxels" height={18} />
-          <span>Docs</span>
         </a>
+        {/* A tag, not a link: it only says which part of the site this is. */}
+        <Badge type="neutral" icon={false} className="dx-top__tag">
+          Docs
+        </Badge>
         <div className="dx-top__right">
-          <a
-            className="dx-top__icon"
-            href={GITHUB}
-            target="_blank"
-            rel="noreferrer"
+          <Button
+            variant="outline"
+            size="md"
+            leftIcon={GithubMark as unknown as Icon}
+            className="dx-top__b"
             aria-label="GitHub (opens in a new tab)"
+            onClick={() => window.open(GITHUB, '_blank', 'noopener,noreferrer')}
           >
-            <GithubMark size={18} />
-          </a>
-          {FIGMA_COMMUNITY_URL ? (
-            <a
-              className="dx-top__icon"
-              href={FIGMA_COMMUNITY_URL}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Figma file (opens in a new tab)"
-              title="Open in Figma"
-            >
-              <FigmaMark size={18} />
-            </a>
-          ) : (
-            <span
-              className="dx-top__icon"
-              role="img"
-              aria-label="Figma file, coming soon"
-              title="Figma file coming soon"
-            >
-              <FigmaMark size={18} />
-            </span>
-          )}
+            <span className="dx-top__lbl">GitHub</span>
+          </Button>
+          <Button
+            variant="outline"
+            size="md"
+            leftIcon={FigmaMark as unknown as Icon}
+            className="dx-top__b"
+            aria-label="Figma file (opens in a new tab)"
+            onClick={() => window.open(FIGMA_COMMUNITY_URL, '_blank', 'noopener,noreferrer')}
+          >
+            <span className="dx-top__lbl">Figma file</span>
+          </Button>
         </div>
       </header>
       <div className={`dx-body${wide ? ' dx-body--wide' : ''}`}>

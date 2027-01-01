@@ -37,7 +37,7 @@ export function About() {
       group="Get started"
       title="About Pixxels"
       desc="What the system is, who makes it, and how it is licensed."
-      scene="about"
+      screen="gs-about"
     >
       <p>
         Pixxels is a design system made of four packages: design tokens, an icon set, React

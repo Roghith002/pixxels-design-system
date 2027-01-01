@@ -79,7 +79,7 @@ export function Design() {
       group="Get started"
       title="Design"
       desc="Use the Pixxels Figma library to design with the same components and tokens the code uses."
-      scene="design"
+      screen="gs-design"
     >
       <H2>The Figma library</H2>
       <p>
@@ -114,12 +114,6 @@ export function Design() {
           <Link href="/docs/tokens/">token list</Link>.
         </li>
       </ol>
-      <H2>Use your own colours</H2>
-      <p>
-        If your brand is not purple, you can re-colour the whole system. See{' '}
-        <Link href="/docs/foundations/theming/">Colour playground</Link>. In Figma, duplicate the
-        colour variable collection and change the values.
-      </p>
     </PageFrame>
   );
 }
@@ -150,7 +144,7 @@ export function Develop() {
       group="Get started"
       title="Develop"
       desc="Set up the Pixxels tokens and components in React, Vue, Angular or plain HTML."
-      scene="develop"
+      screen="gs-develop"
       tabs={[
         {
           id: 'react',
@@ -416,8 +410,7 @@ export function AiReady() {
       group="Get started"
       title="AI-ready"
       desc="Plain-text docs and data that AI coding tools can read."
-      status="New"
-      scene="ai"
+      screen="gs-ai"
       tabs={[
         { id: 'overview', label: 'Overview', h2: ['Why this exists', 'The files'] },
         {

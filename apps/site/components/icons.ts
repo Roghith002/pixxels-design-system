@@ -44,4 +44,11 @@ export {
   PhosphorLogo,
   Package,
   Stack,
+  Kanban,
+  SidebarSimple,
+  Sparkle,
+  PaperPlaneRight,
+  Terminal,
+  Files,
+  GitBranch,
 } from '@pixxels/icons';

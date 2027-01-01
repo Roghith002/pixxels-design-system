@@ -1,6 +1,7 @@
 'use client';
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { asset } from '@/lib/base';
+import { AboutShowcase } from './AboutHero';
 import {
   AdvancedSearch,
   Alert,
@@ -52,14 +53,21 @@ import {
   CheckCircle,
   Columns,
   Dashboard,
+  Files,
   FunnelSimple,
   GearSix,
+  GitBranch,
   Link,
   MagnifyingGlass,
+  Kanban,
+  PaperPlaneRight,
+  Sparkle,
+  Terminal,
   Package,
   PencilSimple,
   Plus,
   ShieldCheck,
+  SidebarSimple,
   Stack,
   UsersThree,
   X,
@@ -114,9 +122,20 @@ const PAD: Record<string, [number, number]> = {
   'sub-navigation': [0, 0],
   toast: [30, 24],
   overview: [0, 0],
+  'gs-design': [0, 0],
+  'gs-develop': [0, 0],
+  'gs-ai': [0, 0],
+  'gs-about': [0, 0],
   'carousel-banner': [0, 0],
 };
-const SCALE: Record<string, number> = { 'carousel-banner': 0.39, overview: 0.52 };
+const SCALE: Record<string, number> = {
+  'carousel-banner': 0.39,
+  overview: 0.52,
+  'gs-design': 0.52,
+  'gs-develop': 0.52,
+  'gs-ai': 0.52,
+  'gs-about': 0.52,
+};
 type Anchor = ['l' | 'c' | 'r', 't' | 'c' | 'b'];
 const ANCHOR: Record<string, Anchor> = {
   pagination: ['r', 'b'],
@@ -131,6 +150,10 @@ const ANCHOR: Record<string, Anchor> = {
   'carousel-banner': ['r', 'c'],
   toast: ['c', 't'],
   overview: ['l', 't'],
+  'gs-design': ['l', 't'],
+  'gs-develop': ['l', 't'],
+  'gs-ai': ['l', 't'],
+  'gs-about': ['c', 'c'],
   button: ['r', 'c'],
   avatar: ['l', 'c'],
   'button-dropdown': ['r', 't'],
@@ -309,10 +332,19 @@ function Workspace(x: Extras) {
     <div className={cls} data-focus={x.whole ? 'true' : undefined}>
       <div className="hx-sbwrap" data-focus={x.sidebar ? 'true' : undefined}>
         <Sidebar open footer={<SidebarItem icon={GearSix} label="Settings" />}>
-          <SidebarToggle logo={logo} title="Pixxels" />
+          {x.whole ? (
+            <div className="hw-sbtop">
+              <SidebarToggle logo={logo} title="Pixxels" />
+              <span className="hw-sbtog" aria-hidden="true">
+                <SidebarSimple size={24} />
+              </span>
+            </div>
+          ) : (
+            <SidebarToggle logo={logo} title="Pixxels" />
+          )}
           <SidebarItem icon={Dashboard} label="Dashboard" />
           <SidebarItem icon={UsersThree} label="Team" selected />
-          <SidebarItem icon={Package} label="Projects" />
+          <SidebarItem icon={Kanban} label="Projects" />
           <SidebarItem icon={Link} label="Integrations" />
           <SidebarItem icon={Stack} label="Reports" />
           <SidebarItem icon={ShieldCheck} label="Security" />
@@ -598,6 +630,382 @@ function LoginCarousel() {
   );
 }
 
+/* ===== Get started heroes: the same product screen, with a window on top that says what the page is about ===== */
+
+/** Design: rulers, a 12-column layout grid and guides switched on over the screen. */
+function DesignGuides() {
+  const colW = (1136 - 11 * 24) / 12;
+  const ticksX = Array.from({ length: 144 }, (_, i) => i * 10);
+  const ticksY = Array.from({ length: 104 }, (_, i) => i * 10);
+  return (
+    <svg className="gs-guides" viewBox="0 0 1440 1040" aria-hidden="true">
+      {Array.from({ length: 12 }, (_, i) => (
+        <rect
+          key={i}
+          x={272 + i * (colW + 24)}
+          y={22}
+          width={colW}
+          height={1018}
+          className="gs-col"
+        />
+      ))}
+      <rect x="0" y="0" width="1440" height="22" className="gs-ruler" />
+      <rect x="0" y="0" width="22" height="1040" className="gs-ruler" />
+      {ticksX.map((x) => (
+        <line
+          key={`x${x}`}
+          x1={x}
+          x2={x}
+          y1={x % 100 === 0 ? 4 : x % 50 === 0 ? 10 : 15}
+          y2="22"
+          className="gs-tick"
+        />
+      ))}
+      {ticksY.map((y) => (
+        <line
+          key={`y${y}`}
+          y1={y}
+          y2={y}
+          x1={y % 100 === 0 ? 4 : y % 50 === 0 ? 10 : 15}
+          x2="22"
+          className="gs-tick"
+        />
+      ))}
+      {Array.from({ length: 14 }, (_, i) => (
+        <text key={`tx${i}`} x={(i + 1) * 100 + 4} y="12" className="gs-rt">
+          {(i + 1) * 100}
+        </text>
+      ))}
+      {Array.from({ length: 10 }, (_, i) => (
+        <text
+          key={`ty${i}`}
+          transform={`translate(12 ${(i + 1) * 100 + 4}) rotate(-90)`}
+          className="gs-rt"
+          textAnchor="start"
+        >
+          {(i + 1) * 100}
+        </text>
+      ))}
+      <line x1="272" x2="272" y1="22" y2="1040" className="gs-guide" />
+      <line x1="1408" x2="1408" y1="22" y2="1040" className="gs-guide" />
+      <line x1="22" x2="1440" y1="88" y2="88" className="gs-guide" />
+      <g transform="translate(300 98)">
+        <rect width="250" height="28" rx="14" className="gs-chip" />
+        <text x="14" y="18.5" className="gs-chip__t">
+          Layout grid · 12 columns · 24 gutter
+        </text>
+      </g>
+    </svg>
+  );
+}
+
+/* Colours for the code shown in the Develop and AI-ready heroes. */
+const TOKEN =
+  /('[^']*'|"[^"]*"|\b(?:import|from|export|function|return|const)\b|<\/?[A-Z][A-Za-z]*|\b[a-zA-Z]+(?==[{"]))/g;
+function hl(line: string): ReactNode {
+  return line.split(TOKEN).map((t, i) => {
+    if (!t) return null;
+    let c = '';
+    if (/^['"]/.test(t)) c = 's';
+    else if (/^(import|from|export|function|return|const)$/.test(t)) c = 'k';
+    else if (/^<\/?[A-Z]/.test(t)) c = 't';
+    else if (i % 2 === 1) c = 'a';
+    return c ? (
+      <b key={i} className={c}>
+        {t}
+      </b>
+    ) : (
+      t
+    );
+  });
+}
+const TEAM_CODE = [
+  "import { Table, TableToolbar } from '@pixxels/react';",
+  "import '@pixxels/react/styles.css';",
+  '',
+  'export function Team() {',
+  '  return (',
+  '    <Table',
+  '      rows={people}',
+  '      columns={columns}',
+  '      selectable',
+  '      toolbar={<TableToolbar resultsText="24 results" />}',
+  '    />',
+  '  );',
+  '}',
+];
+const Code = ({ lines, add }: { lines: string[]; add?: number[] }) => (
+  <div className="vs-code">
+    {lines.map((l, i) => (
+      <div key={i} className={`vs-ln${add?.includes(i) ? ' is-add' : ''}`}>
+        <em>{i + 1}</em>
+        <span>{hl(l)}</span>
+      </div>
+    ))}
+  </div>
+);
+const Tree = ({
+  depth,
+  label,
+  on,
+  dir,
+}: {
+  depth: number;
+  label: string;
+  on?: boolean;
+  dir?: boolean;
+}) => (
+  <div className={`vs-tr${on ? ' is-on' : ''}`} style={{ paddingLeft: 14 + depth * 16 }}>
+    <i className={dir ? 'd' : 'f'} />
+    {label}
+  </div>
+);
+
+/** Develop: a full code editor with a console, filling the picture. */
+function Vscode() {
+  return (
+    <div className="vs vs--dev" data-focus="true" aria-hidden="true">
+      <div className="vs-title">
+        <i />
+        <i />
+        <i />
+        <span>Team.tsx — pixxels-app</span>
+      </div>
+      <div className="vs-body">
+        <div className="vs-act">
+          <Files size={26} weight="fill" />
+          <MagnifyingGlass size={26} />
+          <GitBranch size={26} />
+          <Package size={26} />
+        </div>
+        <div className="vs-side">
+          <small>Explorer</small>
+          <Tree depth={0} dir label="pixxels-app" />
+          <Tree depth={1} dir label="src" />
+          <Tree depth={2} label="Team.tsx" on />
+          <Tree depth={2} label="App.tsx" />
+          <Tree depth={2} label="main.tsx" />
+          <Tree depth={1} dir label="public" />
+          <Tree depth={1} label="package.json" />
+          <Tree depth={1} label="README.md" />
+        </div>
+        <div className="vs-ed">
+          <div className="vs-tabs">
+            <span className="is-on">Team.tsx</span>
+            <span>App.tsx</span>
+            <span>package.json</span>
+          </div>
+          <Code lines={TEAM_CODE} />
+        </div>
+      </div>
+      <div className="vs-term">
+        <div className="vs-term__t">
+          <Terminal size={16} /> <span>Terminal</span>
+        </div>
+        <pre>
+          <b className="c">$</b> npm install @pixxels/react{'\n'}
+          <b className="ok">✓</b> added 1 package{'\n'}
+          <b className="c">$</b> npm run dev{'\n'}
+          <b className="ok">✓</b> Ready in 312 ms{'\n'}
+          {'  '}Local: <b className="u">http://localhost:3000</b>
+        </pre>
+      </div>
+      <div className="vs-status">
+        <span>
+          <GitBranch size={14} /> main
+        </span>
+        <span>TypeScript React</span>
+        <span>Ln 12, Col 1</span>
+      </div>
+    </div>
+  );
+}
+
+/** Lines of plain text, with a few kinds of colour picked out by simple rules. */
+const mdLine = (l: string): ReactNode => {
+  if (l.startsWith('# ')) return <b className="h">{l}</b>;
+  if (l.startsWith('>')) return <b className="q">{l}</b>;
+  return l.split(/("[^"]*"|--px-\*|--px-[a-z-]+|`[^`]*`)/g).map((t, i) =>
+    /^"/.test(t) ? (
+      <b key={i} className="s">
+        {t}
+      </b>
+    ) : /^--px/.test(t) || /^`/.test(t) ? (
+      <b key={i} className="a">
+        {t}
+      </b>
+    ) : (
+      t
+    ),
+  );
+};
+const jsonLine = (l: string): ReactNode => {
+  const m = l.match(/^(\s*)("[^"]+")(: )?(.*)$/);
+  if (!m) return l;
+  const [, sp, key, colon, rest] = m;
+  const val = rest ? (
+    /^"/.test(rest) ? (
+      <b className="s">{rest}</b>
+    ) : (
+      <b className="t">{rest}</b>
+    )
+  ) : null;
+  return (
+    <>
+      {sp}
+      <b className="a">{key}</b>
+      {colon}
+      {val}
+    </>
+  );
+};
+const LLMS = [
+  '# Pixxels Design System',
+  '',
+  '> A design system with React components, design tokens',
+  '> and icons. Use them to build screens, instead of',
+  '> writing custom styles.',
+  '',
+  'Rules for building with Pixxels:',
+  '',
+  '- Import components from "@pixxels/react".',
+  '  Do not rebuild a component that exists.',
+  '- Use the --px-* CSS variables for colour, spacing,',
+  '  radius, type and shadow.',
+  '- Do not hard-code hex values or pixel sizes.',
+  '- Icons come from "@pixxels/icons".',
+  '',
+  'Machine-readable files:',
+  '',
+  '- components.json: every component, with its props',
+  '- llms-full.txt: all documentation in one file',
+  '- DESIGN.md: principles, tokens, states and accessibility',
+];
+const COMP = [
+  '{',
+  '  "name": "Button",',
+  '  "import": "import { Button } from \'@pixxels/react\';",',
+  '  "summary": "Starts an action.",',
+  '  "props": [',
+  '    {',
+  '      "name": "variant",',
+  "      \"type\": \"'filled' | 'tonal' | 'outline' | 'text'\",",
+  '      "required": false,',
+  '      "default": "filled"',
+  '    },',
+  '    {',
+  '      "name": "size",',
+  "      \"type\": \"'lg' | 'md' | 'sm'\",",
+  '      "required": false,',
+  '      "default": "md"',
+  '    }',
+  '  ],',
+  '  "tokensUsed": ["--px-color-primary", "--px-radius-md"]',
+  '}',
+];
+
+/** AI-ready: the plain files themselves, open side by side in an editor. */
+function AiFiles() {
+  return (
+    <div className="vs vs--ai" data-focus="true" aria-hidden="true">
+      <div className="vs-title">
+        <i />
+        <i />
+        <i />
+        <span>llms.txt — pixxels-design-system</span>
+      </div>
+      <div className="vs-body">
+        <div className="vs-act">
+          <Files size={26} weight="fill" />
+          <MagnifyingGlass size={26} />
+          <GitBranch size={26} />
+          <Package size={26} />
+        </div>
+        <div className="vs-side">
+          <small>Explorer</small>
+          <Tree depth={0} dir label="pixxels-design-system" />
+          <Tree depth={1} label="llms.txt" on />
+          <Tree depth={1} label="llms-full.txt" />
+          <Tree depth={1} label="components.json" />
+          <Tree depth={1} label="DESIGN.md" />
+          <Tree depth={1} dir label="docs" />
+          <Tree depth={1} label="robots.txt" />
+        </div>
+        <div className="vs-split">
+          <div className="vs-ed">
+            <div className="vs-tabs">
+              <span className="is-on">llms.txt</span>
+            </div>
+            <div className="vs-code vs-code--md">
+              {LLMS.map((l, i) => (
+                <div key={i} className="vs-ln">
+                  <em>{i + 1}</em>
+                  <span>{mdLine(l)}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="vs-ed">
+            <div className="vs-tabs">
+              <span className="is-on">components.json</span>
+            </div>
+            <div className="vs-code vs-code--md">
+              {COMP.map((l, i) => (
+                <div key={i} className="vs-ln">
+                  <em>{i + 1}</em>
+                  <span>{jsonLine(l)}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="vs-status">
+        <span>Plain text</span>
+        <span>UTF-8</span>
+        <span>Readable by any tool</span>
+      </div>
+    </div>
+  );
+}
+
+/** About: the Pixxels logo, zoomed in until the whole screen is the mark: guides, selection box and cursor. */
+function Mark() {
+  return (
+    <svg
+      className="mk"
+      data-focus="true"
+      width="1440"
+      height="940"
+      viewBox="0 0 1440 940"
+      aria-hidden="true"
+    >
+      <rect width="1440" height="940" fill="#fff" />
+      <g transform="translate(113.0 -57.0) scale(1.07)">
+        <g className="mk-guides">
+          <path d="M128 -1200V2400M520 -1200V2400M-1200 128H2400M-1200 520H2400" />
+        </g>
+        <rect className="mk-box" x="128" y="128" width="392" height="392" />
+        <g className="mk-cursor">
+          <path d="M238 210 L443 290 Q455 298 443 312 L360 342 L330 428 Q318 442 305 428 L228 228 Q225 210 238 210 Z" />
+        </g>
+        <g className="mk-handles">
+          <circle cx="128" cy="128" r="27" />
+          <circle cx="520" cy="128" r="27" />
+          <circle cx="128" cy="520" r="27" />
+          <circle cx="520" cy="520" r="27" />
+        </g>
+        <g className="mk-chip" transform="translate(190 566)">
+          <rect width="268" height="54" rx="8" />
+          <text x="134" y="36" textAnchor="middle">
+            Pixxels Design System
+          </text>
+        </g>
+      </g>
+    </svg>
+  );
+}
+
 const SCREENS: Record<string, ReactNode> = {
   button: (
     <Workspace
@@ -673,12 +1081,11 @@ const SCREENS: Record<string, ReactNode> = {
   ),
   table: <Workspace tableFocus />,
   /* The Get started overview: the whole product screen, not one component. */
-  overview: (
-    <Workspace
-      whole
-      header={<PageHead title="Team" sub="Invite people and choose what they can open." />}
-    />
-  ),
+  overview: <Workspace whole />,
+  'gs-design': <Workspace whole over={<DesignGuides />} />,
+  'gs-develop': <Vscode />,
+  'gs-ai': <AiFiles />,
+  'gs-about': <AboutShowcase />,
   pagination: (
     <Workspace
       pagination={

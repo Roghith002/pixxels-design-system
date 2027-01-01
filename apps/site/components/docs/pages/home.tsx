@@ -60,143 +60,176 @@ export function DocsHome() {
           <code>{INSTALL}</code>
           <CopyButton text={INSTALL} />
         </div>
-        <div className="dx-hero__cta">
-          <Link className="dx-btn dx-btn--fill" href="/docs/get-started/develop/">
-            Get started <Arrow />
-          </Link>
-          <Link className="dx-btn" href="/docs/components/">
-            Browse components
-          </Link>
-        </div>
       </div>
 
-      <ul className="dx-stats" aria-label="Pixxels at a glance">
-        <li>
-          <b>319</b>
-          <span>design tokens</span>
-        </li>
-        <li>
-          <b>{COMPONENT_LIST.length}</b>
-          <span>React components</span>
-        </li>
-        <li>
-          <b>4</b>
-          <span>packages on npm</span>
-        </li>
-        <li>
-          <b>1</b>
-          <span>set of names, in Figma and code</span>
-        </li>
+      <ul className="ov-stats" aria-label="Pixxels at a glance">
+        {[
+          [String(COMPONENT_LIST.length), 'React components'],
+          ['319', 'design tokens'],
+          ['4', 'packages on npm'],
+          ['1', 'set of names, in Figma and code'],
+        ].map(([n, l]) => (
+          <li key={l}>
+            <b>{n}</b>
+            <span>{l}</span>
+          </li>
+        ))}
       </ul>
 
-      <H2>Start here</H2>
-      <div className="dx-feat">
-        <Link className="dx-feat__c" href="/docs/get-started/design/">
-          <div className="dx-feat__art dx-feat__art--ramp" aria-hidden="true">
-            {[100, 200, 300, 400, 500, 600, 700, 800].map((n) => (
-              <i key={n} style={{ background: `var(--px-color-primary-${n})` }} />
-            ))}
-          </div>
-          <b>Design</b>
-          <span>Use the Figma library, with variables that match the code.</span>
-        </Link>
-        <Link className="dx-feat__c" href="/docs/get-started/develop/">
-          <div className="dx-feat__art dx-feat__art--code" aria-hidden="true">
-            <code>
-              <span className="tk-k">import</span> {'{ Button }'}
-            </code>
-            <code>
-              <span className="tk-k">from</span>{' '}
-              <span className="tk-s">&apos;@pixxels/react&apos;</span>
-            </code>
-            <code>
-              <span className="tk-f">&lt;Button</span> <span className="tk-a">variant</span>=
-              <span className="tk-s">&quot;filled&quot;</span>
-              <span className="tk-f">&gt;</span>
-            </code>
-          </div>
-          <b>Develop</b>
-          <span>Install the packages and build with typed React components.</span>
-        </Link>
-        <Link className="dx-feat__c" href="/docs/foundations/theming/">
-          <div className="dx-feat__art dx-feat__art--brand" aria-hidden="true">
-            <i style={{ background: 'var(--px-color-primary-500)' }} />
-            <i style={{ background: 'var(--px-color-info-500)' }} />
-            <i style={{ background: 'var(--px-color-success-500)' }} />
-            <i style={{ background: 'var(--px-color-warning-500)' }} />
-          </div>
-          <b>Make it yours</b>
-          <span>Change the brand colour and every component follows.</span>
-        </Link>
-      </div>
+      <section className="ov-sec">
+        <H2>Start here</H2>
+        <p className="ov-intro">
+          Pick the path that matches your work. All three use the same names.
+        </p>
+        <div className="ov-paths">
+          {[
+            {
+              href: '/docs/get-started/design/',
+              n: '01',
+              t: 'Design',
+              d: 'Use the Figma library, with variables that match the code.',
+              art: (
+                <div className="ov-art ov-art--ramp">
+                  {[100, 200, 300, 400, 500, 600, 700, 800].map((n) => (
+                    <i key={n} style={{ background: `var(--px-color-primary-${n})` }} />
+                  ))}
+                </div>
+              ),
+            },
+            {
+              href: '/docs/get-started/develop/',
+              n: '02',
+              t: 'Develop',
+              d: 'Install the packages and build with typed React components.',
+              art: (
+                <div className="ov-art ov-art--code">
+                  <code>
+                    <span className="tk-k">import</span> {'{ Button }'}
+                  </code>
+                  <code>
+                    <span className="tk-k">from</span>{' '}
+                    <span className="tk-s">&apos;@pixxels/react&apos;</span>
+                  </code>
+                </div>
+              ),
+            },
+            {
+              href: '/docs/foundations/theming/',
+              n: '03',
+              t: 'Make it yours',
+              d: 'Change the brand colour and every component follows.',
+              art: (
+                <div className="ov-art ov-art--brand">
+                  {['primary', 'info', 'success', 'warning'].map((c) => (
+                    <i key={c} style={{ background: `var(--px-color-${c}-500)` }} />
+                  ))}
+                </div>
+              ),
+            },
+          ].map((c) => (
+            <Link key={c.n} href={c.href} className="ov-path">
+              {c.art}
+              <span className="ov-path__n">{c.n}</span>
+              <b>{c.t}</b>
+              <span className="ov-path__d">{c.d}</span>
+              <span className="ov-path__go">
+                Open <Arrow />
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
 
-      <H2>Foundations</H2>
-      <div className="dx-tiles">
-        <Tile
-          href="/docs/foundations/colour/"
-          title="Colour"
-          desc="Ramps and roles."
-          art={
-            <>
-              {[200, 400, 600, 800].map((n) => (
-                <i
-                  key={n}
-                  className="dx-sq"
-                  style={{ background: `var(--px-color-primary-${n})` }}
-                />
-              ))}
-            </>
-          }
-        />
-        <Tile
-          href="/docs/foundations/typography/"
-          title="Typography"
-          desc="Type styles and weights."
-          art={<span className="dx-aa">Aa</span>}
-        />
-        <Tile
-          href="/docs/foundations/spacing/"
-          title="Spacing"
-          desc="One scale for every gap."
-          art={
-            <>
-              {[8, 16, 24, 40].map((n) => (
-                <i key={n} className="dx-bar" style={{ width: n * 1.4 }} />
-              ))}
-            </>
-          }
-        />
-        <Tile
-          href="/docs/foundations/radius/"
-          title="Radius"
-          desc="Corner values."
-          art={
-            <>
-              {['xs', 'md', 'xl', 'full'].map((n) => (
-                <i key={n} className="dx-rd" style={{ borderRadius: `var(--px-radius-${n})` }} />
-              ))}
-            </>
-          }
-        />
-        <Tile
-          href="/docs/foundations/elevation/"
-          title="Elevation"
-          desc="Shadows that show layers."
-          art={
-            <>
-              {['sm', 'lg'].map((n) => (
-                <i key={n} className="dx-el" style={{ boxShadow: `var(--px-shadow-down-${n})` }} />
-              ))}
-            </>
-          }
-        />
-        <Tile
-          href="/docs/tokens/"
-          title="Tokens"
-          desc="Every value, searchable."
-          art={<span className="dx-tk">--px-color-primary</span>}
-        />
-      </div>
+      <section className="ov-sec">
+        <H2>What is inside</H2>
+        <p className="ov-intro">The foundations every component is built from.</p>
+        <div className="ov-grid">
+          {[
+            {
+              href: '/docs/foundations/colour/',
+              t: 'Colour',
+              d: 'Ramps and roles.',
+              art: (
+                <>
+                  {[200, 400, 600, 800].map((n) => (
+                    <i
+                      key={n}
+                      className="ov-sq"
+                      style={{ background: `var(--px-color-primary-${n})` }}
+                    />
+                  ))}
+                </>
+              ),
+            },
+            {
+              href: '/docs/foundations/typography/',
+              t: 'Typography',
+              d: 'Type styles and weights.',
+              art: <span className="ov-aa">Aa</span>,
+            },
+            {
+              href: '/docs/foundations/spacing/',
+              t: 'Spacing',
+              d: 'One scale for every gap.',
+              art: (
+                <span className="ov-bars">
+                  {[10, 18, 26, 38].map((n) => (
+                    <i key={n} style={{ width: n }} />
+                  ))}
+                </span>
+              ),
+            },
+            {
+              href: '/docs/foundations/radius/',
+              t: 'Radius',
+              d: 'Corner values.',
+              art: (
+                <>
+                  {['xs', 'md', 'xl', 'full'].map((n) => (
+                    <i
+                      key={n}
+                      className="ov-rd"
+                      style={{ borderRadius: `var(--px-radius-${n})` }}
+                    />
+                  ))}
+                </>
+              ),
+            },
+            {
+              href: '/docs/foundations/elevation/',
+              t: 'Elevation',
+              d: 'Shadows that show layers.',
+              art: (
+                <>
+                  {['sm', 'lg'].map((n) => (
+                    <i
+                      key={n}
+                      className="ov-el"
+                      style={{ boxShadow: `var(--px-shadow-down-${n})` }}
+                    />
+                  ))}
+                </>
+              ),
+            },
+            {
+              href: '/docs/tokens/',
+              t: 'Tokens',
+              d: 'Every value, searchable.',
+              art: <span className="ov-tk">--px-</span>,
+            },
+          ].map((c) => (
+            <Link key={c.t} href={c.href} className="ov-tile">
+              <span className="ov-tile__art" aria-hidden="true">
+                {c.art}
+              </span>
+              <span className="ov-tile__t">
+                <b>{c.t}</b>
+                <span>{c.d}</span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
 
       <H2>Quick start</H2>
       <p>Install the packages, load the stylesheet once, and use a component.</p>
@@ -210,12 +243,29 @@ export function Save() {
 }`}
       />
 
-      <H2>How it fits together</H2>
-      <p>
-        Tokens are the base. Components use only tokens, never raw values, so changing a token
-        changes every component that uses it. The Figma library uses the same names, so a designer
-        and a developer can talk about “primary” or “space-16” and mean the same thing.
-      </p>
+      <section className="ov-sec">
+        <H2>How it fits together</H2>
+        <ol className="ov-flow">
+          {[
+            ['Tokens', 'The base values: colour, type, space, radius and shadow.'],
+            ['Components', 'Built only from tokens, never raw values.'],
+            [
+              'Figma and code',
+              'The same names in both, so a designer and a developer mean the same thing.',
+            ],
+          ].map(([t, d], i) => (
+            <li key={t}>
+              <span className="ov-flow__n">{i + 1}</span>
+              <b>{t}</b>
+              <span>{d}</span>
+            </li>
+          ))}
+        </ol>
+        <p>
+          Change a token and every component that uses it changes with it. Ask for “primary” or
+          “space-16” in design or in code and you get the same thing.
+        </p>
+      </section>
       <p>
         Pixxels is early. Expect changes, and report anything missing on{' '}
         <a href={`${GITHUB}/issues`} target="_blank" rel="noreferrer">
