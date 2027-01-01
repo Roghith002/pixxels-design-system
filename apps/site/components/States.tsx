@@ -51,6 +51,7 @@ function StatesLive() {
     create: null,
   });
   const curEl = useRef<HTMLDivElement>(null);
+  const formEl = useRef<HTMLFormElement>(null);
   const pos = useRef<{ x: number; y: number } | null>(null);
   const side = useRef(1);
   const run = useRef(0);
@@ -74,6 +75,22 @@ function StatesLive() {
     typeof window !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const blocked = !agree || !validEmail(text);
 
+  /* On narrow screens the whole card scales down to fit, so it keeps exactly the same design. */
+  useEffect(() => {
+    const sg = stage.current;
+    const f = formEl.current;
+    if (!sg || !f) return;
+    const fit = () => {
+      const pad = parseFloat(getComputedStyle(sg).paddingLeft) || 0;
+      const sc = Math.min(1, (sg.clientWidth - 2 * pad) / f.offsetWidth);
+      f.style.setProperty('--sc', sc.toFixed(4));
+      f.style.marginBlock = `${(-(f.offsetHeight * (1 - sc)) / 2).toFixed(1)}px`;
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(sg);
+    return () => ro.disconnect();
+  }, []);
   const put = (key: Key, state: string) => {
     setSt((o) => ({ ...o, [key]: state }));
     setNow({ key, state });
@@ -289,7 +306,12 @@ function StatesLive() {
         <i className="st__x st__x--tr" style={{ opacity: 1 }} />
         <i className="st__x st__x--bl" style={{ opacity: 1 }} />
         <i className="st__x st__x--br" style={{ opacity: 1 }} />
-        <form className="sd__form" onSubmit={(e) => e.preventDefault()} aria-label="Sign up form">
+        <form
+          ref={formEl}
+          className="sd__form"
+          onSubmit={(e) => e.preventDefault()}
+          aria-label="Sign up form"
+        >
           <div className="sd__head">
             <img src={asset('/brand/logomark.png')} alt="" width={40} height={40} />
             <div>
@@ -424,53 +446,6 @@ function StatesLive() {
   );
 }
 
-/* Phone table: Button, Toggle and Checkbox only, states down the side. */
-const PHONE_STATES = ['Default', 'Hover', 'Focus', 'Disabled'];
-const PHONE_PIN: Record<string, string> = { Hover: 'hover', Focus: 'focus' };
-function PhoneTable() {
-  return (
-    <div className="sg__scroll sp" role="region" aria-label="Button, toggle and checkbox states">
-      <div
-        className="sg__grid"
-        role="table"
-        aria-label="States"
-        style={{ ['--cols' as string]: 3 } as React.CSSProperties}
-      >
-        <div className="sg__row sg__row--head" role="row">
-          <span role="columnheader">State</span>
-          <span role="columnheader">Button</span>
-          <span role="columnheader">Toggle</span>
-          <span role="columnheader">Checkbox</span>
-        </div>
-        {PHONE_STATES.map((s) => (
-          <div className="sg__row" role="row" key={s}>
-            <span className="sg__name" role="rowheader">
-              <span>{s}</span>
-            </span>
-            <div role="cell" className="sg__cell">
-              <div className="sg__demo" data-pin={PHONE_PIN[s]} inert>
-                <Button variant="filled" size="sm" disabled={s === 'Disabled'}>
-                  Create
-                </Button>
-              </div>
-            </div>
-            <div role="cell" className="sg__cell">
-              <div className="sg__demo" data-pin={PHONE_PIN[s]} inert>
-                <Toggle aria-label="Toggle" defaultChecked disabled={s === 'Disabled'} />
-              </div>
-            </div>
-            <div role="cell" className="sg__cell">
-              <div className="sg__demo" data-pin={PHONE_PIN[s]} inert>
-                <Checkbox aria-label="Checkbox" defaultChecked disabled={s === 'Disabled'} />
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 export function StatesSection() {
   const ref = useRef<HTMLElement>(null);
   // Once Examples has slid over this section it is hidden completely, so it can never show through while Builders arrives.
@@ -526,17 +501,9 @@ export function StatesSection() {
             Every state, drawn.
           </h2>
         </div>
-        <p className="st__lede">
-          <span className="sl__only-live">
-            Watch the controls move through every state, one by one.
-          </span>
-          <span className="sl__only-phone">
-            Every state is designed for each control, so nothing is left to guess.
-          </span>
-        </p>
+        <p className="st__lede">Watch the controls move through every state, one by one.</p>
       </div>
       <StatesLive />
-      <PhoneTable />
     </section>
   );
 }

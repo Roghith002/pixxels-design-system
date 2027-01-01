@@ -168,53 +168,111 @@ export function TokenStory() {
     return () => rm.removeEventListener('change', upd);
   }, []);
 
+  /* Where we are in the story is read from the scroll position, so step 01 shows the moment the section pins.
+     One wheel notch, one swipe or one key press moves exactly one step; at the first and last step the page
+     scrolls on as normal. */
   useEffect(() => {
     if (flat) return;
-    const io = new IntersectionObserver(
-      (es) => {
-        es.forEach((e) => {
-          if (e.isIntersecting) setA(Number((e.target as HTMLElement).dataset.i));
-        });
-      },
-      { rootMargin: '-50% 0px -50% 0px' },
-    );
-    marks.current.forEach((m) => m && io.observe(m));
-    return () => io.disconnect();
-  }, [flat]);
-
-  // Smooth progress: how far the page has scrolled between the first and the last step.
-  useEffect(() => {
-    if (flat) return;
+    const pinTop = () =>
+      parseFloat(getComputedStyle(document.querySelector('.sty__stick')!).top) || 0;
+    const geo = () => {
+      const m0 = marks.current[0];
+      const m1 = marks.current[1];
+      if (!m0 || !m1) return null;
+      const t0 = m0.getBoundingClientRect().top;
+      const step = m1.getBoundingClientRect().top - t0;
+      return { d: pinTop() - t0, step, start: scrollY + t0 - pinTop() };
+    };
     let raf = 0;
     const update = () => {
       raf = 0;
-      const first = marks.current[0];
-      const last = marks.current[STEPS.length - 1];
-      if (!first || !last || !prog.current) return;
-      const mid = innerHeight / 2;
-      const a0 = first.getBoundingClientRect().top;
-      const a1 = last.getBoundingClientRect().top;
-      const p = a1 === a0 ? 0 : Math.min(1, Math.max(0, (mid - a0) / (a1 - a0)));
+      const g = geo();
+      if (!g || !prog.current) return;
+      const last = (STEPS.length - 1) * g.step;
+      const p = Math.min(1, Math.max(0, g.d / last));
       prog.current.style.setProperty('--pg', p.toFixed(4));
+      setA(Math.min(STEPS.length - 1, Math.max(0, Math.round(g.d / g.step))));
     };
     const queue = () => {
       if (!raf) raf = requestAnimationFrame(update);
     };
     update();
+
+    let lock = 0;
+    let lastWheel = 0;
+    let used = false;
+    // Which step to move to from here, or -1 when the page should just scroll on.
+    const target = (dir: number) => {
+      const g = geo();
+      if (!g) return null;
+      const last = (STEPS.length - 1) * g.step;
+      if (g.d < -2 || g.d > last + 2) return null;
+      const k = dir > 0 ? Math.floor(g.d / g.step + 0.02) + 1 : Math.ceil(g.d / g.step - 0.02) - 1;
+      if (k < 0 || k > STEPS.length - 1) return null;
+      return g.start + k * g.step;
+    };
+    const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+      const y = target(Math.sign(e.deltaY));
+      if (y === null) return;
+      e.preventDefault();
+      const now = performance.now();
+      const fresh = now - lastWheel > 110;
+      lastWheel = now;
+      if (fresh) used = false;
+      if (used || now < lock) return;
+      used = true;
+      lock = now + 600;
+      scrollTo({ top: y, behavior: 'smooth' });
+    };
+    let ty = 0;
+    let dy = 0;
+    const onTouchStart = (e: TouchEvent) => {
+      ty = e.touches[0].clientY;
+      dy = 0;
+    };
+    const onTouchMove = (e: TouchEvent) => {
+      dy = ty - e.touches[0].clientY;
+      if (target(Math.sign(dy || 1)) !== null && e.cancelable) e.preventDefault();
+    };
+    // The step is taken when the finger lifts, so the browser cannot cancel the glide.
+    const onTouchEnd = () => {
+      if (Math.abs(dy) < 36 || performance.now() < lock) return;
+      const y = target(Math.sign(dy));
+      dy = 0;
+      if (y === null) return;
+      lock = performance.now() + 600;
+      scrollTo({ top: y, behavior: 'smooth' });
+    };
     addEventListener('scroll', queue, { passive: true });
     addEventListener('resize', queue);
+    addEventListener('wheel', onWheel, { passive: false });
+    addEventListener('touchstart', onTouchStart, { passive: true });
+    addEventListener('touchmove', onTouchMove, { passive: false });
+    addEventListener('touchend', onTouchEnd, { passive: true });
     return () => {
       removeEventListener('scroll', queue);
       removeEventListener('resize', queue);
+      removeEventListener('wheel', onWheel);
+      removeEventListener('touchstart', onTouchStart);
+      removeEventListener('touchmove', onTouchMove);
+      removeEventListener('touchend', onTouchEnd);
       cancelAnimationFrame(raf);
     };
   }, [flat]);
 
-  const go = (i: number) =>
-    marks.current[i]?.scrollIntoView({
+  const go = (i: number) => {
+    const m0 = marks.current[0];
+    const m1 = marks.current[1];
+    if (!m0 || !m1) return;
+    const pin = parseFloat(getComputedStyle(document.querySelector('.sty__stick')!).top) || 0;
+    const t0 = m0.getBoundingClientRect().top;
+    const step = m1.getBoundingClientRect().top - t0;
+    scrollTo({
+      top: scrollY + t0 - pin + i * step,
       behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-      block: 'start',
     });
+  };
 
   return (
     <section
