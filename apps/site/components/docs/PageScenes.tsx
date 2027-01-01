@@ -4,6 +4,23 @@ import { allTokens } from '@/lib/tokens';
 import { Avatar, AvatarGroup, Badge, Button, Checkbox, TextArea, TextField, Toggle } from '../ui';
 import {
   ArrowRight,
+  ArrowUpRight,
+  Check,
+  Code,
+  Columns,
+  DotsThreeVertical,
+  Export,
+  Files,
+  FunnelSimple,
+  GitBranch,
+  Kanban,
+  List,
+  Paper,
+  Ruler,
+  Sparkle,
+  Terminal,
+  UserPlus,
+  X,
   Bell,
   BookOpen,
   ChatCircle,
@@ -33,96 +50,181 @@ const face = (slug: string) => asset(`/people/${slug}.jpg`);
 const STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900];
 const val = (name: string) => allTokens().find((t) => t.name === name)?.resolved ?? '';
 
+const RULER_X = [0, 100, 200, 300, 400, 500];
+const RULER_Y = [100, 200, 300];
+
+/** The rulers along the top and left of a hero board, as in Figma. */
+function Board({ children, tone }: { children: ReactNode; tone?: 'grey' }) {
+  return (
+    <div className={`mk${tone ? ` mk--${tone}` : ''}`}>
+      <div className="mk-rt" aria-hidden="true">
+        {RULER_X.map((x) => (
+          <b key={x} style={{ left: 22 + x }}>
+            {x}
+          </b>
+        ))}
+      </div>
+      <div className="mk-rl" aria-hidden="true">
+        {RULER_Y.map((y) => (
+          <b key={y} style={{ top: y }}>
+            {y}
+          </b>
+        ))}
+      </div>
+      <div className="mk-in">{children}</div>
+    </div>
+  );
+}
+
+const Tag = ({ x, y, children }: { x: number; y: number; children: ReactNode }) => (
+  <span className="mk-tag" style={{ left: x, top: y }}>
+    {children}
+  </span>
+);
+
 function Colour() {
   const rows = ['primary', 'neutral', 'success', 'warning', 'error'];
   return (
-    <div className="ps-pal">
-      {rows.map((r) => (
-        <div key={r} className="ps-pal__row">
-          <span>{r}</span>
-          {STEPS.map((s) => (
-            <i key={s} style={{ background: `var(--px-color-${r}-${s})` }} />
+    <>
+      <div className="mk-rw">
+        <div className="mk-rt" aria-hidden="true">
+          {RULER_X.map((x) => (
+            <b key={x} style={{ left: 22 + x }}>
+              {x}
+            </b>
           ))}
         </div>
-      ))}
-      <div className="ps-pal__nums">
-        <span />
-        {STEPS.map((s) => (
-          <small key={s}>{s}</small>
-        ))}
+        <div className="mk-rl" aria-hidden="true">
+          {RULER_Y.map((y) => (
+            <b key={y} style={{ top: y }}>
+              {y}
+            </b>
+          ))}
+        </div>
       </div>
-    </div>
+      <div className="ps-pal">
+        {rows.map((r) => (
+          <div key={r} className="ps-pal__row">
+            <span>{r}</span>
+            {STEPS.map((s) => (
+              <i key={s} style={{ background: `var(--px-color-${r}-${s})` }} />
+            ))}
+          </div>
+        ))}
+        <div className="ps-pal__nums">
+          <span />
+          {STEPS.map((s) => (
+            <small key={s}>{s}</small>
+          ))}
+        </div>
+      </div>
+    </>
   );
 }
 
 function Typography() {
-  const rows: [string, string][] = [
-    ['display-md', 'Display'],
-    ['heading-lg', 'Heading'],
-    ['title-lg', 'Title'],
-    ['body-lg', 'Body text for reading'],
-    ['label-md', 'Label'],
+  const rows: [string, string, string, string, number][] = [
+    ['display-md', 'Display', '40/48', '600', 40],
+    ['heading-lg', 'Heading', '28/36', '600', 28],
+    ['title-lg', 'Title', '20/28', '600', 20],
+    ['body-lg', 'Body text for reading', '16/24', '400', 16],
+    ['label-md', 'LABEL', '12/16', '500', 12],
   ];
   return (
-    <div className="ps-type">
-      <b>Aa</b>
-      <div>
-        {rows.map(([k, t]) => (
-          <p
-            key={k}
-            style={{
-              fontSize: `var(--px-text-${k}-size)`,
-              lineHeight: `var(--px-text-${k}-line-height)`,
-            }}
-          >
-            {t}
-            <small>{k}</small>
-          </p>
-        ))}
+    <Board>
+      <div className="mk-ty">
+        <b>Aa</b>
+        <div className="mk-tl">
+          {rows.map(([k, t, size, w, px]) => (
+            <p key={k}>
+              <span
+                style={{ fontSize: px, lineHeight: `${Math.round(px * 1.2)}px`, fontWeight: w }}
+              >
+                {t}
+              </span>
+              <code>
+                {k} · {size}
+              </code>
+            </p>
+          ))}
+        </div>
       </div>
-    </div>
+      <Tag x={24} y={196}>
+        Nunito Sans · Semibold 600
+      </Tag>
+    </Board>
   );
 }
-
 function Spacing() {
   return (
-    <div className="ps-space">
-      {[4, 8, 12, 16, 24, 32, 48, 64].map((n) => (
-        <div key={n}>
-          <small>{n}</small>
-          <i style={{ width: `var(--px-space-${n})` }} />
-          <code>space-{n}</code>
-        </div>
-      ))}
-    </div>
+    <Board>
+      <div className="mk-sp">
+        {[4, 8, 12, 16, 24, 32, 48, 64].map((n) => (
+          <div key={n}>
+            <span className="mono">{n}</span>
+            <i style={{ width: `calc(var(--px-space-${n}) * 4.2)` }}>
+              <u>space-{n}</u>
+            </i>
+          </div>
+        ))}
+      </div>
+      <Tag x={212} y={119}>
+        space-16 · 16px
+      </Tag>
+    </Board>
   );
 }
-
 function Radius() {
+  const steps: [string, string][] = [
+    ['none', '0'],
+    ['xs', '4px'],
+    ['md', '8px'],
+    ['xl', '16px'],
+    ['2xl', '20px'],
+    ['3xl', '24px'],
+    ['5xl', '48px'],
+    ['full', 'full'],
+  ];
   return (
-    <div className="ps-rad">
-      {['xs', 'md', 'xl', '3xl', 'full'].map((r) => (
-        <div key={r}>
-          <i style={{ borderRadius: `var(--px-radius-${r})` }} />
-          <code>{r}</code>
-        </div>
-      ))}
-    </div>
+    <Board>
+      <div className="mk-rd">
+        {steps.map(([k, v]) => (
+          <div key={k}>
+            <i
+              className={k === 'xl' ? 'g' : ''}
+              style={{ borderRadius: `var(--px-radius-${k})` }}
+            />
+            <code>
+              {k} · {v}
+            </code>
+          </div>
+        ))}
+      </div>
+    </Board>
   );
 }
-
 function Elevation() {
+  const down = ['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl'];
   return (
-    <div className="ps-elev">
-      {['xs', 'md', 'xl', '3xl'].map((r) => (
-        <div key={r} style={{ boxShadow: `var(--px-shadow-down-${r})` }}>
-          <code>down-{r}</code>
+    <Board>
+      <div className="mk-eb">
+        <div className="mk-ev">
+          {down.map((k) => (
+            <div key={k} style={{ boxShadow: `var(--px-shadow-down-${k})` }}>
+              <code>down-{k}</code>
+            </div>
+          ))}
+          <div style={{ boxShadow: 'var(--px-shadow-up-md)' }}>
+            <code>up-md</code>
+          </div>
         </div>
-      ))}
-    </div>
+        <Tag x={22} y={250}>
+          7 levels · down and up
+        </Tag>
+      </div>
+    </Board>
   );
 }
-
 function Icons() {
   const list = [
     House,
@@ -141,63 +243,118 @@ function Icons() {
     Plus,
     ChatCircle,
     BookOpen,
+    Cube,
+    Lightning,
+    Faders,
+    Info,
+    Warning,
+    CheckCircle,
+    Code,
+    Export,
+    ArrowRight,
+    ArrowUpRight,
+    Check,
+    X,
+    List,
+    Columns,
+    Paper,
+    Ruler,
+    Terminal,
+    GitBranch,
+    Kanban,
+    Files,
+    Sparkle,
+    DotsThreeVertical,
+    FunnelSimple,
+    UserPlus,
   ];
   return (
-    <div className="ps-iconscene">
-      <div className="ps-iconscene__brand">
-        <i>
-          <img src={asset('/brand/phosphor-logo.png')} alt="" width={56} height={56} />
-        </i>
-        <div>
-          <b>Phosphor Icons</b>
-          <small>The icon family behind Pixxels</small>
-        </div>
-      </div>
-      <div className="ps-icons">
+    <Board>
+      <div className="mk-icg">
         {list.map((I, i) => (
           <span key={i}>
             <I size={26} />
           </span>
         ))}
       </div>
-    </div>
+    </Board>
   );
 }
-
 function Theming() {
-  const teal: CSSProperties = {
-    ['--px-color-primary' as string]: '#0f766e',
-    ['--px-color-primary-500' as string]: '#0f766e',
-    ['--px-color-primary-600' as string]: '#0d6a63',
-    ['--px-color-primary-container' as string]: '#ccfbf1',
-    ['--px-color-primary-50' as string]: '#f0fdfa',
-    ['--px-color-primary-100' as string]: '#ccfbf1',
-  };
-  const card = (name: string, style?: CSSProperties) => (
-    <div className="ps-theme__card" style={style}>
-      <b>{name}</b>
-      <div>
-        <Button variant="filled" size="md">
-          Continue
-        </Button>
-        <Button variant="outline" size="md">
-          Cancel
-        </Button>
-      </div>
-      <span>
-        <Toggle aria-label={`${name} setting`} defaultChecked />
-        <Checkbox label="Remember me" defaultChecked />
-      </span>
-    </div>
+  const teal = [
+    '#f0fdfa',
+    '#ccfbf1',
+    '#99f6e4',
+    '#5eead4',
+    '#14b8a6',
+    '#0f766e',
+    '#0d6a63',
+    '#115e59',
+    '#134e4a',
+    '#042f2e',
+  ];
+  const ramp = (r: string) =>
+    STEPS.map((n) => <i key={n} style={{ background: `var(--px-color-${r}-${n})` }} />);
+  const extras = (
+    <>
+      <div className="r">{ramp('success')}</div>
+      <div className="r">{ramp('error')}</div>
+    </>
   );
   return (
-    <div className="ps-theme">
-      {card('Pixxels default')}
-      {card('Your brand', teal)}
-    </div>
+    <Board>
+      <div className="mk-pg">
+        <section>
+          <h6>Pixxels default</h6>
+          <div className="r">{ramp('primary')}</div>
+          {extras}
+          <div className="roles">
+            <i style={{ background: 'var(--px-color-primary-500)', color: '#fff' }}>primary</i>
+            <i
+              style={{
+                background: 'var(--px-color-primary-50)',
+                color: 'var(--px-color-primary-700)',
+              }}
+            >
+              container
+            </i>
+            <i
+              style={{
+                background: '#fff',
+                border: '1px solid #e5e5e5',
+                color: 'var(--px-color-primary-700)',
+              }}
+            >
+              text
+            </i>
+          </div>
+        </section>
+        <section>
+          <h6>Your brand</h6>
+          <div className="r">
+            {teal.map((c) => (
+              <i key={c} style={{ background: c }} />
+            ))}
+          </div>
+          {extras}
+          <div className="roles">
+            <i style={{ background: '#0f766e', color: '#fff' }}>primary</i>
+            <i style={{ background: '#f0fdfa', color: '#115e59' }}>container</i>
+            <i style={{ background: '#fff', border: '1px solid #e5e5e5', color: '#115e59' }}>
+              text
+            </i>
+          </div>
+        </section>
+      </div>
+      <span className="mk-arrow" aria-hidden="true">
+        →
+      </span>
+      <Tag x={150} y={246}>
+        --px-color-primary: #0F766E
+      </Tag>
+    </Board>
   );
 }
-
 function Principles() {
   const rows: [typeof Info, string, string][] = [
     [Lightning, 'Calm first', 'Quiet surfaces, one strong colour.'],
@@ -287,24 +444,108 @@ function Content() {
 }
 
 function Layout() {
+  const cols = (n: number) => Array.from({ length: n }, (_, i) => <i key={i} />);
   return (
-    <div className="ps-grid">
-      <div className="ps-grid__cols">
-        {Array.from({ length: 12 }, (_, i) => (
-          <i key={i} />
-        ))}
+    <Board tone="grey">
+      <div className="mk-desk">
+        <div className="bar">
+          <i />
+          <i />
+          <i />
+        </div>
+        <div className="wf">
+          <div style={{ height: 22 }} />
+          <div className="wf-row">
+            <div style={{ gridColumn: '1 / 6' }} />
+            <div style={{ gridColumn: '6 / 11' }} />
+            <div style={{ gridColumn: '11 / 17' }} />
+          </div>
+          <div style={{ height: 108 }} />
+        </div>
+        <div className="mk-cols">{cols(16)}</div>
       </div>
-      <div className="ps-grid__blocks">
-        <span style={{ gridColumn: 'span 8' }}>8 columns</span>
-        <span style={{ gridColumn: 'span 4' }}>4</span>
-        <span style={{ gridColumn: 'span 4' }}>4</span>
-        <span style={{ gridColumn: 'span 4' }}>4</span>
-        <span style={{ gridColumn: 'span 4' }}>4</span>
+      <div className="mk-tab">
+        <div className="cs">{cols(12)}</div>
       </div>
-    </div>
+      <Tag x={56} y={34}>
+        Desktop · 16 columns · 16 gutter
+      </Tag>
+      <Tag x={328} y={216}>
+        Tablet · 12 columns · 24 gutter
+      </Tag>
+    </Board>
   );
 }
 
+function FoundationsScene() {
+  const tile = (name: string, note: string, body: ReactNode) => (
+    <div>
+      {body}
+      <small>
+        {name}
+        <em>{note}</em>
+      </small>
+    </div>
+  );
+  const ics = [House, Bell, Cube, Plus, Link, Stack];
+  return (
+    <Board>
+      <div className="mk-ov">
+        {tile(
+          'Colour',
+          '5 ramps',
+          <div className="mk-sw">
+            {[100, 300, 500, 700, 900].map((n) => (
+              <i key={n} style={{ background: `var(--px-color-primary-${n})` }} />
+            ))}
+          </div>,
+        )}
+        {tile('Typography', '5 groups', <div className="mk-aa">Aa</div>)}
+        {tile(
+          'Spacing',
+          '22 steps',
+          <div className="mk-bars">
+            {[12, 22, 38, 58, 84, 118].map((w) => (
+              <i key={w} style={{ width: w }} />
+            ))}
+          </div>,
+        )}
+        {tile(
+          'Radius',
+          '12 steps',
+          <div className="mk-rds">
+            <i style={{ borderRadius: 0 }} />
+            <i style={{ borderRadius: 8 }} />
+            <i style={{ borderRadius: 16 }} />
+            <i style={{ borderRadius: '50%' }} />
+          </div>,
+        )}
+        {tile(
+          'Elevation',
+          '14 levels',
+          <div className="mk-el">
+            <i style={{ left: 6, top: 14, boxShadow: 'var(--px-shadow-down-md)' }} />
+            <i style={{ left: 58, top: 2, boxShadow: 'var(--px-shadow-down-xl)' }} />
+          </div>,
+        )}
+        {tile(
+          'Icons',
+          '3 sizes',
+          <div className="mk-ic">
+            {ics.map((I, i) => (
+              <span key={i}>
+                <I size={16} />
+              </span>
+            ))}
+          </div>,
+        )}
+      </div>
+      <Tag x={42} y={-2}>
+        6 foundations
+      </Tag>
+    </Board>
+  );
+}
 function States() {
   return (
     <div className="ps-states">
@@ -589,79 +830,8 @@ function Contact() {
   );
 }
 
-function FoundationsScene() {
-  return (
-    <div className="ps-found">
-      <div className="ps-found__ramp">
-        {STEPS.map((n) => (
-          <i key={n} style={{ background: `var(--px-color-primary-${n})` }} />
-        ))}
-      </div>
-      <div className="ps-found__row">
-        <div className="ps-found__card">
-          <b>Aa</b>
-          <code>type</code>
-        </div>
-        <div className="ps-found__card">
-          <span>
-            {[8, 16, 24, 40].map((n) => (
-              <i key={n} style={{ width: n * 1.6 }} />
-            ))}
-          </span>
-          <code>space</code>
-        </div>
-        <div className="ps-found__card">
-          <span>
-            {['xs', 'md', 'xl'].map((r) => (
-              <em key={r} style={{ borderRadius: `var(--px-radius-${r})` }} />
-            ))}
-          </span>
-          <code>radius</code>
-        </div>
-        <div className="ps-found__card" style={{ boxShadow: 'var(--px-shadow-down-lg)' }}>
-          <span>
-            <em style={{ borderRadius: 'var(--px-radius-md)' }} />
-          </span>
-          <code>elevation</code>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ComponentsScene() {
-  return (
-    <div className="ps-comps">
-      <div className="ps-comps__row">
-        <Button variant="filled" size="md">
-          Create
-        </Button>
-        <Button variant="outline" size="md">
-          Cancel
-        </Button>
-        <Badge type="success" icon={CheckCircle}>
-          Active
-        </Badge>
-        <AvatarGroup>
-          {['emily-carter', 'ryan-brooks', 'aiko-tanaka'].map((g) => (
-            <Avatar key={g} src={face(g)} name={g.replace('-', ' ')} size="md" />
-          ))}
-        </AvatarGroup>
-      </div>
-      <div className="ps-comps__row">
-        <TextField label="Email" placeholder="name@company.com" readOnly />
-      </div>
-      <div className="ps-comps__row">
-        <Checkbox label="Remember me" defaultChecked />
-        <Toggle aria-label="Notifications" defaultChecked />
-      </div>
-    </div>
-  );
-}
-
 const SCENES: Record<string, () => ReactNode> = {
   foundations: FoundationsScene,
-  components: ComponentsScene,
   colour: Colour,
   typography: Typography,
   spacing: Spacing,

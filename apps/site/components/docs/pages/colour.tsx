@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import type { CSSProperties } from 'react';
 import CodeBlock from '../CodeBlock';
-import { DoDont, H2, H3, Why } from '../parts';
+import { DoDont, H2, H3 } from '../parts';
 import PageFrame from '../PageFrame';
 import RolesScreen from '../RolesScreen';
+import { Button } from '../../ui';
 import { byPrefix, colourRamps, colourRoles } from '@/lib/tokens';
 import { contrast } from '@/lib/palette';
 
@@ -90,13 +91,16 @@ function Pin({ n }: { n: number }) {
 }
 
 function Strengths() {
-  const rows: { id: (typeof FAMILIES)[number]; label: string }[] = [
-    { id: 'primary', label: 'Create' },
-    { id: 'success', label: 'Published' },
-    { id: 'warning', label: 'Review' },
-    { id: 'error', label: 'Delete' },
-    { id: 'info', label: 'Learn more' },
-  ];
+  const ids = ['primary', 'success', 'warning', 'error', 'info'] as const;
+  /** The real Button reads the primary roles, so each cell points them at another colour. */
+  const scope = (fill: string, on: string, container: string, skip = false): CSSProperties =>
+    skip
+      ? {}
+      : ({
+          ['--px-color-primary' as string]: fill,
+          ['--px-color-on-primary' as string]: on,
+          ['--px-color-primary-container' as string]: container,
+        } as CSSProperties);
   return (
     <div
       className="dx-cstr"
@@ -109,28 +113,31 @@ function Strengths() {
         <b>Soft</b>
         <b>Text only</b>
       </div>
-      {rows.map((r) => (
-        <div key={r.id} className="dx-cstr__row">
-          <span className="dx-cstr__n">{cap(r.id)}</span>
-          <span>
-            <i style={{ background: v(r.id), color: v(`on-${r.id}`) }}>{r.label}</i>
+      {ids.map((id) => (
+        <div key={id} className="dx-cstr__row">
+          <span className="dx-cstr__n">{cap(id)}</span>
+          <span style={scope(v(id), v(`on-${id}`), v(`${id}-container`), id === 'primary')}>
+            <Button variant="filled">Save changes</Button>
           </span>
-          <span>
-            <i style={{ background: v(`${r.id}-container`), color: v(`on-${r.id}-container`) }}>
-              {r.label}
-            </i>
+          <span
+            style={scope(
+              v(`on-${id}-container`),
+              v(`on-${id}`),
+              v(`${id}-container`),
+              id === 'primary',
+            )}
+          >
+            <Button variant="tonal">Save changes</Button>
           </span>
-          <span>
-            <i
-              style={{
-                color:
-                  r.id === 'warning'
-                    ? v('on-warning-container')
-                    : v(r.id === 'primary' ? 'primary' : r.id),
-              }}
-            >
-              {r.label}
-            </i>
+          <span
+            style={scope(
+              id === 'warning' ? v('on-warning-container') : v(id),
+              v(`on-${id}`),
+              v(`${id}-container`),
+              id === 'primary',
+            )}
+          >
+            <Button variant="text">Save changes</Button>
           </span>
         </div>
       ))}
@@ -279,10 +286,6 @@ export function Colour() {
         it. To try your own brand colours, open the{' '}
         <Link href="/docs/foundations/theming/">Colour playground</Link>.
       </p>
-      <Why>
-        Components ask for a job, such as <code>primary</code>, and never for a shade. A brand
-        change is then a handful of lines, not a search through every component.
-      </Why>
 
       <H2>How colour works</H2>
       <p>A shade becomes a role, and a component reads the role.</p>

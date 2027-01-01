@@ -15,7 +15,7 @@ import {
   WeightPair,
 } from '../IconScenes';
 import ColourPlayground from '../ColourPlayground';
-import { DoDont, H2, H3, Note, PageHead, Why } from '../parts';
+import { DoDont, H2, H3, Note, PageHead } from '../parts';
 import PageFrame from '../PageFrame';
 import {
   GroupScene,
@@ -249,11 +249,6 @@ export function Typography() {
         styles (display, heading, title, body and label), each in large, medium and small. Every
         style has a regular and an emphasised weight.
       </p>
-      <Why>
-        One typeface keeps every screen in the same voice, and it only has to load once. Nunito Sans
-        has open, rounded letters that stay clear at small sizes, which matters in dense tables and
-        forms. Five groups in three sizes cover every screen, so nobody has to invent a new size.
-      </Why>
 
       <H2>Typeface</H2>
       <div className="dx-spec">
@@ -586,11 +581,6 @@ export function Spacing() {
         scale keeps layouts on the same rhythm, and spacing is how you show which things belong
         together.
       </p>
-      <Why>
-        Most values are multiples of 4, which keeps edges lining up. The in-between steps (6, 10, 14
-        and 18) are for the inside of compact controls, where 4 is too coarse. Above 24 the steps
-        grow faster, so a bigger gap always looks clearly bigger.
-      </Why>
 
       <H2>How the scale works</H2>
       <p>
@@ -896,11 +886,6 @@ export function Radius() {
         pixel numbers. Corners give a product its shape, so using the same few steps everywhere
         keeps it looking like one product.
       </p>
-      <Why>
-        A corner should look in proportion to the thing it rounds, so small controls get small radii
-        and cards get larger ones. When one rounded shape sits inside another, give the inner one a
-        smaller radius. The gap between the two curves then looks even.
-      </Why>
 
       <H2>How the scale works</H2>
       <p>
@@ -1150,12 +1135,6 @@ export function Elevation() {
         from subtle shadows for small components to stronger shadows for surfaces that need
         prominence.
       </p>
-      <Why>
-        Shadows tell people which layer sits on which, so each step is stronger than the one before.
-        Most steps use two layers, a tight one for the edge and a soft one for the glow, which looks
-        more natural than a single blur. They are black at low opacity, so they work on any surface
-        colour.
-      </Why>
 
       <H2>How elevation works</H2>
       <p>
@@ -1394,11 +1373,6 @@ export function Icons() {
         in three sizes and two weights, so every icon in a product looks like it was drawn by one
         hand.
       </p>
-      <Why>
-        One family drawn in one style keeps icons from looking like they came from different places.
-        The three sizes sit comfortably beside the common text sizes, and icons take the colour of
-        the text next to them, so they follow your colour changes without extra work.
-      </Why>
 
       <H2>How icons work</H2>
       <p>
@@ -1632,12 +1606,6 @@ export function Theming() {
         Components read colour roles such as <code>primary</code>, not fixed shades. To change how a
         component looks, change what the role points at. You do not edit any component.
       </p>
-      <Why>
-        Plain CSS variables work in any framework, can be limited to one part of a page, and change
-        while the page is open, with no rebuild. That is what the playground below uses, and it is
-        why two colours can live side by side, such as an admin area and a customer area, without a
-        second stylesheet.
-      </Why>
       <H2>Playground</H2>
       <p>
         Set your colours and watch the preview update. Look at the example screens, every colour

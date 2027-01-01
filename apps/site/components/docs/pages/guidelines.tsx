@@ -11,7 +11,7 @@ import {
 import { CalmPair, Principle, StatePair } from '../PrincipleScenes';
 import CodeBlock from '../CodeBlock';
 import { ButtonLabelPair, EmptyPair, ErrorTextPair } from '../ContentScenes';
-import { AlignsToGrid, FitPair, GridAnatomy, PageWidths } from '../LayoutScenes';
+import { AlignsToGrid, FitPair, GridAnatomy, GridFrames, PageWidths } from '../LayoutScenes';
 import { Combined, DisabledPair, ErrorStrip, StateStrip } from '../StateScenes';
 
 const TDD = 'Do and don’t';
@@ -810,11 +810,6 @@ export function LayoutGrid() {
         Content sits on a grid of columns with a gap between them (the gutter) and an outer margin.
         The number of columns changes with screen size.
       </p>
-      <Why>
-        A grid gives every page the same underlying structure, so edges line up and people can find
-        things in the same place. It also saves decisions: you pick how many columns a block spans,
-        and the rest is set.
-      </Why>
 
       <H2>Why a grid</H2>
       <p>
@@ -850,28 +845,32 @@ export function LayoutGrid() {
         </table>
       </div>
       <H2>See the columns</H2>
-      {rows.map((r) => (
-        <div key={r.n} style={{ margin: '0 0 var(--px-space-16)' }}>
-          <p style={{ margin: '0 0 6px' }}>
-            <b>{r.n}</b>
-          </p>
-          <div
-            aria-hidden
-            style={{
-              display: 'grid',
-              gridTemplateColumns: `repeat(${r.cols}, 1fr)`,
-              gap: r.gutter,
-              padding: 8,
-              background: 'var(--px-color-surface-container-low)',
-              border: '1px solid var(--dx-line)',
-            }}
-          >
-            {Array.from({ length: r.cols }).map((_, i) => (
-              <i key={i} style={{ height: 36, background: 'var(--px-color-primary-container)' }} />
-            ))}
-          </div>
-        </div>
-      ))}
+      <p>
+        The same page on each screen, drawn to scale. The pink bands are the columns, and the space
+        between them is the gutter.
+      </p>
+      <GridFrames
+        rows={[
+          {
+            n: 'Desktop',
+            cols: Number(g('desktop', 'columns')),
+            gutter: parseInt(g('desktop', 'gutter')),
+            margin: parseInt(g('desktop', 'margin')),
+            width: 1440,
+          },
+          {
+            n: 'Tablet',
+            cols: Number(g('tablet', 'columns')),
+            gutter: parseInt(g('tablet', 'gutter')),
+            margin:
+              (1024 -
+                Number(g('tablet', 'columns')) * parseInt(g('tablet', 'column-width')) -
+                (Number(g('tablet', 'columns')) - 1) * parseInt(g('tablet', 'gutter'))) /
+              2,
+            width: 1024,
+          },
+        ]}
+      />
 
       <H2>What aligns to the grid</H2>
       <p>

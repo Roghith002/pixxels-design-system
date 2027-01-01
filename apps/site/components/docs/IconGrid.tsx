@@ -19,7 +19,7 @@ export default function IconGrid() {
   );
   return (
     <div className="dx-icons">
-      <div className="dx-tok__bar">
+      <div className="dx-icn__tools">
         <input
           type="search"
           value={q}
@@ -27,38 +27,49 @@ export default function IconGrid() {
           placeholder="Search icons"
           aria-label="Search icons"
         />
-        <div role="group" aria-label="Weight">
-          <button
-            type="button"
-            aria-pressed={!fill}
-            className={!fill ? 'is-on' : ''}
-            onClick={() => setFill(false)}
-          >
-            Regular
-          </button>
-          <button
-            type="button"
-            aria-pressed={fill}
-            className={fill ? 'is-on' : ''}
-            onClick={() => setFill(true)}
-          >
-            Fill
-          </button>
-        </div>
-        <div role="group" aria-label="Size">
-          {[16, 20, 24].map((n) => (
-            <button
-              key={n}
-              type="button"
-              aria-pressed={size === n}
-              className={size === n ? 'is-on' : ''}
-              onClick={() => setSize(n)}
-            >
-              {n}px
-            </button>
-          ))}
+        <div className="dx-icn__opts">
+          <div className="dx-icn__opt">
+            <span id="icn-weight">Weight</span>
+            <div role="group" aria-labelledby="icn-weight" className="dx-icn__seg">
+              {(
+                [
+                  [false, 'Regular'],
+                  [true, 'Fill'],
+                ] as const
+              ).map(([v, label]) => (
+                <button
+                  key={label}
+                  type="button"
+                  aria-pressed={fill === v}
+                  className={fill === v ? 'is-on' : ''}
+                  onClick={() => setFill(v)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="dx-icn__opt">
+            <span id="icn-size">Size</span>
+            <div role="group" aria-labelledby="icn-size" className="dx-icn__seg">
+              {[16, 20, 24].map((n) => (
+                <button
+                  key={n}
+                  type="button"
+                  aria-pressed={size === n}
+                  className={size === n ? 'is-on' : ''}
+                  onClick={() => setSize(n)}
+                >
+                  {n}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
+      <p className="dx-icn__count" aria-live="polite">
+        {list.length} {list.length === 1 ? 'icon' : 'icons'}
+      </p>
       <ul>
         {list.map(([n, I]) => (
           <li key={n}>

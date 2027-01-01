@@ -54,7 +54,7 @@ export default function PageFrame({
   }
   return (
     <>
-      <div className="dx-top2 dx-top2--hero dx-top2--band">
+      <div className="dx-top2 dx-top2--hero dx-top2--band" data-group={group}>
         <PageHead card group={group} title={title} desc={desc} status={status} after={after} />
         {screen ? (
           <div
