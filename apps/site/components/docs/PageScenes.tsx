@@ -54,9 +54,9 @@ const RULER_X = [0, 100, 200, 300, 400, 500];
 const RULER_Y = [100, 200, 300];
 
 /** The rulers along the top and left of a hero board, as in Figma. */
-function Board({ children, tone }: { children: ReactNode; tone?: 'grey' }) {
+function Board({ children, tone, plain }: { children: ReactNode; tone?: 'grey'; plain?: boolean }) {
   return (
-    <div className={`mk${tone ? ` mk--${tone}` : ''}`}>
+    <div className={`mk${tone ? ` mk--${tone}` : ''}${plain ? ' mk--plain' : ''}`}>
       <div className="mk-rt" aria-hidden="true">
         {RULER_X.map((x) => (
           <b key={x} style={{ left: 22 + x }}>
@@ -356,90 +356,121 @@ function Theming() {
   );
 }
 function Principles() {
-  const rows: [typeof Info, string, string][] = [
-    [Lightning, 'Calm first', 'Quiet surfaces, one strong colour.'],
-    [Stack, 'One source of truth', 'Tokens shared by Figma and code.'],
-    [ShieldCheck, 'Usable by everyone', 'Keyboard and screen readers from day one.'],
+  const items: [typeof Info, string, string][] = [
+    [Lightning, 'Calm first', '01'],
+    [Stack, 'One source of truth', '02'],
+    [Sparkle, 'Simple before clever', '03'],
+    [CheckCircle, 'Clear states', '04'],
+    [ShieldCheck, 'Usable by everyone', '05'],
+    [GitBranch, 'Built to be changed', '06'],
   ];
   return (
-    <div className="ps-list">
-      {rows.map(([I, t, d]) => (
-        <div key={t}>
-          <span className="ps-tile">
-            <I size={24} />
-          </span>
-          <p>
+    <Board plain>
+      <div className="gd-pr">
+        {items.map(([I, t, n]) => (
+          <div key={t}>
+            <em>{n}</em>
+            <span>
+              <I size={22} />
+            </span>
             <b>{t}</b>
-            <small>{d}</small>
-          </p>
-        </div>
-      ))}
-    </div>
+          </div>
+        ))}
+      </div>
+      <Tag x={20} y={2}>
+        6 principles
+      </Tag>
+    </Board>
   );
 }
 
 function Accessibility() {
   return (
-    <div className="ps-a11y">
-      <div className="ps-a11y__field">
-        <small>Email</small>
-        <i>name@company.com</i>
+    <Board plain>
+      <div className="gd-ax">
+        <div>
+          <span className="gd-ax__v gd-ax__contrast">Aa</span>
+          <b>Contrast</b>
+          <em>4.5 : 1 or more</em>
+        </div>
+        <div>
+          <span className="gd-ax__v gd-ax__target">
+            <span className="gd-ax__box">
+              <Button variant="filled" size="md" tabIndex={-1}>
+                Save
+              </Button>
+              <i>40px</i>
+            </span>
+          </span>
+          <b>Target size</b>
+          <em>40px or more</em>
+        </div>
+        <div>
+          <span className="gd-ax__v gd-ax__focus">
+            <Button variant="filled" size="md" tabIndex={-1}>
+              Save
+            </Button>
+          </span>
+          <b>Focus is visible</b>
+          <em>A ring on every control</em>
+        </div>
+        <div>
+          <span className="gd-ax__v gd-ax__keys">
+            <kbd>Tab</kbd>
+            <kbd>Enter</kbd>
+            <kbd>Esc</kbd>
+          </span>
+          <b>Keyboard</b>
+          <em>Everything reachable</em>
+        </div>
       </div>
-      <div className="ps-a11y__keys">
-        <kbd>Tab</kbd>
-        <kbd>Shift</kbd>
-        <kbd>Enter</kbd>
-        <kbd>Esc</kbd>
-      </div>
-      <div className="ps-a11y__row">
-        <Badge type="success" icon={CheckCircle}>
-          AA 4.5 : 1
-        </Badge>
-        <Badge type="success" icon={CheckCircle}>
-          Target 40px
-        </Badge>
-        <Badge type="success" icon={CheckCircle}>
-          Reduced motion
-        </Badge>
-      </div>
-    </div>
+      <Tag x={20} y={2}>
+        4 checks
+      </Tag>
+    </Board>
   );
 }
 
 function Content() {
-  return (
-    <div className="ps-dd">
-      <div className="ps-dd__card ps-dd__card--do">
-        <Badge type="success" icon={CheckCircle}>
-          Do
-        </Badge>
-        <p>Delete this project?</p>
-        <small>You will lose its files for good.</small>
-        <span>
-          <Button variant="outline" size="md">
-            Keep it
-          </Button>
-          <Button variant="filled" size="md">
-            Delete project
-          </Button>
-        </span>
-      </div>
-      <div className="ps-dd__card ps-dd__card--dont">
-        <Badge type="error" icon={Warning}>
-          Do not
-        </Badge>
-        <p>Are you sure?</p>
-        <small>This action cannot be undone, proceed with caution.</small>
-        <span>
-          <Button variant="outline" size="md">
-            No
-          </Button>
-          <Button variant="filled" size="md">
-            Yes
-          </Button>
-        </span>
-      </div>
+  const card = (ok: boolean, title: string, text: string, a: string, b: string) => (
+    <div className={`gd-ct ${ok ? 'is-do' : 'is-dont'}`}>
+      <Badge type={ok ? 'success' : 'error'} icon={ok ? CheckCircle : Warning}>
+        {ok ? 'Do' : 'Don\u2019t'}
+      </Badge>
+      <p>{title}</p>
+      <small>{text}</small>
+      <span>
+        <Button variant="outline" size="md" tabIndex={-1}>
+          {a}
+        </Button>
+        <Button variant="filled" size="md" tabIndex={-1}>
+          {b}
+        </Button>
+      </span>
     </div>
+  );
+  return (
+    <Board plain>
+      <div className="gd-cts">
+        {card(
+          true,
+          'Delete this project?',
+          'You will lose its files for good.',
+          'Keep it',
+          'Delete project',
+        )}
+        {card(
+          false,
+          'Are you sure?',
+          'This action cannot be undone, proceed with caution.',
+          'No',
+          'Yes',
+        )}
+      </div>
+      <Tag x={20} y={2}>
+        Plain words
+      </Tag>
+    </Board>
   );
 }
 
@@ -547,35 +578,62 @@ function FoundationsScene() {
   );
 }
 function States() {
+  const cap = (t: string) => <em>{t}</em>;
   return (
-    <div className="ps-states">
-      <div>
-        <small>Button</small>
-        <Button variant="filled" size="md">
-          Default
-        </Button>
-        <Button variant="filled" size="md" disabled>
-          Disabled
-        </Button>
+    <Board plain>
+      <div className="gd-st">
+        <div className="gd-st__row">
+          <b>Button</b>
+          <div className="gd-st__cells">
+            {(['Default', 'Hover', 'Pressed', 'Focused', 'Disabled'] as const).map((st) => (
+              <div key={st} className={`gd-b gd-b--${st.toLowerCase()}`}>
+                <Button variant="filled" size="md" tabIndex={-1} disabled={st === 'Disabled'}>
+                  Save
+                </Button>
+                {cap(st)}
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="gd-st__row">
+          <b>Toggle</b>
+          <div className="gd-st__cells">
+            <div>
+              <Toggle aria-label="On" defaultChecked tabIndex={-1} />
+              {cap('On')}
+            </div>
+            <div>
+              <Toggle aria-label="Off" tabIndex={-1} />
+              {cap('Off')}
+            </div>
+            <div>
+              <Toggle aria-label="Disabled" disabled />
+              {cap('Disabled')}
+            </div>
+          </div>
+        </div>
+        <div className="gd-st__row">
+          <b>Checkbox</b>
+          <div className="gd-st__cells">
+            <div>
+              <Checkbox aria-label="Checked" defaultChecked tabIndex={-1} />
+              {cap('Checked')}
+            </div>
+            <div>
+              <Checkbox aria-label="Empty" tabIndex={-1} />
+              {cap('Empty')}
+            </div>
+            <div>
+              <Checkbox aria-label="Disabled" disabled />
+              {cap('Disabled')}
+            </div>
+          </div>
+        </div>
       </div>
-      <div>
-        <small>Toggle</small>
-        <Toggle aria-label="On" defaultChecked />
-        <Toggle aria-label="Off" />
-        <Toggle aria-label="Disabled" disabled />
-      </div>
-      <div>
-        <small>Checkbox</small>
-        <Checkbox label="Checked" defaultChecked />
-        <Checkbox label="Empty" />
-        <Checkbox label="Disabled" disabled />
-      </div>
-      <div>
-        <small>Field</small>
-        <TextField label="Default" placeholder="Type here" readOnly />
-        <TextField label="Error" placeholder="Type here" error supportingText="Required" readOnly />
-      </div>
-    </div>
+      <Tag x={20} y={2}>
+        Every state, drawn
+      </Tag>
+    </Board>
   );
 }
 
