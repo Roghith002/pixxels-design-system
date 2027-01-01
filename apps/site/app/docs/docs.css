@@ -10247,7 +10247,7 @@ nav.dx-toc .is-sub a {
   height: 940px;
   overflow: hidden;
   background-color: #f6f4fb;
-  background-image: radial-gradient(#cfc7e6 2.2px, transparent 2.2px);
+  background-image: radial-gradient(rgb(207 199 230 / 0.22) 2px, transparent 2px);
   background-size: 32px 32px;
   font-family: var(--px-font-family);
 }
