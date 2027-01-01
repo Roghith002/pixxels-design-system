@@ -56,6 +56,15 @@
 .tab[data-pointer]:focus-visible {
   box-shadow: none;
 }
+/* The underline tab keeps its selected look when focused. Keyboard focus shows as a soft tint, with no ring. */
+.underline .tab:focus-visible {
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--px-color-surface-container-high);
+}
+.underline .tab[data-pointer]:focus-visible {
+  background: transparent;
+}
 
 /* Underline */
 .underline .tab {
