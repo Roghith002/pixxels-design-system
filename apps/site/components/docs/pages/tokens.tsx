@@ -2,7 +2,7 @@ import CodeBlock from '../CodeBlock';
 import TokenTable from '../TokenTable';
 import Link from 'next/link';
 import { Button } from '../../ui';
-import { DoDont, H2, Why } from '../parts';
+import { DoDont, H2 } from '../parts';
 import PageFrame from '../PageFrame';
 import { allTokens, byPrefix } from '@/lib/tokens';
 
@@ -45,11 +45,6 @@ export function Tokens() {
         styles with <code>var(--px-…)</code>. The list is read from the real token file, so it
         always matches what the components use.
       </p>
-      <Why>
-        A token has a name that says what it is for and a value that can change. When a value
-        changes, everything that uses the name changes with it, so a colour or a size is decided
-        once and never copied by hand.
-      </Why>
       <H2>What tokens are</H2>
       <p>
         A token is a name and a value, such as <code>--px-space-16</code> and <code>16px</code>.

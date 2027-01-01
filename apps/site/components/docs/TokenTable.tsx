@@ -1,6 +1,7 @@
 'use client';
 import { useMemo, useState } from 'react';
 import type { Token } from '@/lib/tokens';
+import { MagnifyingGlass } from '../icons';
 
 type Cat = 'color' | 'type' | 'space' | 'radius' | 'shadow' | 'grid';
 
@@ -185,37 +186,43 @@ export default function TokenTable({ tokens }: { tokens: Token[] }) {
   };
 
   return (
-    <div className="dx-tok dx-tkb">
-      <div className="dx-tkb__bar">
-        <div className="dx-tok__bar">
-          <input
-            type="search"
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder="Search tokens, for example primary or 16px"
-            aria-label="Search tokens"
-          />
-          <div role="group" aria-label="Copy as">
-            <button
-              type="button"
-              aria-pressed={!plain}
-              className={!plain ? 'is-on' : ''}
-              onClick={() => setPlain(false)}
-            >
-              var( )
-            </button>
-            <button
-              type="button"
-              aria-pressed={plain}
-              className={plain ? 'is-on' : ''}
-              onClick={() => setPlain(true)}
-            >
-              Name only
-            </button>
+    <div className="tb">
+      <div className="tb-bar">
+        <div className="tb-top">
+          <label className="tb-search">
+            <MagnifyingGlass size={20} aria-hidden="true" />
+            <input
+              type="search"
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder="Search tokens, for example primary or 16px"
+              aria-label="Search tokens"
+            />
+          </label>
+          <div className="tb-copyas">
+            <span id="tb-copyas">Copy as</span>
+            <div role="group" aria-labelledby="tb-copyas" className="tb-seg">
+              <button
+                type="button"
+                aria-pressed={!plain}
+                className={!plain ? 'is-on' : ''}
+                onClick={() => setPlain(false)}
+              >
+                var( )
+              </button>
+              <button
+                type="button"
+                aria-pressed={plain}
+                className={plain ? 'is-on' : ''}
+                onClick={() => setPlain(true)}
+              >
+                Name only
+              </button>
+            </div>
           </div>
         </div>
-        <div className="dx-tok__bar dx-tkb__cats" role="group" aria-label="Filter by category">
-          <div>
+        <div className="tb-filters">
+          <div className="tb-cats" role="group" aria-label="Filter by category">
             {CATS.map(([id, l]) => (
               <button
                 key={id}
@@ -230,25 +237,26 @@ export default function TokenTable({ tokens }: { tokens: Token[] }) {
           </div>
         </div>
       </div>
-      <p className="dx-tok__count" role="status">
+      <p className="tb-count" role="status">
         {groups.total} of {tokens.length} tokens
       </p>
       {groups.list.map(({ w, rows }) => (
-        <section key={`${w.cat}|${w.group}`} className="dx-tkb__group" aria-label={w.group}>
-          <h3 className="dx-tkb__h">
-            {w.group} <span>{rows.length}</span>
-          </h3>
-          <p className="dx-tkb__note">{w.note}</p>
-          <div className="dx-table" role="group" aria-label={`${w.group} tokens`} tabIndex={0}>
-            <table>
+        <section key={`${w.cat}|${w.group}`} className="tb-group" aria-label={w.group}>
+          <header className="tb-group__head">
+            <h3>{w.group}</h3>
+            <span className="tb-pill">{rows.length}</span>
+          </header>
+          <p className="tb-group__note">{w.note}</p>
+          <div className="tb-scroll" role="group" aria-label={`${w.group} tokens`} tabIndex={0}>
+            <table className="tb-table">
               <thead>
                 <tr>
-                  <th scope="col">
+                  <th scope="col" className="tb-pre">
                     <span className="dx-sr">Preview</span>
                   </th>
                   <th scope="col">Token</th>
                   <th scope="col">Value</th>
-                  <th scope="col">
+                  <th scope="col" className="tb-act">
                     <span className="dx-sr">Copy</span>
                   </th>
                 </tr>
@@ -256,22 +264,24 @@ export default function TokenTable({ tokens }: { tokens: Token[] }) {
               <tbody>
                 {rows.map(({ t }) => (
                   <tr key={t.name}>
-                    <td className="dx-tkb__pre">
+                    <td className="tb-pre">
                       <Preview t={t} cat={w.cat} />
                     </td>
                     <th scope="row">
                       <code>{t.name}</code>
                     </th>
                     <td>
-                      <code>{t.resolved}</code>
+                      <code className="tb-val">{t.resolved}</code>
                       {t.value !== t.resolved && (
-                        <span className="dx-mute"> from {t.value.replace(/^var\(|\)$/g, '')}</span>
+                        <small className="tb-from">
+                          from {t.value.replace(/^var\(|\)$/g, '').replace(/^--px-/, '')}
+                        </small>
                       )}
                     </td>
-                    <td>
+                    <td className="tb-act">
                       <button
                         type="button"
-                        className="dx-tok__cp"
+                        className="tb-copy"
                         onClick={() => copy(t.name)}
                         aria-label={`Copy ${plain ? t.name : `var(${t.name})`}`}
                       >
