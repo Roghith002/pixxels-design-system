@@ -11597,3 +11597,10 @@ nav.dx-toc .is-sub a {
     font-size: 24px;
   }
 }
+
+/* Code in the Develop and AI-ready cards sits on white. */
+.dx-article .oy-pic--code .dx-code,
+.dx-article .oy-pic--code .dx-code__bar,
+.dx-article .oy-pic--code .dx-code pre {
+  background: #fff;
+}
