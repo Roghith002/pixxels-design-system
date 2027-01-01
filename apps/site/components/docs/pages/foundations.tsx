@@ -1,5 +1,14 @@
 import Link from 'next/link';
-import type { CSSProperties } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
+import {
+  ArrowRight,
+  Bell,
+  GearSix,
+  House,
+  Link as Link2,
+  MagnifyingGlass,
+  Trash,
+} from '../../icons';
 import CodeBlock from '../CodeBlock';
 import IconGrid from '../IconGrid';
 import {
@@ -50,12 +59,39 @@ import {
   UpScene as ElevationUp,
 } from '../ElevationScenes';
 import TypeScenes from '../TypeScenes';
-import { Tile } from './home';
 import { byPrefix, colourRoles } from '@/lib/tokens';
 import { contrast } from '@/lib/palette';
 
 const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
 const v = (name: string) => `var(--px-color-${name})`;
+
+/** A card on the Foundations overview: a picture area, a title and one line. */
+function FCard({
+  href,
+  title,
+  desc,
+  art,
+  row,
+}: {
+  href: string;
+  title: string;
+  desc: string;
+  art: ReactNode;
+  row?: boolean;
+}) {
+  return (
+    <Link href={href} className={`fh-card${row ? ' fh-card--row' : ''}`}>
+      <span className="fh-card__art" aria-hidden="true">
+        {art}
+      </span>
+      <span className="fh-card__txt">
+        <b>{title}</b>
+        <span>{desc}</span>
+      </span>
+      <ArrowRight className="fh-card__go" size={18} aria-hidden="true" />
+    </Link>
+  );
+}
 
 export function FoundationsHome() {
   return (
@@ -70,67 +106,95 @@ export function FoundationsHome() {
         stored as design tokens, so Figma and code use exactly the same values.
       </p>
       <H2>Styles</H2>
-      <div className="dx-tiles">
-        <Tile
+      <div className="fh-grid">
+        <FCard
           href="/docs/foundations/colour/"
           title="Colour"
           desc="Ramps, and the roles components use."
-          art={[200, 400, 600, 800].map((n) => (
-            <i key={n} className="dx-sq" style={{ background: `var(--px-color-primary-${n})` }} />
-          ))}
+          art={
+            <span className="fh-sw">
+              {[100, 300, 500, 700, 900].map((n) => (
+                <i key={n} style={{ background: `var(--px-color-primary-${n})` }} />
+              ))}
+            </span>
+          }
         />
-        <Tile
+        <FCard
           href="/docs/foundations/typography/"
           title="Typography"
           desc="Type styles, sizes and weights."
-          art={<span className="dx-aa">Aa</span>}
+          art={<span className="fh-aa">Aa</span>}
         />
-        <Tile
+        <FCard
           href="/docs/foundations/spacing/"
           title="Spacing"
           desc="One scale for every gap."
-          art={[8, 16, 24, 40].map((n) => (
-            <i key={n} className="dx-bar" style={{ width: n * 1.4 }} />
-          ))}
+          art={
+            <span className="fh-bars">
+              {[8, 16, 24, 40, 64].map((n) => (
+                <i key={n} style={{ width: n * 1.6 }} />
+              ))}
+            </span>
+          }
         />
-        <Tile
+        <FCard
           href="/docs/foundations/radius/"
           title="Radius"
           desc="Corners from sharp to round."
-          art={['xs', 'md', 'xl'].map((n) => (
-            <i key={n} className="dx-rd" style={{ borderRadius: `var(--px-radius-${n})` }} />
-          ))}
+          art={
+            <span className="fh-rd">
+              {['none', 'sm', 'lg', '3xl', 'full'].map((n) => (
+                <i key={n} style={{ borderRadius: `var(--px-radius-${n})` }} />
+              ))}
+            </span>
+          }
         />
-        <Tile
+        <FCard
           href="/docs/foundations/elevation/"
           title="Elevation"
           desc="Shadows that show layers."
-          art={['sm', 'lg'].map((n) => (
-            <i key={n} className="dx-el" style={{ boxShadow: `var(--px-shadow-down-${n})` }} />
-          ))}
+          art={
+            <span className="fh-el">
+              {['xs', 'md', 'xl'].map((n) => (
+                <i key={n} style={{ boxShadow: `var(--px-shadow-down-${n})` }} />
+              ))}
+            </span>
+          }
         />
-        <Tile
+        <FCard
           href="/docs/foundations/icons/"
           title="Icons"
           desc="Phosphor icons in Pixxels sizes."
-          art={<span className="dx-aa">★</span>}
+          art={
+            <span className="fh-ic">
+              {[House, Bell, MagnifyingGlass, GearSix, Link2, Trash].map((I, i) => (
+                <b key={i}>
+                  <I size={22} />
+                </b>
+              ))}
+            </span>
+          }
         />
       </div>
       <H2>Guides</H2>
-      <div className="dx-tiles">
-        <Tile
+      <div className="fh-grid">
+        <FCard
           href="/docs/foundations/theming/"
           title="Colour playground"
           desc="Re-colour the system with your brand."
-          art={['#0f766e', '#be123c', 'var(--px-color-primary-500)'].map((c) => (
-            <i key={c} className="dx-sq" style={{ background: c, borderRadius: '50%' }} />
-          ))}
+          art={
+            <span className="fh-dots">
+              {['#0f766e', '#be123c', 'var(--px-color-primary-500)'].map((c) => (
+                <i key={c} style={{ background: c }} />
+              ))}
+            </span>
+          }
         />
-        <Tile
+        <FCard
           href="/docs/tokens/"
           title="All tokens"
           desc="Every token, searchable and copyable."
-          art={<span className="dx-tk">--px-color-primary</span>}
+          art={<code className="fh-tk">--px-color-primary</code>}
         />
       </div>
     </PageFrame>
