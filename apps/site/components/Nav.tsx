@@ -52,7 +52,7 @@ export default function Nav() {
               variant="outline"
               size="md"
               leftIcon={GithubMark as unknown as Icon}
-              className="nav__ico"
+              className="nav__ico nav__b"
               aria-label="GitHub"
               onClick={() => window.open(GITHUB, '_blank', 'noopener,noreferrer')}
             >
@@ -62,7 +62,7 @@ export default function Nav() {
               variant="outline"
               size="md"
               leftIcon={FigmaMark as unknown as Icon}
-              className="nav__ico"
+              className="nav__ico nav__b"
               aria-label="Figma file"
               onClick={openFigma}
             >
@@ -71,6 +71,7 @@ export default function Nav() {
             <Button
               variant="filled"
               size="md"
+              className="nav__b"
               onClick={() => location.assign(asset('/docs/get-started/'))}
             >
               Get started

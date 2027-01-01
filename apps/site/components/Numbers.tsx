@@ -87,10 +87,12 @@ export function Numbers({ tokens, components, packages }: Props) {
       raf = 0;
       cards.forEach((card, i) => {
         const next = cards[i + 1];
+        card.style.setProperty('--h', `${card.offsetHeight || 1}px`);
         if (!next) return;
         const stuck = parseFloat(getComputedStyle(card).top) || 0;
         const gap = next.getBoundingClientRect().top - stuck;
         const h = card.offsetHeight || 1;
+        card.style.setProperty('--h', `${h}px`);
         const p = Math.min(1, Math.max(0, 1 - gap / h));
         card.style.setProperty('--p', p.toFixed(3));
       });

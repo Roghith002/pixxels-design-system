@@ -162,15 +162,10 @@ export function TokenStory() {
 
   useEffect(() => {
     const rm = matchMedia('(prefers-reduced-motion: reduce)');
-    const nar = matchMedia('(max-width: 900px)');
-    const upd = () => setFlat(rm.matches || nar.matches);
+    const upd = () => setFlat(rm.matches);
     upd();
     rm.addEventListener('change', upd);
-    nar.addEventListener('change', upd);
-    return () => {
-      rm.removeEventListener('change', upd);
-      nar.removeEventListener('change', upd);
-    };
+    return () => rm.removeEventListener('change', upd);
   }, []);
 
   useEffect(() => {

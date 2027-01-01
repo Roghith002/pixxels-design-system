@@ -22,7 +22,15 @@ import {
   Toggle,
   useToast,
 } from './ui';
-import { CaretDown, CheckCircle, Columns, FunnelSimple, Plus, XCircle } from './icons';
+import {
+  CaretDown,
+  CheckCircle,
+  Columns,
+  DotsThreeVertical,
+  FunnelSimple,
+  Plus,
+  XCircle,
+} from './icons';
 import { asset, FIGMA_COMMUNITY_URL, GITHUB, PORTFOLIO } from '@/lib/base';
 import { GithubMark } from './GithubMark';
 import type { Icon } from '@pixxels/icons';
@@ -281,7 +289,7 @@ export function Hero() {
   const [onlyActive, setOnlyActive] = useState(false);
   const [showExtra, setShowExtra] = useState(true);
   const [sort, setSort] = useState<{ key: string; direction: 'asc' | 'desc' } | null>(null);
-  const [level, setLevel] = useState(0); // 0 = every column, 3 = fewest
+  const [level] = useState(0); // every column stays; small screens scroll sideways
   const [guides, setGuides] = useState(false);
   const [tz, setTz] = useState(1);
   const [pin, setPin] = useState<Pin>(null);
@@ -290,18 +298,6 @@ export function Hero() {
   const [hoverBox, setHoverBox] = useState<Box | null>(null);
   const [popPos, setPopPos] = useState<{ x: number; y: number } | null>(null);
   useAxisCursor(stage);
-
-  useEffect(() => {
-    const qs = [
-      matchMedia('(max-width: 1180px)'),
-      matchMedia('(max-width: 820px)'),
-      matchMedia('(max-width: 640px)'),
-    ];
-    const f = () => setLevel(qs.filter((q) => q.matches).length);
-    f();
-    qs.forEach((q) => q.addEventListener('change', f));
-    return () => qs.forEach((q) => q.removeEventListener('change', f));
-  }, []);
 
   // Hide the side chapter dots while the hero is on screen (they would sit on the ruler).
   useEffect(() => {
@@ -348,7 +344,7 @@ export function Hero() {
     {
       key: 'user',
       header: 'User',
-      ...(level === 0 ? { width: 239.6 } : {}),
+      ...(level === 0 ? { width: 233.03 } : {}),
       cell: (u: User) => (
         <span data-part="avatar" className="part">
           <LabelledAvatar name={u.name} secondary={u.email} src={u.photo} size="sm" />
@@ -725,6 +721,16 @@ export function Hero() {
                   >
                     Configuration
                   </Button>
+                </span>
+                {/* Only shown on very narrow screens, where Filter and Configuration no longer fit on the line. Looks like a menu, does nothing. */}
+                <span data-part="more" className="part" aria-hidden="true">
+                  <IconButton
+                    size="sm"
+                    icon={DotsThreeVertical}
+                    label="More actions"
+                    variant="tonal"
+                    tabIndex={-1}
+                  />
                 </span>
                 <span data-part="create" className="part">
                   <Button

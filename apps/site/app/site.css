@@ -442,6 +442,9 @@ html.ld-measure .hero2__table tbody tr {
   gap: 12px;
   align-items: center;
 }
+.nav__right button.nav__b {
+  padding-inline: 16px;
+}
 .nav__search {
   display: inline-flex;
   align-items: center;
@@ -3203,19 +3206,6 @@ html.has-loader:not(.loader-out) .hero2__track {
     padding: var(--px-space-32) var(--edge);
     min-height: 0;
   }
-  .hero2__table [data-part='toggle'],
-  .hero2__table [data-part='columns'],
-  .hero2__table [data-part='filter'],
-  .hero2__table [data-part='config'] {
-    display: none;
-  }
-  .hero2__table [role='toolbar'] {
-    flex-wrap: wrap;
-    row-gap: var(--px-space-8);
-  }
-  .hero2__table [role='search'] {
-    width: 140px;
-  }
   .hero2__cell h1 {
     font-size: var(--px-text-heading-md-size, 28px);
     line-height: var(--px-text-heading-md-line-height, 38px);
@@ -4317,58 +4307,58 @@ html.has-loader:not(.loader-out) .hero2__track {
 .sty--flat .sty__c p {
   color: var(--px-color-neutral-900);
 }
+/* Phones and tablets: the same pinned, scroll-driven story, stacked. The picture sits on top, the words and progress below. */
 @media (max-width: 900px) {
-  .sty {
-    --edge: 32px;
-    height: auto;
-  }
-  .sty__marks,
-  .sty__x,
-  .sty__top,
-  .sty__prog {
-    display: none;
-  }
-  .sty__stick {
-    position: static;
-    height: auto;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    padding-block: var(--px-space-48);
-  }
-  .sty__l,
-  .sty__r,
-  .sty__copy {
-    display: contents;
-  }
-  .sty__c {
-    opacity: 1;
-    transform: none;
-    margin-top: var(--px-space-64);
-    pointer-events: auto;
-  }
-  .sty__c h3,
-  .sty__c p {
-    color: var(--px-color-neutral-900);
-  }
-  .sty__c h3 {
-    font-size: var(--px-text-display-sm-size);
-    line-height: var(--px-text-display-sm-line-height);
-  }
-  .sty__scene {
-    opacity: 1;
-    transform: none;
-    width: 100%;
-    margin-top: var(--px-space-24);
-  }
-}
-@media (max-width: 640px) {
   .sty {
     --edge: 20px;
   }
+  .sty__stick {
+    top: 80px;
+    min-height: 480px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    padding-block: var(--px-space-12);
+  }
+  .sty__r {
+    order: 1;
+    min-height: 0;
+    border-left: 1px solid var(--px-color-neutral-400);
+    background-size: 32px 32px;
+    background-position: 16px 16px;
+    overflow: hidden;
+  }
+  .sty__l {
+    order: 2;
+    grid-template-rows: auto auto;
+    justify-items: stretch;
+    padding: var(--px-space-16) var(--px-space-16) 0;
+  }
+  .sty__x,
+  .sty__top {
+    display: none;
+  }
+  .sty__copy {
+    min-height: 7.5em;
+    align-content: start;
+  }
   .sty__c h3 {
-    font-size: var(--px-text-heading-lg-size);
-    line-height: var(--px-text-heading-lg-line-height);
+    font-size: var(--px-text-heading-md-size);
+    line-height: var(--px-text-heading-md-line-height);
+  }
+  .sty__c p {
+    font-size: var(--px-text-body-md-size);
+    line-height: var(--px-text-body-md-line-height);
+  }
+  .sty__prog {
+    width: 100%;
+    margin-bottom: var(--px-space-16);
+  }
+  .sty__scene {
+    width: min(560px, 94%);
+  }
+  .ts__ba {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--px-space-12);
   }
 }
 
@@ -4410,17 +4400,6 @@ html.has-loader:not(.loader-out) .hero2__track {
   background: transparent;
   border: 0;
   padding: 0;
-}
-@media (max-width: 900px) {
-  .tsy__pick {
-    background: transparent;
-    border: 0;
-    padding: 0;
-    margin-top: var(--px-space-48);
-  }
-  .ts__ba {
-    grid-template-columns: 1fr;
-  }
 }
 
 /* Component story: anatomy of a button */
@@ -6900,8 +6879,9 @@ html.has-loader:not(.loader-out) .hero2__track {
   .nav__lbl {
     display: none;
   }
-  .nav__ico {
-    padding-inline: 10px;
+  .nav__right button.nav__ico {
+    padding-inline: 0;
+    width: 40px;
     min-width: 40px;
     justify-content: center;
   }
@@ -8025,9 +8005,12 @@ html.has-pixel-cursor .hero2__stage input {
   border-radius: var(--sec-round) var(--sec-round) 0 0;
 }
 #numbers,
-#states,
-#examples {
+#states {
   padding-bottom: calc(var(--sec-y) + var(--sec-round));
+}
+/* Builders follows Examples quickly: a short, even gap instead of a long empty stretch. */
+#examples {
+  padding-bottom: calc(var(--sec-y) * 0.5 + var(--sec-round));
 }
 #numbers {
   padding-top: 0;
@@ -8071,6 +8054,9 @@ html.has-pixel-cursor .hero2__stage input {
 #states {
   position: sticky;
   z-index: 0;
+}
+#states.is-covered {
+  visibility: hidden;
 }
 
 /* Scroll-linked motion, where the browser supports it. Nothing here runs for reduced motion. */
@@ -8156,6 +8142,8 @@ html.has-pixel-cursor .hero2__stage input {
 .nm {
   --edge: 48px;
   --nm-top: 96px;
+  --nm-step: 28px;
+  --nm-gap: 36vh;
   background: var(--px-color-neutral-50);
   padding: 0 var(--edge) calc(var(--sec-y) + var(--sec-round));
 }
@@ -8425,15 +8413,19 @@ html.has-pixel-cursor .hero2__stage input {
   transform: translateY(10px);
 }
 /* Stacking: on tall, wide screens each card sticks and the next slides over it. */
-@media (min-width: 1000px) and (min-height: 760px) {
+@media (min-height: 560px) {
   .nm__stack {
     gap: 0;
     padding-bottom: var(--px-space-48);
   }
   .nm__card {
     position: sticky;
-    top: calc(var(--nm-top) + var(--i, 0) * 28px);
-    margin-bottom: 36vh;
+    /* A card taller than the screen pins by its bottom edge, so all of it can be read before the next card covers it. */
+    top: min(
+      calc(var(--nm-top) + var(--i, 0) * var(--nm-step, 28px)),
+      calc(100svh - var(--h, 0px) - 24px)
+    );
+    margin-bottom: var(--nm-gap, 36vh);
     box-shadow: 0 -16px 40px rgb(40 10 90 / 0.14);
     transform: scale(calc(1 - var(--p) * 0.05));
   }
@@ -8777,6 +8769,12 @@ html.has-pixel-cursor .hero2__stage input {
    The checkbox and User take the left, the six other columns take two grid columns each,
    and every toolbar and pagination control starts or ends on a grid column. */
 @media (min-width: 1181px) {
+  /* the table is sized to fit: no sideways scroll bar on desktop */
+  .hero2__table [class*='scroll'] {
+    overflow-x: hidden;
+  }
+}
+@media (min-width: 1181px) {
   .hero2__table {
     --cw: 57.64px;
     --cg: 13.03px;
@@ -8787,7 +8785,7 @@ html.has-pixel-cursor .hero2__stage input {
     width: 100%;
   }
   .hero2__table th:nth-child(1) {
-    width: 51.43px;
+    width: 58px;
   }
   .hero2__table [role='toolbar'],
   .hero2__table [data-part='pagination'] > div {
@@ -8851,4 +8849,142 @@ html.has-pixel-cursor .hero2__stage input {
     justify-content: space-between;
     gap: 0;
   }
+}
+
+/* ===== Responsive: hero table (tablet and phone) =====
+   Every column stays. The rows scroll sideways; the toolbar wraps into tidy rows and the pagination stays inside the card. */
+@media (max-width: 1180px) {
+  .hero2__table [class*='scroll'] {
+    overflow-x: auto;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+  .hero2__table table {
+    min-width: 1220px;
+  }
+  .hero2__table tbody td {
+    white-space: nowrap;
+  }
+  .hero2__table [role='toolbar'] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--px-space-12);
+    padding: var(--px-space-12) var(--px-space-16);
+  }
+  .hero2__table [class*='toolbarStart'] {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .hero2__table [class*='toolbarEnd'] {
+    display: contents;
+  }
+  .hero2__table [role='toolbar'] .part {
+    display: inline-flex;
+    min-width: 0;
+  }
+  .hero2__table [data-part='toggle'] {
+    order: 2;
+  }
+  .hero2__table [data-part='search'] {
+    order: 3;
+    flex: 1 1 200px;
+  }
+  .hero2__table [data-part='search'] > * {
+    width: 100%;
+  }
+  .hero2__table [role='search'] {
+    width: 100%;
+  }
+  .hero2__table [data-part='columns'] {
+    order: 4;
+  }
+  .hero2__table [data-part='filter'] {
+    order: 5;
+  }
+  .hero2__table [data-part='config'] {
+    order: 6;
+  }
+  .hero2__table [data-part='create'] {
+    order: 7;
+  }
+  .hero2__table [data-part='pagination'] > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--px-space-12);
+    padding: var(--px-space-12) var(--px-space-16);
+  }
+  .hero2__table [data-part='pagination'] nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--px-space-8);
+  }
+}
+@media (min-width: 641px) and (max-width: 1180px) {
+  /* row 1: results and the toggle; row 2: search and the buttons */
+  .hero2__table [class*='toolbarStart'] {
+    flex: 1 1 60%;
+  }
+}
+@media (max-width: 640px) {
+  .hero2__table [data-part='search'] {
+    flex-basis: 100%;
+  }
+  /* Columns, Filter, Configuration and Create stay on one line; Create takes the space that is left. */
+  .hero2__table [role='toolbar'] {
+    column-gap: var(--px-space-8);
+  }
+  .hero2__table [data-part='columns'],
+  .hero2__table [data-part='filter'],
+  .hero2__table [data-part='config'] {
+    flex: 0 0 auto;
+  }
+  .hero2__table [data-part='create'] {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .hero2__table [data-part='create'] > * {
+    width: 100%;
+  }
+  .hero2__table [data-part='pagination'] > div {
+    justify-content: center;
+  }
+  .hero2__table [data-part='pagination'] nav {
+    justify-content: center;
+  }
+}
+/* The "more" button exists only where the four actions cannot share a line. */
+.hero2__table [role='toolbar'] .part[data-part='more'] {
+  display: none;
+}
+@media (max-width: 460px) {
+  .hero2__table [role='toolbar'] .part[data-part='filter'],
+  .hero2__table [role='toolbar'] .part[data-part='config'] {
+    display: none;
+  }
+  .hero2__table [role='toolbar'] .part[data-part='more'] {
+    display: inline-flex;
+    order: 5;
+    flex: 0 0 auto;
+    pointer-events: none;
+  }
+}
+
+/* ===== Responsive: the same scroll effects on tablet and phone ===== */
+@media (max-width: 900px) {
+  .nm {
+    --nm-top: 92px;
+    --nm-step: 14px;
+    --nm-gap: 18vh;
+  }
+}
+
+/* The select-all checkbox and its caret may reach a little past the first column: keep them above the next header cell so the caret is never cut off. */
+.hero2__table thead th:first-child {
+  z-index: 3;
+  overflow: visible;
 }

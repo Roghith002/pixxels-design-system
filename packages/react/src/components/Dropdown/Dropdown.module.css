@@ -100,7 +100,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--px-size-icon-sm);
+  flex-shrink: 0;
+  width: var(--px-size-icon-md);
   height: var(--px-size-icon-lg);
   padding: 0;
   border: 0;

@@ -473,6 +473,28 @@ function PhoneTable() {
 
 export function StatesSection() {
   const ref = useRef<HTMLElement>(null);
+  // Once Examples has slid over this section it is hidden completely, so it can never show through while Builders arrives.
+  useEffect(() => {
+    const el = ref.current;
+    const ex = document.getElementById('examples');
+    if (!el || !ex) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      el.classList.toggle('is-covered', ex.getBoundingClientRect().top <= 0);
+    };
+    const queue = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    return () => {
+      removeEventListener('scroll', queue);
+      removeEventListener('resize', queue);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
