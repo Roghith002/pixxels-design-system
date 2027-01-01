@@ -515,8 +515,8 @@ function FoundationsScene() {
           '12 steps',
           <div className="mk-rds">
             <i style={{ borderRadius: 0 }} />
-            <i style={{ borderRadius: 8 }} />
-            <i style={{ borderRadius: 16 }} />
+            <i style={{ borderRadius: 5 }} />
+            <i style={{ borderRadius: 10 }} />
             <i style={{ borderRadius: '50%' }} />
           </div>,
         )}
@@ -524,8 +524,8 @@ function FoundationsScene() {
           'Elevation',
           '14 levels',
           <div className="mk-el">
-            <i style={{ left: 6, top: 14, boxShadow: 'var(--px-shadow-down-md)' }} />
-            <i style={{ left: 58, top: 2, boxShadow: 'var(--px-shadow-down-xl)' }} />
+            <i style={{ boxShadow: 'var(--px-shadow-down-md)' }} />
+            <i style={{ boxShadow: 'var(--px-shadow-down-xl)' }} />
           </div>,
         )}
         {tile(
@@ -540,7 +540,7 @@ function FoundationsScene() {
           </div>,
         )}
       </div>
-      <Tag x={42} y={-2}>
+      <Tag x={20} y={2}>
         6 foundations
       </Tag>
     </Board>
