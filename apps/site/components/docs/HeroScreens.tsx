@@ -120,6 +120,7 @@ const PAD: Record<string, [number, number]> = {
   'search-field': [90, 40],
   pagination: [24, 24],
   table: [16, 16],
+  checkbox: [16, 16],
   sidebar: [0, 0],
   'main-navigation': [0, 0],
   'sub-navigation': [0, 0],
@@ -132,6 +133,7 @@ const PAD: Record<string, [number, number]> = {
   'carousel-banner': [0, 0],
 };
 const SCALE: Record<string, number> = {
+  checkbox: 1,
   button: 1,
   'carousel-banner': 0.39,
   overview: 0.52,
@@ -144,6 +146,7 @@ type Anchor = ['l' | 'c' | 'r', 't' | 'c' | 'b'];
 const ANCHOR: Record<string, Anchor> = {
   pagination: ['r', 'b'],
   table: ['l', 't'],
+  checkbox: ['l', 't'],
   sidebar: ['l', 't'],
   'main-navigation': ['l', 't'],
   'sub-navigation': ['l', 't'],
@@ -325,6 +328,8 @@ type Extras = {
   sidebar?: boolean;
   whole?: boolean;
   tableFocus?: boolean;
+  /** Ids of the rows that start out ticked. */
+  selected?: string[];
   avatarFocus?: boolean;
   badgeFocus?: boolean;
   hover?: boolean;
@@ -389,7 +394,7 @@ export function WsTable(x: Extras) {
         rows={PEOPLE}
         getRowId={(r: Person) => r.id}
         selectable
-        selectedIds={[]}
+        selectedIds={x.selected ?? []}
         onSelectedChange={noop}
         toolbar={
           <TableToolbar resultsText="24 results available">
@@ -1410,7 +1415,7 @@ const SCREENS: Record<string, ReactNode> = {
       <Select label="Billing cycle" options={DEPTS} value="design" onChange={noop} />
     </Panel>
   ),
-  checkbox: <Filters focus="checkbox" />,
+  checkbox: <Workspace tableFocus selected={['0', '2', '3']} />,
   radio: <Filters focus="radio" />,
   'nested-select': (
     <Panel title="Assign to a team" open>

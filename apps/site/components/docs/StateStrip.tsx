@@ -11,12 +11,6 @@ const STRIPS: Record<string, Item[]> = {
     ['Error', <TextField key="c" aria-label="Name" defaultValue="Maya" error />],
     ['Disabled', <TextField key="d" aria-label="Name" placeholder="Name" disabled />],
   ],
-  checkbox: [
-    ['Unchecked', <Checkbox key="a" aria-label="Option" />],
-    ['Checked', <Checkbox key="b" aria-label="Option" defaultChecked />],
-    ['Mixed', <Checkbox key="c" aria-label="Option" indeterminate />],
-    ['Disabled', <Checkbox key="d" aria-label="Option" disabled />],
-  ],
   toggle: [
     ['Off', <Toggle key="a" aria-label="Setting" />],
     ['On', <Toggle key="b" aria-label="Setting" defaultChecked />],
