@@ -1,10 +1,10 @@
 import Link from 'next/link';
+import { DocAlert, DocToast } from '../Closable';
 import { H2 } from '../parts';
 import CodeBlock from '../CodeBlock';
 import { InstallTabs, PicAbout, PicAi, PicDesign, PicDevelop, UseResult } from '../OverviewScenes';
 import PageFrame from '../PageFrame';
 import { DocCard, DocGrid } from '../DocCard';
-import { Toast } from '../../ui';
 import { FIGMA_COMMUNITY_URL, GITHUB } from '@/lib/base';
 import { COMPONENT_LIST } from '@/lib/docs';
 
@@ -75,7 +75,7 @@ export function DocsHome() {
       title="Design and build with Pixxels"
       desc="Tokens, icons and React components that look and behave the same in Figma and in code."
       screen="overview"
-      over={<Toast status="success">Priya Nair was added to Design.</Toast>}
+      over={<DocToast status="success">Priya Nair was added to Design.</DocToast>}
       after={
         <span className="dx-pill dx-pill--ver">
           <i /> Version 0.4.0

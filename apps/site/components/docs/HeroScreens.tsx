@@ -2,6 +2,8 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { asset } from '@/lib/base';
 import { AboutShowcase, Wall } from './AboutHero';
+import WhyBoard from './WhyBoard';
+import { NewBoard, PhasesBoard } from './ResourceBoards';
 import {
   AdvancedSearch,
   Alert,
@@ -138,6 +140,9 @@ const PAD: Record<string, [number, number]> = {
   'gs-develop': [0, 0],
   'gs-ai': [0, 0],
   'gs-about': [0, 0],
+  'gs-why': [0, 0],
+  'gs-phases': [0, 0],
+  'gs-new': [0, 0],
   'carousel-banner': [0, 0],
 };
 const SCALE: Record<string, number> = {
@@ -149,6 +154,9 @@ const SCALE: Record<string, number> = {
   'gs-develop': 0.52,
   'gs-ai': 0.52,
   'gs-about': 0.52,
+  'gs-why': 0.5,
+  'gs-phases': 0.8,
+  'gs-new': 0.8,
 };
 type Anchor = ['l' | 'c' | 'r', 't' | 'c' | 'b'];
 const ANCHOR: Record<string, Anchor> = {
@@ -169,6 +177,9 @@ const ANCHOR: Record<string, Anchor> = {
   'gs-develop': ['l', 't'],
   'gs-ai': ['l', 't'],
   'gs-about': ['c', 'c'],
+  'gs-why': ['c', 'c'],
+  'gs-phases': ['c', 'c'],
+  'gs-new': ['c', 'c'],
   button: ['r', 't'],
   avatar: ['l', 'c'],
   'column-visibility': ['r', 't'],
@@ -1184,6 +1195,9 @@ const SCREENS: Record<string, ReactNode> = {
   'gs-develop': <Vscode />,
   'gs-ai': <AiFiles />,
   'gs-about': <AboutShowcase />,
+  'gs-why': <WhyBoard />,
+  'gs-phases': <PhasesBoard />,
+  'gs-new': <NewBoard />,
   'gs-components': <ComponentsWall />,
   pagination: (
     <Workspace
@@ -1224,7 +1238,6 @@ const SCREENS: Record<string, ReactNode> = {
   ),
   tabs: (
     <Workspace
-      header={<PageHead title="Team" sub="Manage members, roles and invitations." />}
       tabs={
         <div className="hw-tabs" data-focus="true">
           <Tabs value="members" onValueChange={noop}>

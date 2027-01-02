@@ -17,6 +17,7 @@ export default function PageFrame({
   status,
   scene,
   screen,
+  noHero,
   over,
   after,
   tabs,
@@ -30,6 +31,8 @@ export default function PageFrame({
   scene?: string;
   /** Or a real product screen, built from the components (see HeroScreens). */
   screen?: string;
+  /** No picture: just the title band. */
+  noHero?: boolean;
   /** Sits on top of the hero picture, in its corner, at normal size (for example a toast). */
   over?: ReactNode;
   after?: ReactNode;
@@ -54,9 +57,12 @@ export default function PageFrame({
   }
   return (
     <>
-      <div className="dx-top2 dx-top2--hero dx-top2--band" data-group={group}>
+      <div
+        className={`dx-top2 dx-top2--band ${noHero ? 'dx-top2--solo' : 'dx-top2--hero'}`}
+        data-group={group}
+      >
         <PageHead card group={group} title={title} desc={desc} status={status} after={after} />
-        {screen ? (
+        {noHero ? null : screen ? (
           <div
             className="dx-bhero dx-bhero--mesh"
             role="img"

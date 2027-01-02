@@ -41,6 +41,7 @@ const OX = 72;
 const TOP = 24;
 const BELOW = 44;
 const S = 2;
+const MAXH = 56;
 
 function Figure({ type, size, onM }: { type: Type; size: Size; onM: (m: M) => void }) {
   const host = useRef<HTMLDivElement>(null);
@@ -73,9 +74,10 @@ function Figure({ type, size, onM }: { type: Type; size: Size; onM: (m: M) => vo
   const w = m?.tab.w ?? 120;
   const h = m?.tab.h ?? (size === 'lg' ? 56 : 40);
   const stageW = OX + w * S + 70;
-  const stageH = TOP + h * S + BELOW;
+  const top = TOP + ((MAXH - h) / 2) * S;
+  const stageH = TOP + MAXH * S + BELOW;
   const X = (v: number) => OX + v * S;
-  const Y = (v: number) => TOP + v * S;
+  const Y = (v: number) => top + v * S;
   const band = (kind: 'v' | 'h' | 'g', r: R, k: string) => (
     <i
       key={k}
@@ -88,174 +90,93 @@ function Figure({ type, size, onM }: { type: Type; size: Size; onM: (m: M) => vo
     <div className="dx-tbsp__fig">
       <p className="dx-tbsp__cap">{size === 'lg' ? 'Large, 56px' : 'Small, 40px'}</p>
       <div className="dx-bp__scroll">
-        <div className="dx-bp__stage" style={{ width: stageW, height: stageH }}>
-          <div
-            className="dx-bp__zoom"
-            style={{ left: OX, top: TOP, transform: `scale(${S})`, position: 'absolute' }}
-            ref={host}
-          >
-            <div style={{ position: 'relative', display: 'inline-block' }}>
-              <Tabs defaultValue="a" type={type} size={size}>
-                <TabList aria-label={`${TITLES[type]} ${size}`} className="dx-tbsp__solo">
-                  <Tab value="a" badge={10}>
-                    Label
-                  </Tab>
-                </TabList>
-              </Tabs>
-              {m && (
-                <div className="dx-bp__over" aria-hidden="true">
-                  {band('h', { x: m.tab.x, y: m.tab.y, w: m.padX, h: m.tab.h }, 'l')}
-                  {band(
-                    'h',
-                    { x: m.tab.x + m.tab.w - m.padX, y: m.tab.y, w: m.padX, h: m.tab.h },
-                    'r',
-                  )}
-                  {band(
-                    'g',
-                    {
-                      x: m.badge.x - m.gap,
-                      y: m.badge.y,
-                      w: m.gap,
-                      h: m.badge.h,
-                    },
-                    'g',
-                  )}
-                </div>
-              )}
+        <div className="dx-bp__stage" style={{ height: stageH }}>
+          <div className="dx-tbsp__box" style={{ width: stageW, height: stageH }}>
+            <div
+              className="dx-bp__zoom"
+              style={{ left: OX, top, transform: `scale(${S})`, position: 'absolute' }}
+              ref={host}
+            >
+              <div style={{ position: 'relative', display: 'inline-block' }}>
+                <Tabs defaultValue="a" type={type} size={size}>
+                  <TabList aria-label={`${TITLES[type]} ${size}`} className="dx-tbsp__solo">
+                    <Tab value="a" badge={10}>
+                      Label
+                    </Tab>
+                  </TabList>
+                </Tabs>
+                {m && (
+                  <div className="dx-bp__over" aria-hidden="true">
+                    {band('h', { x: m.tab.x, y: m.tab.y, w: m.padX, h: m.tab.h }, 'l')}
+                    {band(
+                      'h',
+                      { x: m.tab.x + m.tab.w - m.padX, y: m.tab.y, w: m.padX, h: m.tab.h },
+                      'r',
+                    )}
+                    {band(
+                      'g',
+                      {
+                        x: m.badge.x - m.gap,
+                        y: m.badge.y,
+                        w: m.gap,
+                        h: m.badge.h,
+                      },
+                      'g',
+                    )}
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
-          {m && (
-            <svg className="dx-bp__svg" width={stageW} height={stageH} aria-hidden="true">
-              <g className="dx-bp__dim">
-                <line x1={OX - 22} x2={OX - 22} y1={Y(m.tab.y)} y2={Y(m.tab.y + m.tab.h)} />
-                <line x1={OX - 27} x2={OX - 17} y1={Y(m.tab.y)} y2={Y(m.tab.y)} />
-                <line
-                  x1={OX - 27}
-                  x2={OX - 17}
-                  y1={Y(m.tab.y + m.tab.h)}
-                  y2={Y(m.tab.y + m.tab.h)}
-                />
-                <text
-                  className="dx-bp__val"
-                  x={OX - 32}
-                  y={Y(m.tab.y + m.tab.h / 2) + 5}
-                  textAnchor="end"
-                >
-                  {m.tab.h}px
-                </text>
-              </g>
-              {(
-                [
-                  [m.tab.x + m.padX / 2, `${m.padX}px`],
-                  [m.tab.x + m.tab.w - m.padX / 2, `${m.padX}px`],
-                  [m.badge.x - m.gap / 2, `${m.gap}px`],
-                ] as [number, string][]
-              ).map(([x, t], i) => (
-                <g key={i}>
+            {m && (
+              <svg className="dx-bp__svg" width={stageW} height={stageH} aria-hidden="true">
+                <g className="dx-bp__dim">
+                  <line x1={OX - 22} x2={OX - 22} y1={Y(m.tab.y)} y2={Y(m.tab.y + m.tab.h)} />
+                  <line x1={OX - 27} x2={OX - 17} y1={Y(m.tab.y)} y2={Y(m.tab.y)} />
                   <line
-                    x1={X(x)}
-                    x2={X(x)}
+                    x1={OX - 27}
+                    x2={OX - 17}
                     y1={Y(m.tab.y + m.tab.h)}
-                    y2={Y(m.tab.y + m.tab.h) + 10}
-                    className="dx-bp__leader"
+                    y2={Y(m.tab.y + m.tab.h)}
                   />
                   <text
                     className="dx-bp__val"
-                    x={X(x)}
-                    y={Y(m.tab.y + m.tab.h) + 28}
-                    textAnchor="middle"
+                    x={OX - 32}
+                    y={Y(m.tab.y + m.tab.h / 2) + 5}
+                    textAnchor="end"
                   >
-                    {t}
+                    {m.tab.h}px
                   </text>
                 </g>
-              ))}
-            </svg>
-          )}
+                {(
+                  [
+                    [m.tab.x + m.padX / 2, `${m.padX}px`],
+                    [m.tab.x + m.tab.w - m.padX / 2, `${m.padX}px`],
+                    [m.badge.x - m.gap / 2, `${m.gap}px`],
+                  ] as [number, string][]
+                ).map(([x, t], i) => (
+                  <g key={i} className={i === 2 ? 'dx-tbsp__lg' : 'dx-tbsp__lp'}>
+                    <line
+                      x1={X(x)}
+                      x2={X(x)}
+                      y1={Y(m.tab.y + m.tab.h)}
+                      y2={Y(m.tab.y + m.tab.h) + 10}
+                      className="dx-bp__leader"
+                    />
+                    <text
+                      className="dx-bp__val"
+                      x={X(x)}
+                      y={Y(m.tab.y + m.tab.h) + 28}
+                      textAnchor="middle"
+                    >
+                      {t}
+                    </text>
+                  </g>
+                ))}
+              </svg>
+            )}
+          </div>
         </div>
       </div>
-    </div>
-  );
-}
-
-const STATES = ['Default', 'Hover', 'Pressed', 'Focused', 'Disabled'] as const;
-type St = (typeof STATES)[number];
-
-function One({
-  type,
-  size,
-  selected,
-  badge,
-  state,
-}: {
-  type: Type;
-  size: Size;
-  selected: boolean;
-  badge: boolean;
-  state: St;
-}) {
-  return (
-    <span data-force={state.toLowerCase()} className="dx-tbsp__one">
-      <Tabs defaultValue={selected ? 'a' : 'z'} type={type} size={size}>
-        <TabList aria-label={`${state} tab`}>
-          <Tab value="a" disabled={state === 'Disabled'} badge={badge ? 10 : undefined}>
-            Label
-          </Tab>
-        </TabList>
-      </Tabs>
-    </span>
-  );
-}
-
-function Matrix({ type }: { type: Type }) {
-  const groups: [string, boolean][] = [
-    ['Selected', true],
-    ['Unselected', false],
-  ];
-  return (
-    <div
-      className="dx-table dx-tbsp__m"
-      data-type={type}
-      role="group"
-      aria-label="States"
-      tabIndex={0}
-    >
-      <table>
-        <thead>
-          <tr>
-            <th scope="col">State</th>
-            <th scope="col">Large</th>
-            <th scope="col">Large, with badge</th>
-            <th scope="col">Small</th>
-            <th scope="col">Small, with badge</th>
-          </tr>
-        </thead>
-        {groups.map(([g, selected]) => (
-          <tbody key={g}>
-            <tr className="dx-tbsp__grp">
-              <th colSpan={5} scope="colgroup">
-                {g}
-              </th>
-            </tr>
-            {STATES.map((s) => (
-              <tr key={s}>
-                <th scope="row">{s}</th>
-                <td>
-                  <One type={type} size="lg" selected={selected} badge={false} state={s} />
-                </td>
-                <td>
-                  <One type={type} size="lg" selected={selected} badge state={s} />
-                </td>
-                <td>
-                  <One type={type} size="sm" selected={selected} badge={false} state={s} />
-                </td>
-                <td>
-                  <One type={type} size="sm" selected={selected} badge state={s} />
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        ))}
-      </table>
     </div>
   );
 }
@@ -289,7 +210,7 @@ function Layouts({ type }: { type: Type }) {
 }
 
 /** Colour by state, from the Figma file. */
-const COLOURS: Record<Type, [St, string, string][]> = {
+const COLOURS: Record<Type, [string, string, string][]> = {
   underline: [
     ['Default', 'No fill. Primary text and a 2px primary line.', 'No fill. Grey text, no line.'],
     ['Hover', 'primary-container fill.', 'surface-container-high fill. Text turns semibold.'],
@@ -357,7 +278,7 @@ export default function TabsSpec() {
       <p>
         Tabs come in three types, Underline, Tonal and Filled, and two sizes, Large and Small. The
         tabs can shrink to fit their labels or expand to share the full width. Each type is drawn
-        below with its measurements, its layouts, and every state. The padding and heights are
+        below with its measurements, its layouts and its colours. The padding and heights are
         measured from the real component, in pixels.
       </p>
       {types.map((type) => {
@@ -370,7 +291,7 @@ export default function TabsSpec() {
               <Figure type={type} size="lg" onM={put(`${type}-lg`)} />
               <Figure type={type} size="sm" onM={put(`${type}-sm`)} />
             </div>
-            <ul className="dx-bp__key" aria-label="Key">
+            <ul className="dx-bp__key dx-tbsp__key" aria-label="Key">
               <li>
                 <i className="dx-bp__sw dx-bp__sw--h" /> Padding, left and right
               </li>
@@ -468,12 +389,6 @@ export default function TabsSpec() {
                 </tbody>
               </table>
             </div>
-            <h4 className="dx-tbsp__h4">States</h4>
-            <p>
-              Selected tabs are semibold. An unselected tab turns semibold when it is hovered,
-              pressed or focused. Each state is drawn with and without a badge, in both sizes.
-            </p>
-            <Matrix type={type} />
           </section>
         );
       })}

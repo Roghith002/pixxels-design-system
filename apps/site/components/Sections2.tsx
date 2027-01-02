@@ -131,10 +131,10 @@ export function Components() {
             <div className={`sgroup${dim('Feedback')}`}>
               <span className="eyebrow">Feedback</span>
               <div className="scard">
-                <Alert status="success" heading="Saved">
+                <Alert status="success" heading="Saved" onClose={() => undefined}>
                   Your changes are live.
                 </Alert>
-                <Alert status="warning" type="filled" heading="Heads up">
+                <Alert status="warning" type="filled" heading="Heads up" onClose={() => undefined}>
                   Check this before you ship.
                 </Alert>
               </div>

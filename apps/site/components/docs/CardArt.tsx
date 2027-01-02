@@ -1,3 +1,4 @@
+import { Badge, Chip, Toggle } from '../ui';
 import { Bell, GearSix, House, Link as Link2, MagnifyingGlass, Trash } from '../icons';
 
 /* Pictures for the docs cards. Each one is drawn from the real tokens. */
@@ -61,5 +62,39 @@ export const ArtPrinciples = () => (
     {[1, 2, 3, 4, 5, 6].map((n) => (
       <i key={n}>{n}</i>
     ))}
+  </span>
+);
+
+export const ArtKeys = () => (
+  <span className="fh-keys">
+    {['Tab', 'Enter', 'Esc'].map((k) => (
+      <kbd key={k}>{k}</kbd>
+    ))}
+  </span>
+);
+
+export const ArtBrand = () => (
+  <span className="fh-dots">
+    {['primary', 'success', 'warning', 'error', 'info'].map((n) => (
+      <i key={n} style={{ background: `var(--px-color-${n}-500)` }} />
+    ))}
+  </span>
+);
+
+export const ArtStack = () => (
+  <span className="fh-pills">
+    {['React', 'Vue', 'Angular', 'HTML', 'llms.txt'].map((n) => (
+      <b key={n}>{n}</b>
+    ))}
+  </span>
+);
+
+export const ArtParts = () => (
+  <span className="fh-parts">
+    <Toggle label="Notifications" defaultChecked />
+    <span>
+      <Badge type="success">Active</Badge>
+      <Chip>Design</Chip>
+    </span>
   </span>
 );

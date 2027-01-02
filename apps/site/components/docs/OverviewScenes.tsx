@@ -155,7 +155,7 @@ export function ComponentsShowcase() {
           <NumberStepper label="Seats" value={3} min={0} max={20} onChange={noop} />
           <Toggle label="Notifications" defaultChecked />
           <Sel label="Alert" small>
-            <Alert status="success" heading="Success">
+            <Alert status="success" heading="Success" onClose={() => undefined}>
               A short message.
             </Alert>
           </Sel>

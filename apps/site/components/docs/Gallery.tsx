@@ -160,7 +160,7 @@ function Preview({ pv }: { pv: string }) {
       );
     case 'alert':
       return (
-        <Alert status="info" heading="Heads up">
+        <Alert status="info" heading="Heads up" onClose={() => undefined}>
           A short message.
         </Alert>
       );
@@ -329,7 +329,9 @@ function Preview({ pv }: { pv: string }) {
     case 'toast':
       return (
         <Fit z={0.75}>
-          <Toast status="success">Priya Nair was added to Design.</Toast>
+          <Toast status="success" onClose={() => undefined}>
+            Priya Nair was added to Design.
+          </Toast>
         </Fit>
       );
     case 'tooltip':

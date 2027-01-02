@@ -303,7 +303,7 @@ export class PxSwitchAccessor implements ControlValueAccessor {
 
 <px-button variant="filled">Save</px-button>
 <px-badge type="success">Active</px-badge>
-<px-alert status="info" heading="Heads up">Your trial ends soon.</px-alert>`}
+<px-alert status="info" heading="Heads up" dismissible>Your trial ends soon.</px-alert>`}
       />
       <H2>Forms and events</H2>
       <p>

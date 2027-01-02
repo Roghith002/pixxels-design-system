@@ -56,7 +56,7 @@ const SCENES: Record<string, Scene> = {
     items: STATUS.map((s) => ({
       label: cap(s),
       node: (
-        <Alert status={s} heading={cap(s)}>
+        <Alert status={s} heading={cap(s)} onClose={() => undefined}>
           A short message.
         </Alert>
       ),
@@ -68,7 +68,11 @@ const SCENES: Record<string, Scene> = {
     text: 'Five statuses, the same as alert.',
     items: STATUS.map((s) => ({
       label: cap(s),
-      node: <Toast status={s}>{cap(s)} message</Toast>,
+      node: (
+        <Toast status={s} onClose={() => undefined}>
+          {cap(s)} message
+        </Toast>
+      ),
     })),
   },
   'components/badge': {

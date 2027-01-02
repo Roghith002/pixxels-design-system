@@ -63,7 +63,7 @@ const WALL = [
   </Button>,
   <Select key="i" label="Department" options={OPTIONS} value="eng" onChange={noop} />,
   <TextField key="j" label="Email" placeholder="Enter your email" readOnly />,
-  <Alert key="k" status="info" heading="Heads up">
+  <Alert key="k" status="info" heading="Heads up" onClose={() => undefined}>
     A short message.
   </Alert>,
   <SearchField key="l" value="" onChange={noop} placeholder="Search" />,

@@ -161,12 +161,14 @@ function AvatarPg() {
 
 function TextAreaPg() {
   const [label, setLabel] = useState(true);
+  const [ph, setPh] = useState(true);
   const [help, setHelp] = useState(true);
   const [req, setReq] = useState(false);
   const [err, setErr] = useState(false);
   const [dis, setDis] = useState(false);
   const a: string[] = [];
   a.push(label ? 'label="Notes"' : 'aria-label="Notes"');
+  if (ph) a.push('placeholder="Write a short note for your team"');
   if (help) a.push('supportingText="Visible to your team."');
   if (req) a.push('required');
   if (err) a.push('error');
@@ -178,6 +180,7 @@ function TextAreaPg() {
       controls={
         <>
           <Sw label="Label" on={label} onChange={setLabel} />
+          <Sw label="Placeholder" on={ph} onChange={setPh} />
           <Sw label="Supporting text" on={help} onChange={setHelp} />
           <Sw label="Required" on={req} onChange={setReq} />
           <Sw label="Error" on={err} onChange={setErr} />
@@ -186,6 +189,7 @@ function TextAreaPg() {
       }
     >
       <TextArea
+        placeholder={ph ? 'Write a short note for your team' : undefined}
         label={label ? 'Notes' : undefined}
         aria-label="Notes"
         supportingText={help ? 'Visible to your team.' : undefined}

@@ -153,7 +153,7 @@ function AlertPg() {
   const [pos, setPos] = useState('left');
   const [heading, setHeading] = useState(true);
   const [actions, setActions] = useState(false);
-  const [close, setClose] = useState(false);
+  const [close, setClose] = useState(true);
   const attrs: string[] = [`status="${status}"`];
   if (type !== 'tonal') attrs.push(`type="${type}"`);
   if (pos !== 'left') attrs.push(`iconPosition="${pos}"`);
@@ -274,6 +274,7 @@ function CheckboxPg() {
 
 function TextFieldPg() {
   const [label, setLabel] = useState(true);
+  const [ph, setPh] = useState(true);
   const [help, setHelp] = useState(true);
   const [required, setRequired] = useState(false);
   const [icon, setIcon] = useState(false);
@@ -282,6 +283,7 @@ function TextFieldPg() {
   const attrs: string[] = [];
   if (label) attrs.push('label="Project name"');
   else attrs.push('aria-label="Project name"');
+  if (ph) attrs.push('placeholder="For example, Pixxels website"');
   if (help)
     attrs.push(`supportingText="${error ? 'Enter a project name.' : 'Shown on your dashboard.'}"`);
   if (error) attrs.push('error');
@@ -298,6 +300,7 @@ function TextFieldPg() {
       controls={
         <>
           <Sw label="Label" on={label} onChange={setLabel} />
+          <Sw label="Placeholder" on={ph} onChange={setPh} />
           <Sw label="Supporting text" on={help} onChange={setHelp} />
           <Sw label="Required" on={required} onChange={setRequired} />
           <Sw label="Icon" on={icon} onChange={setIcon} />
@@ -309,6 +312,7 @@ function TextFieldPg() {
       <TextField
         label={label ? 'Project name' : undefined}
         aria-label="Project name"
+        placeholder={ph ? 'For example, Pixxels website' : undefined}
         supportingText={
           help ? (error ? 'Enter a project name.' : 'Shown on your dashboard.') : undefined
         }

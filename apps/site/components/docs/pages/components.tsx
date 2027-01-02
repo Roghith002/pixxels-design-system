@@ -1,4 +1,5 @@
 import { isValidElement, type ReactNode } from 'react';
+import { DocAlert, DocToast } from '../Closable';
 import Link from 'next/link';
 import Tabs from '../Tabs';
 import CodeBlock from '../CodeBlock';
@@ -36,7 +37,7 @@ import {
   PropsTable,
   type Prop,
 } from '../parts';
-import { Alert, Button, Checkbox, CheckboxGroup, IconButton, TextField, Toggle } from '../../ui';
+import { Button, Checkbox, CheckboxGroup, IconButton, TextField, Toggle } from '../../ui';
 import { CaretDown, Plus, X, MagnifyingGlass, Bell } from '../../icons';
 import { pageFor } from '@/lib/docs';
 
@@ -1232,9 +1233,9 @@ export function AlertPage() {
             { label: 'Message.', desc: 'One or two short sentences.', x: 38, y: 100, dir: 'down' },
           ]}
         >
-          <Alert status="info" heading="Heads up">
+          <DocAlert status="info" heading="Heads up">
             Your trial ends in 3 days.
-          </Alert>
+          </DocAlert>
         </Anatomy>
       }
       examples={
@@ -1243,35 +1244,35 @@ export function AlertPage() {
             title="Status"
             desc="Pick the status that matches the message."
             center={false}
-            code={`<Alert status="info" heading="Heads up">Your trial ends in 3 days.</Alert>
-<Alert status="success" heading="Changes saved">Your tokens are published.</Alert>
-<Alert status="warning" heading="Almost full">You have used 90% of your space.</Alert>
-<Alert status="error" heading="Could not save">Check your connection and try again.</Alert>`}
+            code={`<Alert status="info" heading="Heads up" onClose={() => undefined}>Your trial ends in 3 days.</Alert>
+<Alert status="success" heading="Changes saved" onClose={() => undefined}>Your tokens are published.</Alert>
+<Alert status="warning" heading="Almost full" onClose={() => undefined}>You have used 90% of your space.</Alert>
+<Alert status="error" heading="Could not save" onClose={() => undefined}>Check your connection and try again.</Alert>`}
           >
             <div className="dx-stack">
-              <Alert status="info" heading="Heads up">
+              <DocAlert status="info" heading="Heads up">
                 Your trial ends in 3 days.
-              </Alert>
-              <Alert status="success" heading="Changes saved">
+              </DocAlert>
+              <DocAlert status="success" heading="Changes saved">
                 Your tokens are published.
-              </Alert>
-              <Alert status="warning" heading="Almost full">
+              </DocAlert>
+              <DocAlert status="warning" heading="Almost full">
                 You have used 90% of your space.
-              </Alert>
-              <Alert status="error" heading="Could not save">
+              </DocAlert>
+              <DocAlert status="error" heading="Could not save">
                 Check your connection and try again.
-              </Alert>
+              </DocAlert>
             </div>
           </Example>
           <Example
             title="Filled"
             center={false}
-            code={`<Alert status="success" type="filled" heading="Changes saved">Your tokens are published.</Alert>`}
+            code={`<Alert status="success" type="filled" heading="Changes saved" onClose={() => undefined}>Your tokens are published.</Alert>`}
           >
             <div className="dx-stack">
-              <Alert status="success" type="filled" heading="Changes saved">
+              <DocAlert status="success" type="filled" heading="Changes saved">
                 Your tokens are published.
-              </Alert>
+              </DocAlert>
             </div>
           </Example>
           <Example
@@ -1281,12 +1282,13 @@ export function AlertPage() {
   status="warning"
   heading="Session ending"
   actions={<Button size="sm" variant="outline">Stay signed in</Button>}
+  onClose={() => undefined}
 >
   You will be signed out in 2 minutes.
 </Alert>`}
           >
             <div className="dx-stack">
-              <Alert
+              <DocAlert
                 status="warning"
                 heading="Session ending"
                 actions={
@@ -1296,7 +1298,7 @@ export function AlertPage() {
                 }
               >
                 You will be signed out in 2 minutes.
-              </Alert>
+              </DocAlert>
             </div>
           </Example>
           <Example
@@ -1305,23 +1307,23 @@ export function AlertPage() {
             center={false}
             code={`import { Bell } from '@phosphor-icons/react';
 
-<Alert status="info" icon={Bell} heading="New message">You have 3 unread messages.</Alert>`}
+<Alert status="info" icon={Bell} heading="New message" onClose={() => undefined}>You have 3 unread messages.</Alert>`}
           >
             <div className="dx-stack">
-              <Alert status="info" icon={Bell} heading="New message">
+              <DocAlert status="info" icon={Bell} heading="New message">
                 You have 3 unread messages.
-              </Alert>
+              </DocAlert>
             </div>
           </Example>
           <Example
             title="Icon on top"
             center={false}
-            code={`<Alert status="info" iconPosition="top" heading="New version">A new version is ready.</Alert>`}
+            code={`<Alert status="info" iconPosition="top" heading="New version" onClose={() => undefined}>A new version is ready.</Alert>`}
           >
             <div className="dx-stack">
-              <Alert status="info" iconPosition="top" heading="New version">
+              <DocAlert status="info" iconPosition="top" heading="New version">
                 A new version is ready.
-              </Alert>
+              </DocAlert>
             </div>
           </Example>
         </>
@@ -1348,9 +1350,9 @@ export function AlertPage() {
               title: 'say what happened and what to do next.',
               children: (
                 <div style={{ width: 300 }}>
-                  <Alert status="error" heading="Changes not saved">
+                  <DocAlert status="error" heading="Changes not saved">
                     Check your connection and try again.
-                  </Alert>
+                  </DocAlert>
                 </div>
               ),
             }}
@@ -1358,7 +1360,7 @@ export function AlertPage() {
               title: 'only say that something went wrong.',
               children: (
                 <div style={{ width: 300 }}>
-                  <Alert status="error">Something went wrong.</Alert>
+                  <DocAlert status="error">Something went wrong.</DocAlert>
                 </div>
               ),
             }}

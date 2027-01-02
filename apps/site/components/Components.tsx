@@ -99,7 +99,7 @@ function Preview({ i }: { i: number }) {
   if (i === 4)
     return (
       <div className="cp__wide">
-        <Alert status="success" heading="Changes saved">
+        <Alert status="success" heading="Changes saved" onClose={() => undefined}>
           Your tokens are published and ready to use.
         </Alert>
       </div>

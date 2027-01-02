@@ -239,12 +239,16 @@ export function ToastPage() {
           <Example
             title="Status"
             center={false}
-            code={`<Toast status="success">Changes saved</Toast>
-<Toast status="error">Could not save</Toast>`}
+            code={`<Toast status="success" onClose={() => undefined}>Changes saved</Toast>
+<Toast status="error" onClose={() => undefined}>Could not save</Toast>`}
           >
             <div className="dx-stack">
-              <Toast status="success">Changes saved</Toast>
-              <Toast status="error">Could not save</Toast>
+              <Toast status="success" onClose={() => undefined}>
+                Changes saved
+              </Toast>
+              <Toast status="error" onClose={() => undefined}>
+                Could not save
+              </Toast>
               <Toast status="info" onClose={noop}>
                 New version available
               </Toast>
@@ -310,15 +314,27 @@ toast({ status: 'success', message: 'Changes saved' });`}
           ]}
           doIt={{
             title: 'confirm quick, low-risk actions.',
-            node: <Toast status="success">Changes saved</Toast>,
+            node: (
+              <Toast status="success" onClose={() => undefined}>
+                Changes saved
+              </Toast>
+            ),
           }}
           dont={{
             title: 'use a toast for an error people must act on.',
-            node: <Toast status="error">Payment failed. Update your card.</Toast>,
+            node: (
+              <Toast status="error" onClose={() => undefined}>
+                Payment failed. Update your card.
+              </Toast>
+            ),
           }}
           caution={{
             title: 'keep the text short. Long messages vanish before they are read.',
-            node: <Toast status="info">Your export has finished and a copy was sent</Toast>,
+            node: (
+              <Toast status="info" onClose={() => undefined}>
+                Your export has finished and a copy was sent
+              </Toast>
+            ),
           }}
           related="Alert for messages that stay on the page."
         />

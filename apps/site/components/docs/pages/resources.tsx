@@ -3,15 +3,7 @@ import CodeBlock from '../CodeBlock';
 import { Changelog, H2, H3, Note } from '../parts';
 import PageFrame from '../PageFrame';
 import { DocCard, DocGrid } from '../DocCard';
-import {
-  ArtColour,
-  ArtElevation,
-  ArtIcons,
-  ArtPrinciples,
-  ArtRadius,
-  ArtSpacing,
-  ArtType,
-} from '../CardArt';
+import { ArtBrand, ArtColour, ArtKeys, ArtParts, ArtPrinciples, ArtStack } from '../CardArt';
 import { PicDesign, PicDevelop } from '../OverviewScenes';
 import { GITHUB } from '@/lib/base';
 import { COMPONENT_LIST } from '@/lib/docs';
@@ -40,6 +32,10 @@ const Table = ({ label, head, rows }: { label: string; head: string[]; rows: str
     </table>
   </div>
 );
+
+const MAIL = 'roghith002@gmail.com';
+const mailto = (subject: string, body: string) =>
+  `mailto:${MAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
 /* ------------------------------------------------------------ About */
 export function About() {
@@ -96,149 +92,87 @@ export function About() {
 export function WhyPixxels() {
   const tokenCount = allTokens().length;
   const components = COMPONENT_LIST.length;
-  const foundations: [string, string, string, () => React.ReactElement][] = [
-    ['Colour', 'Ramps, and the roles components use.', '/docs/foundations/colour/', ArtColour],
+  const reasons: [string, string, string, () => React.ReactElement][] = [
     [
-      'Typography',
-      'One typeface, five groups of styles.',
-      '/docs/foundations/typography/',
-      ArtType,
+      'A complete foundation',
+      `Colour, type, spacing, layout, radius, elevation and icons, written down as ${tokenCount} tokens.`,
+      '/docs/foundations/colour/',
+      ArtColour,
     ],
     [
-      'Spacing',
-      'A fixed scale for padding, gaps and margins.',
-      '/docs/foundations/spacing/',
-      ArtSpacing,
-    ],
-    ['Radius', 'Corners in proportion to the control.', '/docs/foundations/radius/', ArtRadius],
-    [
-      'Elevation',
-      'Shadows that show which layer sits on top.',
-      '/docs/foundations/elevation/',
-      ArtElevation,
+      'Guidelines beside the parts',
+      'Principles, accessibility, content and states are written down, so good habits do not depend on who is in the room.',
+      '/docs/guidelines/principles/',
+      ArtPrinciples,
     ],
     [
-      'Icons',
-      'Phosphor icons in three sizes and two weights.',
-      '/docs/foundations/icons/',
-      ArtIcons,
+      'Components with everything attached',
+      `${components} components. Each page has examples, usage advice, exact measurements, accessibility notes, code and a changelog.`,
+      '/docs/components/',
+      ArtParts,
+    ],
+    [
+      'Accessible by intent',
+      'Keys, focus and screen reader behaviour are written on every component page. We aim for WCAG 2.2 level AA.',
+      '/docs/guidelines/accessibility/',
+      ArtKeys,
+    ],
+    [
+      'Yours to re-colour',
+      'Components ask for roles such as primary, not fixed shades. Change a few values and the whole system follows.',
+      '/docs/foundations/theming/',
+      ArtBrand,
+    ],
+    [
+      'Fits your stack and your tools',
+      'React, or web components for Vue, Angular and plain HTML. Plain-text files for AI coding tools.',
+      '/docs/get-started/develop/',
+      ArtStack,
     ],
   ];
   return (
     <PageFrame
       group="Resources"
       title="Why Pixxels"
-      desc="The problem behind the system, the choices we made, and what it holds today."
-      scene="why"
+      desc="What you get when you build on Pixxels, and why teams choose it."
+      screen="gs-why"
     >
       <p>
-        Pixxels is a small design system with one aim: a screen should look and behave the same in
-        Figma and in code. This page explains the problem behind it, the choices we made, and what
-        it holds today.
+        Pixxels gives a product team a solid base to build on: foundations, guidelines, tokens and
+        components that all agree with each other. You start from something finished and consistent,
+        and spend your time on your product instead of on the basics.
       </p>
-      <H2>The problem</H2>
+      <H2>Who it is for</H2>
       <p>
-        Most products begin with a few screens and no shared rules. Months later there are five
-        sizes of the same button, three greys that are almost the same, and spacing that depends on
-        who built the page.
+        Product teams that want a consistent interface without building a system from scratch.
+        Designers get parts that are used as drawn. Developers get parts that already behave
+        properly. Everyone gets the same words for the same things.
       </p>
-      <p>
-        Designers redraw what developers already built. Developers rebuild what designers already
-        drew. Each fix is small, but together they make a product feel unfinished and every new
-        screen slower to ship.
-      </p>
-      <p>
-        Pixxels exists to stop that drift at the source, instead of patching it screen by screen.
-      </p>
-      <H2>The decision</H2>
-      <p>
-        We built from the bottom up. Foundations come first, then tokens, then components that use
-        only tokens. It is a slower start. In return, each layer limits the next: a component cannot
-        use a colour that is not a token, so it cannot drift.
-      </p>
-      <Table
-        label="Decisions behind Pixxels"
-        head={['Decision', 'Why']}
-        rows={[
-          [
-            'Tokens before components',
-            'A component made from tokens can be re-coloured or restyled in one place.',
-          ],
-          [
-            'Roles, not shades',
-            'Components ask for “primary”, not a fixed purple, so a rebrand changes a few lines.',
-          ],
-          [
-            'Few options per component',
-            'Each component does one job. Fewer options mean fewer ways to build an inconsistent screen.',
-          ],
-          [
-            'Accessibility inside each component',
-            'Keyboard use, focus and contrast are documented on every component page, not left for later.',
-          ],
-          [
-            'One source for Figma and code',
-            'The token file mirrors the Figma variables one for one, so design and code read the same values.',
-          ],
-          [
-            'Documentation is part of the product',
-            'Every component has examples, measurements and accessibility notes beside the code.',
-          ],
-        ]}
-      />
-      <H2>What is in it</H2>
-      <p>Six foundations sit under everything else.</p>
+      <H2>Six reasons to choose it</H2>
       <DocGrid>
-        {foundations.map(([t, d, href, Art]) => (
+        {reasons.map(([t, d, href, Art]) => (
           <DocCard key={t} href={href} title={t} desc={d}>
             <Art />
           </DocCard>
         ))}
       </DocGrid>
-      <H2>Tokens</H2>
+      <H2>Try it in two minutes</H2>
       <p>
-        All of those values live in one token file. A build step turns it into CSS variables, JSON
-        and TypeScript, so design and code read the same numbers. How that works is explained on the{' '}
-        <Link href="/docs/tokens/">All tokens</Link> page.
+        You do not need to commit to see if it suits you. Install the packages, load the styles
+        once, and use a component.
       </p>
-      <H2>Components</H2>
+      <CodeBlock lang="bash" code={`npm install @pixxels/react @pixxels/tokens react react-dom`} />
       <p>
-        {components} components cover the common parts of a product interface: actions, inputs,
-        navigation, display and feedback. Every component page has six tabs: Examples, Usage, Specs,
-        Accessibility, Code and Changelog. The Accessibility tab lists the keyboard keys and the
-        screen reader behaviour. Browse them on the{' '}
-        <Link href="/docs/components/">All components</Link> page.
+        The <Link href="/docs/get-started/develop/">Develop</Link> page shows every step, and each
+        component page has a playground where you can change the options and copy the code.
       </p>
-      <H2>Where it stands today</H2>
-      <ul className="dx-stats" aria-label="Pixxels in numbers">
-        <li>
-          <b>{tokenCount}</b>
-          <span>design tokens</span>
-        </li>
-        <li>
-          <b>{components}</b>
-          <span>documented components</span>
-        </li>
-        <li>
-          <b>4</b>
-          <span>packages on npm</span>
-        </li>
-        <li>
-          <b>0.4.0</b>
-          <span>current version</span>
-        </li>
-      </ul>
+      <H2>What to expect</H2>
       <p>
-        These numbers count what exists today. They do not measure time saved or how many teams use
-        Pixxels, because we have no data on either yet.
-      </p>
-      <p>
-        Pixxels is new. It is on version 0.x and maintained by one person, so things can still
-        change between releases, and every change is written up in{' '}
-        <Link href="/docs/resources/whats-new/">What’s new</Link>. We aim for WCAG 2.2 level AA and
-        test towards it, but the system has not had an independent accessibility audit. Read more on
-        the <Link href="/docs/guidelines/accessibility/">Accessibility</Link> page and in{' '}
-        <Link href="/docs/resources/release-phases/">Release phases</Link>.
+        Pixxels is free to use and modify, and the source is on <a href={GITHUB}>GitHub</a>. It is
+        new: version 0.x and maintained by one person, so details can still change between releases.
+        Every change is written up in <Link href="/docs/resources/whats-new/">What’s new</Link>, and{' '}
+        <Link href="/docs/resources/release-phases/">Release phases</Link> explains what Beta and
+        Stable mean.
       </p>
       <H2>Where to go next</H2>
       <DocGrid>
@@ -271,7 +205,7 @@ export function ReleasePhases() {
       group="Resources"
       title="Release phases"
       desc="What the status labels on each page mean, and what to expect from each."
-      scene="release-phases"
+      screen="gs-phases"
     >
       <p>
         Every component page shows a status. It tells you how much the component can change, so you
@@ -327,76 +261,83 @@ export function ReleasePhases() {
 
 /* ------------------------------------------------------------ What's new */
 export function WhatsNew() {
+  const tokenCount = allTokens().length;
+  const components = COMPONENT_LIST.length;
   return (
     <PageFrame
       group="Resources"
       title="What’s new"
-      desc="Releases and documentation updates, newest first."
-      scene="whats-new"
+      desc="The latest release, what Pixxels holds today, and how it got here."
+      screen="gs-new"
     >
-      <H2>Releases</H2>
+      <H2>Latest release</H2>
       <Changelog
         entries={[
           {
             version: '0.4.0',
             date: 'December 2026',
             notes: [
-              'Two new text styles, Caption (12/16) and Overline (10/15), as tokens and as styles in Figma.',
-              'Tooltip text, Avatar email and the small Button count badge use the new styles.',
-              'Drawer and File upload headings now match Figma. Number stepper is 164px wide, like Figma.',
-              'The docs previews and Specs tab show the exact component sizes, at any browser zoom.',
-            ],
-          },
-          {
-            version: '0.3.0',
-            date: 'December 2026',
-            notes: [
-              'Web components for every component, so you can use Pixxels in plain HTML, Vue and Angular.',
-              'New tokens for border width, control sizes, icon sizes and space 28. 311 tokens in total.',
-              'Components use these tokens for focus rings, borders and sizes. Nothing changes visually.',
-              'Closer match to the Figma file, with a darker outline colour for input borders.',
-            ],
-          },
-          {
-            version: '0.2.0',
-            date: 'December 2026',
-            notes: [
-              'Country select, Phone input, Column visibility and Table image.',
-              'File upload matches the Figma design.',
-              'Badge text passes WCAG AA contrast. All packages ship the licence agreement.',
-            ],
-          },
-          {
-            version: '0.1.0',
-            date: 'December 2026',
-            notes: [
-              'First public release of @pixxels/tokens, @pixxels/icons and @pixxels/react.',
-              '297 design tokens, the icon set and 28 documented components.',
+              'Two new text styles, Caption and Overline, for small labels. They are tokens in code and styles in Figma.',
+              'Tooltip text, the email under an avatar and the small count on a button use the new styles.',
+              'The docs previews and the Specs tab show the exact component sizes, at any browser zoom.',
             ],
           },
         ]}
       />
-      <H2>Documentation updates</H2>
-      <Changelog
-        entries={[
-          {
-            version: 'Docs',
-            date: 'December 2026',
-            notes: [
-              'Every component page has Specs and Accessibility tabs.',
-              'Storybook is published and linked from each component.',
-              'New Guidelines section: principles, accessibility, content, layout and states.',
-              'A playground with live controls on every component page.',
-              'Availability strip, Caution cards and a feedback box on component pages.',
-              'The colour page is now a playground: try your brand colours on real screens.',
-              'New pages: Why Pixxels, a Tailwind guide, and a diagram of how tokens are layered.',
-              'Develop now covers React, Vue, Angular and plain HTML.',
-              'AI-ready: llms.txt, components.json and a plain-text copy of every docs page.',
-              'Accessibility fixes: caption contrast, screen reader labels and table headers.',
-            ],
-          },
+      <H2>What Pixxels holds today</H2>
+      <ul className="dx-stats" aria-label="Pixxels in numbers">
+        <li>
+          <b>{tokenCount}</b>
+          <span>design tokens</span>
+        </li>
+        <li>
+          <b>{components}</b>
+          <span>documented components</span>
+        </li>
+        <li>
+          <b>4</b>
+          <span>packages on npm</span>
+        </li>
+        <li>
+          <b>4</b>
+          <span>ways to build: React, Vue, Angular, HTML</span>
+        </li>
+      </ul>
+      <p>
+        Every component page has examples, usage advice, exact measurements, accessibility notes and
+        code. Guidelines cover principles, accessibility, content and states. Plain-text files let
+        AI coding tools read the system too. See{' '}
+        <Link href="/docs/resources/why-pixxels/">Why Pixxels</Link> for the full picture.
+      </p>
+      <H2>Earlier releases</H2>
+      <Table
+        label="Earlier releases"
+        head={['Version', 'Month', 'What changed']}
+        rows={[
+          [
+            '0.3.0',
+            'December 2026',
+            'Web components for every component, so Pixxels works in plain HTML, Vue and Angular.',
+          ],
+          [
+            '0.2.0',
+            'December 2026',
+            'Country select, Phone input, Column visibility and Table image. Badge text now meets WCAG AA contrast.',
+          ],
+          [
+            '0.1.0',
+            'December 2026',
+            'The first public release: the design tokens, the icons and the React components.',
+          ],
         ]}
       />
+      <H2>Tell me what you think</H2>
+      <p>
+        Pixxels is new, and what you tell me shapes what comes next. Write to me at{' '}
+        <a href={`mailto:${MAIL}?subject=${encodeURIComponent('Pixxels feedback')}`}>{MAIL}</a>, or
+        see the <Link href="/docs/resources/contact/">Contact</Link> page for what to put in the
+        subject.
+      </p>
     </PageFrame>
   );
 }
@@ -408,22 +349,29 @@ export function Contributing() {
       group="Resources"
       title="Contributing"
       desc="How to report a problem, suggest a change, or run the project on your own computer."
-      scene="contributing"
+      noHero
     >
       <H2>Report a problem or suggest something</H2>
       <p>
-        The best way is a GitHub issue. Say what you expected, what happened, and which component
-        and version. A screenshot or a short code sample helps a lot.
+        The best way is to email me. Say what you expected, what happened, and which component and
+        version. A screenshot or a short code sample helps a lot. The{' '}
+        <Link href="/docs/resources/contact/">Contact</Link> page has the subject to use for each
+        kind of message.
       </p>
       <p>
-        <a href={`${GITHUB}/issues/new`} target="_blank" rel="noreferrer">
-          Open an issue on GitHub
+        <a
+          href={mailto(
+            'Pixxels bug: [component]',
+            'Component and version:\nWhat I expected:\nWhat happened:\n',
+          )}
+        >
+          Write the email
         </a>
       </p>
-      <H2>Pull requests</H2>
+      <H2>Code changes</H2>
       <p>
-        Please open an issue first and describe the change, so we can agree on it before you spend
-        time on code.
+        Please email me first and describe the change, so we can agree on it before you spend time
+        on code.
       </p>
       <H2>How decisions are made</H2>
       <p>
@@ -438,8 +386,9 @@ export function Contributing() {
         towards leaving out an option that few people need.
       </p>
       <p>
-        To suggest a change, open an issue and start the title with “Proposal”. Expect a first reply
-        within a few days. Not every proposal will be accepted, and the reply will say why.
+        To suggest a change, email me with a subject that starts with “Pixxels proposal:”. Expect a
+        first reply within a few days. Not every proposal will be accepted, and the reply will say
+        why.
       </p>
       <H3>How versions work</H3>
       <Table
@@ -493,34 +442,81 @@ pnpm test`}
 
 /* ------------------------------------------------------------ Contact */
 export function Contact() {
+  const rows: [string, string, string, string][] = [
+    [
+      'A bug',
+      'Pixxels bug: [component]',
+      'Component and version:\nWhat I expected:\nWhat happened:\nSteps to see it:\n',
+      'Write about a bug',
+    ],
+    [
+      'A missing feature or an idea',
+      'Pixxels proposal: [short title]',
+      'The problem I want to solve:\nWhat I suggest:\nWhere I would use it:\n',
+      'Write a proposal',
+    ],
+    [
+      'A question about using Pixxels',
+      'Pixxels question: [topic]',
+      'What I am trying to do:\nWhat I have tried:\n',
+      'Ask a question',
+    ],
+    [
+      'A mistake on a docs page',
+      'Pixxels docs: [page]',
+      'Page address:\nWhat is wrong or unclear:\n',
+      'Report a docs mistake',
+    ],
+  ];
   return (
     <PageFrame
       group="Resources"
       title="Contact"
       desc="How to reach the person who maintains Pixxels."
-      scene="contact"
+      noHero
     >
       <p>
-        Pixxels is maintained by one person, so replies can take a few days. GitHub is the best
-        place to ask, because other people can see the answer too.
+        Pixxels is maintained by one person, so replies can take a few days. The best way to reach
+        me is by email: <a href={`mailto:${MAIL}`}>{MAIL}</a>.
       </p>
-      <H2>Ways to get in touch</H2>
-      <Table
-        label="Contact"
-        head={['For', 'Where']}
-        rows={[
-          ['A bug or a missing feature', 'A GitHub issue'],
-          ['A mistake on a docs page', 'The feedback box at the bottom of the page'],
-          [
-            'A question about using Pixxels',
-            'A GitHub issue, with “Question” at the start of the title',
-          ],
-        ]}
-      />
+      <H2>How to write to me</H2>
       <p>
-        <a href={`${GITHUB}/issues/new`} target="_blank" rel="noreferrer">
-          Open an issue on GitHub
-        </a>
+        Start the subject with the words below. It helps me find your message and answer it sooner.
+        The buttons open your mail app with the subject and a few prompts filled in.
+      </p>
+      <div className="dx-table" role="group" aria-label="Subjects to use" tabIndex={0}>
+        <table>
+          <thead>
+            <tr>
+              <th>If it is about</th>
+              <th>Use this subject</th>
+              <th>
+                <span className="dx-sronly">Open in mail</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(([about, subject, body, label]) => (
+              <tr key={subject}>
+                <th scope="row">{about}</th>
+                <td>
+                  <code>{subject}</code>
+                </td>
+                <td>
+                  <a href={mailto(subject, body)}>{label}</a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <H2>What to include</H2>
+      <p>
+        Say which component and which version of Pixxels you use. A screenshot or a short code
+        sample helps a lot. Not every idea will be accepted, and if not I will say why.
+      </p>
+      <p>
+        You can also use the feedback box at the bottom of any docs page to point out a mistake.
       </p>
     </PageFrame>
   );
