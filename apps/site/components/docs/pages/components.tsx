@@ -10,6 +10,7 @@ import Redline from '../Redline';
 import Blueprint from '../Blueprint';
 import VariantGrid from '../VariantGrid';
 import ButtonSpecs from '../ButtonSpecs';
+import PaginationSpec from '../PaginationSpec';
 import {
   AlertFigure,
   ButtonFigure,
@@ -441,11 +442,15 @@ export function ComponentPage({
                             <p>
                               {slug === 'components/main-navigation'
                                 ? 'The menu runs the full height of the screen, so its height is never fixed. It is drawn here 240px wide and 560px tall, at its real size. The padding and gaps are measured from the real component, in pixels.'
-                                : slug === 'components/drawer'
-                                  ? 'The drawer slides in from the right edge and runs the full height of the screen, so its height is never fixed. It is made of three parts: a header with the title and a close button, a body that fills the space between, and a footer with the actions. The padding and gaps are measured from the real component, in pixels.'
-                                  : 'The component enlarged, with its padding, gaps and corner radius drawn on it. The numbers are measured from the real component, in pixels.'}
+                                : slug === 'components/pagination'
+                                  ? 'Pagination is one row: a rows-per-page picker on the left and the page buttons on the right. It is drawn here with both, enlarged. Without the picker, only the page buttons remain. The padding and gaps are measured from the real component, in pixels.'
+                                  : slug === 'components/drawer'
+                                    ? 'The drawer slides in from the right edge and runs the full height of the screen, so its height is never fixed. It is made of three parts: a header with the title and a close button, a body that fills the space between, and a footer with the actions. The padding and gaps are measured from the real component, in pixels.'
+                                    : 'The component enlarged, with its padding, gaps and corner radius drawn on it. The numbers are measured from the real component, in pixels.'}
                             </p>
-                            {VARIANT_SLUGS.includes(slug) ? (
+                            {slug === 'components/pagination' ? (
+                              <PaginationSpec />
+                            ) : VARIANT_SLUGS.includes(slug) ? (
                               <>
                                 <p>
                                   This component changes layout with its options, so every layout is

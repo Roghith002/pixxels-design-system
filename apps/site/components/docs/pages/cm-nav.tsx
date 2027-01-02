@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Anatomy, Example } from '../parts';
 import ScaledFrame from '../ScaledFrame';
 import {
@@ -1290,6 +1290,15 @@ export function SubNavigationPage() {
 }
 
 /* -------------------------------------------------------------- Pagination */
+const PG_SIZE = '[class*="Table-module__pageSize__"] > span:first-child';
+const PG_PREV = '[class*="Table-module__pages__"] > button:first-child';
+const PG_NEXT = '[class*="Table-module__pages__"] > button:last-child';
+const PG_CURRENT = '[aria-current="page"]';
+const PG_GAP = '[class*="Table-module__gap__"]';
+/** Pagination with only the page buttons sits in the middle. With the picker it fills the width. */
+const PgCentre = ({ children }: { children: ReactNode }) => (
+  <div style={{ display: 'flex', justifyContent: 'center', width: '100%' }}>{children}</div>
+);
 export function PaginationPage() {
   const [p, setP] = useState(3);
   const [p2, setP2] = useState(1);
@@ -1305,33 +1314,52 @@ export function PaginationPage() {
       }}
       anatomy={
         <Anatomy
-          wide
           parts={[
             {
               label: 'Rows per page.',
-              desc: 'Optional picker on the left.',
+              desc: 'Optional. Show, the picker and entries, on the left.',
               x: 12,
               y: 100,
+              at: PG_SIZE,
               dir: 'down',
             },
             {
-              label: 'Previous and Next.',
-              desc: 'Step one page at a time.',
-              x: 52,
+              label: 'Previous.',
+              desc: 'Goes back one page. Off on the first page.',
+              x: 40,
               y: 0,
+              at: PG_PREV,
+              dir: 'up',
             },
             {
               label: 'Page numbers.',
               desc: 'The current page is filled.',
-              x: 78,
+              x: 60,
               y: 100,
+              at: PG_CURRENT,
+              dir: 'down',
+            },
+            {
+              label: 'More pages.',
+              desc: 'Three dots stand in for the pages left out.',
+              x: 80,
+              y: 0,
+              at: PG_GAP,
+              dir: 'up',
+            },
+            {
+              label: 'Next.',
+              desc: 'Goes forward one page. Off on the last page.',
+              x: 95,
+              y: 100,
+              at: PG_NEXT,
               dir: 'down',
             },
           ]}
         >
           <Pagination
-            page={2}
-            pageCount={6}
+            page={3}
+            pageCount={12}
             onPageChange={noop}
             pageSize={10}
             pageSizeOptions={[10, 25]}
@@ -1348,9 +1376,9 @@ export function PaginationPage() {
 
 <Pagination page={page} pageCount={12} onPageChange={setPage} />`}
           >
-            <div className="dx-stack dx-scroll">
+            <PgCentre>
               <Pagination page={p} pageCount={12} onPageChange={setP} />
-            </div>
+            </PgCentre>
           </Example>
           <Example
             title="Single page"
@@ -1358,9 +1386,9 @@ export function PaginationPage() {
             center={false}
             code={`<Pagination page={1} pageCount={1} onPageChange={setPage} />`}
           >
-            <div className="dx-stack dx-scroll">
+            <PgCentre>
               <Pagination page={1} pageCount={1} onPageChange={noop} />
-            </div>
+            </PgCentre>
           </Example>
           <Example
             title="With rows per page"
@@ -1374,7 +1402,7 @@ export function PaginationPage() {
   onPageSizeChange={setSize}
 />`}
           >
-            <div className="dx-stack dx-scroll">
+            <div style={{ width: '100%' }}>
               <Pagination
                 page={p2}
                 pageCount={8}

@@ -707,15 +707,20 @@ function PaginationPg() {
         </>
       }
     >
-      <div className="dx-scroll">
-        <Pagination
-          page={Math.min(page, Number(count))}
-          pageCount={Number(count)}
-          onPageChange={setPage}
-          pageSize={picker ? size : undefined}
-          pageSizeOptions={picker ? [10, 25, 50] : undefined}
-          onPageSizeChange={picker ? setSize : undefined}
-        />
+      <div
+        className="dx-scroll"
+        style={{ width: '100%', maxWidth: 'none', display: 'flex', justifyContent: 'center' }}
+      >
+        <div style={{ width: picker ? '100%' : undefined }}>
+          <Pagination
+            page={Math.min(page, Number(count))}
+            pageCount={Number(count)}
+            onPageChange={setPage}
+            pageSize={picker ? size : undefined}
+            pageSizeOptions={picker ? [10, 25, 50] : undefined}
+            onPageSizeChange={picker ? setSize : undefined}
+          />
+        </div>
       </div>
     </Shell>
   );
