@@ -4,6 +4,7 @@ import CopyButton from './CopyButton';
 import Resources, { type Resource } from './Resources';
 import { FIGMA_COMMUNITY_URL, GITHUB } from '@/lib/base';
 import { STORYBOOK_URL, storyUrl } from '@/lib/storybook';
+import { WEB } from '@/lib/web';
 
 const slug = (s: string) =>
   s
@@ -190,40 +191,34 @@ export function PageHead({
           </div>
         </dl>
       )}
-      {meta && <StatusStrip slug={meta.slug} status={status} source={meta.source} />}
+      {meta && <StatusStrip slug={meta.slug} source={meta.source} />}
     </header>
   );
 }
 
-/** Where a component lives, in one chip that opens a list. Only says what is true today. */
-function StatusStrip({ slug, status, source }: { slug?: string; status?: string; source: string }) {
+/** Where a component is available. The same list as "Availability and resources" on Overview. */
+function StatusStrip({ slug, source }: { slug?: string; source: string }) {
+  const web = slug ? WEB.has(slug) : false;
   const items: Resource[] = [
+    { id: 'react', label: 'React', href: 'https://www.npmjs.com/package/@pixxels/react' },
+    ...(web
+      ? (['vue', 'angular', 'html'] as const).map((id) => ({
+          id,
+          label: { vue: 'Vue', angular: 'Angular', html: 'HTML' }[id],
+          href: 'https://www.npmjs.com/package/@pixxels/web',
+        }))
+      : []),
+    ...(FIGMA_COMMUNITY_URL
+      ? [{ id: 'figma' as const, label: 'Figma', href: FIGMA_COMMUNITY_URL }]
+      : []),
+    { id: 'storybook', label: 'Storybook', href: slug ? storyUrl(slug) : STORYBOOK_URL },
     {
-      id: 'react',
-      label: 'React (@pixxels/react)',
-      href: 'https://www.npmjs.com/package/@pixxels/react',
-      status: 'Available',
-    },
-    {
-      id: 'storybook',
-      label: 'Storybook',
-      href: slug ? storyUrl(slug) : STORYBOOK_URL,
-      status: 'Available',
-    },
-    {
-      id: 'figma',
-      label: 'Design kit (Figma)',
-      href: FIGMA_COMMUNITY_URL || undefined,
-      status: FIGMA_COMMUNITY_URL ? 'Available' : 'Not published yet',
-    },
-    {
-      id: 'source',
+      id: 'github',
       label: 'Source code',
       href: `${GITHUB}/tree/main/packages/react/src/components/${source}`,
-      status: 'Available',
     },
   ];
-  return <Resources items={items} stable={status} />;
+  return <Resources items={items} />;
 }
 
 /** The parts of a component: the real thing with numbered markers, and a numbered list. */

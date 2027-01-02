@@ -4031,74 +4031,35 @@
   max-width: 40ch;
 }
 .dx-res {
-  position: relative;
-  display: inline-block;
-  margin-top: var(--px-space-24);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--px-space-8);
+  margin: var(--px-space-24) 0 0;
+  padding: 0;
+  list-style: none;
 }
-.dx-res__chip {
+.dx-res a {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  height: 32px;
-  padding: 0 14px;
-  border: 0;
+  gap: var(--px-space-8);
+  height: 36px;
+  padding: 0 var(--px-space-16) 0 var(--px-space-12);
   border-radius: var(--px-radius-sm);
-  background: var(--px-color-primary-100);
-  color: var(--px-color-primary-800);
-  font: inherit;
+  background: #fff;
+  color: var(--px-color-neutral-900);
   font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
+  font-weight: 600;
+  text-decoration: none;
 }
-.dx-res__chip:hover {
-  background: var(--px-color-primary-200);
+.dx-res a:hover {
+  background: var(--px-color-primary-50);
 }
-.dx-res__chip:focus-visible {
-  outline: 2px solid var(--px-color-primary);
+.dx-res a:focus-visible {
+  outline: 2px solid #fff;
   outline-offset: 2px;
 }
-.dx-res__icons {
-  display: inline-flex;
-  gap: 4px;
-}
-.dx-res__menu {
-  position: absolute;
-  z-index: 20;
-  left: 0;
-  top: calc(100% + 6px);
-  min-width: 340px;
-  margin: 0;
-  padding: var(--px-space-8) 0;
-  list-style: none;
-  border: 1px solid var(--dx-line);
-  border-radius: var(--px-radius-md);
-  background: var(--px-color-surface-container-lowest);
-  box-shadow: var(--px-shadow-down-md);
-}
-.dx-res__menu li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 16px;
-  font-size: 14px;
-}
-.dx-res__menu li > :nth-child(2) {
-  flex: 1;
-}
-.dx-res__menu a {
-  color: var(--px-color-primary-700);
-  font-weight: 600;
-}
-.dx-res__menu em {
-  font-style: normal;
-  color: var(--px-color-neutral-700);
-}
-.dx-res__menu em.is-ok {
-  color: var(--px-color-neutral-800);
-}
-.dx-res__menu li > span:first-child {
-  color: var(--px-color-neutral-700);
-  flex: 1;
+.dx-res svg {
+  flex: none;
 }
 
 .dx-bhero {
@@ -13192,4 +13153,16 @@ nav.dx-toc .is-sub a {
   margin: 80px 0 16px;
   padding: 0;
   border-radius: 0;
+}
+
+/* The resource pills sit in the hero, so the page's list spacing must not reach them. */
+.dx-article ul.dx-res {
+  max-width: none;
+  margin: var(--px-space-24) 0 0;
+  padding: 0;
+}
+.dx-article .dx-res li,
+.dx-article .dx-res li + li {
+  margin: 0;
+  padding: 0;
 }

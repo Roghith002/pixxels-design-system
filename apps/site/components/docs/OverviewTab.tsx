@@ -4,46 +4,7 @@ import { OVERVIEW } from '@/lib/overview';
 import { pageFor } from '@/lib/docs';
 import { storyUrl } from '@/lib/storybook';
 import { FIGMA_COMMUNITY_URL, GITHUB } from '@/lib/base';
-
-/** The components that are also in @pixxels/web today. */
-const WEB = new Set([
-  'components/alert',
-  'components/badge',
-  'components/button',
-  'components/checkbox',
-  'components/chip',
-  'components/breadcrumbs',
-  'components/carousel-banner',
-  'components/chip-input',
-  'components/main-navigation',
-  'components/pagination',
-  'components/sub-navigation',
-  'components/table',
-  'components/table-toolbar',
-  'components/tabs',
-  'components/multi-select',
-  'components/number-stepper',
-  'components/radio',
-  'components/search-field',
-  'components/select',
-  'components/text-area',
-  'components/text-field',
-  'components/toggle',
-  'components/tooltip',
-  'components/toast',
-  'components/drawer',
-  'components/button-dropdown',
-  'components/date-picker',
-  'components/file-upload',
-  'components/country-select',
-  'components/phone-input',
-  'components/avatar',
-  'components/chip-dropdown',
-  'components/checkbox-dropdown',
-  'components/advanced-search',
-  'components/column-visibility',
-  'components/nested-select',
-]);
+import { WEB } from '@/lib/web';
 
 /**
  * The first tab of every component page: what it is, when to use it, what it is made of, where to
