@@ -30,6 +30,7 @@ import {
 } from '../../ui';
 import { CheckCircle, Cube, Dashboard, GearSix, House, Plus, UsersThree } from '../../icons';
 import { face } from '../media';
+import RealTable from '../RealTable';
 import { TableImageBlock } from './cm-more';
 import { ComponentPage } from './components';
 import { Api, DocUsage } from './cm-shared';
@@ -1662,6 +1663,12 @@ const ROWS: Row[] = [
   { id: '2', name: 'Grace Hopper', role: 'Designer' },
   { id: '3', name: 'Alan Turing', role: 'Researcher' },
 ];
+const TB_CARD = '[class*="Table-module__card__"]';
+const TB_TOOLBAR = '[class*="Table-module__toolbar__"]';
+const TB_HEAD = 'thead tr';
+const TB_ROW = 'tbody tr:nth-child(2)';
+const TB_CELL = 'tbody tr:nth-child(3) td:nth-child(6)';
+const TB_PAGING = '[class*="Table-module__pagination__"]';
 export function TablePage() {
   const [sel, setSel] = useState<string[]>([]);
   const [selTeam, setSelTeam] = useState<string[]>(['1']);
@@ -1691,32 +1698,53 @@ export function TablePage() {
       }}
       anatomy={
         <Anatomy
-          wide
           parts={[
-            { label: 'Heading.', desc: 'Names the table.', x: 8, y: 0 },
             {
-              label: 'Header row.',
-              desc: 'Column names. Sortable ones show arrows.',
+              label: 'Toolbar.',
+              desc: 'The result count on the left, and search, filters and actions on the right.',
               x: 50,
-              y: 25,
-              dir: 'down',
+              y: 0,
+              at: TB_TOOLBAR,
+              dir: 'up',
             },
             {
-              label: 'Rows.',
-              desc: 'One per item. A checkbox column is optional.',
+              label: 'Header row.',
+              desc: 'Column names. A checkbox selects every row, and sortable columns show arrows.',
+              x: 0,
+              y: 25,
+              at: TB_HEAD,
+              base: TB_CARD,
+              dir: 'left',
+            },
+            {
+              label: 'Row.',
+              desc: 'One per item. Its actions show when you hover it.',
+              x: 0,
+              y: 50,
+              at: TB_ROW,
+              base: TB_CARD,
+              dir: 'left',
+            },
+            {
+              label: 'Cell.',
+              desc: 'Holds text, a photo with text, a status badge or a date. The last cell holds the row actions.',
+              x: 30,
+              y: 50,
+              at: TB_CELL,
+              base: TB_CARD,
+              dir: 'right',
+            },
+            {
+              label: 'Pagination.',
+              desc: 'Page buttons, and an optional rows-per-page picker.',
               x: 50,
-              y: 70,
+              y: 100,
+              at: TB_PAGING,
               dir: 'down',
             },
           ]}
         >
-          <Table<Row>
-            heading="People"
-            columns={cols}
-            rows={ROWS}
-            getRowId={(r) => r.id}
-            selectable
-          />
+          <RealTable width={860} rows={4} hover={2} />
         </Anatomy>
       }
       examples={
@@ -1726,7 +1754,6 @@ export function TablePage() {
             desc="The table shows what you give it. Sorting stays in your app."
             center={false}
             code={`<Table
-  heading="People"
   columns={columns}
   rows={rows}
   getRowId={(r) => r.id}
@@ -1737,18 +1764,14 @@ export function TablePage() {
   onSortChange={setSort}
 />`}
           >
-            <div className="dx-stack">
-              <Table<Row>
-                heading="People"
-                columns={cols}
-                rows={rows}
-                getRowId={(r) => r.id}
-                selectable
+            <div className="dx-stack" style={{ width: '100%' }}>
+              <RealTable
+                toolbar={false}
+                pagination={false}
+                sortable
+                rows={4}
                 selectedIds={sel}
                 onSelectedChange={setSel}
-                getRowLabel={(r) => `Select ${r.name}`}
-                sort={sort}
-                onSortChange={setSort}
               />
             </div>
           </Example>
@@ -1765,50 +1788,8 @@ export function TablePage() {
   selectable
 />`}
           >
-            <div className="dx-stack">
-              <Table<Person>
-                toolbar={
-                  <TableToolbar resultsText="24 results available">
-                    <SearchField label="Search" size="sm" value={q} onChange={setQ} />
-                    <Button size="sm" leftIcon={Plus}>
-                      Create
-                    </Button>
-                  </TableToolbar>
-                }
-                columns={[
-                  {
-                    key: 'name',
-                    header: 'User',
-                    cell: (r) => (
-                      <LabelledAvatar
-                        src={face(r.name)}
-                        name={r.name}
-                        secondary={r.email}
-                        size="sm"
-                      />
-                    ),
-                  },
-                  { key: 'role', header: 'Role', cell: (r) => r.role },
-                  { key: 'team', header: 'Team', cell: (r) => r.team },
-                  {
-                    key: 'status',
-                    header: 'Status',
-                    cell: () => (
-                      <Badge type="success" icon={CheckCircle}>
-                        Active
-                      </Badge>
-                    ),
-                  },
-                  { key: 'joined', header: 'Joined', cell: (r) => r.joined },
-                ]}
-                rows={TEAM}
-                getRowId={(r) => r.id}
-                selectable
-                selectedIds={selTeam}
-                onSelectedChange={setSelTeam}
-                getRowLabel={(r) => `Select ${r.name}`}
-                pagination={<Pagination page={pg} pageCount={6} onPageChange={setPg} />}
-              />
+            <div className="dx-stack" style={{ width: '100%' }}>
+              <RealTable />
             </div>
           </Example>
           <Example

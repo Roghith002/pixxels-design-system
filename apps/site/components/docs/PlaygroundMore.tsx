@@ -2,6 +2,7 @@
 import { useState, type ReactNode } from 'react';
 import Playground, { KINDS, Seg, Shell, Sw, tag } from './Playground';
 import ScaledFrame from './ScaledFrame';
+import RealTable from './RealTable';
 import {
   Avatar,
   Badge,
@@ -783,19 +784,13 @@ function TablePg() {
         const k = sort.key as 'name' | 'role';
         return (sort.direction === 'asc' ? 1 : -1) * x[k].localeCompare(y[k]);
       });
-  const a: string[] = [
-    'heading="People"',
-    'columns={columns}',
-    'rows={rows}',
-    'getRowId={(r) => r.id}',
-  ];
+  const a: string[] = ['columns={columns}', 'rows={rows}', 'getRowId={(r) => r.id}'];
   if (selectable) a.push('selectable', 'selectedIds={selected}', 'onSelectedChange={setSelected}');
   if (sortable) a.push('sort={sort}', 'onSortChange={setSort}');
   if (empty) a.push('emptyMessage="No people yet"');
   return (
     <Shell
-      start
-      code={`const columns = [\n  { key: 'name', header: 'Name', sortable: true, cell: (r) => r.name },\n  { key: 'role', header: 'Role', sortable: true, cell: (r) => r.role },\n  { key: 'status', header: 'Status', cell: (r) => <Badge>{r.status}</Badge> },\n];\n\n${tag('Table', a)}`}
+      code={`const columns = [\n  { key: 'name', header: 'User', sortable: true, cell: (r) => <LabelledAvatar name={r.name} secondary={r.email} /> },\n  { key: 'role', header: 'Role', sortable: true, cell: (r) => r.role },\n  { key: 'status', header: 'Status', cell: (r) => <Badge>{r.status}</Badge> },\n];\n\n${tag('Table', a)}`}
       controls={
         <>
           <Sw label="Selectable" on={selectable} onChange={setSelectable} />
@@ -804,29 +799,16 @@ function TablePg() {
         </>
       }
     >
-      <div style={{ width: '100%', maxWidth: 720 }}>
-        <Table<Row>
-          heading="People"
-          columns={[
-            { key: 'name', header: 'Name', sortable: sortable, cell: (r) => r.name },
-            { key: 'role', header: 'Role', sortable: sortable, cell: (r) => r.role },
-            {
-              key: 'status',
-              header: 'Status',
-              cell: (r) => (
-                <Badge type={r.status === 'Active' ? 'success' : 'warning'}>{r.status}</Badge>
-              ),
-            },
-          ]}
-          rows={rows}
-          getRowId={(r) => r.id}
+      <div style={{ width: '100%' }}>
+        <RealTable
+          toolbar={false}
+          pagination={false}
           selectable={selectable}
+          sortable={sortable}
+          empty={empty}
+          rows={4}
           selectedIds={sel}
           onSelectedChange={setSel}
-          getRowLabel={(r) => `Select ${r.name}`}
-          sort={sortable ? sort : null}
-          onSortChange={sortable ? setSort : undefined}
-          emptyMessage="No people yet"
         />
       </div>
     </Shell>

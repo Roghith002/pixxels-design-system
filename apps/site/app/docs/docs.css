@@ -13343,3 +13343,34 @@ nav.dx-toc .is-sub a {
 .hw-tsearch [class*='SearchField-module__box'] {
   height: var(--px-size-control-md, 40px);
 }
+
+/* The real table shown across the Table docs. */
+.dx-rt {
+  min-width: 0;
+}
+.dx-rt__act {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--px-space-16);
+}
+
+/* Row actions show only when the pointer is over the row, or when focus is inside it. */
+.dx-rt__act {
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+.dx-rt tbody tr:hover .dx-rt__act,
+.dx-rt tbody tr:focus-within .dx-rt__act {
+  opacity: 1;
+}
+.dx-rt[data-hover='1'] tbody tr:nth-child(1),
+.dx-rt[data-hover='2'] tbody tr:nth-child(2),
+.dx-rt[data-hover='3'] tbody tr:nth-child(3) {
+  background: var(--px-color-primary-a10);
+}
+.dx-rt[data-hover='1'] tbody tr:nth-child(1) .dx-rt__act,
+.dx-rt[data-hover='2'] tbody tr:nth-child(2) .dx-rt__act,
+.dx-rt[data-hover='3'] tbody tr:nth-child(3) .dx-rt__act {
+  opacity: 1;
+}

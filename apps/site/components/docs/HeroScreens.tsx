@@ -290,7 +290,7 @@ function Fit({ slug, children }: { slug: string; children: ReactNode }) {
 const noop = () => {};
 const face = (slug: string) => asset(`/people/${slug}.jpg`);
 const GROUP = ['emily-carter', 'ryan-brooks', 'aiko-tanaka', 'ethan-park', 'maya-johnson'];
-const PEOPLE = [
+export const PEOPLE = [
   ['Daniel Hayes', 'Admin', 'Active', 'Design'],
   ['Hana Mori', 'Sub Admin', 'Active', 'Engineering'],
   ['Marco Bennett', 'Sub Admin', 'Inactive', 'Marketing'],
@@ -308,7 +308,7 @@ const PEOPLE = [
   dept,
   photo: face(name.toLowerCase().replace(' ', '-')),
 }));
-type Person = (typeof PEOPLE)[number];
+export type Person = (typeof PEOPLE)[number];
 const DEPTS = [
   { value: 'design', label: 'Design' },
   { value: 'eng', label: 'Engineering' },
