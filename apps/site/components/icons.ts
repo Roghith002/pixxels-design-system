@@ -35,6 +35,7 @@ export {
   Copy,
   DotsThreeVertical,
   Bell,
+  BellSimple,
   Info,
   Ruler,
   BookOpen,

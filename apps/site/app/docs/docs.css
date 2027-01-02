@@ -13182,3 +13182,52 @@ nav.dx-toc .is-sub a {
 .dx nav[aria-label='Breadcrumb'] button:active {
   color: var(--px-color-on-surface);
 }
+
+/* The measured anatomy figure is drawn on a 680px stage; the stage stays centred in the wider box. */
+.dx-an__in {
+  position: relative;
+  margin-inline: auto;
+}
+
+/* Playground notes: the advice that goes with the current choice. */
+.dx-exg {
+  display: grid;
+  gap: var(--px-space-8);
+  padding: var(--px-space-16) var(--px-space-24);
+  border-inline: 1px solid var(--dx-line);
+  background: var(--px-color-surface-container-lowest);
+}
+.dx-article .dx-exg p {
+  max-width: none;
+  margin: 0;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--px-color-on-surface-variant);
+}
+.dx-article .dx-exg b {
+  color: var(--px-color-on-surface);
+  font-weight: 600;
+}
+
+/* Playground switchers stay on one line; on phones they get a little tighter and can scroll. */
+.dx-seg {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.dx-seg::-webkit-scrollbar {
+  display: none;
+}
+.dx-seg button {
+  white-space: nowrap;
+  flex: none;
+}
+@media (max-width: 640px) {
+  .dx-seg button {
+    padding: var(--px-space-4) 6px;
+    font-size: 13px;
+  }
+  .dx-seg button.is-on {
+    font-size: 13px;
+  }
+}

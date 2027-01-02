@@ -1,7 +1,8 @@
 'use client';
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Button, IconButton } from '../ui';
-import { CaretDown, Plus } from '../icons';
+import { CaretDown, Plus, X } from '../icons';
+import { Seg, Shell, Sw, tag } from './Playground';
 import CodeBlock from './CodeBlock';
 
 export type Variant = 'filled' | 'tonal' | 'outline' | 'text';
@@ -730,8 +731,40 @@ export function AnatomySpec() {
   const y0 = 110;
   const bw = w * ZOOM;
   const bh = h * ZOOM;
-  const iconEnd = x0 + (1 + pad + 24) * ZOOM;
-  const labelX = iconEnd + gap * ZOOM;
+  /* Where the icon and the label really are inside the button, measured, then enlarged. */
+  const [parts, setParts] = useState<{
+    iconL: number;
+    iconR: number;
+    labelL: number;
+    labelR: number;
+  }>();
+  useEffect(() => {
+    const b = hidden.current?.querySelector<HTMLElement>('button');
+    const icon = b?.querySelector('svg');
+    if (!b || !icon) return;
+    const B = b.getBoundingClientRect();
+    const I = icon.getBoundingClientRect();
+    const walker = document.createTreeWalker(b, NodeFilter.SHOW_TEXT);
+    let t: Node | null = null;
+    for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+      if (n.textContent?.trim()) t = n;
+    }
+    if (!t) return;
+    const range = document.createRange();
+    range.selectNodeContents(t);
+    const L = range.getBoundingClientRect();
+    if (!B.width || !L.width) return;
+    setParts({
+      iconL: (I.left - B.left) * ZOOM,
+      iconR: (I.right - B.left) * ZOOM,
+      labelL: (L.left - B.left) * ZOOM,
+      labelR: (L.right - B.left) * ZOOM,
+    });
+  }, [read]);
+  const iconL = parts?.iconL ?? pad * ZOOM;
+  const iconR = parts?.iconR ?? (pad + 24) * ZOOM;
+  const labelL = parts?.labelL ?? iconR + gap * ZOOM;
+  const labelR = parts?.labelR ?? bw - pad * ZOOM;
   const rows: { part: string; value: ReactNode; token: string }[] = [
     { part: 'Height', value: read ? read.height : '40px', token: 'Medium; 32 small, 48 large' },
     {
@@ -750,10 +783,10 @@ export function AnatomySpec() {
   ];
   const pos: [number, number][] = [
     [x0 + bw + 52, y0 + bh / 2 - 12],
-    [x0 + 6, y0 - 52],
-    [iconEnd + (gap * ZOOM) / 2 - 12, y0 + bh + 40],
+    [x0 + iconL / 2 - 12, y0 - 52],
+    [x0 + (iconR + labelL) / 2 - 12, y0 + bh + 40],
     [x0 - 36, y0 - 30],
-    [labelX + 60, y0 + bh + 40],
+    [x0 + (labelL + labelR) / 2 - 12, y0 + bh + 40],
     [x0 + bw - 20, y0 - 52],
   ];
   const on = (i: number) => hot === i;
@@ -764,39 +797,42 @@ export function AnatomySpec() {
         A real button shown three times larger. Point at a row to find its number on the button.
       </p>
       <div className="dx-an" style={{ height: H }}>
-        <div className="dx-an__probe" ref={hidden} aria-hidden="true">
-          <Button leftIcon={Plus} tabIndex={-1}>
-            Create
-          </Button>
+        <div className="dx-an__in" style={{ width: W, height: H }}>
+          <div className="dx-an__probe" ref={hidden} aria-hidden="true">
+            <Button leftIcon={Plus} tabIndex={-1}>
+              Create
+            </Button>
+          </div>
+          <div
+            className="dx-an__btn"
+            style={{ left: x0, top: y0, transform: `scale(${ZOOM})` }}
+            aria-hidden="true"
+          >
+            <Button leftIcon={Plus} tabIndex={-1}>
+              Create
+            </Button>
+          </div>
+          <i className="dx-an__l" style={{ left: x0 + bw + 24, top: y0, width: 1, height: bh }} />
+          <i className="dx-an__l" style={{ left: x0 + bw + 18, top: y0, width: 13, height: 1 }} />
+          <i
+            className="dx-an__l"
+            style={{ left: x0 + bw + 18, top: y0 + bh, width: 13, height: 1 }}
+          />
+          <i className="dx-an__l" style={{ left: x0, top: y0 - 24, width: iconL, height: 1 }} />
+          <i
+            className="dx-an__l"
+            style={{ left: x0 + iconR, top: y0 + bh + 24, width: labelL - iconR, height: 1 }}
+          />
+          {pos.map(([x, y], i) => (
+            <span
+              key={i}
+              className={`dx-an__m${on(i) ? ' is-on' : ''}`}
+              style={{ left: x, top: y }}
+            >
+              {i + 1}
+            </span>
+          ))}
         </div>
-        <div
-          className="dx-an__btn"
-          style={{ left: x0, top: y0, transform: `scale(${ZOOM})` }}
-          aria-hidden="true"
-        >
-          <Button leftIcon={Plus} tabIndex={-1}>
-            Create
-          </Button>
-        </div>
-        <i className="dx-an__l" style={{ left: x0 + bw + 24, top: y0, width: 1, height: bh }} />
-        <i className="dx-an__l" style={{ left: x0 + bw + 18, top: y0, width: 13, height: 1 }} />
-        <i
-          className="dx-an__l"
-          style={{ left: x0 + bw + 18, top: y0 + bh, width: 13, height: 1 }}
-        />
-        <i
-          className="dx-an__l"
-          style={{ left: x0 + ZOOM, top: y0 - 24, width: pad * ZOOM, height: 1 }}
-        />
-        <i
-          className="dx-an__l"
-          style={{ left: iconEnd, top: y0 + bh + 24, width: gap * ZOOM, height: 1 }}
-        />
-        {pos.map(([x, y], i) => (
-          <span key={i} className={`dx-an__m${on(i) ? ' is-on' : ''}`} style={{ left: x, top: y }}>
-            {i + 1}
-          </span>
-        ))}
       </div>
       <div className="dx-an__table" role="table" aria-label="Measurements of the Medium button">
         {rows.map((r, i) => (
@@ -819,5 +855,139 @@ export function AnatomySpec() {
         ))}
       </div>
     </>
+  );
+}
+
+/* ---------- Examples tab: one playground ---------- */
+
+const V_GUIDE: Record<Variant, { label: string; text: string; hint: string }> = {
+  filled: {
+    label: 'Create',
+    hint: 'Filled',
+    text: 'The strongest look. Use it for the one action you most want people to take, such as Save or Create. Keep it to one per area.',
+  },
+  tonal: {
+    label: 'Save draft',
+    hint: 'Tonal',
+    text: 'For an important action that is not the main one, such as Save draft next to Publish.',
+  },
+  outline: {
+    label: 'Cancel',
+    hint: 'Outline',
+    text: 'For an alternative next to the main action, such as Cancel.',
+  },
+  text: {
+    label: 'Learn more',
+    hint: 'Text',
+    text: 'The quietest look. Use it for low-emphasis actions in dense layouts, such as Learn more.',
+  },
+};
+const S_GUIDE: Record<Size, string> = {
+  lg: 'Large is for a prominent call to action.',
+  md: 'Medium is for most places.',
+  sm: 'Small is for dense layouts such as toolbars.',
+};
+const C_GUIDE: Record<string, string> = {
+  label: 'A label alone is the clearest choice. Start it with a verb and keep it short.',
+  left: 'An icon before the label helps people spot the action faster, like a plus on Create. Use it when the icon is well known.',
+  right:
+    'Put the icon after the label for something that opens or continues, such as a menu arrow.',
+  count: 'Add a small number for unread items or results. Keep it short; it is not for long text.',
+  icon: 'An icon button has no visible text. Give it a label, because that label is its name for screen readers.',
+};
+
+/** One playground for every Button example: pick a look, see the button, copy its code. */
+export function ButtonExamples() {
+  const [variant, setVariant] = useState<Variant>('filled');
+  const [size, setSize] = useState<Size>('md');
+  const [content, setContent] = useState('label');
+  const [disabled, setDisabled] = useState(false);
+  const g = V_GUIDE[variant];
+  const icon = content === 'icon';
+  const attrs: string[] = [];
+  if (variant !== 'filled') attrs.push(`variant="${variant}"`);
+  if (size !== 'md') attrs.push(`size="${size}"`);
+  if (content === 'left') attrs.push('leftIcon={Plus}');
+  if (content === 'right') attrs.push('rightIcon={CaretDown}');
+  if (content === 'count') attrs.push('count={3}');
+  if (disabled) attrs.push('disabled');
+  const code = icon
+    ? `import { X } from '@phosphor-icons/react';\n\n` +
+      tag('IconButton', ['icon={X}', 'label="Close"', ...attrs])
+    : (content === 'left' || content === 'right'
+        ? `import { ${content === 'left' ? 'Plus' : 'CaretDown'} } from '@phosphor-icons/react';\n\n`
+        : '') + tag('Button', attrs, g.label);
+  return (
+    <Shell
+      code={code}
+      controls={
+        <>
+          <Seg
+            label="Variant"
+            opts={[
+              { id: 'filled', label: 'Filled' },
+              { id: 'tonal', label: 'Tonal' },
+              { id: 'outline', label: 'Outline' },
+              { id: 'text', label: 'Text' },
+            ]}
+            value={variant}
+            onChange={(v) => setVariant(v as Variant)}
+          />
+          <Seg
+            label="Size"
+            opts={[
+              { id: 'lg', label: 'Large' },
+              { id: 'md', label: 'Medium' },
+              { id: 'sm', label: 'Small' },
+            ]}
+            value={size}
+            onChange={(v) => setSize(v as Size)}
+          />
+          <Seg
+            label="Content"
+            opts={[
+              { id: 'label', label: 'Label' },
+              { id: 'left', label: 'Icon before' },
+              { id: 'right', label: 'Icon after' },
+              { id: 'count', label: 'Count' },
+              { id: 'icon', label: 'Icon only' },
+            ]}
+            value={content}
+            onChange={setContent}
+          />
+          <Sw label="Disabled" on={disabled} onChange={setDisabled} />
+        </>
+      }
+      after={
+        <div className="dx-exg" aria-live="polite">
+          <p>
+            <b>{g.hint}.</b> {g.text}
+          </p>
+          <p>
+            <b>{size === 'lg' ? 'Large' : size === 'md' ? 'Medium' : 'Small'}.</b> {S_GUIDE[size]}
+          </p>
+          <p>
+            <b>{icon ? 'Icon only' : content === 'label' ? 'Label' : 'Content'}.</b>{' '}
+            {C_GUIDE[content]}
+          </p>
+          {disabled && (
+            <p>
+              <b>Disabled.</b> Use it when an action is not available yet. Say why nearby, because a
+              disabled button cannot explain itself.
+            </p>
+          )}
+        </div>
+      }
+    >
+      <StudioButton
+        sel={{
+          variant,
+          size,
+          layout: content as Layout,
+          state: disabled ? 'disabled' : 'rest',
+        }}
+        label={g.label}
+      />
+    </Shell>
   );
 }

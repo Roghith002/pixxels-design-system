@@ -64,11 +64,14 @@ export function Shell({
   code,
   children,
   start,
+  after,
 }: {
   controls: ReactNode;
   code: string;
   children: ReactNode;
   start?: boolean;
+  /** Extra content between the preview and the code. */
+  after?: ReactNode;
 }) {
   return (
     <div className="dx-pg">
@@ -80,6 +83,7 @@ export function Shell({
         <i className="dx-x dx-x--br" aria-hidden="true" />
         {children}
       </div>
+      {after}
       <CodeBlock code={code} />
     </div>
   );

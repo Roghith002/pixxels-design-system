@@ -48,7 +48,7 @@ import {
   Tooltip,
 } from '../ui';
 import {
-  Bell,
+  BellSimple,
   CaretDown,
   CheckCircle,
   Columns,
@@ -106,7 +106,7 @@ const OPEN = new Set([
 /** Extra room around the component: [sideways, up and down]. */
 const PAD: Record<string, [number, number]> = {
   'gs-components': [0, 0],
-  button: [40, 70],
+  button: [16, 92],
   'button-dropdown': [24, 30],
   'advanced-search': [30, 30],
   tooltip: [150, 80],
@@ -132,6 +132,7 @@ const PAD: Record<string, [number, number]> = {
   'carousel-banner': [0, 0],
 };
 const SCALE: Record<string, number> = {
+  button: 1,
   'carousel-banner': 0.39,
   overview: 0.52,
   'gs-design': 0.52,
@@ -157,7 +158,7 @@ const ANCHOR: Record<string, Anchor> = {
   'gs-develop': ['l', 't'],
   'gs-ai': ['l', 't'],
   'gs-about': ['c', 'c'],
-  button: ['r', 'c'],
+  button: ['r', 't'],
   avatar: ['l', 'c'],
   'button-dropdown': ['r', 't'],
 };
@@ -373,11 +374,8 @@ function WsTop(x: Extras) {
         </div>
       )}
       <span className="hw-top__r">
-        <IconButton variant="outline" size="lg" icon={GearSix} label="Settings" />
-        <span className="hw-bell">
-          <IconButton variant="outline" size="lg" icon={Bell} label="Notifications" />
-          <i />
-        </span>
+        <IconButton variant="text" size="lg" icon={GearSix} label="Settings" />
+        <IconButton variant="text" size="lg" icon={BellSimple} label="Notifications" />
         <Avatar src={face('daniel-hayes')} name="Daniel Hayes" size="lg" />
       </span>
     </div>
@@ -1092,7 +1090,13 @@ const SCREENS: Record<string, ReactNode> = {
           <Button variant="outline" size="md">
             Configuration
           </Button>
-          <Button variant="filled" size="md" leftIcon={Plus} rightIcon={CaretDown}>
+          <Button
+            variant="filled"
+            size="md"
+            leftIcon={Plus}
+            rightIcon={CaretDown}
+            style={{ boxShadow: '0 0 0 4px var(--px-color-focus-ring)' }}
+          >
             Create
           </Button>
         </span>

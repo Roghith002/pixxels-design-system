@@ -1,39 +1,10 @@
 'use client';
-import type { CSSProperties, ReactNode } from 'react';
-import { Button, Checkbox, TextField, Toggle } from '../ui';
+import type { ReactNode } from 'react';
+import { Checkbox, TextField, Toggle } from '../ui';
 
 type Item = [string, ReactNode];
 
-/*
- * Hover and focus cannot be switched on from code, so for the Button they are drawn with the same
- * values the library uses (a medium shadow for hover, the focus ring for focus). Every other state
- * below is a real property of the component.
- */
-const hover: CSSProperties = { boxShadow: 'var(--px-shadow-down-md)' };
-const focus: CSSProperties = { boxShadow: '0 0 0 4px var(--px-color-focus-ring)' };
-
 const STRIPS: Record<string, Item[]> = {
-  button: [
-    ['Default', <Button key="a">Save</Button>],
-    [
-      'Hover',
-      <Button key="b" style={hover}>
-        Save
-      </Button>,
-    ],
-    [
-      'Focus',
-      <Button key="c" style={focus}>
-        Save
-      </Button>,
-    ],
-    [
-      'Disabled',
-      <Button key="d" disabled>
-        Save
-      </Button>,
-    ],
-  ],
   'text-field': [
     ['Default', <TextField key="a" aria-label="Name" placeholder="Name" />],
     ['Filled', <TextField key="b" aria-label="Name" defaultValue="Maya Johnson" />],
