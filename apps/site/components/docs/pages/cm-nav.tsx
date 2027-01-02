@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { Anatomy, Example } from '../parts';
+import ScaledFrame from '../ScaledFrame';
 import {
   AdvancedSearch,
   Breadcrumbs,
@@ -263,20 +264,25 @@ export function FileUploadPage() {
               desc: 'Files can be dropped here.',
               x: 50,
               y: 0,
+              at: "[class*='FileUpload-module__zone']",
             },
             {
               label: 'Browse button.',
               desc: 'Opens the file picker, for keyboard and touch.',
-              x: 50,
+              x: 100,
               y: 75,
-              dir: 'down',
+              dir: 'right',
+              at: "[class*='FileUpload-module__browse']",
+              base: "[class*='FileUpload-module__zone']",
             },
             {
               label: 'Help text.',
               desc: 'Says what files are allowed.',
-              x: 50,
+              x: 100,
               y: 45,
-              dir: 'down',
+              dir: 'right',
+              at: "[class*='FileUpload-module__help']",
+              base: "[class*='FileUpload-module__zone']",
             },
           ]}
         >
@@ -879,52 +885,6 @@ export function BreadcrumbsPage() {
   );
 }
 
-/* ----------------------------------------------------------------- Sidebar */
-const NAV_ICONS = [House, Dashboard, UsersThree, GearSix, Cube];
-const NAV_LABELS = Array.from({ length: 13 }, (_, i) => `Label ${i + 1}`);
-/** Items 1, 4, 5 and 6 open a sub menu, as in the Figma file. */
-const NAV_MENU = new Set([0, 3, 4, 5]);
-
-function NavDemo({
-  open,
-  height = 560,
-  sel = 0,
-}: {
-  open: boolean;
-  height?: number;
-  sel?: number;
-}) {
-  const [on, setOn] = useState(sel);
-  const [wide, setWide] = useState(open);
-  return (
-    <div style={{ height, width: wide ? 240 : 80 }}>
-      <Sidebar
-        open={wide}
-        header={
-          <SidebarToggle
-            logo={<Cube size={20} weight="fill" aria-hidden="true" />}
-            title="Pixxels"
-            onClick={() => setWide(!wide)}
-          />
-        }
-      >
-        {NAV_LABELS.map((label, i) => {
-          const Item = NAV_MENU.has(i) ? SidebarMenuItem : SidebarItem;
-          return (
-            <Item
-              key={label}
-              icon={NAV_ICONS[i % NAV_ICONS.length]}
-              label={label}
-              selected={on === i}
-              onClick={() => setOn(i)}
-            />
-          );
-        })}
-      </Sidebar>
-    </div>
-  );
-}
-
 /** One row of the item states in Figma: leading icon, menu icon and icon only. */
 function ItemRow({ state }: { state: 'default' | 'hover' | 'selected' }) {
   const sel = state === 'selected';
@@ -963,19 +923,45 @@ export function MainNavigationPage() {
       anatomy={
         <Anatomy
           parts={[
-            { label: 'Logo button.', desc: 'Opens and closes the menu.', x: 25, y: 4 },
+            {
+              label: 'Logo button.',
+              desc: 'Opens and closes the menu.',
+              x: 100,
+              y: 4,
+              dir: 'right',
+              at: "[class*='Sidebar-module__toggle']",
+              base: "[class*='Sidebar-module__sidebar']",
+            },
+            {
+              label: 'Selected item.',
+              desc: 'Marks the current page.',
+              x: 100,
+              y: 14,
+              dir: 'right',
+              at: "nav [class*='Sidebar-module__item']:nth-of-type(1)",
+              base: "[class*='Sidebar-module__sidebar']",
+            },
             {
               label: 'Items.',
               desc: 'Icon and label. Icon only when narrow.',
-              x: 40,
-              y: 45,
-              dir: 'down',
+              x: 100,
+              y: 20,
+              dir: 'right',
+              at: "nav [class*='Sidebar-module__item']:nth-of-type(2)",
+              base: "[class*='Sidebar-module__sidebar']",
             },
-            { label: 'Selected item.', desc: 'Marks the current page.', x: 12, y: 30, dir: 'down' },
-            { label: 'Footer.', desc: 'For settings or help.', x: 40, y: 95, dir: 'up' },
+            {
+              label: 'Footer.',
+              desc: 'For settings or help.',
+              x: 100,
+              y: 95,
+              dir: 'right',
+              at: "[class*='Sidebar-module__footer'] [class*='Sidebar-module__item']",
+              base: "[class*='Sidebar-module__sidebar']",
+            },
           ]}
         >
-          <div style={{ height: 260, width: 240 }}>
+          <ScaledFrame width={240} height={900} scale={0.5}>
             <Sidebar
               header={
                 <SidebarToggle
@@ -989,37 +975,11 @@ export function MainNavigationPage() {
               <SidebarItem icon={Dashboard} label="Dashboard" />
               <SidebarItem icon={UsersThree} label="Team" />
             </Sidebar>
-          </div>
+          </ScaledFrame>
         </Anatomy>
       }
       examples={
         <>
-          <Example
-            title="Open"
-            desc="Icons with labels. Items that open a sub menu end with three dots. The list scrolls when it is longer than the screen. Press the logo to close it."
-            center={false}
-            code={`const [open, setOpen] = useState(true);
-
-<Sidebar
-  open={open}
-  header={<SidebarToggle logo={<Logo />} title="Pixxels" onClick={() => setOpen(!open)} />}
->
-  <SidebarMenuItem icon={House} label="Label 1" selected />
-  <SidebarItem icon={Dashboard} label="Label 2" />
-</Sidebar>`}
-          >
-            <NavDemo open height={560} />
-          </Example>
-          <Example
-            title="Closed"
-            desc="Icons only, in a menu 80 pixels wide. Each icon keeps its label as its accessible name and as a tooltip."
-            center={false}
-            code={`<Sidebar open={false} header={<SidebarToggle logo={<Logo />} />}>
-  <SidebarItem icon={House} label="Label 1" selected />
-</Sidebar>`}
-          >
-            <NavDemo open={false} height={560} />
-          </Example>
           <Example
             title="Item: Default"
             desc="Three kinds of item: an icon with a label, the same with a menu, and an icon on its own in the closed menu."

@@ -10,7 +10,7 @@ import Redline from '../Redline';
 import Blueprint from '../Blueprint';
 import VariantGrid from '../VariantGrid';
 import ButtonSpecs from '../ButtonSpecs';
-import { AlertFigure, ButtonFigure, DrawerFigure, TooltipFigure } from '../Figures';
+import { AlertFigure, ButtonFigure, DrawerFigure, NavFigure, TooltipFigure } from '../Figures';
 import A11yTab from '../A11yTab';
 import ComponentHero from '../Heroes';
 import OverviewTab from '../OverviewTab';
@@ -79,7 +79,13 @@ const VARIANT_SLUGS = [
 /** Components that already use the full anatomy figure (spacing, text and colour tokens). */
 const BLUEPRINT = new Map<
   string,
-  { width?: number; depth?: number; extras?: { name: string; selector: string }[] } | undefined
+  | {
+      width?: number;
+      depth?: number;
+      scale?: number;
+      extras?: { name: string; selector: string }[];
+    }
+  | undefined
 >([
   ['components/text-field', { width: 240 }],
   ['components/alert', { width: 520 }],
@@ -110,7 +116,7 @@ const BLUEPRINT = new Map<
   ['components/toggle', undefined],
   ['components/file-upload', { width: 440 }],
   ['components/breadcrumbs', undefined],
-  ['components/main-navigation', { width: 240 }],
+  ['components/main-navigation', { width: 240, scale: 1 }],
   ['components/sub-navigation', { width: 240 }],
   ['components/nested-select', { width: 280 }],
   ['components/country-select', { width: 280 }],
@@ -141,6 +147,9 @@ const BLUEPRINT = new Map<
 ]);
 
 /** The figure shows the full-featured component exactly as it looks in the design system. */
+/** Parts that run the full height of the screen, so the figure shows no height. */
+const FILLS_SCREEN = ['components/drawer', 'components/main-navigation'];
+
 const FIGURE: Record<string, ReactNode> = {
   'components/text-field': (
     <TextField
@@ -152,6 +161,7 @@ const FIGURE: Record<string, ReactNode> = {
   'components/alert': <AlertFigure />,
   'components/button': <ButtonFigure />,
   'components/drawer': <DrawerFigure />,
+  'components/main-navigation': <NavFigure />,
   'components/tooltip': <TooltipFigure />,
 };
 
@@ -421,9 +431,11 @@ export function ComponentPage({
                           <>
                             <H2>Spacing and shape</H2>
                             <p>
-                              {slug === 'components/drawer'
-                                ? 'The drawer slides in from the right edge and runs the full height of the screen, so its height is never fixed. It is made of three parts: a header with the title and a close button, a body that fills the space between, and a footer with the actions. The padding and gaps are measured from the real component, in pixels.'
-                                : 'The component enlarged, with its padding, gaps and corner radius drawn on it. The numbers are measured from the real component, in pixels.'}
+                              {slug === 'components/main-navigation'
+                                ? 'The menu runs the full height of the screen, so its height is never fixed. It is drawn here 240px wide and 560px tall, at its real size. The padding and gaps are measured from the real component, in pixels.'
+                                : slug === 'components/drawer'
+                                  ? 'The drawer slides in from the right edge and runs the full height of the screen, so its height is never fixed. It is made of three parts: a header with the title and a close button, a body that fills the space between, and a footer with the actions. The padding and gaps are measured from the real component, in pixels.'
+                                  : 'The component enlarged, with its padding, gaps and corner radius drawn on it. The numbers are measured from the real component, in pixels.'}
                             </p>
                             {VARIANT_SLUGS.includes(slug) ? (
                               <>
@@ -439,7 +451,8 @@ export function ComponentPage({
                                 width={BLUEPRINT.get(slug)?.width}
                                 depth={BLUEPRINT.get(slug)?.depth}
                                 extras={BLUEPRINT.get(slug)?.extras}
-                                showHeight={slug !== 'components/drawer'}
+                                showHeight={!FILLS_SCREEN.includes(slug)}
+                                scale={BLUEPRINT.get(slug)?.scale}
                               >
                                 {FIGURE[slug] ?? drawn}
                               </Blueprint>

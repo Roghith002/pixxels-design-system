@@ -13309,3 +13309,16 @@ nav.dx-toc .is-sub a {
   inset: 0;
   pointer-events: none;
 }
+
+/* A number out to the right of the picture, with a dashed line back to its part. */
+.dx-an__pin--right {
+  transform: none;
+}
+.dx-an__pin--right::after {
+  display: none;
+}
+.dx-an__lead {
+  position: absolute;
+  height: 0;
+  border-top: 1px dashed var(--px-color-neutral-600);
+}

@@ -1,6 +1,7 @@
 'use client';
 import { useState, type ReactNode } from 'react';
 import Playground, { KINDS, Seg, Shell, Sw, tag } from './Playground';
+import ScaledFrame from './ScaledFrame';
 import {
   Avatar,
   Badge,
@@ -640,7 +641,7 @@ function SidebarPg() {
         </>
       }
     >
-      <div style={{ height: 320, width: open ? 240 : 80, maxWidth: '100%' }}>
+      <ScaledFrame width={open ? 240 : 80} height={900} scale={0.5}>
         <Sidebar
           open={open}
           header={
@@ -656,7 +657,7 @@ function SidebarPg() {
           {item('dash', 'Dashboard', Dashboard)}
           {item('team', 'Team', UsersThree)}
         </Sidebar>
-      </div>
+      </ScaledFrame>
     </Shell>
   );
 }

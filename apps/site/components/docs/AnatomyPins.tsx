@@ -8,7 +8,8 @@ export type AnatomyPart = {
   /** Position as a percentage of the picture. Used until the part is measured, or when `at` is not set. */
   x: number;
   y: number;
-  dir?: 'up' | 'down';
+  /** Where the number sits against the piece: above, below, or out to the right with a dashed line back to it. */
+  dir?: 'up' | 'down' | 'right';
   /** CSS selector of the piece inside the picture. The number is centred on it. */
   at?: string;
   /** CSS selector of the piece the number sits against, above or below. Defaults to `at`. */
@@ -18,7 +19,7 @@ export type AnatomyPart = {
 /** The numbered dots on an anatomy picture. Parts with `at` are placed from the real component, so they line up at any size. */
 export default function AnatomyPins({ parts }: { parts: AnatomyPart[] }) {
   const box = useRef<HTMLDivElement>(null);
-  const [pos, setPos] = useState<({ x: number; y: number } | null)[]>([]);
+  const [pos, setPos] = useState<({ x: number; y: number; from?: number } | null)[]>([]);
 
   useEffect(() => {
     const host = box.current?.parentElement;
@@ -33,6 +34,20 @@ export default function AnatomyPins({ parts }: { parts: AnatomyPart[] }) {
           if (!a || !b) return null;
           const ar = a.getBoundingClientRect();
           const br = b.getBoundingClientRect();
+          if (p.dir === 'right') {
+            /* Start the dashed line at the edge of the text, not the edge of the box around it. */
+            let edge = ar.right;
+            if (a.children.length === 0 && a.textContent?.trim()) {
+              const r = document.createRange();
+              r.selectNodeContents(a);
+              edge = r.getBoundingClientRect().right;
+            }
+            return {
+              x: br.right + 32 - h.left,
+              y: ar.top + ar.height / 2 - h.top,
+              from: edge - h.left,
+            };
+          }
           return {
             x: ar.left + ar.width / 2 - h.left,
             y: (p.dir === 'down' ? br.bottom : br.top) - h.top,
@@ -54,12 +69,19 @@ export default function AnatomyPins({ parts }: { parts: AnatomyPart[] }) {
       {parts.map((p, i) => {
         const m = pos[i];
         return (
-          <span
-            key={p.label}
-            className={`dx-an__pin dx-an__pin--${p.dir ?? 'up'}`}
-            style={m ? { left: m.x, top: m.y } : { left: `${p.x}%`, top: `${p.y}%` }}
-          >
-            {i + 1}
+          <span key={p.label}>
+            {m?.from !== undefined && (
+              <i
+                className="dx-an__lead"
+                style={{ left: m.from, top: m.y, width: Math.max(0, m.x - 11 - m.from) }}
+              />
+            )}
+            <span
+              className={`dx-an__pin dx-an__pin--${p.dir ?? 'up'}`}
+              style={m ? { left: m.x, top: m.y } : { left: `${p.x}%`, top: `${p.y}%` }}
+            >
+              {i + 1}
+            </span>
           </span>
         );
       })}

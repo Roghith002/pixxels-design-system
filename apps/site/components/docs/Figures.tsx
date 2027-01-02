@@ -1,6 +1,6 @@
 'use client';
-import { Alert, Button } from '../ui';
-import { Plus, CaretDown, X, PxIcon } from '../icons';
+import { Alert, Button, Sidebar, SidebarItem, SidebarToggle } from '../ui';
+import { Plus, CaretDown, X, PxIcon, Cube, Dashboard, GearSix, House, UsersThree } from '../icons';
 
 /** The full-featured Alert, as it looks in the design system. Client side because of the close handler. */
 export function AlertFigure() {
@@ -68,6 +68,27 @@ export function TooltipFigure() {
     <div className="dx-ft__bubble">
       <span className="dx-ft__title">Share link</span>
       <span className="dx-ft__desc">Anyone with the link can view this page.</span>
+    </div>
+  );
+}
+
+/** The main navigation as a tall menu, at its real size. The menu runs the full height of the screen. */
+export function NavFigure() {
+  return (
+    <div style={{ width: 240, height: 560 }}>
+      <Sidebar
+        header={
+          <SidebarToggle
+            logo={<Cube size={20} weight="fill" aria-hidden="true" />}
+            title="Pixxels"
+          />
+        }
+        footer={<SidebarItem icon={GearSix} label="Settings" />}
+      >
+        <SidebarItem icon={House} label="Home" selected />
+        <SidebarItem icon={Dashboard} label="Dashboard" />
+        <SidebarItem icon={UsersThree} label="Team" />
+      </Sidebar>
     </div>
   );
 }
