@@ -748,18 +748,17 @@ export function BreadcrumbsPage() {
       }}
       anatomy={
         <Anatomy
-          wide
           parts={[
             {
               label: 'Parent links.',
               desc: 'Each one goes up a level.',
-              x: 15,
+              x: 10,
               y: 0,
             },
             {
               label: 'Separator.',
               desc: 'Shows the order.',
-              x: 40,
+              x: 29,
               y: 100,
               dir: 'down',
             },

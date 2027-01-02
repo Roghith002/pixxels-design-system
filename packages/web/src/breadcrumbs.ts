@@ -96,6 +96,7 @@ export class PxBreadcrumbs extends LitElement {
         font-weight: var(--px-font-weight-medium);
       }
       .link:hover {
+        color: var(--px-color-on-primary-container);
         font-weight: var(--px-font-weight-medium);
       }
       .lg .link:hover {

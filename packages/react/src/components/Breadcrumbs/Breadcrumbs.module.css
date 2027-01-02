@@ -48,6 +48,7 @@
   font-weight: var(--px-font-weight-regular);
 }
 .link:hover {
+  color: var(--px-color-on-primary-container);
   font-weight: var(--px-font-weight-semibold);
 }
 .sm .link:hover {
@@ -66,6 +67,7 @@
   font-weight: var(--px-font-weight-medium);
 }
 .current:hover {
+  color: var(--px-color-primary);
   font-weight: var(--px-font-weight-medium);
 }
 .more {

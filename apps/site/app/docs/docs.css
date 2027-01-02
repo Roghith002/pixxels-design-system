@@ -13166,3 +13166,19 @@ nav.dx-toc .is-sub a {
   margin: 0;
   padding: 0;
 }
+
+/* Breadcrumbs: earlier pages are neutral; only the current page is primary. Hovering an earlier page
+   turns it the dark purple of the primary container. The docs' general link colour must not reach them. */
+.dx nav[aria-label='Breadcrumb'] a,
+.dx nav[aria-label='Breadcrumb'] button {
+  color: var(--px-color-on-surface-variant);
+  text-decoration: none;
+}
+.dx nav[aria-label='Breadcrumb'] a:hover,
+.dx nav[aria-label='Breadcrumb'] button:hover {
+  color: var(--px-color-on-primary-container);
+}
+.dx nav[aria-label='Breadcrumb'] a:active,
+.dx nav[aria-label='Breadcrumb'] button:active {
+  color: var(--px-color-on-surface);
+}
