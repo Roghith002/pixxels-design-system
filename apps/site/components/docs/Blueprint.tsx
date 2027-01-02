@@ -235,6 +235,7 @@ export default function Blueprint({
   table = true,
   textRows = true,
   hideRows = [],
+  showHeight = true,
   onRows,
 }: {
   children: ReactNode;
@@ -254,6 +255,8 @@ export default function Blueprint({
   textRows?: boolean;
   /** Names of spacing rows to leave out (they are shown once elsewhere). */
   hideRows?: string[];
+  /** Draw the height line. Off for parts that fill the screen, such as a drawer. */
+  showHeight?: boolean;
   /** Called with the spacing rows once they are measured. */
   onRows?: (rows: SpecRow[]) => void;
 }) {
@@ -582,7 +585,7 @@ export default function Blueprint({
 
   const rows: SpecRow[] = [];
   if (m) {
-    rows.push({ name: 'Height', value: `${fmt(m.el.h + m.hExtra)}px` });
+    if (showHeight) rows.push({ name: 'Height', value: `${fmt(m.el.h + m.hExtra)}px` });
     for (const k of marks) rows.push({ name: k.name, value: `${k.label}px`, token: k.token });
     if (m.radius > 0)
       rows.push({
@@ -674,35 +677,39 @@ export default function Blueprint({
           </div>
           {m && (
             <svg className="dx-bp__svg" width={stageW} height={stageH} aria-hidden="true">
-              {/* height */}
-              <g className="dx-bp__dim">
-                <line
-                  x1={X(Math.min(m.el.x, m.root.x)) - HO}
-                  x2={X(Math.min(m.el.x, m.root.x)) - HO}
-                  y1={Y(m.el.y)}
-                  y2={Y(m.el.y + m.el.h)}
-                />
-                <line
-                  x1={X(Math.min(m.el.x, m.root.x)) - (HO + 8)}
-                  x2={X(Math.min(m.el.x, m.root.x)) - (HO - 8)}
-                  y1={Y(m.el.y)}
-                  y2={Y(m.el.y)}
-                />
-                <line
-                  x1={X(Math.min(m.el.x, m.root.x)) - (HO + 8)}
-                  x2={X(Math.min(m.el.x, m.root.x)) - (HO - 8)}
-                  y1={Y(m.el.y + m.el.h)}
-                  y2={Y(m.el.y + m.el.h)}
-                />
-              </g>
-              <text
-                className="dx-bp__val"
-                x={X(Math.min(m.el.x, m.root.x)) - (HO + 14)}
-                y={Y(m.el.y + m.el.h / 2) + 5}
-                textAnchor="end"
-              >
-                {fmt(m.el.h + m.hExtra)}px
-              </text>
+              {showHeight && (
+                <>
+                  {/* height */}
+                  <g className="dx-bp__dim">
+                    <line
+                      x1={X(Math.min(m.el.x, m.root.x)) - HO}
+                      x2={X(Math.min(m.el.x, m.root.x)) - HO}
+                      y1={Y(m.el.y)}
+                      y2={Y(m.el.y + m.el.h)}
+                    />
+                    <line
+                      x1={X(Math.min(m.el.x, m.root.x)) - (HO + 8)}
+                      x2={X(Math.min(m.el.x, m.root.x)) - (HO - 8)}
+                      y1={Y(m.el.y)}
+                      y2={Y(m.el.y)}
+                    />
+                    <line
+                      x1={X(Math.min(m.el.x, m.root.x)) - (HO + 8)}
+                      x2={X(Math.min(m.el.x, m.root.x)) - (HO - 8)}
+                      y1={Y(m.el.y + m.el.h)}
+                      y2={Y(m.el.y + m.el.h)}
+                    />
+                  </g>
+                  <text
+                    className="dx-bp__val"
+                    x={X(Math.min(m.el.x, m.root.x)) - (HO + 14)}
+                    y={Y(m.el.y + m.el.h / 2) + 5}
+                    textAnchor="end"
+                  >
+                    {fmt(m.el.h + m.hExtra)}px
+                  </text>
+                </>
+              )}
               {/* corner radius */}
               {radiusCall && (
                 <g>

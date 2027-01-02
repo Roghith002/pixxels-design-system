@@ -34,23 +34,29 @@ export function ButtonFigure() {
   );
 }
 
-/** The side panel with its header, body and footer, drawn with the library's own values. */
+/**
+ * The drawer as it sits on a screen: a dimmed page on the left and the panel against the right
+ * edge, full height, with its header, body and footer drawn with the library's own values.
+ */
 export function DrawerFigure() {
   return (
-    <div className="dx-fd__panel">
-      <div className="dx-fd__header">
-        <p className="dx-fd__title">Edit profile</p>
-        <span className="dx-fd__close">
-          <PxIcon icon={X} size={24} />
-        </span>
-      </div>
-      <div className="dx-fd__body">
-        <p className="dx-fd__text">Change your name, photo and the team you belong to.</p>
-        <p className="dx-fd__text">Your changes are saved when you press Save.</p>
-      </div>
-      <div className="dx-fd__footer">
-        <Button variant="outline">Cancel</Button>
-        <Button>Save</Button>
+    <div className="dx-fd__scene">
+      <div className="dx-fd__scrim" aria-hidden="true" />
+      <div className="dx-fd__panel">
+        <div className="dx-fd__header">
+          <p className="dx-fd__title">Edit profile</p>
+          <span className="dx-fd__close">
+            <PxIcon icon={X} size={24} />
+          </span>
+        </div>
+        <div className="dx-fd__body">
+          <p className="dx-fd__text">Change your name, photo and the team you belong to.</p>
+          <p className="dx-fd__text">Your changes are saved when you press Save.</p>
+        </div>
+        <div className="dx-fd__footer">
+          <Button variant="outline">Cancel</Button>
+          <Button>Save</Button>
+        </div>
       </div>
     </div>
   );

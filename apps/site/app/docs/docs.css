@@ -3164,11 +3164,21 @@
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
+  flex: none;
   width: 400px;
-  height: 260px;
+  height: 480px;
   background: var(--px-color-surface-container-lowest);
-  border: 1px solid var(--px-color-outline-3);
+  border-inline-start: 1px solid var(--px-color-outline-3);
+  box-shadow: var(--px-shadow-down-2xl);
   font-family: var(--px-font-family);
+}
+.dx-fd__scene {
+  display: flex;
+  width: 480px;
+}
+.dx-fd__scrim {
+  flex: 1;
+  background: var(--px-color-scrim);
 }
 .dx-fd__header {
   display: flex;
@@ -3180,9 +3190,9 @@
 }
 .dx-fd__title {
   margin: 0;
-  font-size: var(--px-text-heading-sm-size);
-  line-height: var(--px-text-heading-sm-line-height);
-  font-weight: var(--px-font-weight-semibold);
+  font-size: var(--px-text-title-lg-size);
+  line-height: var(--px-text-title-lg-line-height);
+  font-weight: var(--px-text-title-lg-weight-emphasized);
   color: var(--px-color-on-surface);
 }
 .dx-fd__close {
@@ -13235,4 +13245,56 @@ nav.dx-toc .is-sub a {
 /* The Code tab scrolls like any other page: the preview is no longer pinned while you scroll. */
 .dx-pp__pin {
   position: static;
+}
+
+/* The drawer figure copies the library's own text styles, so the page's paragraph styles must not reach it. */
+.dx-article .dx-fd__title,
+.dx-article .dx-fd__text {
+  margin: 0;
+  max-width: none;
+}
+.dx-article .dx-fd__title {
+  font-size: var(--px-text-title-lg-size);
+  line-height: var(--px-text-title-lg-line-height);
+  font-weight: var(--px-text-title-lg-weight-emphasized);
+}
+.dx-article .dx-fd__text {
+  font-size: var(--px-text-body-lg-size);
+  line-height: var(--px-text-body-lg-line-height);
+}
+
+/* Drawer figure: name the three parts on the dimmed page, and show that the body fills the height. */
+.dx-fd__header,
+.dx-fd__body,
+.dx-fd__footer {
+  position: relative;
+}
+.dx-fd__header::before,
+.dx-fd__body::before,
+.dx-fd__footer::before {
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  margin-right: 16px;
+  transform: translateY(-50%);
+  font-size: var(--px-text-label-lg-size);
+  line-height: var(--px-text-label-lg-line-height);
+  color: var(--px-color-white);
+}
+.dx-fd__header::before {
+  content: 'Header';
+}
+.dx-fd__body::before {
+  content: 'Body';
+}
+.dx-fd__footer::before {
+  content: 'Footer';
+}
+.dx-fd__body::after {
+  content: 'Fills the height of the screen';
+  align-self: center;
+  margin-block: auto;
+  font-size: var(--px-text-label-md-size);
+  color: var(--px-color-on-surface-variant);
+  text-align: center;
 }

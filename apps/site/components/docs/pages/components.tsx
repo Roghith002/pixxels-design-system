@@ -130,7 +130,7 @@ const BLUEPRINT = new Map<
   [
     'components/drawer',
     {
-      width: 400,
+      width: 480,
       extras: [
         { name: 'Header', selector: '.dx-fd__header' },
         { name: 'Body', selector: '.dx-fd__body' },
@@ -421,8 +421,9 @@ export function ComponentPage({
                           <>
                             <H2>Spacing and shape</H2>
                             <p>
-                              The component enlarged, with its padding, gaps and corner radius drawn
-                              on it. The numbers are measured from the real component, in pixels.
+                              {slug === 'components/drawer'
+                                ? 'The drawer slides in from the right edge and runs the full height of the screen, so its height is never fixed. It is made of three parts: a header with the title and a close button, a body that fills the space between, and a footer with the actions. The padding and gaps are measured from the real component, in pixels.'
+                                : 'The component enlarged, with its padding, gaps and corner radius drawn on it. The numbers are measured from the real component, in pixels.'}
                             </p>
                             {VARIANT_SLUGS.includes(slug) ? (
                               <>
@@ -438,6 +439,7 @@ export function ComponentPage({
                                 width={BLUEPRINT.get(slug)?.width}
                                 depth={BLUEPRINT.get(slug)?.depth}
                                 extras={BLUEPRINT.get(slug)?.extras}
+                                showHeight={slug !== 'components/drawer'}
                               >
                                 {FIGURE[slug] ?? drawn}
                               </Blueprint>
