@@ -1,12 +1,21 @@
 'use client';
+import type { ReactNode } from 'react';
+import { Plus } from '../icons';
 import { asset } from '@/lib/base';
 import {
   Alert,
   Avatar,
+  AvatarGroup,
   Badge,
+  Breadcrumbs,
   Button,
   Checkbox,
   Chip,
+  IconButton,
+  Pagination,
+  Tab,
+  TabList,
+  Tabs,
   NumberStepper,
   Radio,
   RadioGroup,
@@ -74,19 +83,27 @@ const WALL = [
   </Badge>,
 ];
 
-const cells: { x: number; y: number; i: number }[] = [];
-for (let r = 0; r < 8; r++) {
-  for (let c = 0; c < 7; c++) {
-    const x = c * 214 + (r % 2) * 96 - 60;
-    const y = r * 96 + 4;
-    cells.push({ x, y, i: (r * 5 + c * 3) % WALL.length });
+function cellsFor(cols: number, rows: number) {
+  const out: { x: number; y: number; i: number }[] = [];
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      out.push({
+        x: c * 214 + (r % 2) * 96 - 60,
+        y: r * 96 + 4,
+        i: (r * 5 + c * 3) % WALL.length,
+      });
+    }
   }
+  return out;
 }
 
-function Wall() {
+const cells = cellsFor(7, 8);
+const bigCells = cellsFor(15, 23);
+
+export function Wall({ big }: { big?: boolean }) {
   return (
     <div className="ab-wall">
-      {cells.map((c, k) => (
+      {(big ? bigCells : cells).map((c, k) => (
         <div key={k} className="ab-w" style={{ left: c.x, top: c.y }}>
           {WALL[c.i]}
         </div>

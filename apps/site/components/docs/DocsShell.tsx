@@ -1,5 +1,4 @@
 'use client';
-import OnThisPage from './OnThisPage';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
@@ -13,17 +12,6 @@ import { FigmaMark } from '../FigmaMark';
 import Helpful from './Helpful';
 
 const norm = (p: string) => p.replace(/^\/|\/$/g, '').replace(/^docs\/?/, '');
-
-function Toc() {
-  const path = usePathname();
-  return (
-    <OnThisPage
-      selector=".dx-article h2[id], .dx-article h3[id]"
-      rescan={path}
-      empty={<div className="dx-toc-none" />}
-    />
-  );
-}
 
 function Search({ dlg }: { dlg: React.RefObject<HTMLDialogElement | null> }) {
   const [q, setQ] = useState('');
@@ -289,7 +277,6 @@ export default function DocsShell({ children }: { children: React.ReactNode }) {
             </div>
           </footer>
         </div>
-        <Toc />
       </div>
       <Search dlg={dlg} />
     </div>

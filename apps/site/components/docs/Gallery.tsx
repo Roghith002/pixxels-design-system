@@ -1,16 +1,28 @@
 'use client';
-import Link from 'next/link';
-import { useMemo, useState } from 'react';
+import { face } from './media';
+import { DocCard } from './DocCard';
+import { WsSidebar, WsTable } from './HeroScreens';
 import { COMPONENT_CATS, COMPONENT_LIST, type ComponentCard } from '@/lib/docs';
 import {
+  AdvancedSearch,
   Alert,
   Avatar,
   Badge,
   Breadcrumbs,
   Button,
+  CarouselBanner,
   Checkbox,
+  CheckboxDropdown,
   Chip,
+  ChipDropdown,
   ChipInput,
+  ColumnVisibility,
+  COUNTRIES,
+  CountrySelect,
+  PhoneInput,
+  TableToolbar,
+  DatePickerField,
+  FileUpload,
   IconButton,
   MultiSelect,
   NumberStepper,
@@ -19,23 +31,38 @@ import {
   RadioGroup,
   SearchField,
   Select,
+  SidebarSubItem,
+  SidebarSubMenu,
   Tab,
   TabList,
   Tabs,
   TextArea,
   TextField,
+  Toast,
   Toggle,
+  Tooltip,
 } from '../ui';
 import { asset } from '@/lib/base';
-import { CaretDown, Plus, DotsThreeVertical, MagnifyingGlass } from '../icons';
+import { CaretDown, FunnelSimple, Plus, DotsThreeVertical, MagnifyingGlass } from '../icons';
 
 const noop = () => {};
+const COLS = [
+  { id: 'name', label: 'Name' },
+  { id: 'role', label: 'Role' },
+  { id: 'team', label: 'Team' },
+  { id: 'city', label: 'City' },
+];
 const OPTS = [
   { value: 'a', label: 'Design' },
   { value: 'b', label: 'Build' },
 ];
 
 /** A small, still picture of each component. The real component is drawn, but cannot be clicked. */
+/** A real component drawn at its real size, then scaled to fit the card. */
+const Fit = ({ z, children }: { z: number; children: React.ReactNode }) => (
+  <div style={{ zoom: z }}>{children}</div>
+);
+
 function Preview({ pv }: { pv: string }) {
   switch (pv) {
     case 'button':
@@ -102,7 +129,11 @@ function Preview({ pv }: { pv: string }) {
     case 'breadcrumbs':
       return <Breadcrumbs items={[{ label: 'Home' }, { label: 'Team' }, { label: 'Ada' }]} />;
     case 'pagination':
-      return <Pagination page={2} pageCount={5} onPageChange={noop} />;
+      return (
+        <Fit z={0.8}>
+          <Pagination page={2} pageCount={5} onPageChange={noop} />
+        </Fit>
+      );
     case 'badge':
       return (
         <>
@@ -113,8 +144,8 @@ function Preview({ pv }: { pv: string }) {
     case 'avatar':
       return (
         <>
-          <Avatar name="Ada Lovelace" />
-          <Avatar name="Grace Hopper" size="lg" />
+          <Avatar src={face('Aiko Tanaka')} name="Aiko Tanaka" />
+          <Avatar src={face('Emily Carter')} name="Emily Carter" size="lg" />
         </>
       );
     case 'chip':
@@ -130,88 +161,181 @@ function Preview({ pv }: { pv: string }) {
           A short message.
         </Alert>
       );
-    /* Larger components: a simple drawing in the same colours. */
-    case 'datepicker':
+    case 'nested':
       return (
-        <div className="wf wf-cal" aria-hidden="true">
-          {Array.from({ length: 21 }, (_, i) => (
-            <i key={i} className={i === 9 ? 'is-on' : ''} />
-          ))}
-        </div>
+        <Select
+          label="Area"
+          options={[
+            {
+              value: 'design',
+              label: 'Design',
+              options: [
+                { value: 'ux', label: 'UX' },
+                { value: 'ui', label: 'UI' },
+              ],
+            },
+          ]}
+          value="ux"
+          onChange={noop}
+        />
       );
+    case 'country':
+      return (
+        <CountrySelect
+          countries={COUNTRIES.filter((c) => ['IN', 'NZ', 'LK', 'SE', 'LR'].includes(c.code))}
+          value="IN"
+          onChange={noop}
+        />
+      );
+    case 'phone':
+      return (
+        <PhoneInput
+          countries={COUNTRIES.filter((c) => ['IN', 'NZ', 'LK', 'SE', 'LR'].includes(c.code))}
+          value="9876543210"
+          onChange={noop}
+          country="IN"
+          onCountryChange={noop}
+        />
+      );
+    case 'chipdropdown':
+      return (
+        <ChipDropdown
+          leadingIcon={FunnelSimple}
+          items={[
+            { value: 'active', label: 'Status: Active' },
+            { value: 'inactive', label: 'Status: Inactive' },
+          ]}
+          value="active"
+          onChange={noop}
+        >
+          Status
+        </ChipDropdown>
+      );
+    case 'checkboxdropdown':
+      return (
+        <CheckboxDropdown
+          checked={false}
+          onCheckedChange={noop}
+          items={[
+            { value: 'all', label: 'Select all' },
+            { value: 'none', label: 'Clear selection' },
+          ]}
+          onSelect={noop}
+        />
+      );
+    case 'toolbar':
+      return (
+        <Fit z={0.3}>
+          <div style={{ width: 900 }}>
+            <TableToolbar resultsText="24 results available">
+              <Toggle label="Show hidden" />
+              <SearchField value="" onChange={noop} placeholder="Search" />
+              <Button variant="outline" size="md">
+                Configuration
+              </Button>
+              <Button variant="filled" size="md" leftIcon={Plus}>
+                Create
+              </Button>
+            </TableToolbar>
+          </div>
+        </Fit>
+      );
+    case 'colvis':
+      return <ColumnVisibility columns={COLS} visible={['name', 'role', 'team']} onChange={noop} />;
+    /* The drawer opens over the page, so it is drawn flat. */
+    case 'datepicker':
+      return <DatePickerField label="Start date" value={new Date(2025, 0, 10)} onChange={noop} />;
     case 'fileupload':
       return (
-        <div className="wf wf-drop" aria-hidden="true">
-          <i />
-          <b />
-        </div>
+        <Fit z={0.5}>
+          <div style={{ width: 540 }}>
+            <FileUpload
+              onFilesSelected={noop}
+              title="Choose a file or drag and drop it here."
+              helpText="txt, docx, pdf, jpeg, xlsx. Up to 50 MB."
+              buttonLabel="Browse files"
+            />
+          </div>
+        </Fit>
       );
     case 'sidebar':
       return (
-        <div className="wf wf-side" aria-hidden="true">
-          <i className="is-on" />
-          <i />
-          <i />
-          <i />
-        </div>
+        <Fit z={0.4}>
+          <div style={{ display: 'flex', height: 400 }}>
+            <WsSidebar whole />
+          </div>
+        </Fit>
       );
     case 'advsearch':
       return (
-        <div className="wf wf-adv" aria-hidden="true">
-          <span>
-            All <CaretDown size={12} />
-          </span>
-          <i />
-          <b>
-            <MagnifyingGlass size={14} />
-          </b>
-        </div>
+        <Fit z={0.6}>
+          <div style={{ width: 440 }}>
+            <AdvancedSearch
+              categories={[
+                { value: 'all', label: 'All' },
+                { value: 'name', label: 'Name' },
+              ]}
+              category="all"
+              onCategoryChange={noop}
+              value=""
+              onChange={noop}
+              placeholder="Search"
+            />
+          </div>
+        </Fit>
       );
     case 'table':
       return (
-        <div className="wf wf-table" aria-hidden="true">
-          {[0, 1, 2, 3].map((r) => (
-            <div key={r} className={r === 0 ? 'is-head' : ''}>
-              <i />
-              <i />
-              <i />
-            </div>
-          ))}
-        </div>
+        <Fit z={0.22}>
+          <div style={{ width: 1152 }}>
+            <WsTable />
+          </div>
+        </Fit>
       );
     case 'subnav':
       return (
-        <div className="wf wf-subnav" aria-hidden="true">
-          <i className="is-on" />
-          <i />
-          <i />
+        <div style={{ width: 200, zoom: 0.75 }}>
+          <SidebarSubMenu label="Team">
+            <SidebarSubItem label="Members" selected />
+            <SidebarSubItem label="Roles" />
+            <SidebarSubItem label="Invites" />
+          </SidebarSubMenu>
         </div>
       );
     case 'carousel':
       return (
-        <div className="wf wf-car" aria-hidden="true">
-          <b style={{ backgroundImage: `url(${asset('/carousel/banner-2.jpg')})` }} />
-          <span>
-            <i className="is-on" />
-            <i />
-            <i />
-          </span>
-        </div>
+        <Fit z={0.3}>
+          <div style={{ width: 880, height: 320 }}>
+            <CarouselBanner
+              className="hw-car"
+              autoPlay={false}
+              label="Highlights"
+              slides={[2, 3].map((n) => (
+                <div key={n} className="hw-slide">
+                  <img
+                    src={asset(`/carousel/banner-${n}.jpg`)}
+                    alt=""
+                    style={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover' }}
+                  />
+                </div>
+              ))}
+            />
+          </div>
+        </Fit>
       );
     case 'toast':
       return (
-        <div className="wf wf-toast" aria-hidden="true">
-          <i />
-          <span />
-          <b />
-        </div>
+        <Fit z={0.75}>
+          <Toast status="success">Priya Nair was added to Design.</Toast>
+        </Fit>
       );
     case 'tooltip':
       return (
-        <div className="wf wf-tip" aria-hidden="true">
-          <span>Save changes</span>
-          <i />
-        </div>
+        <Tooltip content="Save changes" open side="bottom">
+          <Button size="sm" variant="tonal">
+            Save
+          </Button>
+        </Tooltip>
       );
     case 'drawer':
       return (
@@ -226,59 +350,27 @@ function Preview({ pv }: { pv: string }) {
 }
 
 function Card({ c }: { c: ComponentCard }) {
-  const inner = (
-    <>
-      <div className="dx-g__pv" aria-hidden="true">
-        <div
-          className={`dx-g__pvi${c.pv === 'pagination' ? ' dx-g__pvi--zoom' : ''}`}
-          {...({ inert: true } as object)}
-        >
-          <Preview pv={c.pv} />
-        </div>
+  return (
+    <DocCard href={`/docs/${c.slug}/`} title={c.name} desc={c.desc}>
+      <div
+        className={`dx-g__pvi dc-pvi${c.pv === 'pagination' ? ' dx-g__pvi--zoom' : ''}`}
+        {...({ inert: true } as object)}
+      >
+        <Preview pv={c.pv} />
       </div>
-      <div className="dx-g__t">
-        <b>{c.name}</b>
-        <em className={c.slug ? 'is-doc' : ''}>{c.slug ? 'Docs' : 'Docs soon'}</em>
-      </div>
-      <p>{c.desc}</p>
-    </>
-  );
-  return c.slug ? (
-    <Link className="dx-g__card" href={`/docs/${c.slug}/`}>
-      {inner}
-    </Link>
-  ) : (
-    <div className="dx-g__card is-soon">{inner}</div>
+    </DocCard>
   );
 }
 
 export default function Gallery() {
-  const [q, setQ] = useState('');
-  const shown = useMemo(() => {
-    const s = q.trim().toLowerCase();
-    return COMPONENT_LIST.filter(
-      (c) => !s || `${c.name} ${c.desc} ${c.cat}`.toLowerCase().includes(s),
-    );
-  }, [q]);
   return (
-    <div className="dx-g">
-      <div className="dx-g__bar">
-        <input
-          type="search"
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
-          placeholder="Filter components"
-          aria-label="Filter components"
-        />
-        <span>{shown.length} components</span>
-      </div>
+    <div className="dc-sections">
       {COMPONENT_CATS.map((cat) => {
-        const items = shown.filter((c) => c.cat === cat);
-        if (!items.length) return null;
+        const items = COMPONENT_LIST.filter((c) => c.cat === cat);
         return (
-          <section key={cat} aria-labelledby={`g-${cat}`}>
+          <section key={cat} aria-labelledby={`g-${cat}`} className="dc-sec">
             <h2 id={`g-${cat}`}>{cat}</h2>
-            <div className="dx-g__grid">
+            <div className="dc-grid">
               {items.map((c) => (
                 <Card key={c.name} c={c} />
               ))}
@@ -286,9 +378,6 @@ export default function Gallery() {
           </section>
         );
       })}
-      {shown.length === 0 && (
-        <p className="dx-mute">No component matches that. Try another word.</p>
-      )}
     </div>
   );
 }

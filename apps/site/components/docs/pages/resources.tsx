@@ -2,6 +2,17 @@ import Link from 'next/link';
 import CodeBlock from '../CodeBlock';
 import { Changelog, H2, H3, Note } from '../parts';
 import PageFrame from '../PageFrame';
+import { DocCard, DocGrid } from '../DocCard';
+import {
+  ArtColour,
+  ArtElevation,
+  ArtIcons,
+  ArtPrinciples,
+  ArtRadius,
+  ArtSpacing,
+  ArtType,
+} from '../CardArt';
+import { PicDesign, PicDevelop } from '../OverviewScenes';
 import { GITHUB } from '@/lib/base';
 import { COMPONENT_LIST } from '@/lib/docs';
 import { allTokens } from '@/lib/tokens';
@@ -85,13 +96,33 @@ export function About() {
 export function WhyPixxels() {
   const tokenCount = allTokens().length;
   const components = COMPONENT_LIST.length;
-  const foundations: [string, string, string][] = [
-    ['Colour', 'Ramps, and the roles components use.', '/docs/foundations/colour/'],
-    ['Typography', 'One typeface, five groups of styles.', '/docs/foundations/typography/'],
-    ['Spacing', 'A fixed scale for padding, gaps and margins.', '/docs/foundations/spacing/'],
-    ['Radius', 'Corners in proportion to the control.', '/docs/foundations/radius/'],
-    ['Elevation', 'Shadows that show which layer sits on top.', '/docs/foundations/elevation/'],
-    ['Icons', 'Phosphor icons in three sizes and two weights.', '/docs/foundations/icons/'],
+  const foundations: [string, string, string, () => React.ReactElement][] = [
+    ['Colour', 'Ramps, and the roles components use.', '/docs/foundations/colour/', ArtColour],
+    [
+      'Typography',
+      'One typeface, five groups of styles.',
+      '/docs/foundations/typography/',
+      ArtType,
+    ],
+    [
+      'Spacing',
+      'A fixed scale for padding, gaps and margins.',
+      '/docs/foundations/spacing/',
+      ArtSpacing,
+    ],
+    ['Radius', 'Corners in proportion to the control.', '/docs/foundations/radius/', ArtRadius],
+    [
+      'Elevation',
+      'Shadows that show which layer sits on top.',
+      '/docs/foundations/elevation/',
+      ArtElevation,
+    ],
+    [
+      'Icons',
+      'Phosphor icons in three sizes and two weights.',
+      '/docs/foundations/icons/',
+      ArtIcons,
+    ],
   ];
   return (
     <PageFrame
@@ -157,14 +188,13 @@ export function WhyPixxels() {
       />
       <H2>What is in it</H2>
       <p>Six foundations sit under everything else.</p>
-      <div className="dx-cards">
-        {foundations.map(([t, d, href]) => (
-          <Link key={t} href={href} className="dx-card">
-            <b>{t}</b>
-            <span>{d}</span>
-          </Link>
+      <DocGrid>
+        {foundations.map(([t, d, href, Art]) => (
+          <DocCard key={t} href={href} title={t} desc={d}>
+            <Art />
+          </DocCard>
         ))}
-      </div>
+      </DocGrid>
       <H2>Tokens</H2>
       <p>
         All of those values live in one token file. A build step turns it into CSS variables, JSON
@@ -211,20 +241,25 @@ export function WhyPixxels() {
         <Link href="/docs/resources/release-phases/">Release phases</Link>.
       </p>
       <H2>Where to go next</H2>
-      <div className="dx-cards">
-        <Link href="/docs/get-started/design/" className="dx-card">
-          <b>Design</b>
-          <span>Use the Figma library.</span>
-        </Link>
-        <Link href="/docs/get-started/develop/" className="dx-card">
-          <b>Develop</b>
-          <span>Set up the tokens and components in a React project.</span>
-        </Link>
-        <Link href="/docs/guidelines/principles/" className="dx-card">
-          <b>Design principles</b>
-          <span>The six ideas that guide every choice.</span>
-        </Link>
-      </div>
+      <DocGrid>
+        <DocCard href="/docs/get-started/design/" title="Design" desc="Use the Figma library.">
+          <PicDesign />
+        </DocCard>
+        <DocCard
+          href="/docs/get-started/develop/"
+          title="Develop"
+          desc="Set up the tokens and components in a React project."
+        >
+          <PicDevelop />
+        </DocCard>
+        <DocCard
+          href="/docs/guidelines/principles/"
+          title="Design principles"
+          desc="The six ideas that guide every choice."
+        >
+          <ArtPrinciples />
+        </DocCard>
+      </DocGrid>
     </PageFrame>
   );
 }

@@ -1,7 +1,20 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { asset } from '@/lib/base';
 import { allTokens } from '@/lib/tokens';
-import { Avatar, AvatarGroup, Badge, Button, Checkbox, TextArea, TextField, Toggle } from '../ui';
+import {
+  Avatar,
+  AvatarGroup,
+  Badge,
+  Button,
+  Checkbox,
+  Chip,
+  Tab,
+  TabList,
+  Tabs,
+  TextArea,
+  TextField,
+  Toggle,
+} from '../ui';
 import {
   ArrowRight,
   ArrowUpRight,

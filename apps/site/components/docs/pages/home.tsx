@@ -3,6 +3,7 @@ import { H2 } from '../parts';
 import CodeBlock from '../CodeBlock';
 import { InstallTabs, PicAbout, PicAi, PicDesign, PicDevelop, UseResult } from '../OverviewScenes';
 import PageFrame from '../PageFrame';
+import { DocCard, DocGrid } from '../DocCard';
 import { Toast } from '../../ui';
 import { FIGMA_COMMUNITY_URL, GITHUB } from '@/lib/base';
 import { COMPONENT_LIST } from '@/lib/docs';
@@ -84,21 +85,13 @@ export function DocsHome() {
       <section className="oy-paths">
         <H2>Choose your path</H2>
         <p className="oy-sub">Every path uses the same names, so you can move between them.</p>
-        <div className="oy-grid">
+        <DocGrid>
           {PATHS.map((p) => (
-            <Link key={p.t} href={p.href} className="oy-path">
-              <div className="oy-path__pic" aria-hidden="true">
-                <p.Pic />
-              </div>
-              <div className="oy-path__txt">
-                <b>
-                  {p.t} <Arrow />
-                </b>
-                <span>{p.d}</span>
-              </div>
-            </Link>
+            <DocCard key={p.t} href={p.href} title={p.t} desc={p.d}>
+              <p.Pic />
+            </DocCard>
           ))}
-        </div>
+        </DocGrid>
       </section>
 
       <section className="oy-start">
@@ -194,7 +187,7 @@ export function ComponentsIndex({ children }: { children: React.ReactNode }) {
       group="Components"
       title="Components"
       desc="Everything in @pixxels/react. Every component has a page with live examples, usage and props."
-      scene="components"
+      screen="gs-components"
     >
       {children}
     </PageFrame>

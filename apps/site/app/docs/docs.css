@@ -9075,7 +9075,7 @@ nav.dx-toc .dx-toc__top:focus-visible {
   margin: 0 0 var(--px-space-40);
 }
 .ov__variants--wide {
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(304px, 1fr));
 }
 .ov__v {
   display: grid;
@@ -12431,93 +12431,6 @@ nav.dx-toc .is-sub a {
   z-index: 2;
   pointer-events: none;
 }
-
-/* Foundations overview: one card shape, a picture area that shows the foundation itself. */
-.fh-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--px-space-24);
-  margin-top: var(--px-space-32);
-}
-.fh-grid--two {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.fh-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--px-color-outline-2);
-  border-radius: var(--px-radius-xl);
-  background: var(--px-color-surface-container-lowest);
-  color: inherit;
-  text-decoration: none;
-  overflow: hidden;
-  transition:
-    border-color 0.15s,
-    box-shadow 0.15s;
-}
-.fh-card:hover {
-  border-color: var(--px-color-outline-4);
-  box-shadow: var(--px-shadow-down-sm);
-}
-.fh-card:focus-visible {
-  outline: 2px solid var(--px-color-primary);
-  outline-offset: 2px;
-}
-.fh-card__art {
-  display: grid;
-  place-items: center;
-  height: 144px;
-  background: var(--px-color-neutral-200);
-}
-.fh-card__txt {
-  display: grid;
-  gap: 6px;
-  padding: var(--px-space-20, 20px) var(--px-space-24) var(--px-space-24);
-  align-content: start;
-  flex: 1;
-}
-.fh-card__txt b {
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 1.3;
-}
-.fh-card__txt span {
-  color: var(--px-color-on-surface-variant);
-  font-size: 15px;
-  line-height: 1.55;
-}
-.fh-card__go {
-  position: absolute;
-  right: var(--px-space-20, 20px);
-  bottom: var(--px-space-24);
-  color: var(--px-color-primary);
-  opacity: 0;
-  transform: translateX(-4px);
-  transition:
-    opacity 0.15s,
-    transform 0.15s;
-}
-.fh-card:hover .fh-card__go,
-.fh-card:focus-visible .fh-card__go {
-  opacity: 1;
-  transform: none;
-}
-.fh-card--row {
-  flex-direction: row;
-  align-items: stretch;
-}
-.fh-card--row .fh-card__art {
-  width: 168px;
-  height: auto;
-  min-height: 112px;
-  flex: none;
-}
-.fh-card--row .fh-card__txt {
-  align-content: center;
-  padding: var(--px-space-20, 20px) var(--px-space-48, 48px) var(--px-space-20, 20px)
-    var(--px-space-24);
-}
 .fh-sw {
   display: flex;
   gap: 6px;
@@ -12599,33 +12512,8 @@ nav.dx-toc .is-sub a {
   font-family: var(--px-font-family-mono, ui-monospace, monospace);
   font-size: 12px;
 }
-@media (max-width: 900px) {
-  .fh-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
+
 @media (max-width: 600px) {
-  .fh-grid,
-  .fh-grid--two {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .fh-card--row .fh-card__art {
-    width: 120px;
-  }
-}
-.dx-article .fh-card .fh-card__txt b {
-  color: var(--px-color-on-surface);
-}
-.dx-article .fh-card:hover .fh-card__txt b {
-  color: var(--px-color-primary);
-}
-.fh-card--row .fh-card__art {
-  width: 200px;
-}
-@media (max-width: 600px) {
-  .fh-card--row .fh-card__art {
-    width: 132px;
-  }
   .fh-tk {
     font-size: 10px;
     padding: 3px 6px;
@@ -12635,9 +12523,6 @@ nav.dx-toc .is-sub a {
   white-space: nowrap;
 }
 @media (max-width: 600px) {
-  .fh-card--row .fh-card__art {
-    width: 150px;
-  }
   .fh-tk {
     font-size: 9px;
   }
@@ -13179,4 +13064,251 @@ nav.dx-toc .is-sub a {
 }
 .tb-scroll {
   position: relative;
+}
+
+/* Components overview hero: parts sit on the page with no shadow. Only the person card keeps one. */
+.ab--free .ab-w > * {
+  box-shadow: none;
+}
+.ab--free .ab-w > .ab-card {
+  box-shadow: none;
+}
+.ab--free .ab-wall {
+  animation: none;
+}
+
+/* ===== One card for the docs: a grey picture area, a title and a short line ===== */
+.dc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(304px, 1fr));
+  gap: var(--px-space-24);
+  margin-top: var(--px-space-24);
+}
+.dc {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--px-color-outline-2);
+  border-radius: var(--px-radius-xl);
+  background: var(--px-color-surface-container-lowest);
+  color: inherit;
+  text-decoration: none;
+  overflow: hidden;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.dc:hover {
+  border-color: var(--px-color-outline-4);
+  box-shadow: var(--px-shadow-down-sm);
+}
+.dc:focus-visible {
+  outline: 2px solid var(--px-color-primary);
+  outline-offset: 2px;
+}
+.dc-pv {
+  flex: none;
+  aspect-ratio: 304 / 200;
+  background: var(--px-color-neutral-200);
+  overflow: hidden;
+}
+.dc-art {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 304px;
+  height: 200px;
+  padding: var(--px-space-16);
+  zoom: var(--k, 1);
+}
+.dc-pvi {
+  max-width: 280px;
+}
+.dc-pv textarea {
+  height: 64px;
+  min-height: 0;
+  resize: none;
+}
+.dc-txt {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  min-height: 124px;
+  padding: var(--px-space-20, 20px) var(--px-space-24) var(--px-space-24);
+}
+.dx-article .dc-txt b {
+  color: var(--px-color-on-surface);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.dc-txt span {
+  color: var(--px-color-on-surface-variant);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.dc-go {
+  position: absolute;
+  right: var(--px-space-20, 20px);
+  bottom: var(--px-space-24);
+  color: var(--px-color-primary);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition:
+    opacity 0.15s,
+    transform 0.15s;
+}
+.dc:hover .dc-go,
+.dc:focus-visible .dc-go {
+  opacity: 1;
+  transform: none;
+}
+.dx-article .dc-sec {
+  margin-top: 80px;
+}
+.dx-article .dc-sec h2 {
+  margin: 0 0 var(--px-space-24);
+  font-size: 28px;
+  line-height: 1.2;
+}
+.dx-article .dc-sections > .dc-sec:first-child {
+  margin-top: 0;
+}
+.dc-sec .dc-grid {
+  margin-top: 0;
+}
+.fh-pr {
+  display: grid;
+  grid-template-columns: repeat(3, 44px);
+  gap: 8px;
+}
+.fh-pr i {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  border-radius: var(--px-radius-lg);
+  background: var(--px-color-primary-100);
+  color: var(--px-color-primary-700);
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* No "On this page" list: the page uses the width it frees. */
+@media (min-width: 961px) {
+  .dx-body,
+  .dx-body:has(.dx-tabs--toc) {
+    grid-template-columns: var(--dx-side) minmax(0, 1fr);
+  }
+}
+.dx-tabs__body {
+  grid-template-columns: minmax(0, 820px);
+  justify-content: start;
+  padding-inline: var(--dx-pad);
+}
+.dx-tabs__body:has(.dc-grid) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.dx-tabs__body:has(.dc-grid) .dx-tabs__main {
+  max-width: 1500px;
+}
+.dx-tabs__body:has(.dc-grid) .dx-tabs__main > p {
+  max-width: 820px;
+}
+.dx-tabs__main > :first-child {
+  margin-top: 80px;
+}
+.dx-main:has(.dx-tabs--toc) .dx-end {
+  padding-inline: var(--dx-pad);
+}
+@media (max-width: 640px) {
+  .dc-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Components overview hero: the wall of components, with Header, Navigation and Table picked out. */
+.cw-veil {
+  position: absolute;
+  inset: 0;
+  background: rgb(246 244 251 / 0.35);
+}
+.cw-pick {
+  position: absolute;
+  outline: 8px solid var(--px-color-primary);
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 16px 40px rgb(60 30 120 / 0.22);
+}
+.cw-pick__in {
+  height: 100%;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.cw-h {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  background: #fff;
+  border: 6px solid var(--px-color-primary);
+  border-radius: 3px;
+}
+.cw-h--tl {
+  left: -22px;
+  top: -22px;
+}
+.cw-h--tr {
+  right: -22px;
+  top: -22px;
+}
+.cw-h--bl {
+  left: -22px;
+  bottom: -22px;
+}
+.cw-h--br {
+  right: -22px;
+  bottom: -22px;
+}
+.cw-lbl {
+  position: absolute;
+  left: -6px;
+  bottom: calc(100% + 30px);
+  padding: 10px 28px 12px;
+  border-radius: 999px;
+  background: var(--px-color-primary);
+  color: #fff;
+  font: 700 48px/1.1 var(--px-font-family);
+  white-space: nowrap;
+}
+
+/* Space either side of the page body: 80px on a laptop, less on smaller screens. */
+.dx {
+  --dx-pad: 80px;
+}
+@media (max-width: 1199px) {
+  .dx {
+    --dx-pad: 48px;
+  }
+}
+@media (max-width: 640px) {
+  .dx {
+    --dx-pad: 16px;
+  }
+}
+.dx-bhero:has(.cw) .dx-bhero__scene {
+  background: #f6f4fb;
+}
+
+.ab.cw {
+  width: 3000px;
+  height: 2100px;
+}
+.cw-pick__in > .hx-sbwrap {
+  height: 100%;
+}
+.cw-bar {
+  padding: 12px 16px;
+}
+.cw-tab {
+  padding: 16px 24px;
 }

@@ -1,7 +1,7 @@
 'use client';
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { asset } from '@/lib/base';
-import { AboutShowcase } from './AboutHero';
+import { AboutShowcase, Wall } from './AboutHero';
 import {
   AdvancedSearch,
   Alert,
@@ -79,6 +79,8 @@ import {
 const W = 1440;
 const H = 940;
 const SHORT_H = 640;
+const CW_W = 3000;
+const CW_H = 2100;
 const SHORT = new Set([
   'checkbox',
   'chip-input',
@@ -103,6 +105,7 @@ const OPEN = new Set([
 
 /** Extra room around the component: [sideways, up and down]. */
 const PAD: Record<string, [number, number]> = {
+  'gs-components': [0, 0],
   button: [40, 70],
   'button-dropdown': [24, 30],
   'advanced-search': [30, 30],
@@ -162,7 +165,8 @@ const ANCHOR: Record<string, Anchor> = {
 function Fit({ slug, children }: { slug: string; children: ReactNode }) {
   const stage = useRef<HTMLDivElement>(null);
   const [t, setT] = useState<{ s: number; x: number; y: number } | null>(null);
-  const stageH = SHORT.has(slug) ? SHORT_H : H;
+  const stageW = slug === 'gs-components' ? CW_W : W;
+  const stageH = slug === 'gs-components' ? CW_H : SHORT.has(slug) ? SHORT_H : H;
   useLayoutEffect(() => {
     const st = stage.current;
     const host = st?.closest('.dx-bhero__scene') as HTMLElement | null;
@@ -195,7 +199,11 @@ function Fit({ slug, children }: { slug: string; children: ReactNode }) {
       const by = tp - a.top;
       const bw = r - l;
       const bh = b - tp;
-      const s = SCALE[slug] ?? Math.min(1.15, Math.max(0.62, hw / 780));
+      const s =
+        SCALE[slug] ??
+        (slug === 'gs-components'
+          ? Math.max(hw / CW_W, hh / CW_H, Math.min(hw / 1540, hh / 1100) * 0.8)
+          : Math.min(1.15, Math.max(0.62, hw / 780)));
       const viewW = hw / s;
       const viewH = hh / s;
       const [ax, ay] = ANCHOR[slug] ?? ['c', 'c'];
@@ -206,7 +214,7 @@ function Fit({ slug, children }: { slug: string; children: ReactNode }) {
         if (mode === 'r' || mode === 'b') return start + size + pad - view;
         return start + size / 2 - view / 2;
       };
-      const left = Math.min(Math.max(pick(bx, bw, viewW, px, ax), 0), Math.max(0, W - viewW));
+      const left = Math.min(Math.max(pick(bx, bw, viewW, px, ax), 0), Math.max(0, stageW - viewW));
       const top = Math.min(Math.max(pick(by, bh, viewH, py, ay), 0), Math.max(0, stageH - viewH));
       setT({ s, x: -left * s, y: -top * s });
       void ay;
@@ -248,7 +256,7 @@ function Fit({ slug, children }: { slug: string; children: ReactNode }) {
       ref={stage}
       className="hx"
       style={{
-        width: W,
+        width: stageW,
         height: stageH,
         transform: t ? `translate(${t.x}px, ${t.y}px) scale(${t.s})` : undefined,
         visibility: t ? 'visible' : 'hidden',
@@ -324,156 +332,166 @@ type Extras = {
 };
 
 /** The master product screen: sidebar, top bar with search, then the people table, as on the landing page. */
+export function WsSidebar(x: Extras) {
+  return (
+    <div className="hx-sbwrap" data-focus={x.sidebar ? 'true' : undefined}>
+      <Sidebar open footer={<SidebarItem icon={GearSix} label="Settings" />}>
+        {x.whole ? (
+          <div className="hw-sbtop">
+            <SidebarToggle logo={logo} title="Pixxels" />
+            <span className="hw-sbtog" aria-hidden="true">
+              <SidebarSimple size={24} />
+            </span>
+          </div>
+        ) : (
+          <SidebarToggle logo={logo} title="Pixxels" />
+        )}
+        <SidebarItem icon={Dashboard} label="Dashboard" />
+        <SidebarItem icon={UsersThree} label="Team" selected />
+        <SidebarItem icon={Kanban} label="Projects" />
+        <SidebarItem icon={Link} label="Integrations" />
+        <SidebarItem icon={Stack} label="Reports" />
+        <SidebarItem icon={ShieldCheck} label="Security" />
+      </Sidebar>
+    </div>
+  );
+}
+
+function WsTop(x: Extras) {
+  return (
+    <div className="hw-top">
+      {x.topSearch ?? (
+        <div className="hw-adv">
+          <AdvancedSearch
+            categories={CATS}
+            category="all"
+            onCategoryChange={noop}
+            value=""
+            onChange={noop}
+            placeholder="Search"
+          />
+        </div>
+      )}
+      <span className="hw-top__r">
+        <IconButton variant="outline" size="lg" icon={GearSix} label="Settings" />
+        <span className="hw-bell">
+          <IconButton variant="outline" size="lg" icon={Bell} label="Notifications" />
+          <i />
+        </span>
+        <Avatar src={face('daniel-hayes')} name="Daniel Hayes" size="lg" />
+      </span>
+    </div>
+  );
+}
+
+export function WsTable(x: Extras) {
+  return (
+    <div className="hw-table" data-focus={x.tableFocus ? 'true' : undefined}>
+      <Table
+        rows={PEOPLE}
+        getRowId={(r: Person) => r.id}
+        selectable
+        selectedIds={[]}
+        onSelectedChange={noop}
+        toolbar={
+          <TableToolbar resultsText="24 results available">
+            <Toggle label="Show hidden" />
+            {x.search ?? (
+              <SearchField value="" onChange={noop} placeholder="Search" className="hw-tsearch" />
+            )}
+            {x.tip ?? <IconButton variant="tonal" size="md" icon={Columns} label="Columns" />}
+            {x.buttons ?? (
+              <>
+                <Button variant="tonal" size="md" rightIcon={FunnelSimple}>
+                  Filter
+                </Button>
+                <Button variant="outline" size="md">
+                  Configuration
+                </Button>
+                <Button variant="filled" size="md" leftIcon={Plus} rightIcon={CaretDown}>
+                  Create
+                </Button>
+              </>
+            )}
+          </TableToolbar>
+        }
+        columns={[
+          {
+            key: 'user',
+            header: 'User',
+            cell: (r: Person) => (
+              <span data-focus={x.avatarFocus && r.id === '0' ? 'true' : undefined}>
+                <LabelledAvatar name={r.name} secondary={r.email} size="sm" src={r.photo} />
+              </span>
+            ),
+          },
+          { key: 'role', header: 'Role', cell: (r: Person) => r.role },
+          { key: 'dept', header: 'Department', cell: (r: Person) => r.dept },
+          { key: 'loc', header: 'Location', cell: () => 'Bengaluru' },
+          {
+            key: 'status',
+            header: 'Status',
+            cell: (r: Person) => (
+              <span data-focus={x.badgeFocus && r.id === '0' ? 'true' : undefined}>
+                {r.status === 'Active' ? (
+                  <Badge type="success" icon={CheckCircle}>
+                    Active
+                  </Badge>
+                ) : (
+                  <Badge type="error" icon={XCircle}>
+                    Inactive
+                  </Badge>
+                )}
+              </span>
+            ),
+          },
+          { key: 'date', header: 'Date', cell: () => '12/03/2025' },
+          {
+            key: 'act',
+            header: '',
+            width: 132,
+            cell: (r: Person) => (
+              <span className="hw-act">
+                <span data-focus={x.hover && r.id === '0' ? 'true' : undefined}>
+                  <Toggle aria-label={`${r.name} active`} defaultChecked={r.status === 'Active'} />
+                </span>
+                <IconButton variant="text" size="md" icon={PencilSimple} label="Edit" />
+              </span>
+            ),
+          },
+        ]}
+        pagination={
+          x.pagination ?? (
+            <Pagination
+              page={1}
+              pageCount={10}
+              onPageChange={noop}
+              pageSize={10}
+              pageSizeOptions={[10, 20, 50]}
+              onPageSizeChange={noop}
+            />
+          )
+        }
+      />
+    </div>
+  );
+}
+
 function Workspace(x: Extras) {
   const cls = ['sx', 'hw', x.hover && 'hw--hover', x.menu && 'hw--menu', x.short && 'hw--short']
     .filter(Boolean)
     .join(' ');
   return (
     <div className={cls} data-focus={x.whole ? 'true' : undefined}>
-      <div className="hx-sbwrap" data-focus={x.sidebar ? 'true' : undefined}>
-        <Sidebar open footer={<SidebarItem icon={GearSix} label="Settings" />}>
-          {x.whole ? (
-            <div className="hw-sbtop">
-              <SidebarToggle logo={logo} title="Pixxels" />
-              <span className="hw-sbtog" aria-hidden="true">
-                <SidebarSimple size={24} />
-              </span>
-            </div>
-          ) : (
-            <SidebarToggle logo={logo} title="Pixxels" />
-          )}
-          <SidebarItem icon={Dashboard} label="Dashboard" />
-          <SidebarItem icon={UsersThree} label="Team" selected />
-          <SidebarItem icon={Kanban} label="Projects" />
-          <SidebarItem icon={Link} label="Integrations" />
-          <SidebarItem icon={Stack} label="Reports" />
-          <SidebarItem icon={ShieldCheck} label="Security" />
-        </Sidebar>
-      </div>
+      <WsSidebar {...x} />
       <div className="hw-main">
-        <div className="hw-top">
-          {x.topSearch ?? (
-            <div className="hw-adv">
-              <AdvancedSearch
-                categories={CATS}
-                category="all"
-                onCategoryChange={noop}
-                value=""
-                onChange={noop}
-                placeholder="Search"
-              />
-            </div>
-          )}
-          <span className="hw-top__r">
-            <IconButton variant="outline" size="lg" icon={GearSix} label="Settings" />
-            <span className="hw-bell">
-              <IconButton variant="outline" size="lg" icon={Bell} label="Notifications" />
-              <i />
-            </span>
-            <Avatar src={face('daniel-hayes')} name="Daniel Hayes" size="lg" />
-          </span>
-        </div>
+        <WsTop {...x} />
         {x.crumbs}
         {x.header}
         {x.tabs}
         {x.banner}
         {x.chips}
-        <div className="hw-table" data-focus={x.tableFocus ? 'true' : undefined}>
-          <Table
-            rows={PEOPLE}
-            getRowId={(r: Person) => r.id}
-            selectable
-            selectedIds={[]}
-            onSelectedChange={noop}
-            toolbar={
-              <TableToolbar resultsText="24 results available">
-                <Toggle label="Show hidden" />
-                {x.search ?? (
-                  <SearchField
-                    value=""
-                    onChange={noop}
-                    placeholder="Search"
-                    className="hw-tsearch"
-                  />
-                )}
-                {x.tip ?? <IconButton variant="tonal" size="md" icon={Columns} label="Columns" />}
-                {x.buttons ?? (
-                  <>
-                    <Button variant="tonal" size="md" rightIcon={FunnelSimple}>
-                      Filter
-                    </Button>
-                    <Button variant="outline" size="md">
-                      Configuration
-                    </Button>
-                    <Button variant="filled" size="md" leftIcon={Plus} rightIcon={CaretDown}>
-                      Create
-                    </Button>
-                  </>
-                )}
-              </TableToolbar>
-            }
-            columns={[
-              {
-                key: 'user',
-                header: 'User',
-                cell: (r: Person) => (
-                  <span data-focus={x.avatarFocus && r.id === '0' ? 'true' : undefined}>
-                    <LabelledAvatar name={r.name} secondary={r.email} size="sm" src={r.photo} />
-                  </span>
-                ),
-              },
-              { key: 'role', header: 'Role', cell: (r: Person) => r.role },
-              { key: 'dept', header: 'Department', cell: (r: Person) => r.dept },
-              { key: 'loc', header: 'Location', cell: () => 'Bengaluru' },
-              {
-                key: 'status',
-                header: 'Status',
-                cell: (r: Person) => (
-                  <span data-focus={x.badgeFocus && r.id === '0' ? 'true' : undefined}>
-                    {r.status === 'Active' ? (
-                      <Badge type="success" icon={CheckCircle}>
-                        Active
-                      </Badge>
-                    ) : (
-                      <Badge type="error" icon={XCircle}>
-                        Inactive
-                      </Badge>
-                    )}
-                  </span>
-                ),
-              },
-              { key: 'date', header: 'Date', cell: () => '12/03/2025' },
-              {
-                key: 'act',
-                header: '',
-                width: 132,
-                cell: (r: Person) => (
-                  <span className="hw-act">
-                    <span data-focus={x.hover && r.id === '0' ? 'true' : undefined}>
-                      <Toggle
-                        aria-label={`${r.name} active`}
-                        defaultChecked={r.status === 'Active'}
-                      />
-                    </span>
-                    <IconButton variant="text" size="md" icon={PencilSimple} label="Edit" />
-                  </span>
-                ),
-              },
-            ]}
-            pagination={
-              x.pagination ?? (
-                <Pagination
-                  page={1}
-                  pageCount={10}
-                  onPageChange={noop}
-                  pageSize={10}
-                  pageSizeOptions={[10, 20, 50]}
-                  onPageSizeChange={noop}
-                />
-              )
-            }
-          />
-        </div>
+        <WsTable {...x} />
       </div>
       {x.over}
     </div>
@@ -633,6 +651,63 @@ function LoginCarousel() {
 /* ===== Get started heroes: the same product screen, with a window on top that says what the page is about ===== */
 
 /** Design: rulers, a 12-column layout grid and guides switched on over the screen. */
+/** A real piece of the screen, with an outline and its name. Sizes are the real ones. */
+function Pick({
+  name,
+  x,
+  y,
+  w,
+  h,
+  children,
+}: {
+  name: string;
+  x: number;
+  y: number;
+  w: number;
+  h?: number;
+  children: ReactNode;
+}) {
+  return (
+    <div className="cw-pick" style={{ left: x, top: y, width: w, height: h }}>
+      <div className="cw-pick__in">{children}</div>
+      <i className="cw-h cw-h--tl" />
+      <i className="cw-h cw-h--tr" />
+      <i className="cw-h cw-h--bl" />
+      <i className="cw-h cw-h--br" />
+      <b className="cw-lbl">{name}</b>
+    </div>
+  );
+}
+
+/** A wall of real components, with the sidebar, the top bar and the table of the product screen picked out. */
+function ComponentsWall() {
+  return (
+    <div className="ab ab--2 ab--free cw" aria-hidden="true">
+      <Wall big />
+      <div className="cw-veil" />
+      <div style={{ position: 'absolute', left: 670, top: 450 }}>
+        <Pick name="Navigation" x={90} y={220} w={240} h={940}>
+          <WsSidebar whole />
+        </Pick>
+        <Pick name="Header" x={420} y={220} w={1152}>
+          <div className="cw-bar">
+            <WsTop />
+          </div>
+        </Pick>
+        <Pick name="Table" x={420} y={430} w={1152}>
+          <div className="cw-tab">
+            <WsTable />
+          </div>
+        </Pick>
+        <div
+          data-focus="true"
+          style={{ position: 'absolute', left: 60, top: 100, width: 1540, height: 1100 }}
+        />
+      </div>
+    </div>
+  );
+}
+
 function DesignGuides() {
   const colW = (1136 - 11 * 24) / 12;
   const ticksX = Array.from({ length: 144 }, (_, i) => i * 10);
@@ -1086,6 +1161,7 @@ const SCREENS: Record<string, ReactNode> = {
   'gs-develop': <Vscode />,
   'gs-ai': <AiFiles />,
   'gs-about': <AboutShowcase />,
+  'gs-components': <ComponentsWall />,
   pagination: (
     <Workspace
       pagination={

@@ -2,8 +2,6 @@
 import { useContext, useEffect, useState, type ReactNode } from 'react';
 import { Tab, TabList, TabPanel, Tabs as PxTabs } from '../ui';
 import { FlatTabsContext } from './FlatTabs';
-import { usePathname } from 'next/navigation';
-import OnThisPage from './OnThisPage';
 /** Examples / Usage / Code tabs. All three panels are in the page; the others are hidden until chosen. */
 export default function Tabs({
   tabs,
@@ -51,7 +49,6 @@ export default function Tabs({
       <div className="dx-tabs dx-tabs--toc dx-tabs--bare">
         <div className="dx-tabs__body">
           <div className="dx-tabs__main dx-tabs__panel">{tabs[0].panel}</div>
-          <InPageToc active={active} />
         </div>
       </div>
     );
@@ -72,7 +69,6 @@ export default function Tabs({
           <TabPanel key={t.id} value={t.id}>
             <div className="dx-tabs__body">
               <div className="dx-tabs__main dx-tabs__panel">{t.panel}</div>
-              <InPageToc active={active} />
             </div>
           </TabPanel>
         ))}
@@ -112,18 +108,5 @@ export default function Tabs({
         </div>
       ))}
     </div>
-  );
-}
-
-/** The "On this page" list for a tab. */
-function InPageToc({ active }: { active: string }) {
-  const path = usePathname();
-  return (
-    <OnThisPage
-      selector=".dx-tabs__main h2[id], .dx-tabs__main h3[id]"
-      rescan={`${path}:${active}`}
-      className="dx-toc--in"
-      empty={<div className="dx-toc-none" />}
-    />
   );
 }
