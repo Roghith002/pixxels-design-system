@@ -219,21 +219,18 @@ export const DOC_GROUPS: DocGroup[] = [
         slug: 'components/nested-select',
         title: 'Nested select',
         desc: 'A single select whose options open sub options.',
-        status: 'New',
         sub: 'Dropdown',
       },
       {
         slug: 'components/country-select',
         title: 'Country select',
         desc: 'Picks a country from a list with flags.',
-        status: 'New',
         sub: 'Dropdown',
       },
       {
         slug: 'components/phone-input',
         title: 'Phone number',
         desc: 'A phone field with a country calling code.',
-        status: 'New',
         sub: 'Dropdown',
       },
       {
@@ -246,14 +243,12 @@ export const DOC_GROUPS: DocGroup[] = [
         slug: 'components/chip-dropdown',
         title: 'Chip dropdown',
         desc: 'A chip that opens a small menu.',
-        status: 'New',
         sub: 'Dropdown',
       },
       {
         slug: 'components/checkbox-dropdown',
         title: 'Checkbox dropdown',
         desc: 'A compact menu where people tick several options.',
-        status: 'New',
         sub: 'Dropdown',
       },
       {
@@ -278,14 +273,12 @@ export const DOC_GROUPS: DocGroup[] = [
         slug: 'components/table-toolbar',
         title: 'Table toolbar',
         desc: 'The bar above a table, with results, search and actions.',
-        status: 'New',
         sub: 'Table',
       },
       {
         slug: 'components/column-visibility',
         title: 'Column visibility',
         desc: 'Lets people choose which table columns show.',
-        status: 'New',
         sub: 'Table',
       },
       {
