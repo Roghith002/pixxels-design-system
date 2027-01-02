@@ -100,28 +100,21 @@ function ChipPg() {
 
 function BadgePg() {
   const [type, setType] = useState('success');
-  const [icon, setIcon] = useState(false);
   const a: string[] = [];
   if (type !== 'neutral') a.push(`type="${type}"`);
-  if (icon) a.push('icon={Plus}');
   return (
     <Shell
       code={tag('Badge', a, 'Active')}
       controls={
-        <>
-          <Seg
-            label="Type"
-            opts={ids(['neutral', 'info', 'success', 'warning', 'error'])}
-            value={type}
-            onChange={setType}
-          />
-          <Sw label="Icon" on={icon} onChange={setIcon} />
-        </>
+        <Seg
+          label="Type"
+          opts={ids(['neutral', 'info', 'success', 'warning', 'error'])}
+          value={type}
+          onChange={setType}
+        />
       }
     >
-      <Badge type={type as 'info'} icon={icon ? Plus : undefined}>
-        Active
-      </Badge>
+      <Badge type={type as 'info'}>Active</Badge>
     </Shell>
   );
 }
