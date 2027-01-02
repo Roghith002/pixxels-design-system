@@ -2,14 +2,13 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
-import { DOC_GROUPS, ALL_PAGES, neighbours } from '@/lib/docs';
+import { DOC_GROUPS, ALL_PAGES } from '@/lib/docs';
 import { asset, FIGMA_COMMUNITY_URL, GITHUB } from '@/lib/base';
 import { GithubMark } from '../GithubMark';
 import { CaretDown, MagnifyingGlass } from '../icons';
 import { Badge, Button } from '../ui';
 import type { Icon } from '@pixxels/icons';
 import { FigmaMark } from '../FigmaMark';
-import Helpful from './Helpful';
 
 const norm = (p: string) => p.replace(/^\/|\/$/g, '').replace(/^docs\/?/, '');
 
@@ -97,7 +96,6 @@ export default function DocsShell({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (groupOf) setOpen((o) => (o[groupOf] ? o : { ...o, [groupOf]: true }));
   }, [groupOf]);
-  const { prev, next } = neighbours(slug);
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -239,33 +237,6 @@ export default function DocsShell({ children }: { children: React.ReactNode }) {
           <article className="dx-article">{children}</article>
           <footer className="dx-end">
             <div className="dx-end__in">
-              {!wide && (
-                <nav className="dx-end__pn" aria-label="Previous and next page">
-                  {prev ? (
-                    <Link href={`/docs/${prev.slug}/`} rel="prev">
-                      <small>← Previous</small>
-                      <strong>{prev.title}</strong>
-                      <span>{prev.desc}</span>
-                    </Link>
-                  ) : (
-                    <span aria-hidden="true" />
-                  )}
-                  {next ? (
-                    <Link href={`/docs/${next.slug}/`} rel="next" className="is-next">
-                      <small>Next →</small>
-                      <strong>{next.title}</strong>
-                      <span>{next.desc}</span>
-                    </Link>
-                  ) : (
-                    <span aria-hidden="true" />
-                  )}
-                </nav>
-              )}
-              <Helpful
-                key={slug}
-                vote={!wide}
-                title={ALL_PAGES.find((p) => p.slug === slug)?.title ?? slug}
-              />
               <div className="dx-end__legal">
                 <span>© 2026 Roghith JM</span>
                 <nav aria-label="Legal">
