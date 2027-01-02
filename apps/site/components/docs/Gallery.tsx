@@ -45,6 +45,9 @@ import {
 import { asset } from '@/lib/base';
 import { CaretDown, FunnelSimple, Plus, DotsThreeVertical, MagnifyingGlass } from '../icons';
 
+/** Parts that live inside a table are found on the Table page, not listed here. */
+const PARTS_OF_TABLE = new Set(['toolbar', 'colvis', 'checkboxdropdown']);
+
 const noop = () => {};
 const COLS = [
   { id: 'name', label: 'Name' },
@@ -260,16 +263,16 @@ function Preview({ pv }: { pv: string }) {
       );
     case 'sidebar':
       return (
-        <Fit z={0.4}>
-          <div style={{ display: 'flex', height: 400 }}>
+        <div className="dc-top">
+          <Fit z={0.7}>
             <WsSidebar whole />
-          </div>
-        </Fit>
+          </Fit>
+        </div>
       );
     case 'advsearch':
       return (
-        <Fit z={0.6}>
-          <div style={{ width: 440 }}>
+        <Fit z={0.48}>
+          <div style={{ width: 560 }}>
             <AdvancedSearch
               categories={[
                 { value: 'all', label: 'All' },
@@ -366,7 +369,7 @@ export default function Gallery() {
   return (
     <div className="dc-sections">
       {COMPONENT_CATS.map((cat) => {
-        const items = COMPONENT_LIST.filter((c) => c.cat === cat);
+        const items = COMPONENT_LIST.filter((c) => c.cat === cat && !PARTS_OF_TABLE.has(c.pv));
         return (
           <section key={cat} aria-labelledby={`g-${cat}`} className="dc-sec">
             <h2 id={`g-${cat}`}>{cat}</h2>

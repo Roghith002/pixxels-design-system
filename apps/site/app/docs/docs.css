@@ -13124,10 +13124,13 @@ nav.dx-toc .is-sub a {
 .dc-pvi {
   max-width: 280px;
 }
-.dc-pv textarea {
-  height: 64px;
-  min-height: 0;
-  resize: none;
+/* A tall component keeps its real size: it starts at the top and runs off the bottom. */
+.dc-art:has(.dc-top) {
+  align-items: start;
+}
+.dc-top {
+  display: flex;
+  justify-content: center;
 }
 .dc-txt {
   display: grid;
