@@ -13231,3 +13231,8 @@ nav.dx-toc .is-sub a {
     font-size: 13px;
   }
 }
+
+/* The Code tab scrolls like any other page: the preview is no longer pinned while you scroll. */
+.dx-pp__pin {
+  position: static;
+}
