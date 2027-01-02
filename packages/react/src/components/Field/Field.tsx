@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { PxIcon, Info } from '@pixxels/icons';
 import { cx } from '../../utils/cx';
+import { useInputModality } from '../../utils/inputModality';
 import styles from './Field.module.css';
 
 export { styles as fieldStyles };
@@ -30,6 +31,7 @@ export function FieldShell({
   className,
   children,
 }: FieldShellProps) {
+  useInputModality();
   return (
     <div
       className={cx(

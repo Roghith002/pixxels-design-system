@@ -62,7 +62,7 @@ export class PxChip extends LitElement {
       .root:hover:not(.disabled) {
         box-shadow: var(--px-shadow-down-md);
       }
-      .root:focus-within {
+      .root:has(:focus-visible) {
         box-shadow: 0 0 0 var(--px-border-width-focus-ring) var(--px-color-focus-ring);
       }
       .removable {

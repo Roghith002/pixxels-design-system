@@ -12,9 +12,7 @@ import {
   Button,
   ButtonDropdown,
   CarouselBanner,
-  Checkbox,
   CheckboxDropdown,
-  CheckboxGroup,
   Chip,
   ChipDropdown,
   ChipInput,
@@ -528,12 +526,18 @@ function Panel({
   foot = true,
   footer,
   open,
+  narrow,
+  medium,
 }: {
   title: string;
   children: ReactNode;
   foot?: boolean;
   footer?: ReactNode;
   open?: boolean;
+  /** A small drawer, for a few short fields. */
+  narrow?: boolean;
+  /** A medium drawer: wider than narrow, still smaller than the full one. */
+  medium?: boolean;
 }) {
   return (
     <Workspace
@@ -541,7 +545,12 @@ function Panel({
       over={
         <>
           <div className="hx-dim" />
-          <div className="hx-drawer" data-focus="true">
+          <div
+            className={['hx-drawer', narrow && 'hx-drawer--sm', medium && 'hx-drawer--md']
+              .filter(Boolean)
+              .join(' ')}
+            data-focus="true"
+          >
             <div className="hx-drawer__head">
               <h4>{title}</h4>
               <X size={24} />
@@ -1135,7 +1144,6 @@ const SCREENS: Record<string, ReactNode> = {
   'advanced-search': (
     <Workspace
       menu
-      header={<PageHead title="People" sub="Everyone who has access to this workspace." />}
       topSearch={
         <div className="hw-adv" data-focus="true" data-open="true">
           <AdvancedSearch
@@ -1409,7 +1417,7 @@ const SCREENS: Record<string, ReactNode> = {
     </Panel>
   ),
   'number-stepper': (
-    <Panel title="Add seats">
+    <Panel title="Add seats" narrow>
       <Two>
         <NumberStepper
           label="Team seats"
@@ -1421,11 +1429,27 @@ const SCREENS: Record<string, ReactNode> = {
         />
         <NumberStepper label="Guest seats" value={3} min={0} max={20} onChange={noop} />
       </Two>
-      <Select label="Billing cycle" options={DEPTS} value="design" onChange={noop} />
     </Panel>
   ),
   checkbox: <Workspace tableFocus selected={['0', '2', '3']} />,
-  radio: <Filters focus="radio" />,
+  radio: (
+    <Panel title="Account settings" medium>
+      <RadioGroup label="Billing cycle" value="monthly" onChange={noop}>
+        <Radio value="monthly" label="Monthly" />
+        <Radio value="yearly" label="Yearly" />
+      </RadioGroup>
+      <RadioGroup label="Notify me by" value="email" onChange={noop}>
+        <Radio value="email" label="Email" />
+        <Radio value="sms" label="SMS" />
+        <Radio value="app" label="In app" />
+      </RadioGroup>
+      <RadioGroup label="Profile visibility" value="team" onChange={noop}>
+        <Radio value="public" label="Public" />
+        <Radio value="team" label="Team" />
+        <Radio value="private" label="Private" />
+      </RadioGroup>
+    </Panel>
+  ),
   'nested-select': (
     <Panel title="Assign to a team" open>
       <Select
@@ -1519,53 +1543,6 @@ SCREENS['checkbox-dropdown'] = (
 );
 SCREENS['table-toolbar'] = SCREENS.table!;
 SCREENS['column-visibility'] = SCREENS.table!;
-
-/** One filter drawer, used by the Checkbox and the Radio pages. */
-function Filters({ focus }: { focus: 'checkbox' | 'radio' }) {
-  return (
-    <Workspace
-      short
-      over={
-        <>
-          <div className="hx-dim" />
-          <div className="hx-drawer">
-            <div className="hx-drawer__head">
-              <h4>Filters</h4>
-              <X size={24} />
-            </div>
-            <div className="hx-drawer__body">
-              <div className="hx-grp">
-                <div data-focus={focus === 'checkbox' ? 'true' : undefined}>
-                  <CheckboxGroup label="Status" vertical>
-                    <Checkbox label="Active" defaultChecked />
-                    <Checkbox label="Inactive" />
-                    <Checkbox label="Pending invitation" defaultChecked />
-                  </CheckboxGroup>
-                </div>
-                <div data-focus={focus === 'radio' ? 'true' : undefined}>
-                  <RadioGroup label="Role" value="user" onChange={noop}>
-                    <Radio value="all" label="All roles" />
-                    <Radio value="admin" label="Admin" />
-                    <Radio value="user" label="User" />
-                  </RadioGroup>
-                </div>
-                <CheckboxGroup label="Department" vertical>
-                  <Checkbox label="Design" defaultChecked />
-                  <Checkbox label="Engineering" />
-                  <Checkbox label="Marketing" />
-                </CheckboxGroup>
-              </div>
-            </div>
-            <div className="hx-drawer__foot">
-              <Button variant="outline">Clear all</Button>
-              <Button variant="filled">Apply filters</Button>
-            </div>
-          </div>
-        </>
-      }
-    />
-  );
-}
 
 export function hasScreen(slug: string) {
   return slug in SCREENS;

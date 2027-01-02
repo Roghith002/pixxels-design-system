@@ -13324,3 +13324,22 @@ nav.dx-toc .is-sub a {
   height: 0;
   border-top: 1px dashed var(--px-color-neutral-600);
 }
+
+/* A small drawer in a hero picture: two fields side by side, each at its own width. */
+.hx-drawer--sm {
+  width: 424px;
+}
+.hx-drawer--sm .sx-form__two {
+  justify-items: start;
+  align-items: start;
+}
+
+/* A medium drawer in a hero picture. */
+.hx-drawer--md {
+  width: 480px;
+}
+
+/* The search field in a hero table toolbar is as tall as the buttons beside it. */
+.hw-tsearch [class*='SearchField-module__box'] {
+  height: var(--px-size-control-md, 40px);
+}

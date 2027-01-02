@@ -104,14 +104,20 @@ export class PxTextField extends LitElement {
       }
       .box:focus-within {
         border-color: var(--px-color-primary);
-        box-shadow: 0 0 0 var(--px-border-width-focus-ring) var(--px-color-primary-a40);
+        box-shadow: var(
+          --px-input-ring,
+          0 0 0 var(--px-border-width-focus-ring) var(--px-color-primary-a40)
+        );
       }
       .error .box {
         background: var(--px-color-error-container);
         border-color: var(--px-color-error);
       }
       .error .box:focus-within {
-        box-shadow: 0 0 0 var(--px-border-width-focus-ring) var(--px-color-error-a40);
+        box-shadow: var(
+          --px-input-ring,
+          0 0 0 var(--px-border-width-focus-ring) var(--px-color-error-a40)
+        );
       }
       .disabled {
         opacity: 0.6;

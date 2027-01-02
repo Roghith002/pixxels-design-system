@@ -1,6 +1,7 @@
 import { forwardRef, type InputHTMLAttributes, type KeyboardEvent } from 'react';
 import { PxIcon, MagnifyingGlass, X } from '@pixxels/icons';
 import { cx } from '../../utils/cx';
+import { useInputModality } from '../../utils/inputModality';
 import styles from './SearchField.module.css';
 
 export interface SearchFieldProps extends Omit<
@@ -37,6 +38,7 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(functi
   },
   ref,
 ) {
+  useInputModality();
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter') onSearch?.(value);
     else if (e.key === 'Escape' && value) onChange('');

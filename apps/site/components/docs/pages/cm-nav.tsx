@@ -1121,9 +1121,26 @@ export function SubNavigationPage() {
               desc: 'A rounded box that floats beside the main menu.',
               x: 50,
               y: 0,
+              at: "[class*='Sidebar-module__sub']",
             },
-            { label: 'Item.', desc: 'One section. Text only.', x: 30, y: 100, dir: 'down' },
-            { label: 'Selected item.', desc: 'Marks the current section.', x: 80, y: 30 },
+            {
+              label: 'Selected item.',
+              desc: 'Marks the current section.',
+              x: 100,
+              y: 30,
+              dir: 'right',
+              at: "[class*='Sidebar-module__subItem']:nth-of-type(1)",
+              base: "[class*='Sidebar-module__sub']",
+            },
+            {
+              label: 'Item.',
+              desc: 'One section. Text only.',
+              x: 100,
+              y: 60,
+              dir: 'right',
+              at: "[class*='Sidebar-module__subItem']:nth-of-type(2)",
+              base: "[class*='Sidebar-module__sub']",
+            },
           ]}
         >
           <div style={{ width: 240 }}>

@@ -1,6 +1,7 @@
 import { useId, type ReactNode } from 'react';
 import { PxIcon, Minus, Plus } from '@pixxels/icons';
 import { cx } from '../../utils/cx';
+import { useInputModality } from '../../utils/inputModality';
 import styles from './NumberStepper.module.css';
 
 export interface NumberStepperProps {
@@ -37,6 +38,7 @@ export function NumberStepper({
   id,
   className,
 }: NumberStepperProps) {
+  useInputModality();
   const auto = useId();
   const fid = id ?? auto;
   const set = (n: number) => onChange(clamp(n, min, max));

@@ -78,8 +78,33 @@ export function icon(name: IconName, size = 24): TemplateResult {
   return svg`<svg xmlns="http://www.w3.org/2000/svg" width=${size} height=${size} viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d=${PATHS[name]}></path></svg>`;
 }
 
+let inputModalityStarted = false;
+/**
+ * Fields show their focus ring only for keyboard users. A text field always counts as "keyboard focus"
+ * to the browser, so this watches how the person last interacted and sets one CSS variable that the
+ * fields read: the ring is switched off after a click or tap, and back on when Tab is pressed.
+ */
+function startInputModality() {
+  if (inputModalityStarted || typeof document === 'undefined') return;
+  inputModalityStarted = true;
+  const root = document.documentElement;
+  document.addEventListener(
+    'pointerdown',
+    () => root.style.setProperty('--px-input-ring', '0 0 0 0 transparent'),
+    true,
+  );
+  document.addEventListener(
+    'keydown',
+    (e) => {
+      if (e.key === 'Tab') root.style.removeProperty('--px-input-ring');
+    },
+    true,
+  );
+}
+
 /** Registers an element once. Safe to call twice, and safe on the server, where there are no custom elements. */
 export function define(tag: string, ctor: CustomElementConstructor) {
+  startInputModality();
   if (typeof customElements !== 'undefined' && !customElements.get(tag)) {
     customElements.define(tag, ctor);
   }

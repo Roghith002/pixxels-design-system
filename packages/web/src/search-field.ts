@@ -70,7 +70,10 @@ export class PxSearchField extends LitElement {
       }
       .box:focus-within {
         border-color: var(--px-color-primary);
-        box-shadow: 0 0 0 var(--px-border-width-focus-ring) var(--px-color-primary-a40);
+        box-shadow: var(
+          --px-input-ring,
+          0 0 0 var(--px-border-width-focus-ring) var(--px-color-primary-a40)
+        );
       }
       .disabled {
         opacity: 0.6;

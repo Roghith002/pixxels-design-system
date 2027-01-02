@@ -1,6 +1,7 @@
 import { useCallback, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { PxIcon, CaretDown, CaretUp, MagnifyingGlass } from '@pixxels/icons';
 import { cx } from '../../utils/cx';
+import { useInputModality } from '../../utils/inputModality';
 import { MenuList, type MenuItem } from '../Dropdown/MenuList';
 import { useDismiss } from '../Dropdown/useDismiss';
 import styles from './AdvancedSearch.module.css';
@@ -34,6 +35,7 @@ export function AdvancedSearch({
   disabled,
   className,
 }: AdvancedSearchProps) {
+  useInputModality();
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);

@@ -21,9 +21,14 @@
   overflow: hidden;
   transition: box-shadow 120ms ease;
 }
-.row:focus-within {
-  box-shadow: 0 0 0 var(--px-border-width-focus-ring) var(--px-color-primary-a40);
+.row:has(input:focus) {
   border-color: var(--px-color-primary);
+}
+.row:has(:focus-visible) {
+  box-shadow: var(
+    --px-input-ring,
+    0 0 0 var(--px-border-width-focus-ring) var(--px-color-primary-a40)
+  );
 }
 .btn {
   display: inline-flex;
