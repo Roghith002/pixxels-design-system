@@ -44,12 +44,12 @@ export class PxTabs extends LitElement {
         display: flex;
         font-family: var(--px-font-family);
       }
-      :host([type='tonal']) .list,
-      :host([type='filled']) .list {
-        gap: var(--px-space-4);
-      }
       :host(:not([type='tonal']):not([type='filled'])) .list {
-        border-bottom: 2px solid var(--px-color-outline-3);
+        border-bottom: var(--px-border-width-default) solid var(--px-color-outline-3);
+      }
+      :host([type='filled']) .list {
+        border-radius: var(--px-radius-xs);
+        background: var(--px-color-surface-container-low);
       }
     `,
   ];
@@ -189,7 +189,7 @@ export class PxTab extends LitElement {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: var(--px-space-6);
+        gap: var(--px-space-10);
         box-sizing: border-box;
         width: 100%;
         margin: 0;
@@ -214,7 +214,10 @@ export class PxTab extends LitElement {
         font-size: var(--px-text-body-md-size);
         line-height: var(--px-text-body-md-line-height);
       }
-      .selected {
+      .selected,
+      .tab:hover:not(:disabled),
+      .tab:active:not(:disabled),
+      .tab:focus-visible {
         font-weight: var(--px-font-weight-semibold);
       }
       .tab:disabled {
@@ -227,7 +230,7 @@ export class PxTab extends LitElement {
         border-radius: var(--px-radius-xs);
       }
       .underline {
-        margin-bottom: -2px;
+        margin-bottom: calc(-1 * var(--px-border-width-default));
         border-bottom: 2px solid transparent;
       }
       .underline.selected {
@@ -240,25 +243,59 @@ export class PxTab extends LitElement {
       .underline:active:not(:disabled):not(.selected) {
         background: var(--px-color-control-track);
       }
+      .underline.selected:hover:not(:disabled) {
+        background: var(--px-color-primary-container);
+      }
+      .underline.selected:active:not(:disabled) {
+        background:
+          linear-gradient(var(--px-color-primary-a10), var(--px-color-primary-a10)),
+          var(--px-color-primary-container);
+      }
       .tonal,
       .filled {
-        border: var(--px-border-width-default) solid var(--px-color-primary);
         border-radius: var(--px-radius-xs);
       }
       .tonal.selected {
         background: var(--px-color-primary-container);
         color: var(--px-color-primary);
       }
-      .tonal:hover:not(:disabled):not(.selected),
-      .filled:hover:not(:disabled):not(.selected) {
-        background: var(--px-color-primary-container);
+      .tonal.selected:hover:not(:disabled) {
+        background:
+          linear-gradient(var(--px-color-primary-a10), var(--px-color-primary-a10)),
+          var(--px-color-primary-container);
       }
-      .filled {
-        background: var(--px-color-surface-container-lowest);
+      .tonal.selected:active:not(:disabled) {
+        background:
+          linear-gradient(var(--px-color-primary-a20), var(--px-color-primary-a20)),
+          var(--px-color-primary-container);
+      }
+      .tonal:hover:not(:disabled):not(.selected),
+      .tonal:active:not(:disabled):not(.selected) {
+        background: var(--px-color-control-track);
       }
       .filled.selected {
         background: var(--px-color-primary);
         color: var(--px-color-on-primary);
+      }
+      .filled.selected:hover:not(:disabled) {
+        background:
+          linear-gradient(var(--px-color-black-a10), var(--px-color-black-a10)),
+          var(--px-color-primary);
+      }
+      .filled.selected:active:not(:disabled) {
+        background:
+          linear-gradient(var(--px-color-black-a16), var(--px-color-black-a16)),
+          var(--px-color-primary);
+      }
+      .filled:hover:not(:disabled):not(.selected) {
+        background: var(--px-color-primary-container);
+        color: var(--px-color-primary);
+      }
+      .filled:active:not(:disabled):not(.selected) {
+        background:
+          linear-gradient(var(--px-color-primary-a20), var(--px-color-primary-a20)),
+          var(--px-color-primary-container);
+        color: var(--px-color-primary);
       }
       .badge {
         display: inline-flex;

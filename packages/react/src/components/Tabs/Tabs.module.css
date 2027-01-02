@@ -9,14 +9,19 @@
   flex: 1;
 }
 .underline.list {
-  border-bottom: 2px solid var(--px-color-outline-3);
+  border-bottom: var(--px-border-width-default) solid var(--px-color-outline-3);
+}
+/* The grey bar behind filled tabs always runs the full width. */
+.filled.list {
+  border-radius: var(--px-radius-xs);
+  background: var(--px-color-surface-container-low);
 }
 
 .tab {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--px-space-6);
+  gap: var(--px-space-10);
   box-sizing: border-box;
   margin: 0;
   border: 0;
@@ -40,7 +45,11 @@
   font-size: var(--px-text-body-md-size);
   line-height: var(--px-text-body-md-line-height);
 }
-.tab[data-state='active'] {
+/* Selected tabs are semibold. Unselected tabs turn semibold on hover, press and keyboard focus. */
+.tab[data-state='active'],
+.tab:hover:not(:disabled),
+.tab:active:not(:disabled),
+.tab:focus-visible {
   font-weight: var(--px-font-weight-semibold);
 }
 .tab:disabled {
@@ -56,19 +65,10 @@
 .tab[data-pointer]:focus-visible {
   box-shadow: none;
 }
-/* The underline tab keeps its selected look when focused. Keyboard focus shows as a soft tint, with no ring. */
-.underline .tab:focus-visible {
-  border-radius: 0;
-  box-shadow: none;
-  background: var(--px-color-surface-container-high);
-}
-.underline .tab[data-pointer]:focus-visible {
-  background: transparent;
-}
 
 /* Underline */
 .underline .tab {
-  margin-bottom: -2px;
+  margin-bottom: calc(-1 * var(--px-border-width-default));
   border-bottom: 2px solid transparent;
 }
 .underline .tab[data-state='active'] {
@@ -81,35 +81,61 @@
 .underline .tab:active:not(:disabled):not([data-state='active']) {
   background: var(--px-color-control-track);
 }
+.underline .tab[data-state='active']:hover:not(:disabled) {
+  background: var(--px-color-primary-container);
+}
+.underline .tab[data-state='active']:active:not(:disabled) {
+  background:
+    linear-gradient(var(--px-color-primary-a10), var(--px-color-primary-a10)),
+    var(--px-color-primary-container);
+}
 
 /* Tonal */
-.tonal.list,
-.filled.list {
-  gap: var(--px-space-4);
-}
 .tonal .tab,
 .filled .tab {
-  border: var(--px-border-width-default) solid var(--px-color-primary);
   border-radius: var(--px-radius-xs);
 }
 .tonal .tab[data-state='active'] {
   background: var(--px-color-primary-container);
   color: var(--px-color-primary);
 }
-.tonal .tab:hover:not(:disabled):not([data-state='active']) {
-  background: var(--px-color-primary-container);
+.tonal .tab[data-state='active']:hover:not(:disabled) {
+  background:
+    linear-gradient(var(--px-color-primary-a10), var(--px-color-primary-a10)),
+    var(--px-color-primary-container);
+}
+.tonal .tab[data-state='active']:active:not(:disabled) {
+  background:
+    linear-gradient(var(--px-color-primary-a20), var(--px-color-primary-a20)),
+    var(--px-color-primary-container);
+}
+.tonal .tab:hover:not(:disabled):not([data-state='active']),
+.tonal .tab:active:not(:disabled):not([data-state='active']) {
+  background: var(--px-color-control-track);
 }
 
 /* Filled */
-.filled .tab {
-  background: var(--px-color-surface-container-lowest);
-}
 .filled .tab[data-state='active'] {
   background: var(--px-color-primary);
   color: var(--px-color-on-primary);
 }
+.filled .tab[data-state='active']:hover:not(:disabled) {
+  background:
+    linear-gradient(var(--px-color-black-a10), var(--px-color-black-a10)), var(--px-color-primary);
+}
+.filled .tab[data-state='active']:active:not(:disabled) {
+  background:
+    linear-gradient(var(--px-color-black-a16), var(--px-color-black-a16)), var(--px-color-primary);
+}
 .filled .tab:hover:not(:disabled):not([data-state='active']) {
   background: var(--px-color-primary-container);
+  color: var(--px-color-primary);
+}
+.filled .tab:active:not(:disabled):not([data-state='active']) {
+  background:
+    linear-gradient(var(--px-color-primary-a20), var(--px-color-primary-a20)),
+    var(--px-color-primary-container);
+  color: var(--px-color-primary);
 }
 
 .badge {

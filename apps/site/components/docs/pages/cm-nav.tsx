@@ -536,20 +536,45 @@ export function TabsPage() {
         <Anatomy
           wide
           parts={[
-            { label: 'Tab list.', desc: 'The row of tabs.', x: 50, y: 0 },
+            {
+              label: 'Tab list.',
+              desc: 'The row that holds the tabs. Underline has a thin line under it, Filled has a grey bar behind it.',
+              x: 100,
+              y: 50,
+              dir: 'right',
+              at: '[role="tablist"]',
+            },
             {
               label: 'Selected tab.',
-              desc: 'Marked with the underline or fill.',
+              desc: 'The tab whose view is showing. Marked with a primary line under it, or a fill in Tonal and Filled.',
               x: 12,
               y: 100,
               dir: 'down',
+              at: '[role="tab"][data-state="active"]',
+            },
+            {
+              label: 'Unselected tab.',
+              desc: 'The other tabs. Grey text, turning semibold on hover.',
+              x: 80,
+              y: 100,
+              dir: 'down',
+              at: '[role="tab"]:last-child',
+            },
+            {
+              label: 'Label.',
+              desc: 'The name of the view. Keep it short.',
+              x: 12,
+              y: 0,
+              dir: 'up',
+              at: '[role="tab"][data-state="active"]',
             },
             {
               label: 'Badge.',
               desc: 'Optional count after the label.',
               x: 50,
-              y: 100,
-              dir: 'down',
+              y: 0,
+              dir: 'up',
+              at: '[class*="Tabs-module__badge__"]',
             },
           ]}
         >
@@ -583,8 +608,13 @@ export function TabsPage() {
                 <Tabs key={t} defaultValue="a" type={t} size="sm">
                   <TabList aria-label={t}>
                     <Tab value="a">Overview</Tab>
-                    <Tab value="b">Activity</Tab>
+                    <Tab value="b" badge={3}>
+                      Activity
+                    </Tab>
                     <Tab value="c">Files</Tab>
+                    <Tab value="d" disabled>
+                      Reports
+                    </Tab>
                   </TabList>
                 </Tabs>
               ))}
@@ -689,7 +719,7 @@ export function TabsPage() {
                   name: 'size',
                   type: "'lg' | 'sm'",
                   def: "'lg'",
-                  desc: 'lg is 54px tall, sm is 40px.',
+                  desc: 'lg is 56px tall, sm is 40px.',
                 },
                 {
                   name: 'expand',

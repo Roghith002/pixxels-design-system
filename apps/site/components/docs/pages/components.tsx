@@ -12,6 +12,7 @@ import VariantGrid from '../VariantGrid';
 import ButtonSpecs from '../ButtonSpecs';
 import PaginationSpec from '../PaginationSpec';
 import TableSpec from '../TableSpec';
+import TabsSpec from '../TabsSpec';
 import RealTable from '../RealTable';
 import {
   AlertFigure,
@@ -449,21 +450,27 @@ export function ComponentPage({
                         {drawn && REDLINE_TARGET[slug] !== '' && (
                           <>
                             <H2>Spacing and shape</H2>
-                            <p>
-                              {slug === 'components/main-navigation'
-                                ? 'The menu runs the full height of the screen, so its height is never fixed. It is drawn here 240px wide and 560px tall, at its real size. The padding and gaps are measured from the real component, in pixels.'
-                                : slug === 'components/table'
-                                  ? 'The table is one card with four parts, top to bottom: a toolbar with the number of entries on the left and the actions on the right, a header row, the rows, and pagination. Row actions show only when the pointer is over the row, so the second row is drawn hovered. The padding and heights are measured from the real component, in pixels.'
-                                  : slug === 'components/pagination'
-                                    ? 'Pagination is one row: a rows-per-page picker on the left and the page buttons on the right. It is drawn here with both, enlarged. Without the picker, only the page buttons remain. The padding and gaps are measured from the real component, in pixels.'
-                                    : slug === 'components/drawer'
-                                      ? 'The drawer slides in from the right edge and runs the full height of the screen, so its height is never fixed. It is made of three parts: a header with the title and a close button, a body that fills the space between, and a footer with the actions. The padding and gaps are measured from the real component, in pixels.'
-                                      : 'The component enlarged, with its padding, gaps and corner radius drawn on it. The numbers are measured from the real component, in pixels.'}
-                            </p>
+                            {slug !== 'components/tabs' && (
+                              <p>
+                                {slug === 'components/main-navigation'
+                                  ? 'The menu runs the full height of the screen, so its height is never fixed. It is drawn here 240px wide and 560px tall, at its real size. The padding and gaps are measured from the real component, in pixels.'
+                                  : slug === 'components/table'
+                                    ? 'The table is one card with four parts, top to bottom: a toolbar with the number of entries on the left and the actions on the right, a header row, the rows, and pagination. Row actions show only when the pointer is over the row, so the second row is drawn hovered. The padding and heights are measured from the real component, in pixels.'
+                                    : slug === 'components/tabs'
+                                      ? ''
+                                      : slug === 'components/pagination'
+                                        ? 'Pagination is one row: a rows-per-page picker on the left and the page buttons on the right. It is drawn here with both, enlarged. Without the picker, only the page buttons remain. The padding and gaps are measured from the real component, in pixels.'
+                                        : slug === 'components/drawer'
+                                          ? 'The drawer slides in from the right edge and runs the full height of the screen, so its height is never fixed. It is made of three parts: a header with the title and a close button, a body that fills the space between, and a footer with the actions. The padding and gaps are measured from the real component, in pixels.'
+                                          : 'The component enlarged, with its padding, gaps and corner radius drawn on it. The numbers are measured from the real component, in pixels.'}
+                              </p>
+                            )}
                             {slug === 'components/pagination' ? (
                               <PaginationSpec />
                             ) : slug === 'components/table' ? (
                               <TableSpec />
+                            ) : slug === 'components/tabs' ? (
+                              <TabsSpec />
                             ) : VARIANT_SLUGS.includes(slug) ? (
                               <>
                                 <p>

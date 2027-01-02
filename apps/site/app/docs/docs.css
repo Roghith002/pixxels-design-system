@@ -13374,3 +13374,142 @@ nav.dx-toc .is-sub a {
 .dx-rt[data-hover='3'] tbody tr:nth-child(3) .dx-rt__act {
   opacity: 1;
 }
+
+/* Tabs spec: layouts, states and figures */
+.dx-tbsp__type {
+  margin-top: var(--px-space-48);
+}
+.dx-tbsp__type > h3 {
+  margin-bottom: var(--px-space-16);
+}
+.dx-tbsp__figs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--px-space-16);
+}
+.dx-tbsp__fig .dx-bp__scroll {
+  margin: 0;
+}
+.dx-tbsp__cap {
+  margin: 0 0 var(--px-space-8);
+  font-size: var(--px-text-body-sm-size);
+  color: var(--px-color-on-surface-variant);
+}
+.dx-tbsp__h4 {
+  margin: var(--px-space-32) 0 var(--px-space-8);
+  font-size: var(--px-text-title-md-size);
+  font-weight: var(--px-font-weight-semibold);
+}
+.dx-tbsp__solo {
+  width: fit-content !important;
+}
+.dx-tbsp__lay {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+  gap: var(--px-space-24);
+  margin-top: var(--px-space-16);
+}
+.dx-tbsp__laycell {
+  min-width: 0;
+  overflow-x: auto;
+}
+.dx-tbsp__m [class*='Tabs-module__list__'] {
+  width: fit-content;
+  border-bottom: 0;
+  background: transparent;
+}
+.dx-tbsp__m td {
+  vertical-align: middle;
+}
+.dx-tbsp__grp th {
+  background: var(--px-color-neutral-100);
+  font-weight: var(--px-font-weight-semibold);
+}
+.dx-tbsp__one {
+  display: inline-block;
+}
+.dx-tbsp__m [data-force='hover'] [class*='Tabs-module__tab__'] {
+  font-weight: var(--px-font-weight-semibold);
+}
+.dx-tbsp__m [data-force='pressed'] [class*='Tabs-module__tab__'] {
+  font-weight: var(--px-font-weight-semibold);
+}
+.dx-tbsp__m [data-force='focused'] [class*='Tabs-module__tab__'] {
+  font-weight: var(--px-font-weight-semibold);
+}
+.dx-tbsp__m [data-force='focused'] [class*='Tabs-module__tab__'] {
+  box-shadow: 0 0 0 2px var(--px-color-primary-a40);
+  border-radius: var(--px-radius-xs);
+}
+.dx-tbsp__m[data-type='underline']
+  [data-force='hover']
+  [class*='Tabs-module__tab__'][data-state='active'] {
+  background: var(--px-color-primary-container);
+}
+.dx-tbsp__m[data-type='underline']
+  [data-force='pressed']
+  [class*='Tabs-module__tab__'][data-state='active'] {
+  background:
+    linear-gradient(var(--px-color-primary-a10), var(--px-color-primary-a10)),
+    var(--px-color-primary-container);
+}
+.dx-tbsp__m[data-type='underline']
+  [data-force='hover']
+  [class*='Tabs-module__tab__']:not([data-state='active']) {
+  background: var(--px-color-surface-container-high);
+}
+.dx-tbsp__m[data-type='underline']
+  [data-force='pressed']
+  [class*='Tabs-module__tab__']:not([data-state='active']) {
+  background: var(--px-color-control-track);
+}
+.dx-tbsp__m[data-type='tonal']
+  [data-force='hover']
+  [class*='Tabs-module__tab__'][data-state='active'] {
+  background:
+    linear-gradient(var(--px-color-primary-a10), var(--px-color-primary-a10)),
+    var(--px-color-primary-container);
+}
+.dx-tbsp__m[data-type='tonal']
+  [data-force='pressed']
+  [class*='Tabs-module__tab__'][data-state='active'] {
+  background:
+    linear-gradient(var(--px-color-primary-a20), var(--px-color-primary-a20)),
+    var(--px-color-primary-container);
+}
+.dx-tbsp__m[data-type='tonal']
+  [data-force='hover']
+  [class*='Tabs-module__tab__']:not([data-state='active']) {
+  background: var(--px-color-control-track);
+}
+.dx-tbsp__m[data-type='tonal']
+  [data-force='pressed']
+  [class*='Tabs-module__tab__']:not([data-state='active']) {
+  background: var(--px-color-control-track);
+}
+.dx-tbsp__m[data-type='filled']
+  [data-force='hover']
+  [class*='Tabs-module__tab__'][data-state='active'] {
+  background:
+    linear-gradient(var(--px-color-black-a10), var(--px-color-black-a10)), var(--px-color-primary);
+}
+.dx-tbsp__m[data-type='filled']
+  [data-force='pressed']
+  [class*='Tabs-module__tab__'][data-state='active'] {
+  background:
+    linear-gradient(var(--px-color-black-a16), var(--px-color-black-a16)), var(--px-color-primary);
+}
+.dx-tbsp__m[data-type='filled']
+  [data-force='hover']
+  [class*='Tabs-module__tab__']:not([data-state='active']) {
+  background: var(--px-color-primary-container);
+  color: var(--px-color-primary);
+}
+.dx-tbsp__m[data-type='filled']
+  [data-force='pressed']
+  [class*='Tabs-module__tab__']:not([data-state='active']) {
+  background:
+    linear-gradient(var(--px-color-primary-a20), var(--px-color-primary-a20)),
+    var(--px-color-primary-container);
+  color: var(--px-color-primary);
+}
