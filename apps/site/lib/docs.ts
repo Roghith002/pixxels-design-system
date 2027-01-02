@@ -205,7 +205,7 @@ export const DOC_GROUPS: DocGroup[] = [
       },
       {
         slug: 'components/select',
-        title: 'Select',
+        title: 'Single select',
         desc: 'Picks one option from a list.',
         sub: 'Dropdown',
       },
@@ -218,7 +218,7 @@ export const DOC_GROUPS: DocGroup[] = [
       {
         slug: 'components/nested-select',
         title: 'Nested select',
-        desc: 'A select whose options open sub options.',
+        desc: 'A single select whose options open sub options.',
         status: 'New',
         sub: 'Dropdown',
       },
@@ -430,10 +430,10 @@ export const COMPONENT_LIST: ComponentCard[] = [
   },
   {
     cat: 'Inputs',
-    name: 'Select',
+    name: 'Single select',
     pv: 'select',
     slug: 'components/select',
-    desc: 'A select lets people choose one option from a list.',
+    desc: 'A single select lets people choose one option from a list.',
   },
   {
     cat: 'Inputs',
@@ -587,7 +587,7 @@ export const COMPONENT_LIST: ComponentCard[] = [
     name: 'Nested select',
     pv: 'nested',
     slug: 'components/nested-select',
-    desc: 'A nested select is a select where some options open a list of sub options.',
+    desc: 'A nested select is a single select where some options open a list of sub options.',
   },
   {
     cat: 'Inputs',

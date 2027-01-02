@@ -43,3 +43,8 @@
   padding-inline-start: var(--px-space-12);
   border-inline-start: var(--px-border-width-default) solid var(--px-color-outline-2);
 }
+
+/* A list row starts where the flag starts in the field: the field's left padding plus the code button's. */
+.row {
+  padding-inline-start: calc(var(--px-space-8) + var(--px-space-6));
+}

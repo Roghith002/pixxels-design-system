@@ -11,7 +11,7 @@ export interface CountrySelectProps extends Omit<SelectProps, 'options'> {
 export function CountrySelect({
   countries = COUNTRIES,
   label = 'Country',
-  placeholder = 'Select a country',
+  placeholder = 'Select country',
   ...rest
 }: CountrySelectProps) {
   const options = useMemo(

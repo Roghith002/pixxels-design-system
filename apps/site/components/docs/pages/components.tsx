@@ -101,7 +101,7 @@ const BLUEPRINT = new Map<
   ['components/checkbox', { width: 220 }],
   ['components/text-area', { width: 280 }],
   ['components/chip-input', { width: 300 }],
-  ['components/multi-select', { width: 300 }],
+  ['components/multi-select', { width: 360, depth: 1 }],
   ['components/date-picker', { width: 280 }],
   ['components/search-field', { width: 280 }],
   ['components/number-stepper', undefined],

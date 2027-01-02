@@ -296,15 +296,7 @@ function SelectBase(
               className={cx(styles.search, !open && !props.multiple && styles.searchClosed)}
               disabled={disabled}
               value={open || props.multiple ? query : (singleOption?.label ?? '')}
-              placeholder={
-                props.multiple
-                  ? selected.length
-                    ? ''
-                    : placeholder
-                  : open && singleOption
-                    ? singleOption.label
-                    : placeholder
-              }
+              placeholder={props.multiple ? (selected.length ? '' : placeholder) : placeholder}
               onFocus={(e) => e.target.select()}
               onChange={(e) => {
                 setQuery(e.target.value);

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import AnatomyPins, { type AnatomyPart } from './AnatomyPins';
 import CodeBlock from './CodeBlock';
 import CopyButton from './CopyButton';
 import Resources, { type Resource } from './Resources';
@@ -228,7 +229,7 @@ export function Anatomy({
   wide,
 }: {
   children: ReactNode;
-  parts: { label: string; desc: string; x: number; y: number; dir?: 'up' | 'down' }[];
+  parts: AnatomyPart[];
   wide?: boolean;
 }) {
   return (
@@ -242,16 +243,7 @@ export function Anatomy({
           <div className="dx-an__inert" inert>
             {children}
           </div>
-          {parts.map((p, i) => (
-            <span
-              key={p.label}
-              className={`dx-an__pin dx-an__pin--${p.dir ?? 'up'}`}
-              style={{ left: `${p.x}%`, top: `${p.y}%` }}
-              aria-hidden="true"
-            >
-              {i + 1}
-            </span>
-          ))}
+          <AnatomyPins parts={parts} />
         </div>
       </div>
       <ol className="dx-an__list">

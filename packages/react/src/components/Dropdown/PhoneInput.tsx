@@ -157,7 +157,11 @@ export function PhoneInput({
                 role="option"
                 aria-selected={c.code === current?.code}
                 data-active={i === active || undefined}
-                className={cx(styles.option, c.code === current?.code && styles.optionSelected)}
+                className={cx(
+                  styles.option,
+                  phoneStyles.row,
+                  c.code === current?.code && styles.optionSelected,
+                )}
                 onMouseEnter={() => setActive(i)}
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => choose(c)}

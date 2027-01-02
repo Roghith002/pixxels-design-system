@@ -1207,20 +1207,24 @@ export function SelectPage() {
         <Anatomy
           wide
           parts={[
-            { label: 'Label.', desc: 'Says what to choose.', x: 8, y: 0 },
+            { label: 'Label.', desc: 'Says what to choose.', x: 8, y: 0, at: 'label' },
             {
               label: 'Field.',
               desc: 'Shows the chosen option. People can type to filter.',
               x: 50,
-              y: 50,
+              y: 100,
               dir: 'down',
+              at: "[class*='Dropdown-module__search']",
+              base: "[class*='Field-module__box']",
             },
             {
               label: 'Caret.',
               desc: 'Opens the list.',
               x: 94,
-              y: 50,
+              y: 100,
               dir: 'down',
+              at: "[class*='Dropdown-module__caret']",
+              base: "[class*='Field-module__box']",
             },
           ]}
         >
@@ -1276,7 +1280,7 @@ export function SelectPage() {
       }
       usage={
         <DocUsage
-          when="Use a select when people choose one option from a list of about five to fifty. For fewer than five, radios are easier. For choosing several, use Multi select."
+          when="Use a single select when people choose one option from a list of about five to fifty. For fewer than five, radios are easier. For choosing several, use Multi select."
           tips={[
             'Put the most likely option first, or sort the list alphabetically.',
             'Use a placeholder such as “Choose a team”, not a real option.',
@@ -1377,20 +1381,24 @@ export function MultiSelectPage() {
         <Anatomy
           wide
           parts={[
-            { label: 'Label.', desc: 'Says what to choose.', x: 8, y: 0 },
+            { label: 'Label.', desc: 'Says what to choose.', x: 8, y: 0, at: 'label' },
             {
               label: 'Chosen chips.',
               desc: 'Each can be removed.',
               x: 25,
-              y: 50,
+              y: 100,
               dir: 'down',
+              at: "[class*='Chip-module__root']",
+              base: "[class*='Field-module__box']",
             },
             {
               label: 'Caret.',
               desc: 'Opens the list.',
               x: 94,
-              y: 50,
+              y: 100,
               dir: 'down',
+              at: "[class*='Dropdown-module__caret']",
+              base: "[class*='Field-module__box']",
             },
           ]}
         >

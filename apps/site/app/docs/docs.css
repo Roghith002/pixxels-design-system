@@ -13298,3 +13298,14 @@ nav.dx-toc .is-sub a {
   color: var(--px-color-on-surface-variant);
   text-align: center;
 }
+
+/* Library fields draw their own focus ring on the field. Keep the docs outline off the search box inside. */
+.dx input[class*='px_']:focus-visible {
+  outline: none;
+}
+
+.dx-an__pins {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}

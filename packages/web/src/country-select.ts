@@ -43,7 +43,7 @@ export class PxCountrySelect extends LitElement {
   constructor() {
     super();
     this.label = 'Country';
-    this.placeholder = 'Select a country';
+    this.placeholder = 'Select country';
     this.value = '';
     this.countries = COUNTRIES;
     this.required = false;

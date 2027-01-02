@@ -93,14 +93,24 @@ export function NestedSelectPage() {
         <Anatomy
           wide
           parts={[
-            { label: 'Label.', desc: 'Says what to choose.', x: 8, y: 0 },
-            { label: 'Value.', desc: 'The chosen option.', x: 20, y: 100, dir: 'down' },
+            { label: 'Label.', desc: 'Says what to choose.', x: 8, y: 0, at: 'label' },
+            {
+              label: 'Value.',
+              desc: 'The chosen option.',
+              x: 20,
+              y: 100,
+              dir: 'down',
+              at: "[class*='Dropdown-module__search']",
+              base: "[class*='Field-module__box']",
+            },
             {
               label: 'Caret.',
               desc: 'Opens the list. Options with sub options have their own.',
               x: 94,
               y: 100,
               dir: 'down',
+              at: "[class*='Dropdown-module__caret']",
+              base: "[class*='Field-module__box']",
             },
           ]}
         >
@@ -262,15 +272,25 @@ export function CountrySelectPage() {
         <Anatomy
           wide
           parts={[
-            { label: 'Label.', desc: 'Says what to choose.', x: 8, y: 0 },
+            { label: 'Label.', desc: 'Says what to choose.', x: 8, y: 0, at: 'label' },
             {
               label: 'Flag.',
               desc: 'Helps people spot their country quickly.',
               x: 12,
               y: 100,
               dir: 'down',
+              at: 'img',
+              base: "[class*='Field-module__box']",
             },
-            { label: 'Caret.', desc: 'Opens the list.', x: 94, y: 100, dir: 'down' },
+            {
+              label: 'Caret.',
+              desc: 'Opens the list.',
+              x: 94,
+              y: 100,
+              dir: 'down',
+              at: "[class*='Dropdown-module__caret']",
+              base: "[class*='Field-module__box']",
+            },
           ]}
         >
           <div style={FIELD_W}>
@@ -434,15 +454,25 @@ export function PhoneInputPage() {
         <Anatomy
           wide
           parts={[
-            { label: 'Label.', desc: 'Says what to type.', x: 12, y: 0 },
+            { label: 'Label.', desc: 'Says what to type.', x: 12, y: 0, at: 'label' },
             {
               label: 'Country code.',
               desc: 'Flag, calling code and caret. Opens the list.',
               x: 14,
               y: 100,
               dir: 'down',
+              at: "[class*='PhoneInput-module__code']",
+              base: "[class*='Field-module__box']",
             },
-            { label: 'Number.', desc: 'Where people type.', x: 62, y: 100, dir: 'down' },
+            {
+              label: 'Number.',
+              desc: 'Where people type.',
+              x: 62,
+              y: 100,
+              dir: 'down',
+              at: 'input',
+              base: "[class*='Field-module__box']",
+            },
           ]}
         >
           <div style={FIELD_W}>

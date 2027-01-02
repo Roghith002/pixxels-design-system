@@ -13,6 +13,7 @@ import {
   ButtonDropdown,
   CarouselBanner,
   Checkbox,
+  CheckboxDropdown,
   CheckboxGroup,
   Chip,
   ChipDropdown,
@@ -82,7 +83,13 @@ const SHORT_H = 640;
 const CW_W = 3000;
 const CW_H = 2100;
 const SHORT = new Set([
+  'button-dropdown',
   'checkbox',
+  'checkbox-dropdown',
+  'chip-dropdown',
+  'country-select',
+  'nested-select',
+  'phone-input',
   'chip-input',
   'date-picker',
   'drawer',
@@ -98,8 +105,11 @@ const SHORT = new Set([
 const OPEN = new Set([
   'advanced-search',
   'button-dropdown',
+  'country-select',
   'date-picker',
   'multi-select',
+  'nested-select',
+  'phone-input',
   'select',
 ]);
 
@@ -107,7 +117,6 @@ const OPEN = new Set([
 const PAD: Record<string, [number, number]> = {
   'gs-components': [0, 0],
   button: [16, 92],
-  'button-dropdown': [24, 30],
   'advanced-search': [30, 30],
   tooltip: [150, 80],
   badge: [260, 70],
@@ -163,7 +172,6 @@ const ANCHOR: Record<string, Anchor> = {
   'gs-about': ['c', 'c'],
   button: ['r', 't'],
   avatar: ['l', 'c'],
-  'button-dropdown': ['r', 't'],
 };
 
 function Fit({ slug, children }: { slug: string; children: ReactNode }) {
@@ -235,7 +243,11 @@ function Fit({ slug, children }: { slug: string; children: ReactNode }) {
       const open = () => {
         const box = st.querySelector('[data-open]');
         if (!box) return;
-        if (box.querySelector('[role="listbox"],[role="menu"],[role="dialog"]')) return;
+        if (box.querySelector('[role="listbox"],[role="menu"],[role="dialog"]')) {
+          /* It is open. Stop here, so the hero never clicks again while someone uses a playground. */
+          if (timer) clearInterval(timer);
+          return;
+        }
         const trigger =
           box.querySelector<HTMLElement>('[aria-expanded="false"]') ??
           box.querySelector<HTMLElement>('[role="combobox"]') ??
@@ -244,6 +256,10 @@ function Fit({ slug, children }: { slug: string; children: ReactNode }) {
         ['mousedown', 'mouseup', 'click'].forEach((n) =>
           trigger.dispatchEvent(new MouseEvent(n, { bubbles: true, cancelable: true })),
         );
+        /* Show the field as clicked: focused, with its ring, without moving the page. */
+        if (document.activeElement === document.body || document.activeElement === null) {
+          (box.querySelector<HTMLElement>('input') ?? trigger).focus({ preventScroll: true });
+        }
         setTimeout(calc, 140);
       };
       setTimeout(open, 120);
@@ -1109,24 +1125,12 @@ const SCREENS: Record<string, ReactNode> = {
     />
   ),
   'button-dropdown': (
-    <Workspace
-      menu
-      buttons={
-        <>
-          <Button variant="tonal" size="md" rightIcon={FunnelSimple}>
-            Filter
-          </Button>
-          <Button variant="outline" size="md">
-            Configuration
-          </Button>
-          <span data-focus="true" data-open="true">
-            <ButtonDropdown variant="filled" items={CREATE} onSelect={noop}>
-              Create
-            </ButtonDropdown>
-          </span>
-        </>
-      }
-    />
+    <Panel title="Team members" open>
+      <TextField label="Team name" defaultValue="Design team" readOnly />
+      <ButtonDropdown variant="outline" items={CREATE} onSelect={noop}>
+        Add people
+      </ButtonDropdown>
+    </Panel>
   ),
   'advanced-search': (
     <Workspace
@@ -1345,12 +1349,17 @@ const SCREENS: Record<string, ReactNode> = {
   ),
   select: (
     <Panel title="Change department" open>
-      <Select label="Department" options={DEPTS} value="design" onChange={noop} />
+      <Select label="Department" options={DEPTS.slice(0, 4)} value="design" onChange={noop} />
     </Panel>
   ),
   'multi-select': (
     <Panel title="Add to teams" open>
-      <MultiSelect label="Teams" options={DEPTS} value={['design', 'mkt']} onChange={noop} />
+      <MultiSelect
+        label="Teams"
+        options={DEPTS.slice(0, 4)}
+        value={['design', 'mkt']}
+        onChange={noop}
+      />
     </Panel>
   ),
   'chip-input': (
@@ -1440,17 +1449,16 @@ const SCREENS: Record<string, ReactNode> = {
   'country-select': (
     <Panel title="Shipping address" open>
       <CountrySelect
-        countries={COUNTRIES.filter((c) => ['IN', 'NZ', 'LK', 'SE', 'LR'].includes(c.code))}
+        countries={COUNTRIES.filter((c) => ['IN', 'NZ', 'LK', 'LR'].includes(c.code))}
         value="IN"
         onChange={noop}
       />
     </Panel>
   ),
   'phone-input': (
-    <Panel title="Contact details" foot={false}>
-      <TextField label="Full name" defaultValue="Priya Sharma" readOnly />
+    <Panel title="Contact details" open foot={false}>
       <PhoneInput
-        countries={COUNTRIES.filter((c) => ['IN', 'NZ', 'LK', 'SE', 'LR'].includes(c.code))}
+        countries={COUNTRIES.filter((c) => ['IN', 'NZ', 'LK', 'LR'].includes(c.code))}
         value="9876543210"
         onChange={noop}
         country="IN"
@@ -1476,8 +1484,39 @@ SCREENS['sub-navigation'] = (
     }
   />
 );
-SCREENS['chip-dropdown'] = SCREENS.chip!;
-SCREENS['checkbox-dropdown'] = SCREENS.table!;
+SCREENS['chip-dropdown'] = (
+  <Panel title="Filter people">
+    <ChipDropdown
+      leadingIcon={FunnelSimple}
+      defaultOpen
+      items={[
+        { value: 'active', label: 'Status: Active' },
+        { value: 'inactive', label: 'Status: Inactive' },
+        { value: 'invited', label: 'Status: Invited' },
+      ]}
+      value="active"
+      onChange={noop}
+    >
+      Status
+    </ChipDropdown>
+  </Panel>
+);
+SCREENS['checkbox-dropdown'] = (
+  <Panel title="Add people">
+    <CheckboxDropdown
+      defaultOpen
+      checked={false}
+      indeterminate
+      onCheckedChange={noop}
+      onSelect={noop}
+      items={[
+        { value: 'all', label: 'Select all' },
+        { value: 'clear', label: 'Clear selection' },
+        { value: 'invert', label: 'Invert selection' },
+      ]}
+    />
+  </Panel>
+);
 SCREENS['table-toolbar'] = SCREENS.table!;
 SCREENS['column-visibility'] = SCREENS.table!;
 

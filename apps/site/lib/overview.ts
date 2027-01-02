@@ -69,7 +69,7 @@ export const OVERVIEW: Record<string, OverviewInfo> = {
       'A button dropdown is a button that opens a menu of related actions, so one control can hold several choices.',
     use: 'Use it when a few actions belong together, such as Export as CSV or PDF, and showing all of them would crowd the page.',
     avoid:
-      'To pick a value for a form field, use a select. To open a page, use a plain button or link.',
+      'To pick a value for a form field, use a single select. To open a page, use a plain button or link.',
     parts: 'A button with a caret, and a menu of items that opens below it.',
     options: 'The button variant and size, the list of items, and an icon on each item.',
   },
@@ -96,7 +96,8 @@ export const OVERVIEW: Record<string, OverviewInfo> = {
     intro:
       'A checkbox dropdown is a compact menu where people tick several options without leaving the page.',
     use: 'Use it for filters where many choices are possible, such as picking several statuses in a table toolbar.',
-    avoid: 'To pick only one option, use a select. For a long form field, use a multi select.',
+    avoid:
+      'To pick only one option, use a single select. For a long form field, use a multi select.',
     parts: 'A trigger that shows the choice, and a menu of checkbox rows.',
     options: 'The list of options, a count on the trigger, and whether the menu starts open.',
   },
@@ -114,7 +115,7 @@ export const OVERVIEW: Record<string, OverviewInfo> = {
       'A chip dropdown is a chip that opens a small menu, so a filter can hold its own choices.',
     use: 'Use it for filters in a toolbar when each filter has a short list of values.',
     avoid:
-      'For a field inside a form, use a select. For many ticked values, use a checkbox dropdown.',
+      'For a field inside a form, use a single select. For many ticked values, use a checkbox dropdown.',
     parts: 'A chip with a caret and a menu of options below it.',
     options: 'The list of options, the chip size and whether the menu starts open.',
   },
@@ -139,7 +140,7 @@ export const OVERVIEW: Record<string, OverviewInfo> = {
     intro: 'A country select picks one country from a list. Each country shows its flag.',
     use: 'Use it for address forms and for any place that needs a country on its own.',
     avoid:
-      'For a phone number, use the phone number field, which includes the calling code. For other lists, use a select.',
+      'For a phone number, use the phone number field, which includes the calling code. For other lists, use a single select.',
     parts: 'A field showing the chosen flag and name, and a searchable list of countries.',
     options: 'A label, a placeholder, an error state and a disabled state.',
   },
@@ -184,15 +185,15 @@ export const OVERVIEW: Record<string, OverviewInfo> = {
     intro: 'A multi select picks several options from a list and shows them in the field.',
     use: 'Use it in forms when people choose more than one value from a list they can search.',
     avoid:
-      'For only one value, use a select. For a few filters in a toolbar, use a checkbox dropdown.',
+      'For only one value, use a single select. For a few filters in a toolbar, use a checkbox dropdown.',
     parts: 'A field showing the chosen values, and a list of options with checkboxes.',
     options: 'A label, a placeholder, search in the list, an error state and a disabled state.',
   },
   'components/nested-select': {
     intro:
-      'A nested select is a select whose options open sub options, so people can pick from a tree.',
+      'A nested select is a single select whose options open sub options, so people can pick from a tree.',
     use: 'Use it for choices that sit in groups, such as a category with its sub categories.',
-    avoid: 'For a flat list, use a select. For many levels, consider a page of its own.',
+    avoid: 'For a flat list, use a single select. For many levels, consider a page of its own.',
     parts: 'A field, a first list of options with arrows, and a second list that opens beside it.',
     options: 'The tree of options, a label, an error state and a disabled state.',
   },
@@ -225,7 +226,7 @@ export const OVERVIEW: Record<string, OverviewInfo> = {
     intro: 'Radio buttons let people pick exactly one option from a short list.',
     use: 'Use them when all choices should be visible at once, and one must be chosen.',
     avoid:
-      'For several choices, use checkboxes. For a long list, use a select. For on or off, use a toggle.',
+      'For several choices, use checkboxes. For a long list, use a single select. For on or off, use a toggle.',
     parts: 'A round button, a label, an optional icon and optional supporting text.',
     options:
       'A group with a name, a vertical layout, a required mark, an error state and a disabled state.',
@@ -247,7 +248,7 @@ export const OVERVIEW: Record<string, OverviewInfo> = {
     options: 'The list of categories, the chosen category and a placeholder.',
   },
   'components/select': {
-    intro: 'A select picks one option from a list that opens below the field.',
+    intro: 'A single select picks one option from a list that opens below the field.',
     use: 'Use it for a choice from five or more options, where showing them all would take too much room.',
     avoid:
       'For fewer than five options, radio buttons are quicker. For several choices, use a multi select.',
@@ -300,7 +301,7 @@ export const OVERVIEW: Record<string, OverviewInfo> = {
   'components/text-field': {
     intro: 'A text field lets people type a short answer on one line.',
     use: 'Use it for names, emails, titles and other short pieces of text.',
-    avoid: 'For longer text, use a text area. For a fixed list of answers, use a select.',
+    avoid: 'For longer text, use a text area. For a fixed list of answers, use a single select.',
     parts: 'A label, an input, an optional icon, supporting text and an error message.',
     options:
       'A placeholder, a trailing icon, a required mark, an error state and a disabled state.',
