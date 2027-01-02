@@ -100,7 +100,9 @@ export class PxSidebar extends LitElement {
 }
 
 /**
- * The logo button that opens and closes the sidebar.
+ * The top row of the sidebar. When open it shows the logo and name, with a sidebar button at the end
+ * that closes the menu. When narrow it shows only the logo, which turns into the sidebar icon while the
+ * pointer is over it, and opens the menu when pressed.
  *
  * @element px-sidebar-toggle
  * @slot logo - The logo in the small square.
@@ -158,19 +160,89 @@ export class PxSidebarToggle extends LitElement {
           var(--px-color-white-a40, rgb(255 255 255 / 0.4));
         border-radius: var(--px-radius-xs);
       }
+      .toggle.row {
+        cursor: default;
+      }
+      .toggle.row:hover {
+        background: transparent;
+      }
+      .title {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-align: start;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .menu {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        box-sizing: border-box;
+        width: 32px;
+        height: 32px;
+        margin: 0 0 0 auto;
+        padding: 0;
+        border: 0;
+        border-radius: var(--px-radius-xs);
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+      }
+      .menu:hover {
+        background: var(--px-color-primary-600);
+      }
+      .menu:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px var(--px-color-focus-ring);
+      }
+      .swap {
+        position: relative;
+        display: inline-flex;
+        width: 32px;
+        height: 32px;
+        flex-shrink: 0;
+      }
+      .swap-icon {
+        position: absolute;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+      }
+      .toggle:hover .swap .logo,
+      .toggle:focus-visible .swap .logo {
+        display: none;
+      }
+      .toggle:hover .swap-icon,
+      .toggle:focus-visible .swap-icon {
+        display: inline-flex;
+      }
     `,
   ];
 
   render() {
-    return html`<button
-      class="toggle"
-      type="button"
-      aria-label=${this.open ? 'Collapse sidebar' : 'Expand sidebar'}
-      aria-expanded=${this.open ? 'true' : 'false'}
-    >
+    if (!this.open) {
+      return html`<button
+        class="toggle"
+        type="button"
+        aria-label="Expand sidebar"
+        aria-expanded="false"
+      >
+        <span class="swap">
+          <span class="logo"><slot name="logo"></slot></span>
+          <span class="swap-icon">${icon('sidebarSimple')}</span>
+        </span>
+      </button>`;
+    }
+    return html`<div class="toggle row">
       <span class="logo"><slot name="logo"></slot></span>
-      ${this.open ? html`<slot></slot>` : ''}
-    </button>`;
+      <span class="title"><slot></slot></span>
+      <button class="menu" type="button" aria-label="Collapse sidebar" aria-expanded="true">
+        ${icon('sidebarSimple')}
+      </button>
+    </div>`;
   }
 }
 

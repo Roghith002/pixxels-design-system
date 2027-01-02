@@ -924,12 +924,21 @@ export function MainNavigationPage() {
         <Anatomy
           parts={[
             {
-              label: 'Logo button.',
-              desc: 'Opens and closes the menu.',
+              label: 'Logo.',
+              desc: 'Shows the product. When the menu is narrow it is the only thing in this row.',
+              x: 0,
+              y: 4,
+              dir: 'left',
+              at: "[class*='Sidebar-module__logo']",
+              base: "[class*='Sidebar-module__sidebar']",
+            },
+            {
+              label: 'Menu button.',
+              desc: 'Opens and closes the menu. In the narrow menu the logo turns into this button when the pointer is over it.',
               x: 100,
               y: 4,
               dir: 'right',
-              at: "[class*='Sidebar-module__toggle']",
+              at: "[class*='Sidebar-module__menuButton']",
               base: "[class*='Sidebar-module__sidebar']",
             },
             {

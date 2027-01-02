@@ -150,3 +150,66 @@
 .subItem[aria-current='page'] {
   background: var(--px-color-surface-container-lowest);
 }
+
+/* Open: logo and name, then the sidebar button at the end of the row. */
+.toggleOpen {
+  cursor: default;
+}
+.toggleOpen:hover {
+  background: transparent;
+}
+.title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.menuButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--px-radius-xs);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.menuButton:hover {
+  background: var(--px-color-primary-600);
+}
+.menuButton:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--px-color-focus-ring);
+}
+
+/* Narrow: the logo is replaced by the sidebar icon while the pointer is over the button. */
+.swap {
+  position: relative;
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+.swapIcon {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.toggle:hover .swapLogo,
+.toggle:focus-visible .swapLogo {
+  display: none;
+}
+.toggle:hover .swapIcon,
+.toggle:focus-visible .swapIcon {
+  display: inline-flex;
+}

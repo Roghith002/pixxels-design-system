@@ -8,8 +8,8 @@ export type AnatomyPart = {
   /** Position as a percentage of the picture. Used until the part is measured, or when `at` is not set. */
   x: number;
   y: number;
-  /** Where the number sits against the piece: above, below, or out to the right with a dashed line back to it. */
-  dir?: 'up' | 'down' | 'right';
+  /** Where the number sits against the piece: above, below, or out to the left or right with a dashed line back to it. */
+  dir?: 'up' | 'down' | 'left' | 'right';
   /** CSS selector of the piece inside the picture. The number is centred on it. */
   at?: string;
   /** CSS selector of the piece the number sits against, above or below. Defaults to `at`. */
@@ -34,6 +34,13 @@ export default function AnatomyPins({ parts }: { parts: AnatomyPart[] }) {
           if (!a || !b) return null;
           const ar = a.getBoundingClientRect();
           const br = b.getBoundingClientRect();
+          if (p.dir === 'left') {
+            return {
+              x: br.left - 32 - h.left,
+              y: ar.top + ar.height / 2 - h.top,
+              from: ar.left - h.left,
+            };
+          }
           if (p.dir === 'right') {
             /* Start the dashed line at the edge of the text, not the edge of the box around it. */
             let edge = ar.right;
@@ -73,7 +80,11 @@ export default function AnatomyPins({ parts }: { parts: AnatomyPart[] }) {
             {m?.from !== undefined && (
               <i
                 className="dx-an__lead"
-                style={{ left: m.from, top: m.y, width: Math.max(0, m.x - 11 - m.from) }}
+                style={{
+                  left: Math.min(m.from, m.x),
+                  top: m.y,
+                  width: Math.abs(m.from - m.x) - 11,
+                }}
               />
             )}
             <span

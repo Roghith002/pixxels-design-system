@@ -13311,10 +13311,12 @@ nav.dx-toc .is-sub a {
 }
 
 /* A number out to the right of the picture, with a dashed line back to its part. */
-.dx-an__pin--right {
+.dx-an__pin--right,
+.dx-an__pin--left {
   transform: none;
 }
-.dx-an__pin--right::after {
+.dx-an__pin--right::after,
+.dx-an__pin--left::after {
   display: none;
 }
 .dx-an__lead {

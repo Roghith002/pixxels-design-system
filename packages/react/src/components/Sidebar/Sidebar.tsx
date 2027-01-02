@@ -5,7 +5,7 @@ import {
   type ButtonHTMLAttributes,
   type ReactNode,
 } from 'react';
-import { PxIcon, DotsThreeVertical, type Icon } from '@pixxels/icons';
+import { PxIcon, DotsThreeVertical, SidebarSimple, type Icon } from '@pixxels/icons';
 import { cx } from '../../utils/cx';
 import styles from './Sidebar.module.css';
 
@@ -55,20 +55,45 @@ export interface SidebarToggleProps extends Omit<ButtonHTMLAttributes<HTMLButton
   title?: ReactNode;
 }
 
-/** The logo button that opens and closes the sidebar. */
+/**
+ * The top row of the sidebar. When open it shows the logo and name, with a sidebar button at the end
+ * that closes the menu. When narrow it shows only the logo, which turns into the sidebar icon while the
+ * pointer is over it, and opens the menu when pressed.
+ */
 export function SidebarToggle({ logo, title, className, ...rest }: SidebarToggleProps) {
   const { open } = useContext(Ctx);
+  if (!open) {
+    return (
+      <button
+        type="button"
+        aria-label="Expand sidebar"
+        aria-expanded={false}
+        className={cx(styles.toggle, className)}
+        {...rest}
+      >
+        <span className={styles.swap}>
+          <span className={cx(styles.logo, styles.swapLogo)}>{logo}</span>
+          <span className={styles.swapIcon}>
+            <PxIcon icon={SidebarSimple} size={24} />
+          </span>
+        </span>
+      </button>
+    );
+  }
   return (
-    <button
-      type="button"
-      aria-label={open ? 'Collapse sidebar' : 'Expand sidebar'}
-      aria-expanded={open}
-      className={cx(styles.toggle, className)}
-      {...rest}
-    >
+    <div className={cx(styles.toggle, styles.toggleOpen, className)}>
       <span className={styles.logo}>{logo}</span>
-      {open && title}
-    </button>
+      {title && <span className={styles.title}>{title}</span>}
+      <button
+        type="button"
+        aria-label="Collapse sidebar"
+        aria-expanded
+        className={styles.menuButton}
+        {...rest}
+      >
+        <PxIcon icon={SidebarSimple} size={24} />
+      </button>
+    </div>
   );
 }
 
