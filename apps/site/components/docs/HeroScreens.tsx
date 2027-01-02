@@ -30,6 +30,7 @@ import {
   CountrySelect,
   PhoneInput,
   COUNTRIES,
+  ColumnVisibility,
   Sidebar,
   SidebarItem,
   SidebarSubItem,
@@ -170,6 +171,7 @@ const ANCHOR: Record<string, Anchor> = {
   'gs-about': ['c', 'c'],
   button: ['r', 't'],
   avatar: ['l', 'c'],
+  'column-visibility': ['r', 't'],
 };
 
 function Fit({ slug, children }: { slug: string; children: ReactNode }) {
@@ -1542,7 +1544,29 @@ SCREENS['checkbox-dropdown'] = (
   </Panel>
 );
 SCREENS['table-toolbar'] = SCREENS.table!;
-SCREENS['column-visibility'] = SCREENS.table!;
+const HERO_COLS = [
+  { id: 'user', label: 'User' },
+  { id: 'role', label: 'Role' },
+  { id: 'dept', label: 'Department' },
+  { id: 'loc', label: 'Location' },
+  { id: 'status', label: 'Status' },
+  { id: 'date', label: 'Date' },
+];
+SCREENS['column-visibility'] = (
+  <Workspace
+    menu
+    tip={
+      <span data-focus="true" style={{ display: 'inline-flex' }}>
+        <ColumnVisibility
+          columns={HERO_COLS}
+          visible={HERO_COLS.map((c) => c.id)}
+          onChange={noop}
+          defaultOpen
+        />
+      </span>
+    }
+  />
+);
 
 export function hasScreen(slug: string) {
   return slug in SCREENS;

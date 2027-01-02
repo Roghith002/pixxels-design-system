@@ -19,6 +19,8 @@ export interface ColumnVisibilityProps {
   onReorder?: (order: string[]) => void;
   /** Name for the button, read by screen readers. Default "Show or hide columns". */
   label?: string;
+  /** Which edge of the button the list lines up with. Use "start" when the button sits on the left. Default "end". */
+  align?: 'start' | 'end';
   /** Opens the panel on first render. For docs and screenshots. */
   defaultOpen?: boolean;
   className?: string;
@@ -31,6 +33,7 @@ export function ColumnVisibility({
   onChange,
   onReorder,
   label = 'Show or hide columns',
+  align = 'end',
   defaultOpen = false,
   className,
 }: ColumnVisibilityProps) {
@@ -69,7 +72,12 @@ export function ColumnVisibility({
         <PxIcon icon={Columns} size={20} />
       </button>
       {open && (
-        <div id={panelId} role="group" aria-label="Columns" className={styles.panel}>
+        <div
+          id={panelId}
+          role="group"
+          aria-label="Columns"
+          className={cx(styles.panel, align === 'start' && styles.panelStart)}
+        >
           <p className={styles.head}>Columns</p>
           <ul className={styles.list}>
             {columns.map((c, i) => (

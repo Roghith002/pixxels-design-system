@@ -1,5 +1,5 @@
 'use client';
-import { Alert, Button, Sidebar, SidebarItem, SidebarToggle } from '../ui';
+import { Alert, Button, ColumnVisibility, Sidebar, SidebarItem, SidebarToggle } from '../ui';
 import { Plus, CaretDown, X, PxIcon, Cube, Dashboard, GearSix, House, UsersThree } from '../icons';
 
 /** The full-featured Alert, as it looks in the design system. Client side because of the close handler. */
@@ -89,6 +89,25 @@ export function NavFigure() {
         <SidebarItem icon={Dashboard} label="Dashboard" />
         <SidebarItem icon={UsersThree} label="Team" />
       </Sidebar>
+    </div>
+  );
+}
+
+/** The column visibility button with its list open right under it, at real size. */
+export function ColumnVisibilityFigure() {
+  const cols = ['Name', 'Role', 'Team', 'City', 'Status', 'Joined'].map((l) => ({
+    id: l.toLowerCase(),
+    label: l,
+  }));
+  return (
+    <div style={{ width: 224, height: 330 }}>
+      <ColumnVisibility
+        columns={cols}
+        visible={cols.map((c) => c.id)}
+        onChange={() => {}}
+        align="start"
+        defaultOpen
+      />
     </div>
   );
 }

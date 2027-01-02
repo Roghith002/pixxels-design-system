@@ -98,6 +98,10 @@ export class PxColumnVisibility extends LitElement {
         font-size: var(--px-text-body-sm-size);
         line-height: var(--px-text-body-sm-line-height);
       }
+      :host([align='start']) .panel {
+        inset-inline-start: 0;
+        inset-inline-end: auto;
+      }
       .head {
         margin: 0;
         padding: var(--px-space-8) var(--px-space-12);

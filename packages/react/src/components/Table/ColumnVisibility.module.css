@@ -99,3 +99,8 @@
   outline: 2px solid var(--px-color-primary);
   outline-offset: 2px;
 }
+
+.panelStart {
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+}

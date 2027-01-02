@@ -1322,8 +1322,18 @@ function ColumnsPg() {
       code={tag('ColumnVisibility', a)}
       controls={<Sw label="Reorder handle" on={drag} onChange={setDrag} />}
     >
-      <div style={{ minHeight: 340, display: 'flex', justifyContent: 'flex-end', width: '100%' }}>
+      <div
+        style={{
+          minHeight: 340,
+          display: 'flex',
+          justifyContent: 'flex-start',
+          alignItems: 'flex-start',
+          width: '100%',
+          paddingInlineStart: 24,
+        }}
+      >
         <ColumnVisibility
+          align="start"
           columns={order}
           visible={vis}
           onChange={setVis}

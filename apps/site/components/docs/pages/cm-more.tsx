@@ -1220,6 +1220,14 @@ const COLS = [
   { id: 'status', label: 'Status' },
   { id: 'joined', label: 'Joined' },
 ];
+const CV_TRIGGER = '[class*="ColumnVisibility-module__trigger__"]';
+const CV_PANEL = '[class*="ColumnVisibility-module__panel__"]';
+const CV_ROW = '[class*="ColumnVisibility-module__row__"]';
+const CV_FOOT = '[class*="ColumnVisibility-module__foot__"]';
+/** The button sits at the left with some space from the edge, and the list opens right under it. */
+const CvStage = ({ children }: { children: ReactNode }) => (
+  <div style={{ width: '100%', paddingInlineStart: 24 }}>{children}</div>
+);
 export function ColumnVisibilityPage() {
   const [vis, setVis] = useState(COLS.map((c) => c.id));
   const [order, setOrder] = useState(COLS);
@@ -1236,16 +1244,41 @@ export function ColumnVisibilityPage() {
         <Anatomy
           wide
           parts={[
-            { label: 'Button.', desc: 'Opens the list of columns.', x: 94, y: 0 },
-            { label: 'Switch.', desc: 'Shows or hides one column.', x: 55, y: 55 },
-            { label: 'Footer.', desc: 'Hide all and Show all.', x: 55, y: 100, dir: 'down' },
+            {
+              label: 'Button.',
+              desc: 'Opens the list of columns.',
+              x: 10,
+              y: 6,
+              at: CV_TRIGGER,
+              dir: 'right',
+              base: CV_PANEL,
+            },
+            {
+              label: 'Switch.',
+              desc: 'Shows or hides one column.',
+              x: 50,
+              y: 40,
+              at: `${CV_ROW}:nth-child(2)`,
+              dir: 'right',
+              base: CV_PANEL,
+            },
+            {
+              label: 'Footer.',
+              desc: 'Hide all and Show all.',
+              x: 50,
+              y: 90,
+              at: CV_FOOT,
+              dir: 'right',
+              base: CV_PANEL,
+            },
           ]}
         >
-          <div style={{ minHeight: 320, display: 'flex', justifyContent: 'flex-end' }}>
+          <div style={{ width: 224, height: 340 }}>
             <ColumnVisibility
               columns={COLS}
               visible={COLS.map((c) => c.id)}
               onChange={noop}
+              align="start"
               defaultOpen
             />
           </div>
@@ -1264,21 +1297,32 @@ export function ColumnVisibilityPage() {
             rows={[
               {
                 label: 'Default',
-                desc: 'A button that opens the list of columns.',
+                desc: 'A button that opens the list of columns. Click it to try.',
+                room: 330,
                 node: (
-                  <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-                    <ColumnVisibility columns={COLS} visible={vis} onChange={setVis} />
-                  </div>
+                  <CvStage>
+                    <ColumnVisibility
+                      columns={COLS}
+                      visible={vis}
+                      onChange={setVis}
+                      align="start"
+                    />
+                  </CvStage>
                 ),
               },
               {
                 label: 'Dropdown',
-                desc: 'Each column has a switch. Hide all and Show all are at the bottom.',
+                desc: 'Click the button. Each column has a switch, and Hide all and Show all are at the bottom.',
                 room: 330,
                 node: (
-                  <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-                    <ColumnVisibility columns={COLS} visible={vis} onChange={setVis} defaultOpen />
-                  </div>
+                  <CvStage>
+                    <ColumnVisibility
+                      columns={COLS}
+                      visible={vis}
+                      onChange={setVis}
+                      align="start"
+                    />
+                  </CvStage>
                 ),
               },
             ]}
@@ -1298,15 +1342,16 @@ export function ColumnVisibilityPage() {
               style={{
                 minHeight: 400,
                 display: 'flex',
-                justifyContent: 'center',
+                justifyContent: 'flex-start',
                 alignItems: 'flex-start',
+                paddingInlineStart: 24,
               }}
             >
               <ColumnVisibility
                 columns={order}
                 visible={vis}
                 onChange={setVis}
-                defaultOpen
+                align="start"
                 onReorder={(ids) => setOrder(ids.map((id) => COLS.find((c) => c.id === id)!))}
               />
             </div>

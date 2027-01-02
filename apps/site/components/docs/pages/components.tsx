@@ -10,7 +10,14 @@ import Redline from '../Redline';
 import Blueprint from '../Blueprint';
 import VariantGrid from '../VariantGrid';
 import ButtonSpecs from '../ButtonSpecs';
-import { AlertFigure, ButtonFigure, DrawerFigure, NavFigure, TooltipFigure } from '../Figures';
+import {
+  AlertFigure,
+  ButtonFigure,
+  ColumnVisibilityFigure,
+  DrawerFigure,
+  NavFigure,
+  TooltipFigure,
+} from '../Figures';
 import A11yTab from '../A11yTab';
 import ComponentHero from '../Heroes';
 import OverviewTab from '../OverviewTab';
@@ -124,7 +131,7 @@ const BLUEPRINT = new Map<
   ['components/chip-dropdown', undefined],
   ['components/checkbox-dropdown', undefined],
   ['components/table-toolbar', { width: 540 }],
-  ['components/column-visibility', undefined],
+  ['components/column-visibility', { width: 224, scale: 1, depth: 1 }],
   ['components/pagination', { width: 520 }],
   ['components/advanced-search', { width: 440 }],
   ['components/badge', undefined],
@@ -160,6 +167,7 @@ const FIGURE: Record<string, ReactNode> = {
   ),
   'components/alert': <AlertFigure />,
   'components/button': <ButtonFigure />,
+  'components/column-visibility': <ColumnVisibilityFigure />,
   'components/drawer': <DrawerFigure />,
   'components/main-navigation': <NavFigure />,
   'components/tooltip': <TooltipFigure />,
@@ -177,7 +185,7 @@ const REDLINE_TARGET: Record<string, string> = {
   'components/chip-dropdown': '[class*="Chip-module__root__"]',
   'components/checkbox-dropdown': '[class*="Dropdown-module__anchor__"]',
   'components/table-toolbar': '[class*="Table-module__toolbar__"]',
-  'components/column-visibility': '[class*="ColumnVisibility-module__trigger__"]',
+  'components/column-visibility': '[class*="ColumnVisibility-module__panel__"]',
   'components/main-navigation': '[class*="Sidebar-module__sidebar__"]',
   'components/sub-navigation': '[class*="Sidebar-module__sub__"]',
   'components/multi-select': '[class*="Field-module__box__"]',
